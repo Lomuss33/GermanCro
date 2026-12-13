@@ -135,103 +135,146 @@ export function setupPrimaryButtonContent(elements) {
     elements.primaryButton.replaceChildren(primaryButtonIcon, primaryButtonCopy);
   }
 
-  const primarySettingsSummary = elements.primaryButton ? document.createElement("span") : null;
-  if (primarySettingsSummary) {
-    // Right side of the start button: the selected word types as a row of chips
-    // along the top edge (no "Wortarten" label), and difficulty · rounds along
-    // the bottom edge.
-    const wordTypeRow = document.createElement("span");
-    const metaRow = document.createElement("span");
+  if (elements.primaryButton) {
+    // The start button summarises the next round in three places:
+    //   top edge    - full-width strip with the selected word classes (Wortarten)
+    //   bottom edge - full-width strip with the selected topics (Kategorien)
+    //   right side  - difficulty, with the number of rounds below it
+    // No labels: the values speak for themselves, in the learning language.
+    const createPart = (className) => {
+      const part = document.createElement("span");
+      part.className = className;
+      part.setAttribute("aria-hidden", "true");
+      return part;
+    };
+    const wordClassStrip = createPart("onboarding-primary-strip is-top");
+    const topicStrip = createPart("onboarding-primary-strip is-bottom");
+    const settingsSide = createPart("onboarding-primary-settings");
     const difficultyText = document.createElement("span");
     const roundText = document.createElement("span");
-    primarySettingsSummary.className = "onboarding-primary-settings";
-    primarySettingsSummary.setAttribute("aria-hidden", "true");
-    wordTypeRow.className = "onboarding-primary-settings-types";
-    metaRow.className = "onboarding-primary-settings-meta";
     difficultyText.className = "onboarding-primary-settings-difficulty";
     roundText.className = "onboarding-primary-settings-rounds";
-    metaRow.append(difficultyText, roundText);
-    primarySettingsSummary.append(wordTypeRow, metaRow);
-    elements.primaryButton.append(primarySettingsSummary);
+    settingsSide.append(difficultyText, roundText);
+    elements.primaryButton.append(wordClassStrip, topicStrip, settingsSide);
 
-    let typeNames = [];
-    const createTypeChip = (text, extraClass = "") => {
-      const chip = document.createElement("span");
-      chip.className = `onboarding-primary-settings-type${extraClass ? ` ${extraClass}` : ""}`;
-      chip.textContent = text;
-      return chip;
+    let wordClasses = [];
+    let topics = [];
+    const createStripItem = ({ label, color = "" }, extraClass = "") => {
+      const item = document.createElement("span");
+      item.className = `onboarding-primary-strip-item${extraClass ? ` ${extraClass}` : ""}`;
+      item.textContent = label;
+      if (color) {
+        item.classList.add("has-dot");
+        item.style.setProperty("--item-color", color);
+      }
+      return item;
     };
-    // Show as many type names as fit on one line; the rest collapse into "+N".
-    const renderTypeChips = () => {
-      wordTypeRow.title = typeNames.join(", ");
-      if (!typeNames.length) {
-        wordTypeRow.replaceChildren(createTypeChip("—"));
+    // Show as many items as fit on the strip's single line; the rest collapse
+    // into a "+N" item. The strip is centred, so measure the items' real extent.
+    const renderStrip = (strip, items) => {
+      strip.title = items.map((item) => item.label).join(", ");
+      if (!items.length) {
+        strip.replaceChildren(createStripItem({ label: "—" }));
         return;
       }
-      const available = wordTypeRow.clientWidth;
-      let shown = available > 0 ? typeNames.length : Math.min(2, typeNames.length);
+      const style = window.getComputedStyle(strip);
+      const available = strip.clientWidth - parseFloat(style.paddingLeft || "0") - parseFloat(style.paddingRight || "0");
+      let shown = available > 0 ? items.length : Math.min(3, items.length);
       for (;;) {
-        const chips = typeNames.slice(0, shown).map((name) => createTypeChip(name));
-        if (shown < typeNames.length) {
-          chips.push(createTypeChip(`+${typeNames.length - shown}`, "is-more"));
+        const nodes = items.slice(0, shown).map((item) => createStripItem(item));
+        if (shown < items.length) {
+          nodes.push(createStripItem({ label: `+${items.length - shown}` }, "is-more"));
         }
-        wordTypeRow.replaceChildren(...chips);
-        // The row is right-aligned, so overflow spills to the left where
-        // scrollWidth does not see it; measure the chips' real extent instead.
-        const used = chips[chips.length - 1].getBoundingClientRect().right - chips[0].getBoundingClientRect().left;
+        strip.replaceChildren(...nodes);
+        const used = nodes[nodes.length - 1].getBoundingClientRect().right - nodes[0].getBoundingClientRect().left;
         if (available <= 0 || shown <= 1 || used <= available + 1) {
           return;
         }
         shown -= 1;
       }
     };
+    const renderStrips = () => {
+      renderStrip(wordClassStrip, wordClasses);
+      renderStrip(topicStrip, topics);
+    };
+
+    // "10 rounds" / "10 Runden" / "10 krugova": plural forms come from the
+    // locale bundle via data attributes on the settings panel's rounds label.
+    const formatRounds = (count) => {
+      const unitLabel = document.querySelector("#sliderUnitLabel");
+      const value = Number.parseInt(count, 10);
+      if (!unitLabel?.dataset.unitOther || !Number.isFinite(value)) {
+        return count;
+      }
+      let category = "other";
+      try {
+        category = new Intl.PluralRules(unitLabel.dataset.locale || undefined).select(value);
+      } catch {
+        category = value === 1 ? "one" : "other";
+      }
+      const unit = unitLabel.dataset[`unit${category[0].toUpperCase()}${category.slice(1)}`] || unitLabel.dataset.unitOther;
+      return `${value} ${unit}`;
+    };
 
     const syncSettingsSummary = () => {
-      const typeButtons = Array.from(document.querySelectorAll("#subcategoryButtons button"));
-      const allTypesSelected = typeButtons.some((button) => button.dataset.subcategory === "all" && button.classList.contains("active"));
-      typeNames = typeButtons
-        .filter((button) => button.dataset.subcategory !== "all" && (allTypesSelected || button.classList.contains("active")))
-        .map((button) => button.querySelector(".subcategory-btn-label")?.textContent?.trim())
-        .filter(Boolean);
+      const classButtons = Array.from(document.querySelectorAll("#subcategoryButtons button"));
+      const allClasses = classButtons.some((button) => button.dataset.subcategory === "all" && button.classList.contains("active"));
+      wordClasses = classButtons
+        .filter((button) => button.dataset.subcategory !== "all" && (allClasses || button.classList.contains("active")))
+        .map((button) => ({ label: button.querySelector(".subcategory-btn-label")?.textContent?.trim() || "" }))
+        .filter((item) => item.label);
+
+      const topicButtons = Array.from(document.querySelectorAll("#catButtons .cat-btn[data-topic]"));
+      const allTopics = Boolean(document.querySelector("#catButtons .cat-btn.mixed.active"));
+      topics = topicButtons
+        .filter((button) => allTopics || button.classList.contains("active"))
+        .map((button) => ({
+          label: button.querySelector(".cat-btn-label")?.textContent?.trim() || "",
+          color: button.style.getPropertyValue("--cat-color").trim(),
+        }))
+        .filter((item) => item.label);
+
       const activeDifficulty = document.querySelector(".difficulty-panel button.active");
       const slider = document.querySelector("#sessionSizeSlider");
       const sliderValue = document.querySelector("#sliderLabel");
-      const sliderUnit = document.querySelector("#sliderUnitLabel")?.textContent
-        ?.replace(/:\s*$/, "")
-        .trim();
       difficultyText.textContent = activeDifficulty?.textContent?.trim() || "";
-      const rounds = sliderValue?.textContent?.trim() || slider?.value || "";
-      roundText.textContent = [rounds, sliderUnit].filter(Boolean).join(" ");
-      renderTypeChips();
+      roundText.textContent = formatRounds(sliderValue?.textContent?.trim() || slider?.value || "");
+      renderStrips();
     };
     syncSettingsSummary();
+
     if (typeof window.ResizeObserver === "function") {
       let lastWidth = 0;
       new window.ResizeObserver(() => {
-        const width = wordTypeRow.clientWidth;
+        const width = elements.primaryButton.clientWidth;
         if (width !== lastWidth) {
           lastWidth = width;
-          renderTypeChips();
+          renderStrips();
         }
-      }).observe(wordTypeRow);
+      }).observe(elements.primaryButton);
     }
     document.addEventListener("click", (event) => {
-      if (event.target.closest?.(".difficulty-panel button, #subcategoryButtons button")) syncSettingsSummary();
+      if (event.target.closest?.(".difficulty-panel button, #subcategoryButtons button, #catButtons button")) syncSettingsSummary();
     });
     document.addEventListener("input", (event) => {
       if (event.target.matches?.("#sessionSizeSlider")) syncSettingsSummary();
     });
-    const subcategoryContainer = document.querySelector("#subcategoryButtons");
-    if (subcategoryContainer && typeof window.MutationObserver === "function") {
-      new window.MutationObserver(syncSettingsSummary).observe(subcategoryContainer, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["class", "aria-pressed"],
-      });
+    if (typeof window.MutationObserver === "function") {
+      const observer = new window.MutationObserver(syncSettingsSummary);
+      for (const selector of ["#subcategoryButtons", "#catButtons", ".difficulty-panel", "#sliderUnitLabel"]) {
+        const target = document.querySelector(selector);
+        if (target) {
+          observer.observe(target, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ["class", "aria-pressed", "data-unit-other"],
+          });
+        }
+      }
     }
   }
-
   return { primaryButtonLabel, primaryButtonHint };
 }
 

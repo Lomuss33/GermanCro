@@ -135,6 +135,8 @@
         "roundLimitUnlock": "Unlock round sizes above 50",
         "roundLimitLock": "Limit rounds to 50",
         "unit": "Karten",
+        "roundsLabel": "Runden:",
+        "roundsUnit": { "one": "Runde", "few": "Runden", "other": "Runden" },
         "newGame": "START"
       },
       "search": {
@@ -779,6 +781,8 @@
         "roundLimitUnlock": "Otključaj runde veće od 50",
         "roundLimitLock": "Ograniči rundu na 50",
         "unit": "kartica",
+        "roundsLabel": "Krugovi:",
+        "roundsUnit": { "one": "krug", "few": "kruga", "other": "krugova" },
         "newGame": "START"
       },
       "search": {
@@ -1415,6 +1419,8 @@
         "roundLimitUnlock": "Unlock round sizes above 50",
         "roundLimitLock": "Limit rounds to 50",
         "unit": "cards",
+        "roundsLabel": "Rounds:",
+        "roundsUnit": { "one": "round", "few": "rounds", "other": "rounds" },
         "newGame": "START"
       },
       "search": {

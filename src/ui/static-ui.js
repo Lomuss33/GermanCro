@@ -60,6 +60,7 @@ import {
   siteTitleEl,
   skipCardBtnEl,
   skipCardBtnLabelEl,
+  sliderUnitLabelEl,
   statLabelAccuracyEl,
   statLabelRemainingEl,
   statLabelStreakEl,
@@ -314,6 +315,14 @@ export function renderStaticLabels({
   setLocalizedText(difficultyEasyBtn, "difficulty.easy");
   setLocalizedText(difficultyMediumBtn, "difficulty.medium");
   setLocalizedText(difficultyHardBtn, "difficulty.hard");
+  setLocalizedText(sliderUnitLabelEl, "messages.categories.roundsLabel");
+  if (sliderUnitLabelEl) {
+    // Plural forms for "10 rounds" summaries (e.g. the welcome start button).
+    sliderUnitLabelEl.dataset.locale = translate("meta.htmlLang");
+    sliderUnitLabelEl.dataset.unitOne = translate("messages.categories.roundsUnit.one");
+    sliderUnitLabelEl.dataset.unitFew = translate("messages.categories.roundsUnit.few");
+    sliderUnitLabelEl.dataset.unitOther = translate("messages.categories.roundsUnit.other");
+  }
   setLocalizedText(searchPanelTitleEl, "messages.search.title");
   setLocalizedText(searchPanelSubtitleEl, "messages.search.subtitle");
   setLocalizedText(authorToggleBtn, "messages.search.authorToggle");
