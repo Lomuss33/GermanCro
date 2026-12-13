@@ -195,8 +195,10 @@ assert(
   html.includes(".app-loader { position: fixed; inset: 0; z-index: 30; background: #000; }") &&
     html.includes("class=\"app-loader-stage\"") &&
     /\.app-loader-stage \{[^}]*opacity: 1;/.test(normalizedCss) &&
-    normalizedCss.includes("@keyframes loaderBrandIn"),
-  "The loader must paint black from the first frame and fade its stage in from black",
+    /\.app-loader \{[^}]*background: #000;/.test(normalizedCss) &&
+    !html.includes("app-loader-aurora") &&
+    normalizedCss.includes("@keyframes loaderLetterUp"),
+  "The loader must stay pure OLED black from the first frame and reveal its wordmark cleanly",
 );
 assert(
   normalizedCss.includes("@media (max-width: 480px) and (max-height: 700px)") &&

@@ -9,11 +9,14 @@
 <style>
   /* First paint: pure black with the loader content hidden until style.css
      arrives, so the intro always fades in from black (no white flash). */
-  html { background: #000; }
+  html { background: #000; scrollbar-gutter: stable; }
+  /* No (light) scrollbar beside the black loader; the reserved gutter stays
+     black and keeps the app from shifting when scrolling returns. */
+  html:has(#appLoader:not(.is-hidden)) { overflow: hidden; }
   .app-loader { position: fixed; inset: 0; z-index: 30; background: #000; }
   .app-loader > * { opacity: 0; }
 </style>
-  <link rel="stylesheet" href="style.css?v=2026-11-15-epic-loader3">
+  <link rel="stylesheet" href="style.css?v=2026-11-15-oled-loader2">
     <link rel="stylesheet" href="onboarding.css?v=2026-08-31-shared-surface1">
     <link rel="stylesheet" href="color-polish.css?v=2026-09-26-hover-lock3">
     <link rel="stylesheet" href="interaction-lock.css?v=2026-09-26-people-contract2">
@@ -23,17 +26,10 @@
 <div class="de-flag" id="deFlag"></div>
 
 <div class="app-loader" id="appLoader" role="status" aria-live="polite" aria-label="GerManCro wird geladen">
-  <div class="app-loader-aurora" aria-hidden="true">
-    <span class="app-loader-orb is-gold"></span>
-    <span class="app-loader-orb is-red"></span>
-    <span class="app-loader-orb is-blue"></span>
-  </div>
-  <div class="app-loader-texture" aria-hidden="true"></div>
   <div class="app-loader-stage">
-    <div class="app-loader-halo" aria-hidden="true"></div>
-    <div class="app-loader-brand" aria-hidden="true">GerManCro</div>
-    <div class="app-loader-title">Lernen je Power!</div>
+    <div class="app-loader-brand" aria-hidden="true"><span style="--i:0">G</span><span style="--i:1">e</span><span style="--i:2">r</span><span style="--i:3">M</span><span style="--i:4">a</span><span style="--i:5">n</span><span style="--i:6">C</span><span style="--i:7">r</span><span style="--i:8">o</span></div>
     <div class="app-loader-spinner" id="appLoaderSpinner" aria-hidden="true"></div>
+    <div class="app-loader-title">Lernen je Power!</div>
   </div>
 </div>
 
@@ -366,6 +362,6 @@
   <a href="https://lovro.info/" target="_blank" rel="noopener noreferrer" id="siteFooterLink">made by Lovro Musić - contact@lovro-music.de - lovro.info</a>
 </footer>
 
-  <script type="module" src="app.js?v=2026-11-15-epic-loader3"></script>
+  <script type="module" src="app.js?v=2026-11-15-oled-loader2"></script>
 </body>
 </html>

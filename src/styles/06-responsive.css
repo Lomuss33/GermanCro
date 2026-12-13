@@ -349,9 +349,6 @@
     transition-duration: 0.001ms !important;
   }
 
-  .app-loader-orb,
-  .app-loader-halo::before,
-  .app-loader-halo::after,
   .app-loader-spinner::before,
   .flame {
     animation: none !important;

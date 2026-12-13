@@ -176,18 +176,15 @@ body > * { position: relative; z-index: 1; }
 }
 
 /* ---------------------------------------------------------------------------
-   App loader: a cinematic intro that fades in from pure black.
+   App loader: a clean typographic intro on pure OLED black (#000).
    0ms      black screen (inline critical style in index.html paints it first)
-   ~100ms   aurora (DE gold/red + HR blue) breathes in
-   ~250ms   halo ring scales and sharpens into focus
-   ~400ms   wordmark resolves from blur, tracking tightens, flag shine sweeps
-   ~800ms   tagline and progress sweep follow
-   exit     content dissolves forward, then the black lifts to reveal the app
+   ~150ms   wordmark letters rise one by one out of a mask
+   ~650ms   a hairline draws out from the centre; a short flag-colour light
+            then runs along it while the app finishes loading
+   ~850ms   tagline fades in
+   exit     content lifts and fades, then the black lifts to reveal the app
    --------------------------------------------------------------------------- */
 .app-loader {
-  --loader-gold: #ffce00;
-  --loader-red: #ff2d3d;
-  --loader-blue: #3d6bff;
   --loader-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --loader-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   position: fixed;
@@ -195,11 +192,9 @@ body > * { position: relative; z-index: 1; }
   z-index: 30;
   display: grid;
   place-items: center;
-  overflow: hidden;
   background: #000;
   color: #fff;
-  isolation: isolate;
-  transition: opacity 700ms var(--loader-ease-out) 140ms, visibility 0s linear 840ms;
+  transition: opacity 600ms var(--loader-ease-out) 220ms, visibility 0s linear 820ms;
 }
 
 .app-loader.is-hidden {
@@ -208,251 +203,98 @@ body > * { position: relative; z-index: 1; }
   pointer-events: none;
 }
 
-/* Aurora: soft radial light fields that drift slowly. Radial gradients (no
-   filter: blur) keep this cheap on phones. */
-.app-loader-aurora {
-  position: absolute;
-  inset: -20%;
-  z-index: -2;
-  opacity: 0;
-  animation: loaderFadeIn 1600ms var(--loader-ease-out) 100ms both;
-}
-
-.app-loader-orb {
-  position: absolute;
-  width: 70vmax;
-  height: 70vmax;
-  border-radius: 50%;
-  mix-blend-mode: screen;
-  will-change: transform;
-}
-
-.app-loader-orb.is-gold {
-  top: 2%;
-  left: -8%;
-  background: radial-gradient(closest-side, rgba(255, 206, 0, 0.34), rgba(255, 206, 0, 0.08) 55%, transparent);
-  animation: loaderDriftA 14s ease-in-out infinite alternate;
-}
-
-.app-loader-orb.is-red {
-  top: 30%;
-  right: -12%;
-  background: radial-gradient(closest-side, rgba(255, 45, 61, 0.34), rgba(255, 45, 61, 0.08) 55%, transparent);
-  animation: loaderDriftB 17s ease-in-out infinite alternate;
-}
-
-.app-loader-orb.is-blue {
-  bottom: -18%;
-  left: 18%;
-  background: radial-gradient(closest-side, rgba(61, 107, 255, 0.36), rgba(61, 107, 255, 0.08) 55%, transparent);
-  animation: loaderDriftC 19s ease-in-out infinite alternate;
-}
-
-/* Fine dot grid and film grain, masked to the centre, with a deep vignette. */
-.app-loader-texture {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0;
-  background:
-    radial-gradient(circle at 50% 50%, transparent 0 34%, rgba(0, 0, 0, 0.82) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E"),
-    radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.4px) 0 0 / 22px 22px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 100%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 100%);
-  animation: loaderTextureIn 2000ms var(--loader-ease-out) 300ms both;
-}
-
-/* Stage: holds the foreground. Its exit is a transition, so it is never animated
-   itself (an animation would override the transition). */
+/* Stage: its exit is a transition, so it is never animated itself (an
+   animation would override the transition). */
 .app-loader-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(14px, 2.4vh, 22px);
   padding: 24px;
   text-align: center;
   /* Overrides the inline first-paint rule that hides loader children. */
   opacity: 1;
   transition:
-    opacity 520ms var(--loader-ease-in),
-    transform 620ms var(--loader-ease-in),
-    filter 520ms var(--loader-ease-in);
+    opacity 420ms var(--loader-ease-in),
+    transform 520ms var(--loader-ease-in);
 }
 
 .app-loader.is-hidden .app-loader-stage {
   opacity: 0;
-  transform: scale(1.08);
-  filter: blur(12px);
+  transform: translateY(-10px);
 }
 
-/* Halo: a comet-tail conic ring in flag colours around a breathing core. */
-.app-loader-halo {
-  position: relative;
-  width: clamp(68px, 18vmin, 104px);
-  aspect-ratio: 1;
-  margin-bottom: clamp(2px, 1vh, 8px);
-  opacity: 0;
-  animation: loaderHaloIn 1100ms var(--loader-ease-out) 250ms both;
-}
-
-.app-loader-halo::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(61, 107, 255, 0.15) 60deg,
-    var(--loader-blue) 150deg,
-    var(--loader-red) 240deg,
-    var(--loader-gold) 330deg,
-    #fff 356deg,
-    transparent 360deg
-  );
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
-  filter: drop-shadow(0 0 10px rgba(255, 206, 0, 0.55));
-  animation: loaderSpin 1.4s linear infinite;
-}
-
-.app-loader-halo::after {
-  content: "";
-  position: absolute;
-  inset: 30%;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0 18%, rgba(255, 206, 0, 0.7) 38%, rgba(255, 45, 61, 0.25) 62%, transparent 72%);
-  box-shadow: 0 0 36px 8px rgba(255, 206, 0, 0.2);
-  animation: loaderCorePulse 1.8s ease-in-out infinite;
-}
-
-/* Wordmark: resolves from blur with tightening tracking; a flag-colour shine
-   then sweeps across it on a loop. */
+/* Wordmark: each letter rises out of the brand's clipped box. */
 .app-loader-brand {
-  margin: 0;
+  display: flex;
+  overflow: hidden;
+  padding: 0.04em 0.06em 0.08em;
   font-family: "Inter", "SF Pro Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: clamp(40px, 12vw, 88px);
-  font-weight: 800;
+  font-size: clamp(38px, 11vw, 80px);
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.045em;
-  /* 300% wide so each resting position (0% / 100%) shows only a white third;
-     the flag band lives in the middle third and appears only while sweeping. */
-  background: linear-gradient(
-    100deg,
-    #fff 0%,
-    #fff 39%,
-    var(--loader-gold) 45%,
-    var(--loader-red) 50%,
-    var(--loader-blue) 55%,
-    #fff 61%,
-    #fff 100%
-  ) 100% 0 / 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  filter: drop-shadow(0 6px 30px rgba(255, 255, 255, 0.12));
-  opacity: 0;
-  animation:
-    loaderBrandIn 1300ms var(--loader-ease-out) 400ms both,
-    loaderShine 3.2s cubic-bezier(0.65, 0, 0.35, 1) 1300ms infinite;
+  letter-spacing: -0.04em;
+  color: #fff;
 }
 
-.app-loader-title {
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: clamp(11px, 1.6vw, 13px);
-  font-weight: 600;
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-  padding-left: 0.42em;
-  color: rgba(255, 255, 255, 0.62);
-  opacity: 0;
-  animation: loaderRiseIn 900ms var(--loader-ease-out) 800ms both;
+.app-loader-brand > span {
+  display: block;
+  transform: translateY(110%);
+  animation: loaderLetterUp 900ms var(--loader-ease-out) calc(150ms + var(--i) * 45ms) both;
 }
 
-/* Progress: thin track with an indeterminate flag-gradient sweep. */
+/* Hairline: draws out from the centre, then a short light runs along it. */
 .app-loader-spinner {
   position: relative;
-  width: clamp(140px, 36vw, 200px);
-  height: 2px;
-  margin-top: clamp(6px, 1.6vh, 14px);
+  width: clamp(120px, 30vw, 180px);
+  height: 1px;
+  margin-top: clamp(18px, 3vh, 26px);
   overflow: hidden;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  opacity: 0;
-  animation: loaderFadeIn 700ms var(--loader-ease-out) 950ms both;
+  background: rgba(255, 255, 255, 0.14);
+  transform: scaleX(0);
+  animation: loaderLineDraw 800ms var(--loader-ease-out) 650ms both;
 }
 
 .app-loader-spinner::before {
   content: "";
   position: absolute;
   inset: 0;
-  width: 45%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, transparent, var(--loader-gold), var(--loader-red), var(--loader-blue), transparent);
-  box-shadow: 0 0 12px rgba(255, 206, 0, 0.6);
-  animation: loaderSweep 1.25s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, #ffce00, #ff2d3d, #3d6bff, transparent);
+  transform: translateX(-100%);
+  animation: loaderRun 1.6s cubic-bezier(0.65, 0, 0.35, 1) 1250ms infinite;
+}
+
+.app-loader-title {
+  margin-top: clamp(14px, 2.4vh, 20px);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(10px, 1.4vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.38em;
+  padding-left: 0.38em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  animation: loaderFadeIn 900ms var(--loader-ease-out) 850ms both;
+}
+
+@keyframes loaderLetterUp {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes loaderLineDraw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes loaderRun {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
 }
 
 @keyframes loaderFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-@keyframes loaderTextureIn {
-  from { opacity: 0; }
-  to { opacity: 0.55; }
-}
-
-@keyframes loaderHaloIn {
-  from { opacity: 0; transform: scale(0.55); filter: blur(14px); }
-  to { opacity: 1; transform: scale(1); filter: blur(0); }
-}
-
-@keyframes loaderBrandIn {
-  from { opacity: 0; letter-spacing: 0.35em; filter: blur(18px) drop-shadow(0 6px 30px rgba(255, 255, 255, 0)); transform: translateY(10px); }
-  to { opacity: 1; letter-spacing: -0.045em; filter: blur(0) drop-shadow(0 6px 30px rgba(255, 255, 255, 0.12)); transform: none; }
-}
-
-@keyframes loaderShine {
-  0% { background-position: 100% 0; }
-  55%, 100% { background-position: 0% 0; }
-}
-
-@keyframes loaderRiseIn {
-  from { opacity: 0; transform: translateY(8px); filter: blur(6px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
-}
-
-@keyframes loaderSweep {
-  from { transform: translateX(-110%); }
-  to { transform: translateX(240%); }
-}
-
-@keyframes loaderCorePulse {
-  0%, 100% { transform: scale(0.86); opacity: 0.75; }
-  50% { transform: scale(1.06); opacity: 1; }
-}
-
-@keyframes loaderDriftA {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(12vmax, 8vmax, 0) scale(1.15); }
-}
-
-@keyframes loaderDriftB {
-  from { transform: translate3d(0, 0, 0) scale(1.1); }
-  to { transform: translate3d(-14vmax, -6vmax, 0) scale(0.95); }
-}
-
-@keyframes loaderDriftC {
-  from { transform: translate3d(0, 0, 0) scale(0.95); }
-  to { transform: translate3d(8vmax, -12vmax, 0) scale(1.12); }
-}
-
-@keyframes loaderSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
 }
 
 .site-title-row {
