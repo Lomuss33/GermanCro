@@ -156,6 +156,13 @@ assert(
     normalizedOnboardingCss.includes("overscroll-behavior-y: auto;"),
   "Welcome-panel scrolling must chain to the page at its boundaries instead of trapping vertical gestures",
 );
+const welcomeCss = (await readText("src/styles/welcome.css")).replace(/\r\n/g, "\n");
+assert(
+  !tourSource.includes("Wortarten:") &&
+    tourSource.includes("onboarding-primary-settings-type") &&
+    welcomeCss.includes("linear-gradient(115deg, var(--cta-from) 0%, var(--cta-mid) 52%, var(--cta-to) 100%)"),
+  "The start button shows word types without a label and uses the selected language colours",
+);
 const resultStyles = await readStyles("src/styles/09-facts-refinements.css");
 assert(
   !/#mainCard\.is-session-ended\s*>\s*\.session-end\s*\{[^}]*overflow:\s*clip/s.test(resultStyles),

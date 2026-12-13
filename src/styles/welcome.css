@@ -3,7 +3,7 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-panel {
   container: welcome / size;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   gap: 10px;
-  background: var(--glass-sheen), rgba(var(--glass-blue), 0.3) !important;
+  background: linear-gradient(180deg, #0a0d14, #05070b) !important;
   color: #f6f7f8;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -142,6 +142,42 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-language-label {
   min-height: 96px;
 }
 
+/* Launch-card palette: solid, clear dark surfaces with crisp edges (no milky
+   glass). The start button takes the selected language's flag colours, and
+   each language card lights up in its own flag accent when selected. */
+#onboardingDialog.is-card-start.is-welcome {
+  --welcome-surface: #0d1017;
+  --welcome-surface-hover: #151a25;
+  --welcome-edge: rgba(255, 255, 255, .14);
+  --welcome-edge-strong: rgba(255, 255, 255, .34);
+  --welcome-floor: #05070a;
+  /* German: red into gold. */
+  --cta-from: #b80019;
+  --cta-mid: #ec1230;
+  --cta-to: #ff7a00;
+  --cta-glow: 255, 48, 32;
+}
+
+#onboardingDialog.is-card-start.is-welcome:has(.onboarding-language-btn.active[data-learning-language="en"]) {
+  /* English: Union blue into red. */
+  --cta-from: #0a2690;
+  --cta-mid: #2446e6;
+  --cta-to: #d5102f;
+  --cta-glow: 52, 92, 255;
+}
+
+#onboardingDialog.is-card-start.is-welcome:has(.onboarding-language-btn.active[data-learning-language="hr"]) {
+  /* Croatian: red into blue. */
+  --cta-from: #d60f2b;
+  --cta-mid: #a3189a;
+  --cta-to: #1d3be6;
+  --cta-glow: 140, 60, 255;
+}
+
+#onboardingDialog.is-card-start.is-welcome .onboarding-language-btn[data-learning-language="de"] { --lang-accent: #ffce00; --lang-accent-rgb: 255, 206, 0; }
+#onboardingDialog.is-card-start.is-welcome .onboarding-language-btn[data-learning-language="en"] { --lang-accent: #4d7cff; --lang-accent-rgb: 77, 124, 255; }
+#onboardingDialog.is-card-start.is-welcome .onboarding-language-btn[data-learning-language="hr"] { --lang-accent: #ff3048; --lang-accent-rgb: 255, 48, 72; }
+
 body #onboardingDialog.is-card-start.is-welcome .onboarding-language-btn {
   position: relative;
   grid-template-rows: minmax(34px, .8fr) auto;
@@ -151,12 +187,12 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-language-btn {
   max-height: none;
   min-height: 0;
   padding: clamp(10px, 2.1vh, 18px) 8px clamp(10px, 1.6vh, 14px);
-  border: 1px solid rgba(145, 203, 239, .62);
+  border: 1px solid var(--welcome-edge);
   border-bottom-width: 3px;
   border-radius: 8px !important;
-  background: linear-gradient(145deg, rgba(87, 171, 225, .16), rgba(12, 28, 55, .76)) !important;
-  color: #eaf5ff;
-  box-shadow: 0 3px 0 #101318, inset 0 1px 0 rgba(230, 248, 255, .16);
+  background: var(--welcome-surface) !important;
+  color: #eef2f7;
+  box-shadow: 0 3px 0 var(--welcome-floor), inset 0 1px 0 rgba(255, 255, 255, .06);
   animation: none;
   transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
   will-change: auto;
@@ -171,26 +207,31 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-language-btn {
   right: 10px;
   width: 14px;
   height: 14px;
-  border: 1px solid #89929e;
+  border: 1px solid rgba(255, 255, 255, .32);
   border-radius: 50% !important;
 }
 
 body #onboardingDialog.is-card-start.is-welcome .onboarding-language-btn.active {
-  border-color: rgba(157, 255, 190, .94);
-  background: linear-gradient(145deg, rgba(87, 224, 142, .32), rgba(18, 77, 69, .86)) !important;
-  color: #f5fff8;
-  box-shadow: 0 3px 0 #101318, inset 0 1px 0 rgba(239, 255, 244, .34), 0 0 22px rgba(71, 230, 147, .18);
+  border-color: var(--lang-accent);
+  background:
+    radial-gradient(120% 95% at 50% 0%, rgba(var(--lang-accent-rgb), .3), transparent 72%),
+    var(--welcome-surface) !important;
+  color: #fff;
+  box-shadow:
+    0 3px 0 var(--welcome-floor),
+    inset 0 0 0 1px rgba(var(--lang-accent-rgb), .25),
+    0 10px 28px rgba(var(--lang-accent-rgb), .22);
   animation: none;
 }
 
 body #onboardingDialog.is-card-start.is-welcome .onboarding-language-btn.active .onboarding-language-name {
-  color: #f5fff8;
+  color: #fff;
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-language-btn.active::after {
-  border-color: #a9ffc3;
-  background: #60e895;
-  box-shadow: 0 0 10px rgba(96, 232, 149, .72), inset 0 0 0 3px #15533f;
+  border-color: var(--lang-accent);
+  background: var(--lang-accent);
+  box-shadow: 0 0 10px rgba(var(--lang-accent-rgb), .75), inset 0 0 0 3px var(--welcome-surface);
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-language-name {
@@ -251,11 +292,15 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   padding: 0;
   gap: 0;
   align-items: stretch;
-  background: linear-gradient(115deg, #36c47c 0%, #168b70 48%, #147e91 100%) !important;
-  border: 1px solid rgba(197, 255, 216, .86);
-  border-bottom: 3px solid #105c5d;
+  background: linear-gradient(115deg, var(--cta-from) 0%, var(--cta-mid) 52%, var(--cta-to) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-bottom: 3px solid rgba(0, 0, 0, .42);
   color: #fff;
-  box-shadow: 0 3px 0 #101318, inset 0 1px 0 rgba(255, 255, 255, .46), 0 8px 28px rgba(48, 224, 155, .24);
+  box-shadow:
+    0 3px 0 var(--welcome-floor),
+    inset 0 1px 0 rgba(255, 255, 255, .3),
+    0 12px 34px rgba(var(--cta-glow), .34);
+  transition: box-shadow 200ms ease, border-color 200ms ease, filter 200ms ease, transform 160ms ease;
   font-size: 18px;
   font-weight: 800;
 }
@@ -271,14 +316,10 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   place-items: center;
   margin: 0;
   border: 0;
-  border-right: 1px solid rgba(239, 255, 244, .42);
+  border-right: 1px solid rgba(255, 255, 255, .2);
   border-radius: 0;
-  background:
-    radial-gradient(circle at 17% 16%, rgba(255, 255, 255, .92) 0 1.5px, transparent 2px),
-    radial-gradient(circle at 82% 22%, rgba(255, 255, 255, .82) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 81% 82%, rgba(255, 255, 255, .72) 0 1px, transparent 1.7px),
-    linear-gradient(180deg, rgba(255, 255, 255, .11), transparent 46%, rgba(13, 88, 61, .1));
-  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .2);
+  background: rgba(0, 0, 0, .2);
+  box-shadow: none;
   transition: background-color 180ms ease;
 }
 
@@ -313,7 +354,7 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   letter-spacing: .12em;
   line-height: 1.1;
   text-transform: uppercase;
-  text-shadow: 0 1px 3px rgba(0, 48, 33, .5);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-label {
@@ -326,84 +367,106 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   color: #fff;
   font-size: inherit;
   line-height: 1.2;
-  text-shadow: 0 1px 3px rgba(0, 48, 33, .5), 0 0 12px rgba(255, 255, 255, .24);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
   box-shadow: none;
 }
 
+/* Settings summary: word-type chips hug the top edge, difficulty · rounds hug
+   the bottom edge. */
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings {
   position: absolute;
   z-index: 2;
-  top: 50%;
+  top: 0;
   right: 0;
-  display: grid;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
   box-sizing: border-box;
-  width: clamp(112px, 20vw, 186px);
-  padding-right: 14px;
-  gap: 5px;
-  justify-items: end;
+  width: clamp(112px, 22vw, 210px);
+  padding: 8px 12px 8px 0;
   color: #fff;
   line-height: 1.15;
   text-align: right;
-  text-shadow: 0 1px 3px rgba(0, 48, 33, .42);
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-#onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-difficulty {
-  max-width: 100%;
-  overflow: hidden;
-  font-size: clamp(10px, 1.1vw, 12px);
-  font-weight: 800;
-  letter-spacing: .055em;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-#onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-types,
-#onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-difficulty {
-  position: relative;
-  width: 100%;
-  padding-bottom: 4px;
-}
-
-#onboardingDialog.is-card-start.is-welcome :is(.onboarding-primary-settings-types, .onboarding-primary-settings-difficulty)::after {
-  content: "";
-  position: absolute;
-  right: -14px;
-  bottom: 0;
-  width: calc(100% + 14px);
-  height: 1px;
-  background: rgba(255, 255, 255, .48);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .3);
   pointer-events: none;
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-types {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  width: 100%;
   overflow: hidden;
-  color: rgba(255, 255, 255, .94);
+}
+
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-type {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border: 1px solid rgba(255, 255, 255, .26);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .24);
+  color: #fff;
   font-size: clamp(9px, 1vw, 10.5px);
   font-weight: 700;
-  letter-spacing: .025em;
-  text-overflow: ellipsis;
+  letter-spacing: .02em;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
-#onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-rounds {
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-type.is-more {
+  border-color: transparent;
+  background: rgba(255, 255, 255, .2);
+}
+
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 6px;
   max-width: 100%;
   overflow: hidden;
-  color: rgba(255, 255, 255, .9);
+  white-space: nowrap;
+}
+
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-difficulty {
+  font-size: clamp(10px, 1.1vw, 11.5px);
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-rounds {
+  overflow: hidden;
+  color: rgba(255, 255, 255, .86);
   font-size: clamp(10px, 1.05vw, 11px);
   font-weight: 650;
   text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-rounds::before {
+  content: "·";
+  margin-right: 6px;
+  color: rgba(255, 255, 255, .55);
+}
+
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-difficulty:empty + .onboarding-primary-settings-rounds::before {
+  content: none;
 }
 
 body #onboardingDialog.is-card-start.is-welcome :is(.onboarding-secondary-btn, .onboarding-settings-btn) {
   grid-row: 2;
-  background: var(--glass-sheen), rgba(var(--glass-blue), 0.3) !important;
-  border: 1px solid #4b535e;
-  color: #c8d0dc;
-  box-shadow: none;
+  background: var(--welcome-surface) !important;
+  border: 1px solid var(--welcome-edge);
+  color: #e7ecf3;
+  box-shadow: 0 3px 0 var(--welcome-floor), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+body #onboardingDialog.is-card-start.is-welcome :is(.onboarding-secondary-btn, .onboarding-settings-btn):hover {
+  background: var(--welcome-surface-hover) !important;
+  border-color: var(--welcome-edge-strong);
+  color: #fff;
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-secondary-btn { grid-column: 1; }
@@ -420,15 +483,17 @@ body #onboardingDialog.is-card-start.is-welcome :is(.onboarding-secondary-btn, .
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-secondary-btn { --welcome-icon: url("../../assets/icons/circle-help.svg"); }
 #onboardingDialog.is-card-start.is-welcome .onboarding-settings-btn { --welcome-icon: url("../../assets/icons/sliders-horizontal.svg"); }
-#onboardingDialog.is-card-start.is-welcome .onboarding-secondary-btn::before { color: #efaccc; }
-#onboardingDialog.is-card-start.is-welcome .onboarding-settings-btn::before { color: #a5dce8; }
+#onboardingDialog.is-card-start.is-welcome .onboarding-secondary-btn::before { color: #ff5fa8; }
+#onboardingDialog.is-card-start.is-welcome .onboarding-settings-btn::before { color: #3fd2ff; }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn:hover {
-  border-color: #fff;
-  border-bottom-color: #105c5d;
-  background: linear-gradient(115deg, #4cdb91 0%, #20a986 48%, #1e9aad 100%) !important;
-  box-shadow: 0 3px 0 #101318, inset 0 1px 0 rgba(255, 255, 255, .62), 0 10px 30px rgba(48, 224, 155, .32);
-  filter: none;
+  border-color: rgba(255, 255, 255, .55);
+  border-bottom-color: rgba(0, 0, 0, .42);
+  box-shadow:
+    0 3px 0 var(--welcome-floor),
+    inset 0 1px 0 rgba(255, 255, 255, .4),
+    0 14px 40px rgba(var(--cta-glow), .5);
+  filter: saturate(1.1) brightness(1.08);
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn:is(:hover, :focus-visible) .onboarding-primary-icon::before {
@@ -494,9 +559,13 @@ body.is-keyboard-navigation #onboardingDialog.is-card-start.is-welcome button:fo
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-icon::before { width: 60px; height: 60px; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-copy { gap: 3px; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-hint { font-size: 9px; }
-  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings { right: 0; width: 104px; padding-right: 9px; gap: 3px; }
-  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-types { font-size: 8px; }
-  #onboardingDialog.is-card-start.is-welcome :is(.onboarding-primary-settings-types, .onboarding-primary-settings-difficulty)::after { right: -9px; width: calc(100% + 9px); }
+  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings { width: 108px; padding: 7px 8px 7px 0; }
+  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-types { gap: 3px; }
+  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-type { padding: 1px 5px; font-size: 8.5px; }
+  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-meta { gap: 4px; }
+  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-difficulty { font-size: 9.5px; }
+  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-rounds { font-size: 9.5px; }
+  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-rounds::before { margin-right: 4px; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-language-btn::after { top: 6px; right: 6px; width: 11px; height: 11px; }
 }
 

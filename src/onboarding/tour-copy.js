@@ -137,25 +137,62 @@ export function setupPrimaryButtonContent(elements) {
 
   const primarySettingsSummary = elements.primaryButton ? document.createElement("span") : null;
   if (primarySettingsSummary) {
-    const wordTypeText = document.createElement("span");
+    // Right side of the start button: the selected word types as a row of chips
+    // along the top edge (no "Wortarten" label), and difficulty · rounds along
+    // the bottom edge.
+    const wordTypeRow = document.createElement("span");
+    const metaRow = document.createElement("span");
     const difficultyText = document.createElement("span");
     const roundText = document.createElement("span");
     primarySettingsSummary.className = "onboarding-primary-settings";
     primarySettingsSummary.setAttribute("aria-hidden", "true");
-    wordTypeText.className = "onboarding-primary-settings-types";
+    wordTypeRow.className = "onboarding-primary-settings-types";
+    metaRow.className = "onboarding-primary-settings-meta";
     difficultyText.className = "onboarding-primary-settings-difficulty";
     roundText.className = "onboarding-primary-settings-rounds";
-    primarySettingsSummary.append(wordTypeText, difficultyText, roundText);
+    metaRow.append(difficultyText, roundText);
+    primarySettingsSummary.append(wordTypeRow, metaRow);
     elements.primaryButton.append(primarySettingsSummary);
 
+    let typeNames = [];
+    const createTypeChip = (text, extraClass = "") => {
+      const chip = document.createElement("span");
+      chip.className = `onboarding-primary-settings-type${extraClass ? ` ${extraClass}` : ""}`;
+      chip.textContent = text;
+      return chip;
+    };
+    // Show as many type names as fit on one line; the rest collapse into "+N".
+    const renderTypeChips = () => {
+      wordTypeRow.title = typeNames.join(", ");
+      if (!typeNames.length) {
+        wordTypeRow.replaceChildren(createTypeChip("—"));
+        return;
+      }
+      const available = wordTypeRow.clientWidth;
+      let shown = available > 0 ? typeNames.length : Math.min(2, typeNames.length);
+      for (;;) {
+        const chips = typeNames.slice(0, shown).map((name) => createTypeChip(name));
+        if (shown < typeNames.length) {
+          chips.push(createTypeChip(`+${typeNames.length - shown}`, "is-more"));
+        }
+        wordTypeRow.replaceChildren(...chips);
+        // The row is right-aligned, so overflow spills to the left where
+        // scrollWidth does not see it; measure the chips' real extent instead.
+        const used = chips[chips.length - 1].getBoundingClientRect().right - chips[0].getBoundingClientRect().left;
+        if (available <= 0 || shown <= 1 || used <= available + 1) {
+          return;
+        }
+        shown -= 1;
+      }
+    };
+
     const syncSettingsSummary = () => {
-      const activeTypes = Array.from(document.querySelectorAll("#subcategoryButtons button.active"));
-      const allTypesSelected = activeTypes.some((button) => button.dataset.subcategory === "all");
-      const selectedTypeNames = allTypesSelected
-        ? []
-        : activeTypes
-          .map((button) => button.querySelector(".subcategory-btn-label")?.textContent?.trim())
-          .filter(Boolean);
+      const typeButtons = Array.from(document.querySelectorAll("#subcategoryButtons button"));
+      const allTypesSelected = typeButtons.some((button) => button.dataset.subcategory === "all" && button.classList.contains("active"));
+      typeNames = typeButtons
+        .filter((button) => button.dataset.subcategory !== "all" && (allTypesSelected || button.classList.contains("active")))
+        .map((button) => button.querySelector(".subcategory-btn-label")?.textContent?.trim())
+        .filter(Boolean);
       const activeDifficulty = document.querySelector(".difficulty-panel button.active");
       const slider = document.querySelector("#sessionSizeSlider");
       const sliderValue = document.querySelector("#sliderLabel");
@@ -165,17 +202,19 @@ export function setupPrimaryButtonContent(elements) {
       difficultyText.textContent = activeDifficulty?.textContent?.trim() || "";
       const rounds = sliderValue?.textContent?.trim() || slider?.value || "";
       roundText.textContent = [rounds, sliderUnit].filter(Boolean).join(" ");
-      const visibleTypes = allTypesSelected
-        ? "Alle"
-        : selectedTypeNames.length > 2
-          ? `${selectedTypeNames.slice(0, 2).join(", ")} +${selectedTypeNames.length - 2}`
-          : selectedTypeNames.join(", ") || "—";
-      wordTypeText.textContent = `Wortarten: ${visibleTypes}`;
-      wordTypeText.title = allTypesSelected
-        ? "Wortarten: Alle"
-        : `Wortarten: ${selectedTypeNames.join(", ") || "—"}`;
+      renderTypeChips();
     };
     syncSettingsSummary();
+    if (typeof window.ResizeObserver === "function") {
+      let lastWidth = 0;
+      new window.ResizeObserver(() => {
+        const width = wordTypeRow.clientWidth;
+        if (width !== lastWidth) {
+          lastWidth = width;
+          renderTypeChips();
+        }
+      }).observe(wordTypeRow);
+    }
     document.addEventListener("click", (event) => {
       if (event.target.closest?.(".difficulty-panel button, #subcategoryButtons button")) syncSettingsSummary();
     });
