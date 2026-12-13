@@ -114,7 +114,7 @@ export function createFirstRunTour({
     replayNote: dialog.querySelector("#onboardingReplayNote"),
   };
 
-  const { primaryButtonLabel, primaryButtonHint } = setupPrimaryButtonContent(elements);
+  const { primaryButtonLabel, primaryButtonHint, primaryButtonSummaryId } = setupPrimaryButtonContent(elements);
   const { renderLanguageLabel, renderReplayNote } = createOnboardingCopyRenderer(elements);
 
   let state = "idle";
@@ -344,7 +344,9 @@ export function createFirstRunTour({
     });
     if (state === "welcome" && elements.primaryButton) {
       const language = tutorialTranslate(`onboarding.languages.${activeLearningMode}`);
-      primaryButtonLabel.textContent = welcomeText("play").replace("{language}", language);
+      primaryButtonLabel.textContent = welcomeText("play")
+        .replace("{languageLower}", language.toLocaleLowerCase(tutorialLanguage))
+        .replace("{language}", language);
     }
   }
 
@@ -399,6 +401,9 @@ export function createFirstRunTour({
     }
     if (elements.primaryButton) {
       primaryButtonLabel.textContent = welcomeText("play");
+      if (primaryButtonSummaryId) {
+        elements.primaryButton.setAttribute("aria-describedby", primaryButtonSummaryId);
+      }
     }
     promoteWelcomeTitle();
     syncCardStartHeight();
@@ -476,6 +481,7 @@ export function createFirstRunTour({
       elements.skipButton.textContent = tutorialTranslate("onboarding.controls.skip");
     }
     if (elements.primaryButton) {
+      elements.primaryButton.removeAttribute("aria-describedby");
       primaryButtonLabel.textContent = tutorialTranslate(
         stepIndex === TOUR_STEPS.length - 1
           ? "onboarding.controls.start"

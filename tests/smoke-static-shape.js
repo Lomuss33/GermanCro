@@ -163,6 +163,14 @@ assert(
     welcomeCss.includes("linear-gradient(115deg, var(--cta-from) 0%, var(--cta-mid) 52%, var(--cta-to) 100%)"),
   "The start button shows word types without a label and uses the selected language colours",
 );
+assert(
+  /#onboardingDialog:not\(\.is-card-start\.is-welcome\) :is\([^)]*\.onboarding-primary-hint[^)]*\.onboarding-primary-strip[^)]*\.onboarding-primary-settings[^)]*\)\s*\{\s*display: none;/s.test(welcomeCss),
+  "The shared primary button must not show the launch-card summary on tour steps (\"Next\" / \"Start\")",
+);
+assert(
+  tourSource.includes("data-available") || tourSource.includes("dataset.available"),
+  "The start-button round count must be capped by the cards the current filters offer",
+);
 const resultStyles = await readStyles("src/styles/09-facts-refinements.css");
 assert(
   !/#mainCard\.is-session-ended\s*>\s*\.session-end\s*\{[^}]*overflow:\s*clip/s.test(resultStyles),

@@ -41,7 +41,8 @@ export const WELCOME_COPY = Object.freeze({
   de: Object.freeze({
     body: "",
     languageLabel: "Welche Sprache m\u00f6chtest du \u00fcben?",
-    play: "{language} \u00fcben",
+    // Read as one sentence with the hint: "Dr\u00fccke hier, um Deutsch zu \u00fcben".
+    play: "{language} zu \u00fcben",
     click: "Klicke hier, um",
     press: "Dr\u00fccke hier, um",
     tour: "Kurze Einf\u00fchrung",
@@ -50,9 +51,11 @@ export const WELCOME_COPY = Object.freeze({
   hr: Object.freeze({
     body: "",
     languageLabel: "Koji jezik \u017eeli\u0161 vje\u017ebati?",
-    play: "Vje\u017ebaj: {language}",
-    click: "Klikni ovdje za",
-    press: "Pritisni za",
+    // Read with the hint: "Pritisni ovdje: Vje\u017ebaj njema\u010dki" (language names are
+    // lower case mid-sentence in Croatian).
+    play: "Vje\u017ebaj {languageLower}",
+    click: "Klikni ovdje:",
+    press: "Pritisni ovdje:",
     tour: "Kratki vodi\u010d",
     settings: "Prilagodi krug",
   }),
@@ -118,6 +121,7 @@ export function getBrowserLanguagePreferences(preferredLanguages) {
 }
 
 export function setupPrimaryButtonContent(elements) {
+  let summaryDescription = null;
   const primaryButtonIcon = elements.primaryButton ? document.createElement("span") : null;
   const primaryButtonLabel = elements.primaryButton ? document.createElement("span") : null;
   const primaryButtonCopy = elements.primaryButton ? document.createElement("span") : null;
@@ -156,6 +160,13 @@ export function setupPrimaryButtonContent(elements) {
     roundText.className = "onboarding-primary-settings-rounds";
     settingsSide.append(difficultyText, roundText);
     elements.primaryButton.append(wordClassStrip, topicStrip, settingsSide);
+    // The visual summary is aria-hidden; screen readers get it as one sentence
+    // through aria-describedby (wired up by the welcome step only).
+    summaryDescription = document.createElement("span");
+    summaryDescription.id = "onboardingPrimarySummary";
+    summaryDescription.className = "visually-hidden";
+    summaryDescription.hidden = true;
+    elements.primaryButton.after(summaryDescription);
 
     let wordClasses = [];
     let topics = [];
@@ -172,7 +183,6 @@ export function setupPrimaryButtonContent(elements) {
     // Show as many items as fit on the strip's single line; the rest collapse
     // into a "+N" item. The strip is centred, so measure the items' real extent.
     const renderStrip = (strip, items) => {
-      strip.title = items.map((item) => item.label).join(", ");
       if (!items.length) {
         strip.replaceChildren(createStripItem({ label: "—" }));
         return;
@@ -196,6 +206,18 @@ export function setupPrimaryButtonContent(elements) {
     const renderStrips = () => {
       renderStrip(wordClassStrip, wordClasses);
       renderStrip(topicStrip, topics);
+    };
+    // A round never has more cards than the current filters offer.
+    const getRoundCount = () => {
+      const requested = Number.parseInt(
+        document.querySelector("#sliderLabel")?.textContent || document.querySelector("#sessionSizeSlider")?.value || "",
+        10
+      );
+      const available = Number.parseInt(document.querySelector("#catCount")?.dataset.available || "", 10);
+      if (!Number.isFinite(requested)) {
+        return null;
+      }
+      return Number.isFinite(available) && available > 0 ? Math.min(requested, available) : requested;
     };
 
     // "10 rounds" / "10 Runden" / "10 krugova": plural forms come from the
@@ -235,33 +257,54 @@ export function setupPrimaryButtonContent(elements) {
         .filter((item) => item.label);
 
       const activeDifficulty = document.querySelector(".difficulty-panel button.active");
-      const slider = document.querySelector("#sessionSizeSlider");
-      const sliderValue = document.querySelector("#sliderLabel");
+      const roundCount = getRoundCount();
       difficultyText.textContent = activeDifficulty?.textContent?.trim() || "";
-      roundText.textContent = formatRounds(sliderValue?.textContent?.trim() || slider?.value || "");
+      roundText.textContent = roundCount === null ? "" : formatRounds(roundCount);
+      summaryDescription.textContent = [
+        [difficultyText.textContent, roundText.textContent].filter(Boolean).join(", "),
+        wordClasses.map((item) => item.label).join(", "),
+        topics.map((item) => item.label).join(", "),
+      ].filter(Boolean).join(". ");
       renderStrips();
     };
     syncSettingsSummary();
 
+    // Re-fit a strip whenever its own width changes - including when it goes
+    // from hidden (0px on short screens or other dialog steps) to visible.
     if (typeof window.ResizeObserver === "function") {
-      let lastWidth = 0;
-      new window.ResizeObserver(() => {
-        const width = elements.primaryButton.clientWidth;
-        if (width !== lastWidth) {
-          lastWidth = width;
-          renderStrips();
+      const lastWidths = new WeakMap();
+      const stripObserver = new window.ResizeObserver((entries) => {
+        for (const entry of entries) {
+          const width = Math.round(entry.contentRect.width);
+          if (lastWidths.get(entry.target) === width) {
+            continue;
+          }
+          lastWidths.set(entry.target, width);
+          renderStrip(entry.target, entry.target === wordClassStrip ? wordClasses : topics);
         }
-      }).observe(elements.primaryButton);
+      });
+      stripObserver.observe(wordClassStrip);
+      stripObserver.observe(topicStrip);
     }
-    document.addEventListener("click", (event) => {
-      if (event.target.closest?.(".difficulty-panel button, #subcategoryButtons button, #catButtons button")) syncSettingsSummary();
-    });
+    document.fonts?.ready?.then(renderStrips).catch(() => {});
     document.addEventListener("input", (event) => {
       if (event.target.matches?.("#sessionSizeSlider")) syncSettingsSummary();
     });
     if (typeof window.MutationObserver === "function") {
-      const observer = new window.MutationObserver(syncSettingsSummary);
-      for (const selector of ["#subcategoryButtons", "#catButtons", ".difficulty-panel", "#sliderUnitLabel"]) {
+      // Selection changes (class toggles), relabelling on a language switch
+      // (text), and programmatic slider/card-count updates all land here.
+      let syncQueued = false;
+      const observer = new window.MutationObserver(() => {
+        if (syncQueued) {
+          return;
+        }
+        syncQueued = true;
+        Promise.resolve().then(() => {
+          syncQueued = false;
+          syncSettingsSummary();
+        });
+      });
+      for (const selector of ["#subcategoryButtons", "#catButtons", ".difficulty-panel", "#sliderUnitLabel", "#sliderLabel", "#catCount"]) {
         const target = document.querySelector(selector);
         if (target) {
           observer.observe(target, {
@@ -269,13 +312,13 @@ export function setupPrimaryButtonContent(elements) {
             subtree: true,
             characterData: true,
             attributes: true,
-            attributeFilter: ["class", "aria-pressed", "data-unit-other"],
+            attributeFilter: ["class", "data-unit-other", "data-available"],
           });
         }
       }
     }
   }
-  return { primaryButtonLabel, primaryButtonHint };
+  return { primaryButtonLabel, primaryButtonHint, primaryButtonSummaryId: summaryDescription?.id || "" };
 }
 
 export function createOnboardingCopyRenderer(elements) {

@@ -133,6 +133,7 @@ export function createCategoryPanelController({
         ? "messages.categories.roundLimitLock"
         : "messages.categories.roundLimitUnlock");
       catCountEl.textContent = `${available} ${unit}`;
+      catCountEl.dataset.available = String(available);
       catCountEl.setAttribute("aria-pressed", String(extendedRoundSize));
       catCountEl.setAttribute("aria-label", `${available} ${unit}. ${action}`);
       catCountEl.title = action;
