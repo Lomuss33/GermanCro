@@ -189,6 +189,10 @@ assert(
   "Mobile keyboard mode must preserve both prompt rows and reveal the answer surface",
 );
 assert(
+  /body\.layout-phone-portrait\.is-keyboard-visible #mainCard \{[^}]*flex: 1 1 0;/.test(normalizedCss),
+  "Mobile keyboard mode must let the card fill the hero so the zero-basis game area cannot collapse to 0px",
+);
+assert(
   tourSource.includes('else if (reason !== "settings")') &&
     appSource.includes('settingsPanel?.querySelector("button:not(:disabled), input:not(:disabled)")?.focus({ preventScroll: true });'),
   "Opening settings from onboarding must keep focus in settings rather than returning to the game input",

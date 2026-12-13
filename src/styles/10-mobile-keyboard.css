@@ -22,7 +22,13 @@ body.layout-phone-portrait.is-keyboard-visible .stats-bar {
   display: none;
 }
 
+/* The phone layout sizes #mainCard to its content (flex: 0 0 auto). While the
+   keyboard is open #gameArea switches to a zero flex-basis so it can scroll
+   inside the shortened hero; if the card kept sizing to its content it would
+   collapse to the topbar and `overflow: hidden` would clip the whole game.
+   Let the card fill the remaining hero height instead. */
 body.layout-phone-portrait.is-keyboard-visible #mainCard {
+  flex: 1 1 0;
   min-height: 0;
   overflow: hidden;
   padding-block: 8px;
