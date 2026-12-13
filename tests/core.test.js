@@ -69,6 +69,8 @@ test("typing metrics count inserted visible units and calculate standard WPM", (
   });
   assert.equal(metrics.grossWpm, 50);
   assert.equal(metrics.acceptedWpm, 40);
+  const warmup = calculateWpmMetrics({ typedUnits: 12, acceptedUnits: 12, elapsedMs: 1200 });
+  assert.equal(warmup.displayedWpm, null, "Live WPM must not spike during the first seconds of typing");
   assert.equal(metrics.displayedWpm, 50);
   assert.equal(metrics.precision, 0.8);
   assert.match(formatWpm(42.25), /^42[.,]3$/);

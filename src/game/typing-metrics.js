@@ -1,5 +1,9 @@
 export const STANDARD_WORD_LENGTH = 5;
 
+// Live WPM stays blank for the first few seconds: a fraction of a second of
+// typing would otherwise produce a meaningless spike (e.g. 144 WPM).
+export const MIN_WPM_ACTIVE_MS = 5000;
+
 const wpmFormatter = new Intl.NumberFormat(undefined, {
   maximumFractionDigits: 1,
   minimumFractionDigits: 0,
@@ -80,10 +84,11 @@ export function calculateWpmMetrics({
   const activeMinutes = activeMs / 60000;
   const safeTypedUnits = Math.max(0, Number(typedUnits) || 0);
   const safeAcceptedUnits = Math.max(0, Number(acceptedUnits) || 0);
-  const grossWpm = activeMinutes > 0 && safeTypedUnits > 0
+  const measurable = activeMs >= MIN_WPM_ACTIVE_MS;
+  const grossWpm = measurable && safeTypedUnits > 0
     ? (safeTypedUnits / STANDARD_WORD_LENGTH) / activeMinutes
     : null;
-  const acceptedWpm = activeMinutes > 0 && safeAcceptedUnits > 0
+  const acceptedWpm = measurable && safeAcceptedUnits > 0
     ? (safeAcceptedUnits / STANDARD_WORD_LENGTH) / activeMinutes
     : null;
   const displayedWpm = grossWpm ?? acceptedWpm;
