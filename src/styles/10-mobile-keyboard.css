@@ -19,3 +19,52 @@ body.layout-phone-portrait #mainCard .stats-bar {
 body.layout-phone-portrait #mainCard .stats-bar .stat-value {
   font-size: 0.85em;
 }
+
+/* Short phones (about 640px tall, e.g. 360x640): the normal phone layout is
+   taller than the space above an on-screen keyboard, which hid the skip and hint
+   buttons while typing. Tighten the spacing above the answer guide's action row
+   and hide the round timer so the controls stay above the keyboard. The layout is
+   the same with the keyboard open or closed, so nothing moves while typing. */
+@media (max-width: 480px) and (max-height: 700px) {
+  body.layout-phone-portrait #answerGuide.answer-guide .round-timer {
+    display: none;
+  }
+
+  body.layout-phone-portrait #mainCard .card-topbar {
+    margin-bottom: 6px;
+  }
+
+  body.layout-phone-portrait #mainCard .progress-track {
+    margin-bottom: 4px;
+  }
+
+  body.layout-phone-portrait #mainCard .prompt-row-main,
+  body.layout-phone-portrait #mainCard .prompt-row-sub {
+    height: 30px;
+    min-height: 0;
+  }
+
+  body.layout-phone-portrait #mainCard .prompt-flag {
+    height: 30px;
+  }
+
+  body.layout-phone-portrait #mainCard .input-shell,
+  body.layout-phone-portrait #mainCard #answer {
+    height: 42px;
+  }
+
+  body.layout-phone-portrait #mainCard .answer-guide-foot {
+    padding-block: 0;
+    margin: 0;
+  }
+
+  body.layout-phone-portrait #mainCard #answerGuide {
+    gap: 2px;
+    padding-block: 2px;
+  }
+
+  body.layout-phone-portrait #mainCard .answer-guide-body {
+    min-height: 0;
+    padding-block: 0;
+  }
+}

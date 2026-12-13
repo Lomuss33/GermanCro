@@ -192,6 +192,12 @@ assert(
   "Live WPM stats must stay visible while the keyboard is open, with the same compact metrics on phones",
 );
 assert(
+  normalizedCss.includes("@media (max-width: 480px) and (max-height: 700px)") &&
+    normalizedCss.includes("body.layout-phone-portrait #answerGuide.answer-guide .round-timer") &&
+    normalizedCss.includes("body.layout-phone-portrait #mainCard .answer-guide-foot"),
+  "Short phones must keep the skip and hint controls above the on-screen keyboard",
+);
+assert(
   !/body\.layout-phone-portrait\.is-keyboard-visible[^{]*\{[^}]*(height|max-height|min-height|flex|grid-template-rows|padding)/.test(normalizedCss),
   "Keyboard mode must not resize the game: the hero, card, prompt and answer keep their closed-keyboard layout",
 );
