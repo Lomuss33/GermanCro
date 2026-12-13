@@ -178,7 +178,6 @@ document.addEventListener("visibilitychange", () => {
   document.body.classList.toggle("is-page-hidden", document.hidden);
 }, { passive: true });
 
-let appLoaderStartedAt = Date.now();
 let grammarSliderControllers = [];
 let previousStatsSnapshot = null;
 
@@ -292,24 +291,13 @@ if (authorPanelEl && searchPanelEl && searchPanelEl.parentNode) {
   searchPanelEl.parentNode.insertBefore(authorPanelEl, searchPanelEl);
 }
 
+// The loader intro (aurora, halo, wordmark, progress sweep) is pure CSS in
+// 01-foundation.css and starts at first paint. Keep it up long enough for the
+// wordmark to resolve, measured from page start rather than from module init.
+const APP_LOADER_MIN_VISIBLE_MS = 1400;
+
 function initAppLoader() {
-  if (!appLoaderSpinnerEl) {
-    return;
-  }
-
-  appLoaderStartedAt = Date.now();
-  appLoaderSpinnerEl.innerHTML = "";
-
-  const loaderColors = ["is-black", "is-red", "is-gold"];
-
-  for (let i = 0; i < 3; i += 1) {
-    const dot = document.createElement("span");
-    dot.className = "app-loader-dot";
-    dot.classList.add(loaderColors[i]);
-    dot.style.setProperty("--offset", `${(i - 1) * 24}px`);
-
-    appLoaderSpinnerEl.appendChild(dot);
-  }
+  appLoaderSpinnerEl?.replaceChildren();
 }
 
 function hideAppLoader() {
@@ -317,8 +305,7 @@ function hideAppLoader() {
     return;
   }
 
-  const elapsed = Date.now() - appLoaderStartedAt;
-  const delay = Math.max(0, 600 - elapsed);
+  const delay = Math.max(0, APP_LOADER_MIN_VISIBLE_MS - performance.now());
 
   window.setTimeout(() => {
     appLoaderEl.classList.add("is-hidden");

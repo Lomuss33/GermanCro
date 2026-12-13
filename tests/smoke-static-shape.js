@@ -192,6 +192,13 @@ assert(
   "Live WPM stats must stay visible while the keyboard is open, with the same compact metrics on phones",
 );
 assert(
+  html.includes(".app-loader { position: fixed; inset: 0; z-index: 30; background: #000; }") &&
+    html.includes("class=\"app-loader-stage\"") &&
+    /\.app-loader-stage \{[^}]*opacity: 1;/.test(normalizedCss) &&
+    normalizedCss.includes("@keyframes loaderBrandIn"),
+  "The loader must paint black from the first frame and fade its stage in from black",
+);
+assert(
   normalizedCss.includes("@media (max-width: 480px) and (max-height: 700px)") &&
     normalizedCss.includes("body.layout-phone-portrait #answerGuide.answer-guide .round-timer") &&
     normalizedCss.includes("body.layout-phone-portrait #mainCard .answer-guide-foot"),
