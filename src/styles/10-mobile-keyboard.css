@@ -1,21 +1,12 @@
-/* Mobile keyboard mode keeps the game surface compact instead of letting the
-   virtual keyboard cover the prompt and input. The normal game layout remains
-   the source of truth; this only changes its vertical distribution while the
-   answer field owns focus. */
+/* Mobile keyboard mode does not resize the game. The hero, card, prompt, answer
+   field and guide keep their normal phone layout when the virtual keyboard
+   opens, so nothing changes height while typing. When the keyboard covers the
+   answer field, the page scrolls the prompt and answer into view above it
+   (revealGameSurfaceForKeyboard in viewport-controller.js). */
 :root {
   --app-visible-viewport-height: var(--app-stable-viewport-height);
   --keyboard-visible-bottom: var(--app-visible-viewport-height);
   --keyboard-inset: 0px;
-}
-
-body.layout-phone-portrait.is-keyboard-visible {
-  --top-screen-search-peek: 0px;
-}
-
-body.layout-phone-portrait.is-keyboard-visible #heroStage {
-  height: max(0px, calc(var(--app-visible-viewport-height) - var(--first-screen-chrome)));
-  min-height: 0;
-  max-height: max(0px, calc(var(--app-visible-viewport-height) - var(--first-screen-chrome)));
 }
 
 /* The stats bar (live WPM, streak, etc.) uses the same compact metrics on every
@@ -27,84 +18,4 @@ body.layout-phone-portrait #mainCard .stats-bar {
 
 body.layout-phone-portrait #mainCard .stats-bar .stat-value {
   font-size: 0.85em;
-}
-
-/* The phone layout sizes #mainCard to its content (flex: 0 0 auto). While the
-   keyboard is open #gameArea switches to a zero flex-basis so it can scroll
-   inside the shortened hero; if the card kept sizing to its content it would
-   collapse to the topbar and `overflow: hidden` would clip the whole game.
-   Let the card fill the remaining hero height instead. */
-body.layout-phone-portrait.is-keyboard-visible #mainCard {
-  flex: 1 1 0;
-  min-height: 0;
-  overflow: hidden;
-  padding-block: 8px;
-}
-
-body.layout-phone-portrait.is-keyboard-visible .progress-track {
-  margin-bottom: 6px;
-}
-
-body.layout-phone-portrait.is-keyboard-visible .card-topbar {
-  min-height: 0;
-  margin-bottom: 8px;
-}
-
-body.layout-phone-portrait.is-keyboard-visible #gameArea {
-  display: grid;
-  grid-template-rows: auto auto auto minmax(0, 1fr);
-  align-content: start;
-  gap: 4px;
-  flex: 1 1 0;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  scroll-padding-block: 8px 12px;
-}
-
-body.layout-phone-portrait.is-keyboard-visible #gameArea > .prompt-row {
-  min-height: 0;
-  margin-bottom: 0;
-}
-
-body.layout-phone-portrait.is-keyboard-visible .prompt-copy {
-  padding-top: 1px;
-  padding-bottom: 3px;
-}
-
-body.layout-phone-portrait.is-keyboard-visible .prompt-text,
-body.layout-phone-portrait.is-keyboard-visible .prompt-sub {
-  line-height: 1.14;
-}
-
-body.layout-phone-portrait.is-keyboard-visible .prompt-text {
-  font-size: clamp(14px, 4.5vw, 20px);
-}
-
-body.layout-phone-portrait.is-keyboard-visible .prompt-sub {
-  font-size: clamp(13px, 4vw, 18px);
-}
-
-body.layout-phone-portrait.is-keyboard-visible .input-shell {
-  margin-block: 2px;
-}
-
-body.layout-phone-portrait.is-keyboard-visible .answer-guide {
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-}
-
-@media (max-width: 360px) {
-  body.layout-phone-portrait.is-keyboard-visible .prompt-text {
-    font-size: clamp(13px, 4.25vw, 17px);
-  }
-
-  body.layout-phone-portrait.is-keyboard-visible .prompt-sub {
-    font-size: clamp(12px, 3.75vw, 16px);
-  }
-
-  body.layout-phone-portrait.is-keyboard-visible .card-topbar {
-    margin-bottom: 5px;
-  }
 }

@@ -173,16 +173,12 @@ assert(
   "Completing a session must expose and focus the results region",
 );
 assert(
-  normalizedCss.includes("body.layout-phone-portrait.is-keyboard-visible #gameArea") &&
-    normalizedCss.includes("grid-template-rows: auto auto auto minmax(0, 1fr);") &&
-    normalizedCss.includes("flex: 1 1 0;") &&
-    appSource.includes("window.visualViewport?.addEventListener(\"resize\", scheduleKeyboardViewportSync") &&
+  appSource.includes("window.visualViewport?.addEventListener(\"resize\", scheduleKeyboardViewportSync") &&
     appSource.includes("navigator.virtualKeyboard?.addEventListener?.(\"geometrychange\", scheduleKeyboardViewportSync)") &&
     appSource.includes("getVirtualKeyboardInset(layoutHeight)") &&
     appSource.includes("keyboard-viewport-reset") &&
     appSource.includes('inputEl?.addEventListener("input"') &&
     appSource.includes("scheduleKeyboardReveal(32);") &&
-    normalizedCss.includes("height: max(0px, calc(var(--app-visible-viewport-height) - var(--first-screen-chrome)))") &&
     appSource.includes("revealGameSurfaceForKeyboard();") &&
     appSource.includes("scrollScrollableElementBy(gameArea, delta, behavior)") &&
     appSource.includes("scrollScrollableElementBy(document.scrollingElement || document.documentElement, remainingDelta, behavior)"),
@@ -196,8 +192,8 @@ assert(
   "Live WPM stats must stay visible while the keyboard is open, with the same compact metrics on phones",
 );
 assert(
-  /body\.layout-phone-portrait\.is-keyboard-visible #mainCard \{[^}]*flex: 1 1 0;/.test(normalizedCss),
-  "Mobile keyboard mode must let the card fill the hero so the zero-basis game area cannot collapse to 0px",
+  !/body\.layout-phone-portrait\.is-keyboard-visible[^{]*\{[^}]*(height|max-height|min-height|flex|grid-template-rows|padding)/.test(normalizedCss),
+  "Keyboard mode must not resize the game: the hero, card, prompt and answer keep their closed-keyboard layout",
 );
 assert(
   tourSource.includes('else if (reason !== "settings")') &&
