@@ -865,6 +865,9 @@ function submitCurrentAnswer({ finishNow = false } = {}) {
 }
 
 function updateRoundTimer() {
+  if (sessionStart) {
+    renderLiveWpm();
+  }
   if (!roundTimerEl || !sessionStart) {
     return;
   }
@@ -1107,6 +1110,27 @@ function loadCard(options = {}) {
   }
 }
 
+// Live WPM is refreshed on every round-timer tick (and on stat updates) so the
+// number moves while the player types, not only after an answer is submitted.
+function renderLiveWpm() {
+  const wpmEl = document.getElementById("wpmVal");
+  const typingMetrics = getSessionTypingMetrics();
+  const wpm = typingMetrics.displayedWpm === null
+    ? null
+    : Math.round(typingMetrics.displayedWpm * 10) / 10;
+  if (wpmEl) {
+    const wpmText = formatWpm(wpm);
+    const grossText = formatWpm(typingMetrics.grossWpm);
+    const acceptedText = formatWpm(typingMetrics.acceptedWpm);
+    const stat = wpmEl.closest(".stat");
+    wpmEl.textContent = wpmText;
+    stat?.style.setProperty("--wpm-level", `${Math.round(typingMetrics.level * 100)}%`);
+    stat?.setAttribute("aria-label", `${wpmText} WPM`);
+    stat?.setAttribute("title", `Live WPM: ${wpmText} · Gross: ${grossText} · Correct: ${acceptedText}`);
+  }
+  return wpm;
+}
+
 function updateStats({ event = "update" } = {}) {
   renderRoundProgress();
   const streakEl = document.getElementById("streakNum");
@@ -1148,20 +1172,7 @@ function updateStats({ event = "update" } = {}) {
     accuracyEl.textContent = nextSnapshot.accuracy !== null ? `${nextSnapshot.accuracy}%` : "—";
   }
 
-  const typingMetrics = getSessionTypingMetrics();
-  nextSnapshot.wpm = typingMetrics.displayedWpm === null
-    ? null
-    : Math.round(typingMetrics.displayedWpm * 10) / 10;
-  if (wpmEl) {
-    const wpmText = formatWpm(nextSnapshot.wpm);
-    const grossText = formatWpm(typingMetrics.grossWpm);
-    const acceptedText = formatWpm(typingMetrics.acceptedWpm);
-    const stat = wpmEl.closest(".stat");
-    wpmEl.textContent = wpmText;
-    stat?.style.setProperty("--wpm-level", `${Math.round(typingMetrics.level * 100)}%`);
-    stat?.setAttribute("aria-label", `${wpmText} WPM`);
-    stat?.setAttribute("title", `Live WPM: ${wpmText} · Gross: ${grossText} · Correct: ${acceptedText}`);
-  }
+  nextSnapshot.wpm = renderLiveWpm();
 
   const previous = previousStatsSnapshot;
   previousStatsSnapshot = nextSnapshot;

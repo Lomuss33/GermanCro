@@ -189,6 +189,13 @@ assert(
   "Mobile keyboard mode must preserve both prompt rows and reveal the answer surface",
 );
 assert(
+  appSource.includes("function renderLiveWpm()") &&
+    appSource.includes("if (sessionStart) {\n    renderLiveWpm();") &&
+    !/body\.layout-phone-portrait\.is-keyboard-visible[^{]*\.stats-bar\s*\{[^}]*display:\s*none/.test(normalizedCss) &&
+    normalizedCss.includes("body.layout-phone-portrait #mainCard .stats-bar {"),
+  "Live WPM stats must stay visible while the keyboard is open, with the same compact metrics on phones",
+);
+assert(
   /body\.layout-phone-portrait\.is-keyboard-visible #mainCard \{[^}]*flex: 1 1 0;/.test(normalizedCss),
   "Mobile keyboard mode must let the card fill the hero so the zero-basis game area cannot collapse to 0px",
 );

@@ -18,8 +18,15 @@ body.layout-phone-portrait.is-keyboard-visible #heroStage {
   max-height: max(0px, calc(var(--app-visible-viewport-height) - var(--first-screen-chrome)));
 }
 
-body.layout-phone-portrait.is-keyboard-visible .stats-bar {
-  display: none;
+/* The stats bar (live WPM, streak, etc.) uses the same compact metrics on every
+   phone layout, keyboard open or closed, so it keeps a fixed height when the
+   answer field gains and loses focus. */
+body.layout-phone-portrait #mainCard .stats-bar {
+  margin-bottom: 2px;
+}
+
+body.layout-phone-portrait #mainCard .stats-bar .stat-value {
+  font-size: 0.85em;
 }
 
 /* The phone layout sizes #mainCard to its content (flex: 0 0 auto). While the
