@@ -14,6 +14,8 @@ const SPEECH_LANG = { de: "de-DE", hr: "hr-HR", en: "en-GB" };
 const LANGUAGE_NAMES = { de: "Deutsch", hr: "Hrvatski", en: "English" };
 const LEVEL_STORAGE_KEY = "germancro.readingLevel";
 const WORDS_PER_MINUTE = 140;
+// Colour tones cycled through ideas and results (see reading.css).
+const TONES = 6;
 
 function node(tag, className, text) {
   const element = document.createElement(tag);
@@ -81,7 +83,7 @@ export function createReadingController({ getLocale, getCards }) {
     const intro = node("header", "reading-intro");
     const title = node("h2", "reading-title", copy().title);
     title.id = "readingTitle";
-    intro.append(title, node("p", "reading-description", copy().description));
+    intro.append(title);
     return intro;
   }
 
@@ -107,9 +109,12 @@ export function createReadingController({ getLocale, getCards }) {
     });
 
     const ideas = node("div", "reading-ideas");
-    ideas.append(node("span", "reading-ideas-label", copy().suggestions));
-    copy().topics.forEach((topic) => {
-      ideas.append(button("reading-idea", topic, () => openArticle(topic)));
+    ideas.setAttribute("role", "group");
+    ideas.setAttribute("aria-label", copy().suggestions);
+    copy().topics.forEach((topic, index) => {
+      const idea = button("reading-idea", topic, () => openArticle(topic));
+      idea.dataset.tone = String(index % TONES);
+      ideas.append(idea);
     });
     return [form, ideas];
   }
@@ -122,9 +127,10 @@ export function createReadingController({ getLocale, getCards }) {
     }
     if (results.length) {
       const list = node("ol", "reading-results");
-      results.forEach((result) => {
+      results.forEach((result, index) => {
         const item = node("li");
         const open = button("reading-result", null, () => openArticle(result.title));
+        open.dataset.tone = String(index % TONES);
         open.append(
           node("span", "reading-result-title", result.title),
           node("span", "reading-result-snippet", result.snippet ? `${result.snippet} …` : ""),
@@ -216,42 +222,42 @@ export function createReadingController({ getLocale, getCards }) {
     const wrap = node("article", "reading-article");
     wrap.lang = language;
 
+    // Head: back, title, and one line of facts and links.
     const head = node("header", "reading-article-head");
-    head.append(button("reading-back", `← ${c.back}`, () => {
+    const back = button("reading-back", "←", () => {
       view = "home";
       closeInspector();
       render();
-    }));
-    head.append(node("h3", "reading-article-title", article.title));
+    });
+    back.setAttribute("aria-label", c.back);
+    back.title = c.back;
+    head.append(back, node("h3", "reading-article-title", article.title));
     const totalWords = sentences.reduce((sum, sentence) => sum + sentence.words.length, 0);
-    const prose = article.blocks.filter((block) => block.text).length;
     const meta = node("p", "reading-article-meta");
     meta.append(
-      node("span", "", count(c.paragraphs, prose, language)),
-      node("span", "", count(c.words, totalWords, language)),
-      node("span", "", fill(c.minutes, { n: Math.max(1, Math.round(totalWords / WORDS_PER_MINUTE)) })),
+      node("span", "reading-meta-item", count(c.words, totalWords, language)),
+      node("span", "reading-meta-item", fill(c.minutes, { n: Math.max(1, Math.round(totalWords / WORDS_PER_MINUTE)) })),
     );
-    const source = node("a", "reading-article-source", c.sourceLink);
-    source.href = article.url;
-    source.target = "_blank";
-    source.rel = "noopener noreferrer";
-    meta.append(source);
-    head.append(meta);
-    const others = Object.entries(article.links || {}).filter(([code]) => code !== language);
-    if (others.length) {
-      const also = node("p", "reading-article-also");
-      also.append(node("span", "reading-article-also-label", c.alsoIn));
-      others.forEach(([code, link]) => {
-        const anchor = node("a", "reading-article-also-link", `${LANGUAGE_NAMES[code]}: ${link.title}`);
-        anchor.href = link.url;
-        anchor.target = "_blank";
-        anchor.rel = "noopener noreferrer";
+    const link = (className, text, href, code) => {
+      const anchor = node("a", className, text);
+      anchor.href = href;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+      if (code) {
         anchor.lang = code;
         anchor.dataset.lang = code;
-        also.append(anchor);
+      }
+      return anchor;
+    };
+    meta.append(link("reading-article-source", "Wikipedia ↗", article.url));
+    Object.entries(article.links || {})
+      .filter(([code]) => code !== language)
+      .forEach(([code, other]) => {
+        const anchor = link("reading-article-also-link", other.title, other.url, code);
+        anchor.title = `${LANGUAGE_NAMES[code]}: ${other.title}`;
+        meta.append(anchor);
       });
-      head.append(also);
-    }
+    head.append(meta);
     wrap.append(head);
 
     // Sections: the introduction, then one per Wikipedia heading.
@@ -347,7 +353,7 @@ export function createReadingController({ getLocale, getCards }) {
     }
     bindText(textEl);
     const main = node("div", "reading-main");
-    main.append(toolbar, node("p", "reading-howto", c.howTo), textEl);
+    main.append(toolbar, textEl);
     body.append(main);
 
     asideEl = node("aside", "reading-aside");
