@@ -178,12 +178,16 @@ body > * { position: relative; z-index: 1; }
 /* ---------------------------------------------------------------------------
    App loader: a clean typographic intro on pure OLED black (#000).
    0ms      black screen (inline critical style in index.html paints it first)
-   ~60ms    the wordmark zooms in from far away, fading in and sharpening
-   ~640ms   the tagline arrives word by word, each with its flag (DE, HR,
-            EN) slicing in with a glint; then it is held for 1 s
+   One beat (180 ms) and one easing drive everything:
+   0        the wordmark zooms in from far away (4 beats)
+   2 beats  word by word, one beat apart, each flag (DE, HR, EN) slices in
+            together with its word (2 beats), a glint follows one beat later
+   ~1.1 s   all in; held for 1 s, then a short exit
    exit     content lifts and fades, then the black lifts to reveal the app
    --------------------------------------------------------------------------- */
 .app-loader {
+  /* One beat and one easing for every part, so the intro moves as one. */
+  --loader-beat: 180ms;
   --loader-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --loader-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   position: fixed;
@@ -193,7 +197,7 @@ body > * { position: relative; z-index: 1; }
   place-items: center;
   background: #000;
   color: #fff;
-  transition: opacity 600ms var(--loader-ease-out) 220ms, visibility 0s linear 820ms;
+  transition: opacity 420ms var(--loader-ease-out) 120ms, visibility 0s linear 540ms;
 }
 
 .app-loader.is-hidden {
@@ -213,8 +217,8 @@ body > * { position: relative; z-index: 1; }
   /* Overrides the inline first-paint rule that hides loader children. */
   opacity: 1;
   transition:
-    opacity 420ms var(--loader-ease-in),
-    transform 520ms var(--loader-ease-in);
+    opacity 300ms var(--loader-ease-in),
+    transform 360ms var(--loader-ease-in);
 }
 
 .app-loader.is-hidden .app-loader-stage {
@@ -227,7 +231,7 @@ body > * { position: relative; z-index: 1; }
   display: flex;
   padding: 0.04em 0.06em 0.08em;
   transform-origin: 50% 55%;
-  animation: loaderZoomIn 1150ms var(--loader-ease-out) 60ms both;
+  animation: loaderZoomIn calc(var(--loader-beat) * 4) var(--loader-ease-out) 0ms both;
   font-family: "Inter", "SF Pro Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: clamp(38px, 11vw, 80px);
   font-weight: 700;
@@ -245,8 +249,9 @@ body > * { position: relative; z-index: 1; }
    its word wipes in beneath it. The loader then holds for a second
    (init-app.js waits for the last word). */
 .app-loader-title {
-  --loader-step: 340ms;
-  --loader-first: 640ms;
+  /* Words start two beats in, while the wordmark settles, one beat apart. */
+  --loader-step: var(--loader-beat);
+  --loader-first: calc(var(--loader-beat) * 2);
   display: grid;
   grid-auto-flow: column;
   align-items: start;
@@ -276,8 +281,8 @@ body > * { position: relative; z-index: 1; }
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 0 1px #000, 0 8px 24px rgba(0, 0, 0, 0.6);
   clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
   animation:
-    loaderFlagSlice 520ms cubic-bezier(0.7, 0, 0.2, 1) var(--at) both,
-    loaderFlagGlow 900ms ease-out calc(var(--at) + 380ms) both;
+    loaderFlagSlice calc(var(--loader-beat) * 2) var(--loader-ease-out) var(--at) both,
+    loaderFlagGlow calc(var(--loader-beat) * 3) ease-out calc(var(--at) + var(--loader-beat)) both;
 }
 
 /* Colour behind each flag until its image has loaded. */
@@ -312,7 +317,7 @@ body > * { position: relative; z-index: 1; }
   width: 38%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
   transform: translateX(-120%) skewX(-22deg);
-  animation: loaderFlagGlint 620ms cubic-bezier(0.5, 0, 0.2, 1) calc(var(--at) + 300ms) both;
+  animation: loaderFlagGlint calc(var(--loader-beat) * 2) cubic-bezier(0.5, 0, 0.2, 1) calc(var(--at) + var(--loader-beat)) both;
 }
 
 .app-loader-word-text {
@@ -327,7 +332,7 @@ body > * { position: relative; z-index: 1; }
   mask-repeat: no-repeat;
   -webkit-mask-position: 100% 0;
   mask-position: 100% 0;
-  animation: loaderWordIn 560ms cubic-bezier(0.45, 0, 0.25, 1) calc(var(--at) + 120ms) both;
+  animation: loaderWordIn calc(var(--loader-beat) * 2) var(--loader-ease-out) var(--at) both;
 }
 
 /* From far away: tiny, blurred and transparent, then sharp at full size. */
