@@ -57,16 +57,16 @@ import {
   sessionEndLabelEl,
   sessionSettingsBtnEl,
   settingsPanelTitleTextEl,
-  siteFooterContactHintEl,
+  siteFooterContactEl,
   siteFooterContactLabelEl,
+  siteFooterLangsEl,
+  siteFooterLinkEl,
+  siteFooterTopEl,
   siteFooterCopyrightEl,
   siteFooterLegalNoteEl,
-  siteFooterLinkHintEl,
   siteFooterLinkLabelEl,
   siteFooterNavEl,
   siteFooterTaglineEl,
-  siteFooterTopHintEl,
-  siteFooterTopLabelEl,
   siteTitleEl,
   skipCardBtnEl,
   skipCardBtnLabelEl,
@@ -362,12 +362,13 @@ export function renderStaticLabels({
   setLocalizedText(factsWorldBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.world");
   setLocalizedText(siteFooterTaglineEl, "footer.tagline");
   setLocalizedAriaLabel(siteFooterNavEl, "footer.nav");
+  setLocalizedAriaLabel(siteFooterLangsEl, "footer.langs");
   setLocalizedText(siteFooterLinkLabelEl, "footer.site");
-  setLocalizedText(siteFooterLinkHintEl, "footer.siteHint");
+  siteFooterLinkEl?.setAttribute("title", translate("footer.siteHint"));
   setLocalizedText(siteFooterContactLabelEl, "footer.contact");
-  setLocalizedText(siteFooterContactHintEl, "footer.contactHint");
-  setLocalizedText(siteFooterTopLabelEl, "footer.top");
-  setLocalizedText(siteFooterTopHintEl, "footer.topHint");
+  siteFooterContactEl?.setAttribute("title", translate("footer.contactHint"));
+  setLocalizedAriaLabel(siteFooterTopEl, "footer.top");
+  siteFooterTopEl?.setAttribute("title", translate("footer.top"));
   setLocalizedText(siteFooterCopyrightEl, "footer.legal", { year: new Date().getFullYear() });
   setLocalizedText(siteFooterLegalNoteEl, "footer.legalNote");
   renderGrammarSection();

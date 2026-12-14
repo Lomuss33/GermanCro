@@ -421,6 +421,10 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       viewRenderer.renderComparison(pickerMode, picked[0], picked[1], {
         parentCountry: germanyFacts?.country,
         onRemove: (id) => toggleFactsPick(pickerMode, id),
+        onSwap: () => {
+          factsPicks[pickerMode].reverse();
+          renderFactsSelection();
+        },
       });
     } else if (showDetail && picked.length === 1) {
       if (pickerMode === "germany") {

@@ -1452,7 +1452,7 @@ async function initApp() {
     isEnabled: () => document.body.classList.contains("layout-phone-portrait"),
   });
   initGuideTabGap(document.getElementById("answerGuide"));
-  initSiteFooter(document.getElementById("siteFooterTop"));
+  initSiteFooter(document.getElementById("siteFooter"));
   // iOS Safari only applies :active (the shared button press styles in
   // button-states.css) once the page listens for touches.
   document.addEventListener("touchstart", () => {}, { passive: true });

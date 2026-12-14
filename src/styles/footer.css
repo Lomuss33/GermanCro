@@ -1,63 +1,78 @@
-/* Site footer: the page's closing card. A brand block (a three-bar mark in
-   the language colours, with the active language's bar raised, plus a
-   tagline), three link tiles (author site, contact, back to top) and a legal
-   line. A hairline in the language gradient runs along the top edge.
-   Wherever the fixed corner controls (the language dock bottom right, the
-   arrow pad bottom left) can sit over the footer, the legal row is the only
-   thing beneath them and keeps those corners free. */
+/* Site footer: the page's closing glass panel, in the same family as the
+   sections above it (accent edge, language-gradient top light, dark glass
+   over the flag backdrop).
+   - Brand: a three-bar mark in the language colours (the learning
+     language's bar raised), a one-line headline and language chips that
+     mirror the floating dock.
+   - Links: two pills (author site, contact) and a round back-to-top button.
+   - Legal line, then an oversized "GerManCro" wordmark in the language
+     gradient that fades into the bottom edge. The wordmark is decorative,
+     so the fixed corner controls (language dock, arrow pad) may sit over it
+     while every interactive part stays clear of them. */
 body > .site-footer:not(#_) {
   --foot-accent: var(--v-accent, #ffce00);
   --foot-accent-rgb: var(--v-accent-rgb, 255, 206, 0);
-  --foot-ink: rgba(234, 240, 252, .92);
-  --foot-soft: rgba(234, 240, 252, .58);
+  --foot-ink: rgba(244, 246, 250, .94);
+  --foot-soft: rgba(234, 240, 252, .6);
   --foot-faint: rgba(234, 240, 252, .4);
-  --foot-edge: rgba(255, 255, 255, .08);
+  --foot-line: rgba(255, 255, 255, .07);
   position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "brand links"
-    "legal legal";
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
   justify-content: stretch;
-  gap: 16px 24px;
+  gap: 0;
   box-sizing: border-box;
   margin-top: 12px;
   margin-bottom: max(10px, env(safe-area-inset-bottom));
-  padding: 20px 18px 0 22px;
-  border: 1px solid var(--foot-edge);
-  border-radius: 16px;
+  padding: 26px 26px 0;
+  border: 1px solid rgba(var(--foot-accent-rgb), .3);
+  border-radius: 20px;
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(var(--foot-accent-rgb), .09), transparent 46%),
-    #0c0f16;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+    radial-gradient(70% 120% at 0% 0%, rgba(var(--foot-accent-rgb), .1), transparent 55%),
+    radial-gradient(60% 90% at 100% 100%, rgba(var(--v-glow, 255, 48, 32), .1), transparent 60%),
+    linear-gradient(180deg, rgba(13, 16, 23, .93), rgba(6, 8, 12, .96));
+  -webkit-backdrop-filter: blur(24px) saturate(1.15);
+  backdrop-filter: blur(24px) saturate(1.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .07),
+    0 18px 40px rgba(0, 0, 0, .45),
+    0 0 0 1px rgba(0, 0, 0, .4);
   line-height: 1.3;
   overflow: hidden;
 }
 
-/* Theme hairline along the top edge, fading out at both ends. */
-body > .site-footer:not(#_)::after {
+/* Top light in the language gradient, as on every panel. */
+body > .site-footer:not(#_)::before {
   content: "";
   position: absolute;
   top: 0;
-  left: 22px;
-  right: 22px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--v-from, #b80019) 18%, var(--v-mid, #ec1230) 50%, var(--v-accent, #ffce00) 82%, transparent);
-  opacity: .85;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--v-line, linear-gradient(90deg, transparent, #b80019 18%, #ec1230 50%, #ff7a00 82%, transparent));
+  box-shadow: 0 0 10px rgba(var(--v-glow, 255, 48, 32), .35);
   pointer-events: none;
 }
 
-body > .site-footer:not(#_)::before {
+body > .site-footer:not(#_)::after {
   content: none;
 }
 
-/* ------------------------------------------------------------ brand block */
+/* ----------------------------------------------------------- main row */
+body > .site-footer .site-footer-main:not(#_) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 28px;
+  padding-bottom: 22px;
+}
+
 body > .site-footer .site-footer-brand:not(#_) {
-  grid-area: brand;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   min-width: 0;
 }
 
@@ -65,182 +80,226 @@ body > .site-footer .site-footer-mark:not(#_) {
   display: flex;
   flex: none;
   align-items: flex-end;
-  gap: 3px;
-  height: 30px;
+  gap: 4px;
+  height: 46px;
 }
 
 body > .site-footer .site-footer-mark:not(#_) i {
   display: block;
-  width: 6px;
-  height: 16px;
-  border-radius: 2px;
-  opacity: .5;
-  transition: height 320ms cubic-bezier(.2, .8, .2, 1), opacity 220ms ease, box-shadow 220ms ease;
+  width: 7px;
+  height: 22px;
+  border-radius: 4px;
+  opacity: .45;
+  transition: height 420ms cubic-bezier(.2, .8, .2, 1.15), opacity 240ms ease, box-shadow 240ms ease;
 }
 
-body > .site-footer .site-footer-mark:not(#_) i[data-lang="de"] { background: #ffce00; }
-body > .site-footer .site-footer-mark:not(#_) i[data-lang="hr"] { background: #ff3048; }
-body > .site-footer .site-footer-mark:not(#_) i[data-lang="en"] { background: #4d7cff; }
+body > .site-footer .site-footer-mark:not(#_) i[data-lang="de"] { background: linear-gradient(180deg, #ffe066, #ffce00); }
+body > .site-footer .site-footer-mark:not(#_) i[data-lang="hr"] { background: linear-gradient(180deg, #ff6b7d, #ff3048); }
+body > .site-footer .site-footer-mark:not(#_) i[data-lang="en"] { background: linear-gradient(180deg, #86a6ff, #4d7cff); }
 
-/* The bar of the language being learned stands tall and glows. */
 body:not([data-learning-mode]) > .site-footer .site-footer-mark:not(#_) i[data-lang="de"],
 body[data-learning-mode="de"] > .site-footer .site-footer-mark:not(#_) i[data-lang="de"],
 body[data-learning-mode="hr"] > .site-footer .site-footer-mark:not(#_) i[data-lang="hr"],
 body[data-learning-mode="en"] > .site-footer .site-footer-mark:not(#_) i[data-lang="en"] {
-  height: 30px;
+  height: 46px;
   opacity: 1;
-  box-shadow: 0 0 14px rgba(var(--foot-accent-rgb), .45);
+  box-shadow: 0 0 16px rgba(var(--foot-accent-rgb), .5);
 }
 
 body > .site-footer .site-footer-brand-copy:not(#_) {
   display: grid;
-  gap: 3px;
+  gap: 10px;
   min-width: 0;
 }
 
-body > .site-footer .site-footer-name:not(#_) {
-  color: #f1f4fb;
+body > .site-footer .site-footer-headline:not(#_) {
+  margin: 0;
+  color: var(--foot-ink);
   font-family: var(--font-display, inherit);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 800;
-  letter-spacing: .01em;
-  line-height: 1.1;
-}
-
-body > .site-footer .site-footer-tagline:not(#_) {
-  color: var(--foot-soft);
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.35;
+  letter-spacing: -.01em;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
-/* ------------------------------------------------------------ link tiles */
-body > .site-footer .site-footer-links:not(#_) {
-  grid-area: links;
+/* Language chips: mirror the dock, the learning language lit. */
+body > .site-footer .site-footer-langs:not(#_) {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  gap: 6px;
+}
+
+body > .site-footer .site-footer-lang:not(#_) {
+  --lang-rgb: 255, 206, 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0 12px 0 10px;
+  border: 1px solid rgba(255, 255, 255, .1) !important;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .035) !important;
+  box-shadow: none !important;
+  color: var(--foot-soft) !important;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1;
+  text-shadow: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 160ms ease;
+}
+
+body > .site-footer .site-footer-lang[data-lang="hr"]:not(#_) { --lang-rgb: 255, 48, 72; }
+body > .site-footer .site-footer-lang[data-lang="en"]:not(#_) { --lang-rgb: 77, 124, 255; }
+
+body > .site-footer .site-footer-lang:not(#_)::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(var(--lang-rgb));
+  opacity: .6;
+  transition: opacity 180ms ease, box-shadow 180ms ease;
+}
+
+body > .site-footer .site-footer-lang[aria-pressed="true"]:not(#_) {
+  border-color: rgba(var(--lang-rgb), .6) !important;
+  background: rgba(var(--lang-rgb), .12) !important;
+  color: #fff !important;
+}
+
+body > .site-footer .site-footer-lang[aria-pressed="true"]:not(#_)::before {
+  opacity: 1;
+  box-shadow: 0 0 8px rgba(var(--lang-rgb), .9);
+}
+
+/* ---------------------------------------------------------------- links */
+body > .site-footer .site-footer-links:not(#_) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin: 0;
 }
 
-body > .site-footer .site-footer-tile:not(#_) {
+body > .site-footer .site-footer-link:not(#_) {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  box-sizing: border-box;
   width: auto;
-  min-width: 0;
   max-width: 100%;
-  min-height: 48px;
-  margin: 0;
-  padding: 6px 14px 6px 7px;
-  border: 1px solid rgba(255, 255, 255, .08) !important;
-  border-radius: 12px;
+  min-height: 42px;
+  padding: 0 6px 0 16px;
+  border: 1px solid rgba(255, 255, 255, .1) !important;
+  border-radius: 999px;
   clip-path: none;
-  background: rgba(255, 255, 255, .03) !important;
-  box-shadow: none !important;
+  background: rgba(255, 255, 255, .04) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05) !important;
   color: var(--foot-ink) !important;
   -webkit-text-fill-color: currentColor;
-  font: inherit;
-  text-align: left;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1;
   text-decoration: none;
   text-shadow: none;
-  white-space: normal;
-  cursor: pointer;
+  white-space: nowrap;
   animation: none;
   transform: none;
   -webkit-tap-highlight-color: transparent;
   transition: border-color 180ms ease, background-color 180ms ease, transform 160ms ease;
 }
 
-body > .site-footer .site-footer-tile:not(#_)::before,
-body > .site-footer .site-footer-tile:not(#_)::after {
+body > .site-footer .site-footer-link:not(#_)::before,
+body > .site-footer .site-footer-link:not(#_)::after {
   content: none;
 }
 
-body > .site-footer .site-footer-tile-icon:not(#_) {
+body > .site-footer .site-footer-link-arrow:not(#_) {
   display: grid;
-  flex: none;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: 9px;
-  background: rgba(255, 255, 255, .05);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .07);
   color: var(--v-accent-text, #ffd84a);
-  font-size: 15px;
+  font-size: 13px;
+  font-weight: 800;
+  transition: background-color 180ms ease, color 180ms ease, transform 280ms cubic-bezier(.2, .8, .2, 1.3);
+}
+
+/* Back to top: a round button filled with the language gradient. */
+body > .site-footer .site-footer-top:not(#_) {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: 0 0 0 4px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 50%;
+  background: var(--v-gradient, linear-gradient(115deg, #b80019, #ec1230 52%, #ff7a00)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 8px 22px rgba(var(--v-glow, 255, 48, 32), .35) !important;
+  color: #fff !important;
+  font: inherit;
+  font-size: 17px;
   font-weight: 800;
   line-height: 1;
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 260ms cubic-bezier(.2, .8, .2, 1.2);
-}
-
-body > .site-footer .site-footer-tile-copy:not(#_) {
-  display: grid;
-  gap: 1px;
-  min-width: 0;
-}
-
-body > .site-footer .site-footer-tile-label:not(#_) {
-  color: var(--foot-ink);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .01em;
-  line-height: 1.2;
-}
-
-body > .site-footer .site-footer-tile-hint:not(#_) {
-  color: var(--foot-faint);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.25;
-  transition: color 180ms ease;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 200ms cubic-bezier(.2, .8, .2, 1.3), box-shadow 200ms ease;
 }
 
 @media (hover: hover) {
-  body > .site-footer .site-footer-tile:not(#_):hover {
-    border-color: rgba(var(--foot-accent-rgb), .5) !important;
-    background: rgba(var(--foot-accent-rgb), .07) !important;
+  body > .site-footer .site-footer-link:not(#_):hover {
+    border-color: rgba(var(--foot-accent-rgb), .55) !important;
+    background: rgba(var(--foot-accent-rgb), .08) !important;
     color: #fff !important;
     animation: none;
     transform: none;
   }
 
-  body > .site-footer .site-footer-tile:not(#_):hover .site-footer-tile-icon {
-    border-color: transparent;
+  body > .site-footer .site-footer-link:not(#_):hover .site-footer-link-arrow {
     background: var(--foot-accent);
     color: #0b0e14;
+    transform: translate(1px, -1px) scale(1.06);
   }
 
-  body > .site-footer .site-footer-tile:not(#_):hover .site-footer-tile-hint {
-    color: var(--foot-soft);
+  body > .site-footer .site-footer-lang:not(#_):hover {
+    border-color: rgba(var(--lang-rgb), .45) !important;
+    color: #fff !important;
   }
 
-  body > .site-footer #siteFooterLink:not(#_):hover .site-footer-tile-icon { transform: translate(2px, -2px); }
-  body > .site-footer #siteFooterContact:not(#_):hover .site-footer-tile-icon { transform: rotate(-12deg); }
-  body > .site-footer #siteFooterTop:not(#_):hover .site-footer-tile-icon { transform: translateY(-3px); }
+  body > .site-footer .site-footer-top:not(#_):hover {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 10px 28px rgba(var(--v-glow, 255, 48, 32), .55) !important;
+    transform: translateY(-3px);
+  }
 }
 
-body > .site-footer .site-footer-tile:not(#_):active {
-  transform: scale(.97);
+body > .site-footer :is(.site-footer-link, .site-footer-lang, .site-footer-top):not(#_):active {
+  transform: scale(.96);
 }
 
-body > .site-footer .site-footer-tile:not(#_):focus-visible {
+body > .site-footer :is(.site-footer-link, .site-footer-lang, .site-footer-top):not(#_):focus-visible {
   outline: 2px solid rgba(var(--foot-accent-rgb), .9);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-/* ------------------------------------------------------------ legal line */
+/* ---------------------------------------------------------------- legal */
 body > .site-footer .site-footer-legal:not(#_) {
-  grid-area: legal;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  box-sizing: border-box;
-  min-height: 44px;
+  justify-content: space-between;
+  gap: 4px 16px;
   margin: 0;
-  padding: 0;
-  border-top: 1px solid rgba(255, 255, 255, .06);
+  padding: 14px 0 4px;
+  border-top: 1px solid var(--foot-line);
   color: var(--foot-faint);
   font-size: 11.5px;
   font-weight: 500;
@@ -248,162 +307,144 @@ body > .site-footer .site-footer-legal:not(#_) {
   line-height: 1.35;
 }
 
-body > .site-footer .site-footer-legal-note:not(#_)::before {
-  content: "\00b7";
-  margin: 0 .5em;
+/* ------------------------------------------------------------- wordmark */
+body > .site-footer .site-footer-wordmark:not(#_) {
+  margin: 0 -26px;
+  padding: 0 12px;
+  background:
+    linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%) -160% 0 / 60% 100% no-repeat,
+    linear-gradient(90deg, var(--v-mid, #ec1230), var(--v-to, #ff7a00) 55%, var(--v-accent, #ffce00));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  font-family: "Segoe UI Black", "Arial Black", var(--font-display, sans-serif);
+  font-size: clamp(56px, 17.5cqw, 168px);
+  font-weight: 900;
+  letter-spacing: -.045em;
+  line-height: .86;
+  text-align: center;
+  white-space: nowrap;
+  opacity: .42;
+  -webkit-mask-image: linear-gradient(180deg, #000 15%, rgba(0, 0, 0, .3) 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 15%, rgba(0, 0, 0, .3) 72%, transparent 100%);
+  pointer-events: none;
+  user-select: none;
 }
 
-/* Tiles rise in as the footer scrolls into view, where supported. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    html:not([data-effects="reduced"]) body > .site-footer .site-footer-tile:not(#_),
-    html:not([data-effects="reduced"]) body > .site-footer .site-footer-brand:not(#_) {
-      animation: siteFooterRise linear both;
-      animation-timeline: view();
-      animation-range: entry 10% entry 90%;
-    }
-
-    html:not([data-effects="reduced"]) body > .site-footer .site-footer-tile:nth-child(2):not(#_) { animation-range: entry 20% entry 100%; }
-    html:not([data-effects="reduced"]) body > .site-footer .site-footer-tile:nth-child(3):not(#_) { animation-range: entry 30% entry 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-effects="reduced"]) body > .site-footer .site-footer-wordmark:not(#_) {
+    animation: siteFooterSheen 9s ease-in-out 1.5s infinite;
   }
 }
 
-@keyframes siteFooterRise {
-  from { opacity: 0; translate: 0 14px; }
-  to { opacity: 1; translate: 0 0; }
+@keyframes siteFooterSheen {
+  0%, 62% { background-position: -160% 0, 0 0; }
+  100% { background-position: 260% 0, 0 0; }
 }
 
-/* Below ~1100px the fixed corner controls reach the column: the language
-   dock (bottom right) and, on keyboard layouts, the arrow pad (bottom left).
-   Brand and tiles stack; the legal row is centred between the controls and
-   tall enough that they sit beside it, not over the tiles. */
+/* Below ~1100px the fixed corner controls reach the column. They sit over
+   the wordmark only; centre the legal line. */
 @media (max-width: 1100px) {
-  body > .site-footer:not(#_) {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "brand"
-      "links"
-      "legal";
-    padding: 20px 18px 0;
-  }
-
-  body > .site-footer .site-footer-links:not(#_) {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    justify-content: stretch;
-  }
-
-  body > .site-footer .site-footer-tile:not(#_) {
-    width: 100%;
-  }
-
   body > .site-footer .site-footer-legal:not(#_) {
     justify-content: center;
-    min-height: 64px;
-    padding: 0 calc(126px + env(safe-area-inset-right)) 0 170px;
     text-align: center;
   }
 }
 
-/* Phones: a full-width closing section. Tiles become compact columns, and
-   the legal row leaves the right side to the language dock. */
+/* Phones: a full-width closing section. */
 @media (max-width: 700px) {
   body:not(#_) {
     padding-bottom: 0 !important;
   }
 
   body > .site-footer:not(#_) {
-    gap: 14px;
-    /* Close the body's flex gap so no seam shows above the hairline. */
+    /* Close the body's flex gap so no seam shows above the top light. */
     margin-top: calc(-6px * var(--type-height-scale, 1));
     margin-bottom: 0;
-    padding: 22px max(16px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px, env(safe-area-inset-left));
+    padding: 24px max(18px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(18px, env(safe-area-inset-left));
     border-inline: 0;
     border-bottom: 0;
     border-radius: 0;
-    box-shadow: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
   }
 
-  body > .site-footer:not(#_)::after {
-    left: 0;
-    right: 0;
+  body > .site-footer .site-footer-main:not(#_) {
+    gap: 18px;
+    padding-bottom: 18px;
   }
 
   body > .site-footer .site-footer-brand:not(#_) {
-    gap: 12px;
+    align-items: flex-start;
+    gap: 14px;
   }
 
-  body > .site-footer .site-footer-tagline:not(#_) {
-    font-size: 12px;
+  body > .site-footer .site-footer-mark:not(#_) {
+    height: 40px;
+    margin-top: 2px;
+  }
+
+  body > .site-footer .site-footer-mark:not(#_) i {
+    width: 6px;
+  }
+
+  body:not([data-learning-mode]) > .site-footer .site-footer-mark:not(#_) i[data-lang="de"],
+  body[data-learning-mode="de"] > .site-footer .site-footer-mark:not(#_) i[data-lang="de"],
+  body[data-learning-mode="hr"] > .site-footer .site-footer-mark:not(#_) i[data-lang="hr"],
+  body[data-learning-mode="en"] > .site-footer .site-footer-mark:not(#_) i[data-lang="en"] {
+    height: 40px;
+  }
+
+  body > .site-footer .site-footer-headline:not(#_) {
+    font-size: 16.5px;
   }
 
   body > .site-footer .site-footer-links:not(#_) {
-    gap: 8px;
+    width: 100%;
+    flex-wrap: nowrap;
   }
 
-  body > .site-footer .site-footer-tile:not(#_) {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 9px;
-    min-height: 0;
-    padding: 10px 10px 11px;
+  body > .site-footer .site-footer-link:not(#_) {
+    flex: 1 1 0;
+    justify-content: space-between;
+    min-width: 0;
+    padding-left: 14px;
+    font-size: 13px;
   }
 
-  body > .site-footer .site-footer-tile-icon:not(#_) {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    font-size: 14px;
+  body > .site-footer .site-footer-link:not(#_) > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  body > .site-footer .site-footer-tile-label:not(#_) {
-    font-size: 12.5px;
+  body > .site-footer .site-footer-top:not(#_) {
+    flex: none;
   }
 
-  body > .site-footer .site-footer-tile-hint:not(#_) {
-    font-size: 10.5px;
-  }
-
-  /* On touch the tile lights up while pressed. */
-  body > .site-footer .site-footer-tile:not(#_):active {
-    border-color: rgba(var(--foot-accent-rgb), .5) !important;
-    background: rgba(var(--foot-accent-rgb), .08) !important;
+  /* On touch the pills light up while pressed. */
+  body > .site-footer .site-footer-link:not(#_):active {
+    border-color: rgba(var(--foot-accent-rgb), .55) !important;
+    background: rgba(var(--foot-accent-rgb), .1) !important;
   }
 
   body > .site-footer .site-footer-legal:not(#_) {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 2px;
-    min-height: 58px;
-    padding: 0 calc(120px + env(safe-area-inset-right)) 0 0;
+    justify-content: flex-start;
+    padding-top: 12px;
     font-size: 11px;
     text-align: left;
   }
 
-  body > .site-footer .site-footer-legal-note:not(#_) {
-    color: rgba(234, 240, 252, .3);
-  }
-
-  body > .site-footer .site-footer-legal-note:not(#_)::before {
-    content: none;
+  body > .site-footer .site-footer-wordmark:not(#_) {
+    margin-inline: calc(-1 * max(18px, env(safe-area-inset-left))) calc(-1 * max(18px, env(safe-area-inset-right)));
+    padding: 4px 6px 0;
+    font-size: 19cqw;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body > .site-footer .site-footer-tile:not(#_),
-  body > .site-footer .site-footer-tile-icon:not(#_),
+  body > .site-footer :is(.site-footer-link, .site-footer-lang, .site-footer-top, .site-footer-link-arrow):not(#_),
   body > .site-footer .site-footer-mark:not(#_) i { transition: none; }
 }
 
-html[data-effects="reduced"] body > .site-footer .site-footer-tile-icon:not(#_),
+html[data-effects="reduced"] body > .site-footer :is(.site-footer-link-arrow, .site-footer-top):not(#_),
 html[data-effects="reduced"] body > .site-footer .site-footer-mark:not(#_) i { transition: none; }
-
-/* Language themes for the hairline. */
-body[data-learning-mode="en"] > .site-footer:not(#_)::after {
-  background: linear-gradient(90deg, transparent, var(--v-from) 18%, var(--v-mid) 50%, var(--v-accent) 82%, transparent);
-}
-
-body[data-learning-mode="hr"] > .site-footer:not(#_)::after {
-  background: linear-gradient(90deg, transparent, var(--v-to) 18%, var(--v-mid) 50%, var(--v-accent) 82%, transparent);
-}

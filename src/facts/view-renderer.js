@@ -765,30 +765,53 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
       area: data.area_km2,
       neighbors: Array.isArray(neighbors) ? neighbors.filter(isNonEmptyFactValue) : [],
       textFields,
+      capital: translateFactScalar(data.capital),
       context: isState ? [] : getPlaceContext("country", data.id, getLocale()).map(({ label }) => label),
       parentCountry,
     };
+  }
+
+  function getComparisonLanguageTag() {
+    const locale = getLocale();
+    return locale === "hr" ? "hr-HR" : locale === "en" ? "en-GB" : "de-DE";
+  }
+
+  function formatComparisonRatio(ratio) {
+    return `${new Intl.NumberFormat(getComparisonLanguageTag(), { maximumFractionDigits: ratio < 10 ? 1 : 0 }).format(ratio)}×`;
   }
 
   function createComparisonSide(profile, side, onRemove) {
     const sideEl = document.createElement("div");
     sideEl.className = `facts-compare-side is-${side}`;
 
-    const flagWrap = document.createElement("div");
-    flagWrap.className = "facts-compare-flag-wrap";
+    const tag = document.createElement("span");
+    tag.className = "facts-compare-tag";
+    tag.textContent = side === "a" ? "1" : "2";
+    tag.setAttribute("aria-hidden", "true");
+
+    const stage = document.createElement("div");
+    stage.className = "facts-compare-stage";
     if (isNonEmptyFactValue(profile.flag)) {
-      sideEl.style.setProperty("--flag-url", `url(${JSON.stringify(new URL(profile.flag, document.baseURI).href)})`);
       const flag = document.createElement("img");
       flag.className = "facts-compare-flag";
       flag.src = profile.flag;
       flag.alt = "";
       flag.decoding = "async";
-      flagWrap.appendChild(flag);
+      stage.appendChild(flag);
     }
 
     const nameEl = document.createElement("div");
     nameEl.className = "facts-compare-name";
     nameEl.textContent = profile.name;
+
+    sideEl.append(tag, stage, nameEl);
+
+    if (isNonEmptyFactValue(profile.capital)) {
+      const capitalEl = document.createElement("div");
+      capitalEl.className = "facts-compare-capital";
+      capitalEl.textContent = profile.capital;
+      sideEl.appendChild(capitalEl);
+    }
 
     const removeBtn = document.createElement("button");
     removeBtn.type = "button";
@@ -797,15 +820,97 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
     removeBtn.setAttribute("aria-label", t("facts.compare.remove", { name: profile.name }));
     removeBtn.title = t("facts.compare.remove", { name: profile.name });
     removeBtn.addEventListener("click", () => onRemove?.(profile.id));
-
-    sideEl.append(flagWrap, nameEl, removeBtn);
+    sideEl.appendChild(removeBtn);
     return sideEl;
   }
 
-  function createComparisonRow(label, valueA, valueB, numbers = null) {
+  // One headline number: who leads and by how much, a split bar showing
+  // each side's share of the total, and both values underneath.
+  function createComparisonStat(label, a, b, displayA, displayB) {
+    const [valueA, valueB] = [a.value, b.value];
+    const ratio = Math.max(valueA, valueB) / Math.max(1e-9, Math.min(valueA, valueB));
+    const lead = ratio < 1.02 ? "tie" : valueA > valueB ? "a" : "b";
+
+    const stat = document.createElement("div");
+    stat.className = "facts-compare-stat";
+    stat.dataset.lead = lead;
+
+    const labelEl = document.createElement("div");
+    labelEl.className = "facts-compare-stat-label";
+    labelEl.textContent = label;
+
+    const headline = document.createElement("div");
+    headline.className = "facts-compare-stat-head";
+    const ratioEl = document.createElement("span");
+    ratioEl.className = "facts-compare-stat-ratio";
+    ratioEl.textContent = lead === "tie" ? "≈" : formatComparisonRatio(ratio);
+    const leaderEl = document.createElement("span");
+    leaderEl.className = "facts-compare-stat-leader";
+    leaderEl.textContent = lead === "tie" ? t("facts.compare.equal") : lead === "a" ? a.name : b.name;
+    headline.append(ratioEl, leaderEl);
+
+    const split = document.createElement("div");
+    split.className = "facts-compare-split";
+    const total = valueA + valueB;
+    const share = total > 0 ? valueA / total : 0.5;
+    split.style.setProperty("--share-a", String(Math.min(0.985, Math.max(0.015, share))));
+    split.setAttribute("aria-hidden", "true");
+    split.append(document.createElement("span"), document.createElement("span"));
+
+    const values = document.createElement("div");
+    values.className = "facts-compare-stat-values";
+    const makeValue = (side, text) => {
+      const el = document.createElement("span");
+      el.className = `facts-compare-stat-value is-${side}`;
+      el.textContent = text;
+      return el;
+    };
+    values.append(makeValue("a", displayA), makeValue("b", displayB));
+
+    stat.append(labelEl, headline, split, values);
+    return stat;
+  }
+
+  // Both areas to scale: circles that share a baseline, the larger behind.
+  function createComparisonSize(a, b, areaA, areaB) {
+    const card = document.createElement("figure");
+    card.className = "facts-compare-size";
+
+    const title = document.createElement("figcaption");
+    title.className = "facts-compare-size-title";
+    title.textContent = t("facts.compare.sizeTitle");
+
+    const stageEl = document.createElement("div");
+    stageEl.className = "facts-compare-size-stage";
+    stageEl.setAttribute("role", "img");
+    stageEl.setAttribute("aria-label", `${t("facts.compare.sizeTitle")}: ${a.name} ${translateFactQuantity(a.area)}, ${b.name} ${translateFactQuantity(b.area)}`);
+    const max = Math.max(areaA, areaB);
+    [["a", areaA], ["b", areaB]]
+      .sort((left, right) => right[1] - left[1])
+      .forEach(([side, area]) => {
+        const disc = document.createElement("span");
+        disc.className = `facts-compare-disc is-${side}`;
+        disc.style.setProperty("--d", String(Math.max(0.03, Math.sqrt(area / max))));
+        stageEl.appendChild(disc);
+      });
+
+    const legend = document.createElement("div");
+    legend.className = "facts-compare-size-legend";
+    [["a", a], ["b", b]].forEach(([side, profile]) => {
+      const item = document.createElement("span");
+      item.className = `facts-compare-size-key is-${side}`;
+      item.textContent = profile.name;
+      legend.appendChild(item);
+    });
+
+    card.append(title, stageEl, legend);
+    return card;
+  }
+
+  function createComparisonRow(label, valueA, valueB) {
     const row = document.createElement("div");
     row.className = "facts-compare-row";
-    const equal = !numbers && String(valueA).trim().toLowerCase() === String(valueB).trim().toLowerCase();
+    const equal = String(valueA).trim().toLowerCase() === String(valueB).trim().toLowerCase();
     if (equal) {
       row.classList.add("is-equal");
     }
@@ -824,31 +929,6 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
       return cell;
     };
 
-    const cellA = makeCell("a", valueA);
-    const cellB = makeCell("b", valueB);
-
-    if (numbers) {
-      row.classList.add("is-numeric");
-      const [a, b] = numbers;
-      const max = Math.max(a, b);
-      const ratio = Math.max(a, b) / Math.max(1e-9, Math.min(a, b));
-      const lead = ratio < 1.02 ? "tie" : a > b ? "a" : "b";
-      row.dataset.lead = lead;
-      [[cellA, a], [cellB, b]].forEach(([cell, value]) => {
-        const bar = document.createElement("span");
-        bar.className = "facts-compare-bar";
-        bar.style.setProperty("--share", String(max > 0 ? Math.max(0.02, value / max) : 0));
-        cell.appendChild(bar);
-      });
-      const ratioEl = document.createElement("span");
-      ratioEl.className = "facts-compare-ratio";
-      const languageTag = getLocale() === "hr" ? "hr-HR" : getLocale() === "en" ? "en-GB" : "de-DE";
-      ratioEl.textContent = lead === "tie"
-        ? "≈"
-        : `${new Intl.NumberFormat(languageTag, { maximumFractionDigits: ratio < 10 ? 1 : 0 }).format(ratio)}×`;
-      labelEl.appendChild(ratioEl);
-    }
-
     if (equal) {
       const sameEl = document.createElement("span");
       sameEl.className = "facts-compare-same";
@@ -856,7 +936,7 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
       labelEl.appendChild(sameEl);
     }
 
-    row.append(cellA, labelEl, cellB);
+    row.append(makeCell("a", valueA), labelEl, makeCell("b", valueB));
     return row;
   }
 
@@ -886,80 +966,117 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
     return row;
   }
 
-  function renderComparison(pickerMode, dataA, dataB, { parentCountry = {}, onRemove } = {}) {
+  function renderComparison(pickerMode, dataA, dataB, { parentCountry = {}, onRemove, onSwap } = {}) {
     factsContentEl.innerHTML = "";
     const a = getComparisonProfile(pickerMode, dataA, parentCountry);
     const b = getComparisonProfile(pickerMode, dataB, parentCountry);
-    const locale = getLocale();
-    const insightCopy = factsInsightCopy(locale);
-    const languageTag = locale === "hr" ? "hr-HR" : locale === "en" ? "en-GB" : "de-DE";
-    const formatInt = (value) => new Intl.NumberFormat(languageTag, { maximumFractionDigits: 0 }).format(value);
+    const insightCopy = factsInsightCopy(getLocale());
+    const formatInt = (value) => new Intl.NumberFormat(getComparisonLanguageTag(), { maximumFractionDigits: 0 }).format(value);
 
     const view = document.createElement("div");
     view.className = "facts-view facts-compare";
     view.setAttribute("aria-label", t("facts.compare.title", { a: a.name, b: b.name }));
 
+    // Header: the two picks and a swap control between them.
     const head = document.createElement("div");
     head.className = "facts-compare-head";
-    const vs = document.createElement("div");
-    vs.className = "facts-compare-vs";
-    vs.textContent = t("facts.compare.vs");
-    head.append(createComparisonSide(a, "a", onRemove), vs, createComparisonSide(b, "b", onRemove));
+    const swap = document.createElement("button");
+    swap.type = "button";
+    swap.className = "facts-compare-swap";
+    swap.setAttribute("aria-label", t("facts.compare.swap"));
+    swap.title = t("facts.compare.swap");
+    const swapIcon = document.createElement("span");
+    swapIcon.className = "facts-compare-swap-icon";
+    swapIcon.setAttribute("aria-hidden", "true");
+    swapIcon.textContent = "⇄";
+    const swapVs = document.createElement("span");
+    swapVs.className = "facts-compare-swap-vs";
+    swapVs.setAttribute("aria-hidden", "true");
+    swapVs.textContent = t("facts.compare.vs");
+    swap.append(swapIcon, swapVs);
+    swap.addEventListener("click", () => onSwap?.());
+    head.append(createComparisonSide(a, "a", onRemove), swap, createComparisonSide(b, "b", onRemove));
     view.appendChild(head);
 
-    // Relationship insights: a shared border, shared neighbours.
+    // Relationship insights: a shared border, shared neighbours, and every
+    // field on which the two agree.
     const insights = document.createElement("div");
     insights.className = "facts-compare-insights";
-    const adjacent = a.neighbors.includes(b.rawName) || b.neighbors.includes(a.rawName);
-    if (adjacent) {
+    const addInsight = (text, modifier = "") => {
       const chip = document.createElement("span");
-      chip.className = "facts-compare-insight is-adjacent";
-      chip.textContent = t("facts.compare.adjacent");
+      chip.className = `facts-compare-insight${modifier ? ` ${modifier}` : ""}`;
+      chip.textContent = text;
       insights.appendChild(chip);
+    };
+    if (a.neighbors.includes(b.rawName) || b.neighbors.includes(a.rawName)) {
+      addInsight(t("facts.compare.adjacent"), "is-adjacent");
     }
     const sharedNeighbors = a.neighbors.filter((item) => b.neighbors.includes(item));
     if (sharedNeighbors.length) {
-      const chip = document.createElement("span");
-      chip.className = "facts-compare-insight";
-      chip.textContent = `${t("facts.compare.sharedNeighbors")}: ${translateFactList(sharedNeighbors).join(", ")}`;
-      insights.appendChild(chip);
+      addInsight(`${t("facts.compare.sharedNeighbors")}: ${translateFactList(sharedNeighbors).join(", ")}`);
+    }
+    // "Landlocked" only counts as common ground when both are landlocked.
+    const sameLabels = a.textFields
+      .filter(([key, , valueA], index) => isNonEmptyFactValue(valueA)
+        && (key !== "landlocked" || dataA.landlocked === "Ja")
+        && String(valueA).trim().toLowerCase() === String(b.textFields[index]?.[2] ?? "").trim().toLowerCase())
+      .map(([, label]) => label);
+    if (sameLabels.length) {
+      addInsight(`${t("facts.compare.inCommon")}: ${sameLabels.join(", ")}`, "is-common");
     }
     if (insights.children.length) {
       view.appendChild(insights);
     }
 
-    const rows = document.createElement("div");
-    rows.className = "facts-compare-rows";
-
+    // Headline numbers as ratio tiles, plus the areas drawn to scale.
     const popA = parseFactNumber(a.population);
     const popB = parseFactNumber(b.population);
     const areaA = parseFactNumber(a.area);
     const areaB = parseFactNumber(b.area);
+    const stats = document.createElement("div");
+    stats.className = "facts-compare-stats";
+    const sideOf = (profile, value) => ({ name: profile.name, value });
     if (popA && popB) {
-      rows.appendChild(createComparisonRow(t("facts.fields.population"), translateFactQuantity(a.population), translateFactQuantity(b.population), [popA, popB]));
+      stats.appendChild(createComparisonStat(t("facts.fields.population"), sideOf(a, popA), sideOf(b, popB), translateFactQuantity(a.population), translateFactQuantity(b.population)));
     }
     if (areaA && areaB) {
-      rows.appendChild(createComparisonRow(t("facts.fields.area"), translateFactQuantity(a.area), translateFactQuantity(b.area), [areaA, areaB]));
+      stats.appendChild(createComparisonStat(t("facts.fields.area"), sideOf(a, areaA), sideOf(b, areaB), translateFactQuantity(a.area), translateFactQuantity(b.area)));
     }
     if (popA && popB && areaA && areaB) {
       const densityA = popA / areaA;
       const densityB = popB / areaB;
-      rows.appendChild(createComparisonRow(
+      stats.appendChild(createComparisonStat(
         insightCopy.density,
+        sideOf(a, densityA),
+        sideOf(b, densityB),
         `${formatInt(densityA)} ${insightCopy.people}`,
         `${formatInt(densityB)} ${insightCopy.people}`,
-        [densityA, densityB],
       ));
     }
     if (a.neighbors.length && b.neighbors.length) {
-      rows.appendChild(createComparisonRow(
+      stats.appendChild(createComparisonStat(
         pickerMode === "germany" ? t("facts.lists.neighborStates") : t("facts.fields.bordersCount"),
+        sideOf(a, a.neighbors.length),
+        sideOf(b, b.neighbors.length),
         formatInt(a.neighbors.length),
         formatInt(b.neighbors.length),
-        [a.neighbors.length, b.neighbors.length],
       ));
     }
+    if (stats.children.length || (areaA && areaB)) {
+      const glance = document.createElement("div");
+      glance.className = "facts-compare-glance";
+      if (stats.children.length) {
+        glance.appendChild(stats);
+      }
+      if (areaA && areaB) {
+        glance.appendChild(createComparisonSize(a, b, areaA, areaB));
+      }
+      view.appendChild(glance);
+    }
 
+    // Everything else, side by side.
+    const rows = document.createElement("div");
+    rows.className = "facts-compare-rows";
     a.textFields.forEach(([key, label, valueA], index) => {
       const valueB = b.textFields[index]?.[2];
       if (!isNonEmptyFactValue(valueA) && !isNonEmptyFactValue(valueB)) {
@@ -969,13 +1086,14 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
       row.dataset.field = key;
       rows.appendChild(row);
     });
-
     if (a.context.length || b.context.length) {
       const shared = new Set(a.context.filter((item) => b.context.includes(item)));
       rows.appendChild(createComparisonChips(t("facts.compare.memberships"), [a.context, b.context, shared]));
     }
+    if (rows.children.length) {
+      view.appendChild(rows);
+    }
 
-    view.appendChild(rows);
     factsContentEl.appendChild(view);
   }
 

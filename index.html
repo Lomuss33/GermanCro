@@ -16,9 +16,9 @@
   .app-loader { position: fixed; inset: 0; z-index: 30; background: #000; }
   .app-loader > * { opacity: 0; }
 </style>
-  <link rel="stylesheet" href="style.css?v=2026-12-14-ux41">
+  <link rel="stylesheet" href="style.css?v=2026-12-14-ux42">
     <link rel="stylesheet" href="onboarding.css?v=2026-08-31-shared-surface1">
-    <link rel="stylesheet" href="color-polish.css?v=2026-12-14-ux41">
+    <link rel="stylesheet" href="color-polish.css?v=2026-12-14-ux42">
     <link rel="stylesheet" href="interaction-lock.css?v=2026-09-26-people-contract2">
 </head>
 <body>
@@ -359,30 +359,28 @@
 </div>
 
 <footer class="site-footer" id="siteFooter">
-  <div class="site-footer-brand">
-    <span class="site-footer-mark" aria-hidden="true"><i data-lang="de"></i><i data-lang="hr"></i><i data-lang="en"></i></span>
-    <span class="site-footer-brand-copy">
-      <strong class="site-footer-name">GerManCro</strong>
-      <span class="site-footer-tagline" id="siteFooterTagline">Wortschatz tippen statt pauken&nbsp;– Deutsch, Hrvatski, English</span>
-    </span>
+  <div class="site-footer-main">
+    <div class="site-footer-brand">
+      <span class="site-footer-mark" aria-hidden="true"><i data-lang="de"></i><i data-lang="hr"></i><i data-lang="en"></i></span>
+      <div class="site-footer-brand-copy">
+        <p class="site-footer-headline" id="siteFooterTagline">Wortschatz tippen statt pauken.</p>
+        <div class="site-footer-langs" id="siteFooterLangs" role="group" aria-label="Lernsprache">
+          <button class="site-footer-lang" type="button" data-lang="de" lang="de" aria-pressed="true">Deutsch</button>
+          <button class="site-footer-lang" type="button" data-lang="hr" lang="hr" aria-pressed="false">Hrvatski</button>
+          <button class="site-footer-lang" type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+    </div>
+    <nav class="site-footer-links" id="siteFooterNav" aria-label="Fußzeile">
+      <a class="site-footer-link" href="https://lovro.info/" target="_blank" rel="noopener noreferrer" id="siteFooterLink" title="Über den Autor"><span id="siteFooterLinkLabel">lovro.info</span><span class="site-footer-link-arrow" aria-hidden="true">&#8599;</span></a>
+      <a class="site-footer-link" href="mailto:contact@lovro-music.de" id="siteFooterContact" title="E-Mail schreiben"><span id="siteFooterContactLabel">Kontakt</span><span class="site-footer-link-arrow" aria-hidden="true">&#8599;</span></a>
+      <button class="site-footer-top" type="button" id="siteFooterTop" aria-label="Nach oben" title="Nach oben"><span aria-hidden="true">&#8593;</span></button>
+    </nav>
   </div>
-  <nav class="site-footer-links" id="siteFooterNav" aria-label="Fußzeile">
-    <a class="site-footer-tile" href="https://lovro.info/" target="_blank" rel="noopener noreferrer" id="siteFooterLink">
-      <span class="site-footer-tile-icon" aria-hidden="true">&#8599;</span>
-      <span class="site-footer-tile-copy"><span class="site-footer-tile-label" id="siteFooterLinkLabel">lovro.info</span><span class="site-footer-tile-hint" id="siteFooterLinkHint">Über den Autor</span></span>
-    </a>
-    <a class="site-footer-tile" href="mailto:contact@lovro-music.de" id="siteFooterContact">
-      <span class="site-footer-tile-icon" aria-hidden="true">@</span>
-      <span class="site-footer-tile-copy"><span class="site-footer-tile-label" id="siteFooterContactLabel">Kontakt</span><span class="site-footer-tile-hint" id="siteFooterContactHint">E-Mail schreiben</span></span>
-    </a>
-    <button class="site-footer-tile" type="button" id="siteFooterTop">
-      <span class="site-footer-tile-icon" aria-hidden="true">&#8593;</span>
-      <span class="site-footer-tile-copy"><span class="site-footer-tile-label" id="siteFooterTopLabel">Nach oben</span><span class="site-footer-tile-hint" id="siteFooterTopHint">Zum Spiel</span></span>
-    </button>
-  </nav>
   <p class="site-footer-legal" id="siteFooterLegal"><span id="siteFooterCopyright">© 2026 Lovro Musić</span><span class="site-footer-legal-note" id="siteFooterLegalNote">Mit Liebe zu Sprachen gemacht</span></p>
+  <div class="site-footer-wordmark" aria-hidden="true">GerManCro</div>
 </footer>
 
-  <script type="module" src="app.js?v=2026-12-14-ux41"></script>
+  <script type="module" src="app.js?v=2026-12-14-ux42"></script>
 </body>
 </html>

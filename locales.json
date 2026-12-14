@@ -369,6 +369,9 @@
         "sharedNeighbors": "Gemeinsame Nachbarn",
         "adjacent": "Grenzen direkt aneinander",
         "memberships": "Mitgliedschaften",
+        "swap": "Seiten tauschen",
+        "inCommon": "Gemeinsam",
+        "sizeTitle": "Fläche im Maßstab",
         "hintNone": "Eine Flagge wählen – oder zwei zum Vergleichen",
         "hintOne": "Noch eine wählen zum Vergleichen · erneut tippen zum Abwählen",
         "hintTwo": "Vergleich · erneut tippen zum Abwählen, eine dritte ersetzt die ältere"
@@ -657,14 +660,14 @@
       }
     },
     "footer": {
-      "tagline": "Wortschatz tippen statt pauken\u00a0\u2013 Deutsch, Hrvatski, English",
+      "tagline": "Wortschatz tippen statt pauken.",
+      "langs": "Lernsprache",
       "nav": "Fußzeile",
       "site": "lovro.info",
       "siteHint": "Über den Autor",
       "contact": "Kontakt",
       "contactHint": "E-Mail schreiben",
       "top": "Nach oben",
-      "topHint": "Zum Spiel",
       "legal": "© {year} Lovro Musić",
       "legalNote": "Mit Liebe zu Sprachen gemacht"
     }
@@ -1031,6 +1034,9 @@
         "sharedNeighbors": "Zajednički susjedi",
         "adjacent": "Izravno graniče",
         "memberships": "Članstva",
+        "swap": "Zamijeni strane",
+        "inCommon": "Zajedničko",
+        "sizeTitle": "Površina u mjerilu",
         "hintNone": "Odaberi jednu zastavu – ili dvije za usporedbu",
         "hintOne": "Odaberi još jednu za usporedbu · ponovno dodirni za poništavanje",
         "hintTwo": "Usporedba · ponovno dodirni za poništavanje, treća zamjenjuje stariju"
@@ -1319,14 +1325,14 @@
       }
     },
     "footer": {
-      "tagline": "Riječi se uče tipkanjem, ne bubanjem\u00a0\u2013 Deutsch, Hrvatski, English",
+      "tagline": "Riječi se uče tipkanjem, ne bubanjem.",
+      "langs": "Jezik učenja",
       "nav": "Podnožje",
       "site": "lovro.info",
       "siteHint": "O autoru",
       "contact": "Kontakt",
       "contactHint": "Pošalji e-poštu",
       "top": "Na vrh",
-      "topHint": "Natrag na igru",
       "legal": "© {year} Lovro Musić",
       "legalNote": "Napravljeno s ljubavlju prema jezicima"
     }
@@ -1697,6 +1703,9 @@
         "sharedNeighbors": "Shared neighbours",
         "adjacent": "Share a border",
         "memberships": "Memberships",
+        "swap": "Swap sides",
+        "inCommon": "In common",
+        "sizeTitle": "Area to scale",
         "hintNone": "Pick one flag – or two to compare",
         "hintOne": "Pick another to compare · tap again to deselect",
         "hintTwo": "Comparing · tap again to deselect, a third replaces the older one"
@@ -1985,14 +1994,14 @@
       }
     },
     "footer": {
-      "tagline": "Learn vocabulary by typing, not cramming\u00a0\u2013 Deutsch, Hrvatski, English",
+      "tagline": "Learn vocabulary by typing, not cramming.",
+      "langs": "Learning language",
       "nav": "Footer",
       "site": "lovro.info",
       "siteHint": "About the author",
       "contact": "Contact",
       "contactHint": "Send an email",
       "top": "Back to top",
-      "topHint": "To the game",
       "legal": "© {year} Lovro Musić",
       "legalNote": "Made with love for languages"
     }

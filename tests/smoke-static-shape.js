@@ -479,17 +479,26 @@ const footerCss = await readText("src/styles/footer.css");
 const localesJson = JSON.parse(await readText("locales.json"));
 assert(
   (await readText("color-polish.css")).includes("footer.css") && (await readText("src/styles/index.css")).includes("footer.css")
-    && footerCss.includes(".site-footer-tile") && footerCss.includes(".site-footer-mark") && !footerCss.includes("clip-path: polygon") && !footerCss.includes("conic-gradient")
+    && footerCss.includes(".site-footer-wordmark") && footerCss.includes(".site-footer-mark") && footerCss.includes("backdrop-filter") && !footerCss.includes("clip-path: polygon") && !footerCss.includes("conic-gradient")
+    && /class="site-footer-lang"[^>]*data-lang="hr"/.test(html) && (await readText("src/ui/site-footer.js")).includes("#languageDock [data-lang=")
     && /id="siteFooterLink"/.test(html) && /id="siteFooterContact"/.test(html) && /id="siteFooterTop"/.test(html)
     && (await readText("src/bootstrap/init-app.js")).includes("initSiteFooter(")
     && ["de", "hr", "en"].every((lang) => typeof localesJson[lang].footer?.tagline === "string" && typeof localesJson[lang].footer?.legal === "string"),
-  "site footer: brand mark, link tiles (site, contact, back to top) and legal row, localized, loaded in both chains",
+  "site footer: glass panel with brand mark, language chips mirroring the dock, link pills, back to top, legal row and wordmark, localized, loaded in both chains",
 );
 const factsViewSource = await readText("src/facts/view-renderer.js");
 assert(
   (await readText("src/facts/localization.js")).includes("lookupFactTerm(")
     && factsViewSource.includes("translateFactQuantity(") && factsViewSource.includes("translateFactDate(") && factsViewSource.includes("translateFactTimeZone("),
   "facts data: list items, capitals, quantities, dates and time zones are translated per language",
+);
+const factsCompareCss = await readText("src/styles/facts-compare.css");
+assert(
+  factsViewSource.includes("facts-compare-swap") && factsViewSource.includes("createComparisonStat(") && factsViewSource.includes("createComparisonSize(")
+    && (await readText("src/facts/controller.js")).includes("onSwap:")
+    && factsCompareCss.includes(".facts-compare-split") && factsCompareCss.includes(".facts-compare-disc")
+    && !/var\(--flag-url[^)]*\)[^;]*cover/.test(factsCompareCss) && !factsCompareCss.includes("blur(22px)"),
+  "facts comparison: swap control, ratio tiles with split bars, area to scale, no blurred flag wash",
 );
 
 const factsPickerCss = await readText("src/styles/facts-picker.css");
@@ -504,13 +513,12 @@ assert(
   "the settings panel button must say it starts a new game, not just START",
 );
 
-const factsCompareCss = await readText("src/styles/facts-compare.css");
 const factsControllerJs = await readText("src/facts/controller.js");
 assert(
   (await readText("color-polish.css")).includes("facts-compare.css") && (await readText("src/styles/index.css")).includes("facts-compare.css")
     && factsControllerJs.includes("toggleFactsPick") && factsControllerJs.includes("picks.shift()")
     && (await readText("src/facts/view-renderer.js")).includes("renderComparison")
-    && factsCompareCss.includes(".facts-compare-bar") && factsCompareCss.includes("--pick-b-rgb"),
+    && factsCompareCss.includes(".facts-compare-stat") && factsCompareCss.includes("--pick-b-rgb"),
   "facts: pick one or two entries; two are compared side by side (third replaces the older pick)",
 );
 assert(
