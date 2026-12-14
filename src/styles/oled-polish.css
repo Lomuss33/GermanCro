@@ -53,6 +53,26 @@ body #siteFooter:not(#_) {
     #000 !important;
 }
 
+/* Room to scroll past the footer: content near the end of the page (the
+   facts quiz) can grow and shrink without the browser pulling the page
+   back up at the bottom edge. */
+body > #siteFooter:not(#_) {
+  margin-bottom: 70vh;
+}
+
+/* That room continues the page column in black, fading out, so the fixed
+   flag behind the page shows only faintly down there. */
+body > #siteFooter:not(#_):not(#_)::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 70vh;
+  background: linear-gradient(180deg, #000, rgba(0, 0, 0, .92) 35%, rgba(0, 0, 0, .78));
+  pointer-events: none;
+}
+
 /* Answer field: black, the accent tint arrives with focus (vibrant.css). */
 body #mainCard .input-shell input:not(:focus) {
   background: linear-gradient(90deg, rgba(255, 255, 255, .03), transparent 60%), #000;

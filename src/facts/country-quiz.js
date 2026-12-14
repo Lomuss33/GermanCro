@@ -412,18 +412,23 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     return track;
   }
 
-  function listName(list) {
-    return t(`facts.tabs.${list}`);
-  }
-
+  // The question on the left (the list is the lit button above), the
+  // round clock on the right.
   function createTopbar() {
     const bar = node("div", "fq-topbar");
-    const badge = node("span", "fq-badge");
-    badge.append(node("span", "fq-badge-list", listName(round.list)), node("span", "fq-badge-sep", "/"), node("span", "fq-badge-kind", t("facts.quiz.badge")));
     const timer = node("span", "fq-timer", "00:00");
     timer.setAttribute("aria-hidden", "true");
-    bar.append(badge, timer);
+    bar.append(node("span", "fq-ask"), timer);
     return bar;
+  }
+
+  function syncAsk() {
+    const ask = rootEl?.querySelector(".fq-ask");
+    if (ask && round) {
+      ask.textContent = isDone()
+        ? t("facts.quiz.done")
+        : round.list === "germany" ? t("facts.quiz.askState") : t("facts.quiz.askCountry");
+    }
   }
 
   function syncTimer() {
@@ -460,6 +465,11 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const copy = node("div", "fq-clue-copy");
     copy.append(node("span", "fq-clue-label", label), node("span", "fq-clue-value", value));
     row.append(iconEl, copy);
+    if (modifier.includes("is-main")) {
+      const worth = node("span", "fq-clue-worth");
+      worth.setAttribute("aria-hidden", "true");
+      row.appendChild(worth);
+    }
     return row;
   }
 
@@ -499,6 +509,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     return button;
   }
 
+  // Before an answer: Tip (left) and Skip (right), with the keys in
+  // between on keyboards. After it: one wide Next button under the info.
   function createActions() {
     const row = node("div", "fq-actions");
     const tip = node("button", "fq-tip");
@@ -507,20 +519,24 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     tip.append(node("span", "fq-btn-icon", "💡"), node("span", "fq-btn-label"), node("small", "fq-btn-note"));
     tip.addEventListener("click", useTip);
 
-    const enter = node("div", "fq-enter");
-    const enterKey = node("button", "fq-enter-key", "Enter");
-    enterKey.type = "button";
-    enterKey.setAttribute("aria-keyshortcuts", "Enter");
-    enterKey.addEventListener("click", next);
-    enter.append(enterKey, node("span", "fq-enter-label"));
+    const keys = node("span", "fq-keys");
+    keys.setAttribute("aria-hidden", "true");
 
     const skip = node("button", "fq-skip");
     skip.type = "button";
+    skip.setAttribute("aria-keyshortcuts", "S");
     skip.append(node("span", "fq-btn-icon", "⏭️"), node("span", "fq-btn-label"));
     skip.addEventListener("click", skipQuestion);
 
-    row.append(tip, enter, skip);
-    row.querySelectorAll(".fq-btn-icon").forEach((icon) => icon.setAttribute("aria-hidden", "true"));
+    const nextBtn = node("button", "fq-next");
+    nextBtn.type = "button";
+    nextBtn.setAttribute("aria-keyshortcuts", "Enter");
+    const key = node("kbd", "fq-key", "Enter");
+    nextBtn.append(key, node("span", "fq-next-label"), node("span", "fq-next-arrow", "→"));
+    nextBtn.addEventListener("click", next);
+
+    row.append(tip, keys, skip, nextBtn);
+    row.querySelectorAll(".fq-btn-icon, .fq-key, .fq-next-arrow").forEach((icon) => icon.setAttribute("aria-hidden", "true"));
     return row;
   }
 
@@ -539,13 +555,16 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     tip.classList.toggle("is-used", question.tipUsed);
     row.querySelector(".fq-skip .fq-btn-label").textContent = t("facts.quiz.skip");
     row.querySelector(".fq-skip").disabled = answered;
-    const enterKey = row.querySelector(".fq-enter-key");
-    enterKey.disabled = !answered;
-    enterKey.setAttribute("aria-label", last ? t("facts.quiz.toResult") : t("facts.quiz.next"));
-    row.querySelector(".fq-enter-label").textContent = answered
-      ? (last ? t("facts.quiz.toResult") : t("facts.quiz.next"))
-      : t("facts.quiz.keys");
+    row.querySelector(".fq-keys").textContent = t("facts.quiz.keys");
+    const nextBtn = row.querySelector(".fq-next");
+    nextBtn.hidden = !answered;
+    nextBtn.querySelector(".fq-next-label").textContent = last ? t("facts.quiz.toResult") : t("facts.quiz.next");
     row.classList.toggle("is-answered", answered);
+    const worth = rootEl.querySelector(".fq-clue-worth");
+    if (worth) {
+      worth.textContent = answered ? "" : `+${question.tipUsed ? POINTS_WITH_TIP : POINTS_CLEAN}`;
+      worth.classList.toggle("is-cut", question.tipUsed);
+    }
   }
 
   function createInfo(question) {
@@ -562,8 +581,10 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       wrong: `✗ ${t("facts.quiz.wrong")}`,
       skip: `⏭ ${t("facts.quiz.skipped")}`,
     }[result]);
-    const points = node("span", "fq-info-points", `+${pointsFor(question)}`);
-    head.append(verdict, points);
+    head.appendChild(verdict);
+    if (pointsFor(question)) {
+      head.appendChild(node("span", "fq-info-points", `+${pointsFor(question)}`));
+    }
 
     const body = node("div", "fq-info-body");
     const flag = createFlag(round.list, entry, "fq-info-flag");
@@ -610,7 +631,6 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       return;
     }
 
-    card.appendChild(node("div", "fq-ask", round.list === "germany" ? t("facts.quiz.askState") : t("facts.quiz.askCountry")));
     const clues = node("div", "fq-clues");
     clues.appendChild(createClue(answer, question.clues[0], "is-main"));
     if (question.tipUsed || isAnswered(question)) {
@@ -626,11 +646,11 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       }
     });
     card.appendChild(options);
-    card.appendChild(createActions());
     if (isAnswered(question)) {
       paintOptions(question);
       card.appendChild(createInfo(question));
     }
+    card.appendChild(createActions());
     const fx = node("div", "fq-fx");
     fx.setAttribute("aria-hidden", "true");
     card.appendChild(fx);
@@ -720,7 +740,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     again.addEventListener("click", () => {
       startRound(round.list);
       render({ animate: true });
-      scrollIntoViewIfNeeded();
+      rootEl.querySelector(".fq-option")?.focus({ preventScroll: true });
+      keepInView(rootEl.querySelector(".fq-actions"));
     });
     result.appendChild(again);
     const fx = node("div", "fq-fx");
@@ -767,6 +788,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       renderQuestion({ animate });
     }
     syncStats();
+    syncAsk();
     runTimer();
   }
 
@@ -871,20 +893,14 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     if (!question.tipUsed && !clues.querySelector(".is-tip")) {
       clues.appendChild(createClue(entryOf(question.answerId), question.clues[1], "is-tip is-bonus"));
     }
-    card.querySelector(".fq-fx").before(createInfo(question));
+    card.querySelector(".fq-actions").before(createInfo(question));
     syncActions();
     syncStats();
-    const enterKey = card.querySelector(".fq-enter-key");
-    if (enterKey && document.activeElement?.closest?.(".fq-options, .fq-actions")) {
-      enterKey.focus({ preventScroll: true });
+    const nextBtn = card.querySelector(".fq-next");
+    if (nextBtn && document.activeElement?.closest?.(".fq-options, .fq-actions")) {
+      nextBtn.focus({ preventScroll: true });
     }
-    requestAnimationFrame(() => {
-      const info = card.querySelector(".fq-info");
-      const bottom = info?.getBoundingClientRect().bottom ?? 0;
-      if (bottom > window.innerHeight - 8) {
-        window.scrollBy({ top: bottom - window.innerHeight + 16, behavior: prefersReducedEffects() ? "instant" : "smooth" });
-      }
-    });
+    keepInView(nextBtn);
   }
 
   function useTip() {
@@ -908,7 +924,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       renderQuestion({ animate: true });
       syncStats();
       rootEl.querySelector(".fq-option")?.focus({ preventScroll: true });
-      scrollIntoViewIfNeeded();
+      keepInView(rootEl.querySelector(".fq-actions"));
       return;
     }
     round.endedAt = performance.now();
@@ -921,16 +937,31 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     }
     renderResult({ animate: true });
     syncStats();
+    syncAsk();
     runTimer();
     rootEl.querySelector(".fq-again")?.focus({ preventScroll: true });
-    scrollIntoViewIfNeeded();
+    keepInView(rootEl.querySelector(".fq-again"));
   }
 
-  function scrollIntoViewIfNeeded() {
+  // One scroll rule for the whole round, so the page never pumps up and
+  // down: bring the given element into view, but never push the top of the
+  // quiz (stats and progress) off the screen; if that top is already off,
+  // bring it back. The page has room below the footer (facts-quiz.css), so
+  // a shorter next question does not drag the page up either.
+  function keepInView(element) {
     requestAnimationFrame(() => {
-      const top = rootEl?.getBoundingClientRect().top ?? 0;
-      if (top < 0 || top > window.innerHeight * 0.4) {
-        window.scrollTo({ top: Math.max(0, window.scrollY + top - 12), behavior: prefersReducedEffects() ? "instant" : "smooth" });
+      if (!rootEl?.isConnected || !element) {
+        return;
+      }
+      const margin = 10;
+      const top = rootEl.getBoundingClientRect().top;
+      const bottom = element.getBoundingClientRect().bottom;
+      let delta = top < 0 ? top - margin : Math.min(Math.max(0, bottom - window.innerHeight + margin), top - margin);
+      if (top > window.innerHeight * 0.6) {
+        delta = top - margin;
+      }
+      if (Math.abs(delta) > 2) {
+        window.scrollBy({ top: delta, behavior: prefersReducedEffects() ? "instant" : "smooth" });
       }
     });
   }
@@ -985,7 +1016,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
         option.click();
       }
     } else if (key === "Enter" && isAnswered(question)) {
-      if (target instanceof Element && target.closest("button, a") && !target.closest(".fq-enter-key, .fq-option")) {
+      if (target instanceof Element && target.closest("button, a") && !target.closest(".fq-next, .fq-option")) {
         return;
       }
       take(event);
