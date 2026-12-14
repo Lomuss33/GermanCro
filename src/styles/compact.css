@@ -128,25 +128,6 @@ body #factsContent > .facts-view > .facts-list-section {
   }
 }
 
-/* Phones: the round toolbar and the word-type/topic box are both full-width
-   bands. Bleed each by exactly the panel's own inline padding (the toolbar
-   used 18px x scale against 12px of padding and overshot the screen by ~3px,
-   while the selection box stayed inset), and inset their content to match. */
-@media (max-width: 700px) {
-  body.layout-phone-portrait #catPanel :is(.cat-panel-toolbar, .category-selection) {
-    --cat-bleed-left: max(12px, env(safe-area-inset-left));
-    --cat-bleed-right: max(12px, env(safe-area-inset-right));
-    width: auto;
-    margin-left: calc(-1 * var(--cat-bleed-left));
-    margin-right: calc(-1 * var(--cat-bleed-right));
-    padding-left: calc(var(--cat-bleed-left) + 10px);
-    padding-right: calc(var(--cat-bleed-right) + 10px);
-    border-left: 0;
-    border-right: 0;
-    border-radius: 0;
-  }
-}
-
 /* Facts lists: every section title is centred with a line on each side.
    The old zigzag (first left, second centred, third right) read as broken
    wherever the sections stack, which is every width. */

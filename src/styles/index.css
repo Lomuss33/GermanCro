@@ -19,5 +19,6 @@
 @import "./pointer-and-selection.css";
 @import "./compact.css";
 @import "./game-fx.css";
+@import "./settings-panel.css";
 @import "../../interaction-lock.css";
 @import "./10-mobile-keyboard.css";

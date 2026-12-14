@@ -8,6 +8,7 @@ import {
   sliderLabelEl,
   subcategoryButtonsEl,
 } from "../ui/dom.js";
+import { progressSpectrumRgbAt } from "../ui/feedback-effects.js";
 
 export function resolveSessionSize(size, fallback = SESSION_SIZE) {
   const parsed = Number(size);
@@ -21,9 +22,46 @@ export function getRequestedSessionSize() {
   return resolveSessionSize(sessionSizeSliderEl?.value, SESSION_SIZE);
 }
 
-export function syncSessionSizeLabel() {
-  if (sliderLabelEl && sessionSizeSliderEl) {
-    sliderLabelEl.textContent = sessionSizeSliderEl.value;
+// Round length moods, shown beside the number: a quick warm-up up to a
+// marathon. Thresholds are inclusive upper bounds.
+const ROUND_SIZE_MOODS = Object.freeze([
+  [10, "\u{1F423}"],
+  [20, "\u{1F3C3}"],
+  [30, "\u{1F680}"],
+  [45, "\u{1F525}"],
+  [Infinity, "\u{1F3C6}"],
+]);
+let roundSizeBumpTimer = 0;
+
+// Keeps the number badge, the rainbow fill and the thumb glow in step with
+// the slider. Called on every input (event set: the badge also pops) and
+// whenever the range changes programmatically.
+export function syncSessionSizeLabel(event) {
+  if (!sliderLabelEl || !sessionSizeSliderEl) {
+    return;
+  }
+
+  const value = Number(sessionSizeSliderEl.value) || 0;
+  const min = Number(sessionSizeSliderEl.min) || 0;
+  const max = Number(sessionSizeSliderEl.max) || 100;
+  const ratio = max > min ? Math.min(1, Math.max(0, (value - min) / (max - min))) : 0;
+  const [, mood] = ROUND_SIZE_MOODS.find(([limit]) => value <= limit);
+  sliderLabelEl.textContent = sessionSizeSliderEl.value;
+
+  const label = sliderLabelEl.parentElement;
+  const [r, g, b] = progressSpectrumRgbAt(Math.max(1, ratio * 100));
+  sessionSizeSliderEl.style.setProperty("--fill", ratio.toFixed(4));
+  sessionSizeSliderEl.style.setProperty("--slider-rgb", `${r}, ${g}, ${b}`);
+  if (label) {
+    label.dataset.mood = mood;
+    label.style.setProperty("--slider-rgb", `${r}, ${g}, ${b}`);
+    if (event) {
+      label.classList.remove("is-bumping");
+      void label.offsetWidth;
+      label.classList.add("is-bumping");
+      window.clearTimeout(roundSizeBumpTimer);
+      roundSizeBumpTimer = window.setTimeout(() => label.classList.remove("is-bumping"), 320);
+    }
   }
 }
 

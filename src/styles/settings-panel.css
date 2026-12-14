@@ -1,0 +1,158 @@
+/* Settings panel ("Einstellungen für nächste Runde").
+   - One surface: the round toolbar and the word-type/topic section sit
+     directly on the panel instead of each drawing a second box inside it.
+   - Difficulty: the chosen level wears its own colour again.
+   - Rounds: a rainbow track that fills up to the thumb, a glow that follows
+     the colour, and a number badge with a mood emoji that pops per step. */
+
+/* ── One surface, no boxes inside the box ───────────────────────────────── */
+body #catPanel :is(.cat-panel-toolbar, .category-selection):not(#_) {
+  margin-left: 0;
+  margin-right: 0;
+  width: auto;
+  padding-left: 0;
+  padding-right: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+body #catPanel .cat-panel-toolbar:not(#_) {
+  padding-top: 2px;
+  padding-bottom: 10px;
+  margin-bottom: 4px;
+}
+
+body #catPanel .category-selection:not(#_) {
+  padding-top: 4px;
+  padding-bottom: 6px;
+}
+
+/* ── Difficulty: each level has its own colour when chosen ──────────────── */
+body #catPanel .difficulty-panel button[data-diff="easy"] { --diff-rgb: 104, 232, 140; }
+body #catPanel .difficulty-panel button[data-diff="medium"] { --diff-rgb: 255, 170, 80; }
+body #catPanel .difficulty-panel button[data-diff="hard"] { --diff-rgb: 182, 146, 255; }
+
+body #catPanel .difficulty-panel button[data-diff="easy"].active:not(#_) {
+  background: linear-gradient(145deg, #dfff84, #9af77d 55%, #5fe0a6) !important;
+}
+
+body #catPanel .difficulty-panel button[data-diff="medium"].active:not(#_) {
+  background: linear-gradient(145deg, #ffe09b, #ffb26b 55%, #ff8a72) !important;
+}
+
+body #catPanel .difficulty-panel button[data-diff="hard"].active:not(#_) {
+  background: linear-gradient(145deg, #e3ccff, #b69aff 55%, #8f86ff) !important;
+}
+
+body #catPanel .difficulty-panel button[data-diff].active:not(#_) {
+  border-color: rgba(255, 255, 255, .75) !important;
+  color: #101521 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    0 0 0 1px rgba(var(--diff-rgb), .35),
+    0 6px 18px rgba(var(--diff-rgb), .32) !important;
+}
+
+@media (hover: hover) {
+  body #catPanel .difficulty-panel button[data-diff]:not(.active):hover:not(#_) {
+    background: linear-gradient(180deg, rgba(var(--diff-rgb), .2), rgba(var(--diff-rgb), .07)) !important;
+    border-color: rgba(var(--diff-rgb), .7) !important;
+    box-shadow: 0 0 14px rgba(var(--diff-rgb), .2) !important;
+  }
+}
+
+/* ── Rounds slider ──────────────────────────────────────────────────────── */
+body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_) {
+  --thumb: 24px;
+  --fill-to: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--fill, .1));
+  height: 30px;
+  /* Rainbow underneath, a dark groove covering whatever lies past the thumb. */
+  background:
+    linear-gradient(#262d3b, #262d3b) right center / calc(100% - var(--fill-to)) 8px no-repeat,
+    linear-gradient(90deg, #ffc400 0%, #9be22d 14%, #19d27a 28%, #12c2e6 43%, #3d7bff 58%, #8b5cff 72%, #ff3fa4 86%, #ff7a1a 100%) center / 100% 8px no-repeat;
+  filter: drop-shadow(0 0 6px rgba(var(--slider-rgb, 255, 196, 0), .28));
+}
+
+body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_)::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid rgb(var(--slider-rgb, 255, 196, 0));
+  background: radial-gradient(circle at 35% 30%, #fff, #eef1f6 60%, #d7dce6);
+  box-shadow:
+    0 0 0 4px rgba(var(--slider-rgb, 255, 196, 0), .2),
+    0 2px 6px rgba(0, 0, 0, .45),
+    0 0 16px rgba(var(--slider-rgb, 255, 196, 0), .6);
+  transition: transform 180ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 180ms ease;
+}
+
+body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_)::-moz-range-thumb {
+  width: calc(var(--thumb) - 6px);
+  height: calc(var(--thumb) - 6px);
+  border: 3px solid rgb(var(--slider-rgb, 255, 196, 0));
+  background: radial-gradient(circle at 35% 30%, #fff, #eef1f6 60%, #d7dce6);
+  box-shadow:
+    0 0 0 4px rgba(var(--slider-rgb, 255, 196, 0), .2),
+    0 2px 6px rgba(0, 0, 0, .45),
+    0 0 16px rgba(var(--slider-rgb, 255, 196, 0), .6);
+}
+
+body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_):active::-webkit-slider-thumb {
+  transform: scale(1.18);
+  box-shadow:
+    0 0 0 7px rgba(var(--slider-rgb, 255, 196, 0), .22),
+    0 2px 8px rgba(0, 0, 0, .45),
+    0 0 22px rgba(var(--slider-rgb, 255, 196, 0), .75);
+}
+
+@media (hover: hover) {
+  body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_):hover::-webkit-slider-thumb {
+    transform: scale(1.1);
+  }
+}
+
+/* The number badge: "🏃 20", tinted by the current colour, pops per step. */
+body #catPanel .cat-panel-meta .slider-label:not(#_) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 3.9em;
+  min-height: 28px;
+  padding: 3px 10px 3px 8px;
+  border: 1px solid rgba(var(--slider-rgb, 255, 196, 0), .55) !important;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(var(--slider-rgb, 255, 196, 0), .2), rgba(var(--slider-rgb, 255, 196, 0), .07)) !important;
+  color: #fff !important;
+  font-size: clamp(12px, calc(13px * var(--type-scale-body)), 15px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 12px rgba(var(--slider-rgb, 255, 196, 0), .22);
+  transition: border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
+}
+
+body #catPanel .cat-panel-meta .slider-label[data-mood]:not(#_)::before {
+  content: attr(data-mood);
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+body #catPanel .cat-panel-meta .slider-label.is-bumping:not(#_) {
+  animation: sliderBadgeBump 300ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@keyframes sliderBadgeBump {
+  0% { scale: 1; }
+  40% { scale: 1.16; }
+  100% { scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body #catPanel .cat-panel-meta .slider-label.is-bumping:not(#_) { animation: none; }
+  body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_)::-webkit-slider-thumb { transition: none; }
+}
+
+html[data-effects="reduced"] body #catPanel .cat-panel-meta .slider-label.is-bumping:not(#_) {
+  animation: none;
+}

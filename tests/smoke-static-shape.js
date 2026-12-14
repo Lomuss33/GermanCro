@@ -463,6 +463,14 @@ assert(
   "the answer note must sit in the guide's tab row between the Tip (left) and Skip (right) tabs",
 );
 
+const settingsPanelCss = await readText("src/styles/settings-panel.css");
+assert(
+  (await readText("color-polish.css")).includes("settings-panel.css") && (await readText("src/styles/index.css")).includes("settings-panel.css")
+    && /difficulty-panel button\[data-diff="easy"\]\.active[^{]*\{[^}]*background: linear-gradient/.test(settingsPanelCss)
+    && settingsPanelCss.includes("--fill-to") && (await readText("src/game/category-panel.js")).includes("ROUND_SIZE_MOODS"),
+  "settings: per-difficulty selected colours, rainbow rounds slider with mood badge, loaded in both chains",
+);
+
 const installGuideCss = await readText("src/styles/install-guide.css");
 const installGuideJs = await readText("src/ui/install-guide.js");
 assert(
