@@ -254,14 +254,14 @@ export function animateStatsOnStart() {
 // spectrum, and its glow, border and leading spark take the colour at the
 // current progress point.
 const PROGRESS_SPECTRUM = [
-  [0, [255, 212, 0]],
-  [14, [184, 255, 46]],
-  [28, [46, 240, 138]],
-  [43, [34, 211, 238]],
-  [58, [77, 124, 255]],
-  [72, [160, 102, 255]],
-  [86, [255, 79, 184]],
-  [100, [255, 122, 26]],
+  [0, [226, 178, 26]],
+  [14, [156, 204, 44]],
+  [28, [47, 191, 122]],
+  [43, [31, 169, 196]],
+  [58, [74, 111, 224]],
+  [72, [132, 88, 224]],
+  [86, [210, 74, 152]],
+  [100, [228, 109, 42]],
 ];
 
 export function progressSpectrumRgbAt(percent) {
@@ -325,9 +325,9 @@ export function renderRoundProgressBar({ sessionCards, scoredCardEvents, transla
         { backgroundPosition: "150% 0%, 0% 0%" },
       ], { duration: 850, delay: 120, easing: "ease-in-out" });
       track.animate([
-        { boxShadow: `0 0 0 1px rgba(${edgeRgb}, 0.75), 0 0 18px 2px rgba(${edgeRgb}, 0.55)` },
-        { boxShadow: `0 0 0 1px rgba(${edgeRgb}, 0), 0 0 18px 2px rgba(${edgeRgb}, 0)` },
-      ], { duration: completed === total ? 900 : 600, easing: "ease-out" });
+        { filter: `drop-shadow(0 0 6px rgba(${edgeRgb}, 0.45))` },
+        { filter: `drop-shadow(0 0 6px rgba(${edgeRgb}, 0))` },
+      ], { duration: completed === total ? 900 : 650, easing: "ease-out" });
     }
   }
 }

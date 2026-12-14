@@ -263,80 +263,69 @@ body #mainCard .stat-value {
   color: var(--v-accent-text) !important;
 }
 
-/* Round progress: a fixed spectrum across the whole track, revealed as cards
-   are completed, so the bar's leading colour changes from yellow through
-   green, cyan, blue and violet to pink and orange as the round goes on.
-   The empty part previews the same spectrum, dimmed. */
+/* Round progress: a fixed spectrum across the track, revealed card by card,
+   so the leading colour moves from gold through green, teal, blue and violet
+   to rose and amber as the round goes on.
+   - Fill: deep, slightly muted tones with a faint top sheen (not neon).
+   - Unfilled: a clean dark groove, no rainbow preview.
+   - Frame: no coloured border; a hairline edge, and gaps between cards
+     that make the bar read as segments.
+   --progress-rgb (feedback-effects.js) is the colour at the leading edge;
+   only the small tip glow and the per-card flash use it. */
 body #mainCard {
   --v-progress-spectrum: linear-gradient(90deg,
-    #ffd400 0%, #b8ff2e 14%, #2ef08a 28%, #22d3ee 43%,
-    #4d7cff 58%, #a066ff 72%, #ff4fb8 86%, #ff7a1a 100%);
+    #e2b21a 0%, #9ccc2c 14%, #2fbf7a 28%, #1fa9c4 43%,
+    #4a6fe0 58%, #8458e0 72%, #d24a98 86%, #e46d2a 100%);
 }
 
-/* --progress-rgb is the spectrum colour at the fill's leading edge
-   (feedback-effects.js); the frame, underglow and spark follow it. */
 body #mainCard .progress-track {
-  --progress-rgb: 255, 212, 0;
+  --progress-rgb: 226, 178, 26;
+  border: 0 !important;
   border-radius: 999px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, .05), transparent 55%),
-    linear-gradient(rgba(7, 9, 13, .82), rgba(7, 9, 13, .82)),
-    var(--v-progress-spectrum) !important;
-  border-color: rgba(var(--progress-rgb), .42) !important;
+  background: linear-gradient(180deg, #0f131b, #151a24) !important;
   box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, .45),
-    0 0 14px rgba(var(--progress-rgb), .28) !important;
-  transition: border-color .45s ease, box-shadow .45s ease;
-}
-
-body #mainCard .progress-track.is-empty {
-  border-color: rgba(255, 255, 255, .14) !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .45) !important;
+    inset 0 1px 2px rgba(0, 0, 0, .6),
+    inset 0 0 0 1px rgba(255, 255, 255, .07),
+    0 1px 0 rgba(255, 255, 255, .04) !important;
 }
 
 body #mainCard .progress-fill {
   background-color: transparent !important;
   background-image:
-    linear-gradient(90deg, transparent, rgba(255, 255, 255, .6), transparent),
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, .28), transparent),
     var(--v-progress-spectrum) !important;
-  filter: saturate(1.15) brightness(1.04);
+  filter: saturate(.92) brightness(.9);
 }
 
-/* Glossy tube: a bright upper rim and a soft lower shade over the colours. */
+/* Soft sheen: a thin light top, slightly deeper bottom. */
 body #mainCard .progress-fill::before {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, .55) 0, rgba(255, 255, 255, .12) 42%, transparent 55%, rgba(0, 0, 0, .18) 100%) !important;
+    linear-gradient(180deg, rgba(255, 255, 255, .22) 0, rgba(255, 255, 255, .04) 45%, transparent 60%, rgba(0, 0, 0, .22) 100%) !important;
 }
 
-/* Card steps: soft notches instead of dark bars. */
+/* Segment gaps between cards: empty slots read as quiet tiles. */
 body #mainCard .progress-track::after {
-  background-image: linear-gradient(90deg, transparent calc(100% - 1px), rgba(4, 6, 10, .38) 0) !important;
+  background-image: linear-gradient(90deg, transparent calc(100% - 2px), #07090d 0) !important;
 }
 
-/* Leading spark: a white-hot core glowing in the current colour. */
+/* Leading tip: a slim light edge with a quiet glow in the current colour. */
 body #mainCard .progress-track::before {
-  width: 3px !important;
-  border-radius: 2px;
-  background: #fff !important;
-  box-shadow:
-    0 0 4px 1px rgba(255, 255, 255, .9),
-    0 0 10px 3px rgba(var(--progress-rgb), .95),
-    0 0 18px 6px rgba(var(--progress-rgb), .55);
+  width: 2px !important;
+  background: rgba(255, 255, 255, .85) !important;
+  box-shadow: 0 0 6px 1px rgba(var(--progress-rgb), .55);
 }
 
 body #mainCard .progress-track.is-complete {
-  border-color: rgba(255, 122, 26, .75) !important;
   box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, .45),
-    -6px 0 14px rgba(255, 212, 0, .28),
-    0 0 16px rgba(160, 102, 255, .32),
-    6px 0 14px rgba(255, 79, 184, .38) !important;
+    inset 0 1px 2px rgba(0, 0, 0, .6),
+    inset 0 0 0 1px rgba(255, 255, 255, .07),
+    0 0 14px rgba(210, 74, 152, .22) !important;
 }
 
-/* A finished round sweeps one sheen across the full spectrum. */
+/* A finished round sweeps one soft sheen across the full spectrum. */
 @media (prefers-reduced-motion: no-preference) {
   body #mainCard .progress-track.is-complete .progress-fill {
-    animation: progressCompleteSheen 1.1s ease-out 1 !important;
+    animation: progressCompleteSheen 1.2s ease-out 1 !important;
   }
 }
 
