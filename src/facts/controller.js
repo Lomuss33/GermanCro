@@ -15,6 +15,7 @@ import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js";
 import { createFactsComparisonRenderer } from "./compare-view.js";
 import { createFactsPickBar } from "./pick-bar.js";
+import { STATE_NAMES } from "./compare-geo.js";
 
 // Narrow picker buttons wrap long single-word names. Browsers without a
 // hyphenation dictionary would break them at any letter ("Niedersachse/n"),
@@ -284,9 +285,9 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     return pickerMode === "germany"
       ? (germanyFacts?.states || []).map((state) => ({
           id: state.id,
-          label: state.name,
+          label: STATE_NAMES[state.id]?.[getLocale()] || state.name,
           flagSrc: getStateFlagPath(state.id),
-          ariaLabel: t("facts.picker.stateButton", { name: state.name }),
+          ariaLabel: t("facts.picker.stateButton", { name: STATE_NAMES[state.id]?.[getLocale()] || state.name }),
           onClick: () => toggleFactsPick("germany", state.id),
         }))
       : pickerMode === "world"
@@ -356,7 +357,9 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   }
 
   function getPickLabel(pick, entry) {
-    return pick.list === "germany" ? entry.name : getLocalizedCountryNameById(entry.id, entry.name);
+    return pick.list === "germany"
+      ? STATE_NAMES[entry.id]?.[getLocale()] || entry.name
+      : getLocalizedCountryNameById(entry.id, entry.name);
   }
 
   function getPickFlag(pick, entry) {
@@ -514,6 +517,28 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     }).observe(statePickerEl);
   }
 
+  let lastRevealKey = "";
+
+  // Tooltips (search links, remove buttons) name the place: in Blind they
+  // wait until the reveal.
+  function syncBlindTitles() {
+    if (!factsContentEl) {
+      return;
+    }
+    const hide = factsBlindOn && !factsContentEl.classList.contains("is-revealed");
+    if (hide) {
+      factsContentEl.querySelectorAll("[title]").forEach((element) => {
+        element.dataset.blindTitle = element.title;
+        element.removeAttribute("title");
+      });
+    } else {
+      factsContentEl.querySelectorAll("[data-blind-title]").forEach((element) => {
+        element.title = element.dataset.blindTitle;
+        delete element.dataset.blindTitle;
+      });
+    }
+  }
+
   function renderFactsSelection() {
     syncFactsModeToggles();
     const pickerMode = getFactsPickerMode();
@@ -528,7 +553,12 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       return;
     }
 
-    factsContentEl?.classList.remove("is-revealed");
+    // A reveal holds while the same places stay on screen (language switch).
+    const revealKey = getPairKey();
+    if (revealKey !== lastRevealKey) {
+      factsContentEl?.classList.remove("is-revealed");
+      lastRevealKey = revealKey;
+    }
     const picked = factsPicks
       .map((pick) => ({ ...pick, data: getPickEntry(pick) }))
       .filter((pick) => pick.data);
@@ -542,19 +572,31 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
           renderFactsSelection();
         },
         quiz: {
-          onAnswer: recordQuizAnswer,
+          isBlind: () => factsBlindOn,
+          savedPick: (key) => quizAnswers.get(getPairKey())?.get(key) || null,
+          onAnswer: (key, right, guessedId) => {
+            const pairKey = getPairKey();
+            if (!quizAnswers.has(pairKey)) {
+              quizAnswers.set(pairKey, new Map());
+            }
+            quizAnswers.get(pairKey).set(key, guessedId);
+            recordQuizAnswer(right);
+          },
           onNext: () => {
             void dealRandomDuel();
           },
         },
       });
-    } else if (picked.length === 1 && picked[0].list === pickerMode) {
-      if (pickerMode === "germany") {
-        viewRenderer.renderStateFacts(picked[0].data, collection.country);
-      } else if (pickerMode === "world") {
-        viewRenderer.renderWorldCountryFacts(picked[0].data);
+    } else if (picked.length === 1) {
+      // A single pick keeps its facts while another list is open for
+      // browsing (the pick bar names it, a second pick may follow).
+      const [{ list, data }] = picked;
+      if (list === "germany") {
+        viewRenderer.renderStateFacts(data, germanyFacts?.country);
+      } else if (list === "world") {
+        viewRenderer.renderWorldCountryFacts(data);
       } else {
-        viewRenderer.renderEuropeanCountryFacts(picked[0].data);
+        viewRenderer.renderEuropeanCountryFacts(data);
       }
     } else if (pickerMode === "germany") {
       viewRenderer.renderCountryFacts(collection.country);
@@ -568,6 +610,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     buildFactsPicker();
     updateStatePickerVisibility();
     syncBlindDeck();
+    syncBlindTitles();
     if (factsBlindOn && factsPicks.length !== (factsQuizOn ? 2 : 1) && !blindDealing) {
       void dealRandomPlace();
     }
@@ -709,6 +752,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     blindRevealBtn.addEventListener("click", () => {
       factsContentEl?.classList.add("is-revealed");
       syncBlindDeck();
+      syncBlindTitles();
     });
 
     blindDeckEl.append(blindRandomBtn, blindRevealBtn);
@@ -787,6 +831,12 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   // states, countries with countries) and every comparison asks first.
   // Answers feed a score for the visit, a streak and a stored best streak.
   const quizStats = { right: 0, total: 0, streak: 0, best: readNumber(QUIZ_BEST_STORAGE_KEY) };
+  // Answers per pair (either order), so a re-render (language, swap) shows
+  // them again instead of asking twice. A newly dealt duel starts fresh.
+  const quizAnswers = new Map();
+  function getPairKey() {
+    return factsPicks.map((pick) => `${pick.list}:${pick.id}`).sort().join("|");
+  }
   let quizDeckEl = null;
   let duelBtn = null;
   let duelRolls = 0;
@@ -899,6 +949,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       blindRolls += 1;
     }
     factsPicks.splice(0, factsPicks.length, { list, id: first.id }, { list, id: second.id });
+    quizAnswers.delete(getPairKey());
     factsMode = list;
     renderFactsSelection();
     scrollToFactsResult();
@@ -940,6 +991,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
         event.stopPropagation();
         factsContentEl.classList.add("is-revealed");
         syncBlindDeck();
+        syncBlindTitles();
       }
     }, true);
   }

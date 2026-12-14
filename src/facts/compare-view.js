@@ -276,23 +276,8 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
           guess.appendChild(flag);
         }
         guess.appendChild(node("span", "facts-compare-guess-name", profile.name));
-        guess.setAttribute("aria-label", `${question} ${profile.name}`);
-        guess.addEventListener("click", () => {
-          if (row.dataset.quiz === "done") {
-            return;
-          }
-          const right = lead === "tie" || lead === side;
-          row.dataset.quiz = "done";
-          row.dataset.verdict = right ? "right" : "wrong";
-          row.dataset.guess = side;
-          row.querySelectorAll(".facts-compare-guess").forEach((button) => {
-            button.disabled = true;
-            button.classList.toggle("is-picked", button.dataset.side === side);
-            button.classList.toggle("is-correct", lead === "tie" || button.dataset.side === lead);
-          });
-          verdict.textContent = right ? `✓ ${t("facts.compare.quizRight")}` : `✗ ${t("facts.compare.quizWrong")}`;
-          quiz.onAnswer(key, right);
-        });
+        guess.setAttribute("aria-label", quiz.blind ? `${question} ${side === "a" ? "1" : "2"}` : `${question} ${profile.name}`);
+        guess.addEventListener("click", () => answer(side));
         cell.appendChild(guess);
       }
       return cell;
@@ -312,6 +297,27 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     }
     mid.appendChild(ratioEl);
     const verdict = node("div", "facts-compare-verdict");
+    // restored: an answer given before a re-render (language switch, swap)
+    // is shown again without counting twice or animating.
+    const answer = (side, restored = false) => {
+      if (row.dataset.quiz === "done") {
+        return;
+      }
+      const right = lead === "tie" || lead === side;
+      row.dataset.quiz = "done";
+      row.dataset.verdict = right ? "right" : "wrong";
+      row.dataset.guess = side;
+      if (restored) {
+        row.dataset.restored = "";
+      }
+      row.querySelectorAll(".facts-compare-guess").forEach((button) => {
+        button.disabled = true;
+        button.classList.toggle("is-picked", button.dataset.side === side);
+        button.classList.toggle("is-correct", lead === "tie" || button.dataset.side === lead);
+      });
+      verdict.textContent = right ? `✓ ${t("facts.compare.quizRight")}` : `✗ ${t("facts.compare.quizWrong")}`;
+      quiz.onAnswer(key, right, side === "a" ? a : b, restored);
+    };
     if (quiz) {
       mid.appendChild(node("div", "facts-compare-question", question));
       verdict.setAttribute("aria-live", "polite");
@@ -330,6 +336,10 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     });
 
     row.append(valueCell("a", textA, a), mid, valueCell("b", textB, b), bars);
+    const saved = quiz?.savedPick?.(key);
+    if (saved) {
+      answer(saved === `${a.list}:${a.id}` ? "a" : "b", true);
+    }
     return row;
   }
 
@@ -418,21 +428,30 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     };
     const quiz = quizOn
       ? {
-          onAnswer: (key, right) => {
+          blind: Boolean(quizHooks?.isBlind?.()),
+          savedPick: (key) => quizHooks?.savedPick?.(key) || null,
+          onAnswer: (key, right, guessed, restored) => {
             answered += 1;
             updateScore();
             const dot = dots.querySelector(`[data-key="${key}"]`);
             if (dot) {
               dot.dataset.state = right ? "right" : "wrong";
             }
-            quizHooks?.onAnswer?.(right);
+            if (!restored) {
+              quizHooks?.onAnswer?.(key, right, `${guessed.list}:${guessed.id}`);
+            }
             if (key === "area") {
               scale?.classList.remove("is-veiled");
             }
             const done = answered === items.length;
             section.classList.toggle("is-quiz-done", done);
             if (done) {
-              section.appendChild(createQuizResult(metrics.querySelectorAll('[data-verdict="right"]').length, items.length));
+              // Restored rows are built before they join the section.
+              Promise.resolve().then(() => {
+                if (!section.querySelector(".facts-quiz-result")) {
+                  section.appendChild(createQuizResult(metrics.querySelectorAll('[data-verdict="right"]').length, items.length, restored));
+                }
+              });
             }
           },
         }
@@ -448,7 +467,7 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
       }, null));
     }
 
-    if (quizOn && scale) {
+    if (quizOn && scale && !metrics.querySelector('[data-key="area"][data-quiz="done"]')) {
       scale.classList.add("is-veiled");
     }
     updateScore();
@@ -461,7 +480,7 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
   }
 
   // The end of a duel: the score in big type and the way to the next one.
-  function createQuizResult(right, total) {
+  function createQuizResult(right, total, quiet = false) {
     const result = node("div", "facts-quiz-result");
     result.dataset.grade = right === total ? "perfect" : right * 2 >= total ? "good" : "low";
     const headline = right === total
@@ -480,6 +499,10 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
       next.querySelector(".facts-quiz-next-icon").setAttribute("aria-hidden", "true");
       next.addEventListener("click", () => quizHooks.onNext());
       result.appendChild(next);
+    }
+    if (quiet) {
+      result.dataset.restored = "";
+      return result;
     }
     requestAnimationFrame(() => {
       if (result.getBoundingClientRect().bottom > window.innerHeight) {

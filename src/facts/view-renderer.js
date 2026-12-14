@@ -11,6 +11,7 @@ import {
   STATE_NOTABLE_PEOPLE,
 } from "./config.js";
 import { factsContentEl } from "../ui/dom.js";
+import { STATE_NAMES } from "./compare-geo.js";
 import { isNonEmptyFactValue } from "./localization.js";
 
 export function getStateFlagPath(stateId) {
@@ -670,7 +671,7 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
 
   function renderStateFacts(stateData, parentCountry = {}) {
     renderFactsView(
-      stateData.name || "Bundesland",
+      STATE_NAMES[stateData.id]?.[getLocale()] || stateData.name || "Bundesland",
       "",
       getFactsImagePath("state", stateData.id),
       [

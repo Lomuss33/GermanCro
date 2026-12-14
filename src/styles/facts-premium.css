@@ -1123,3 +1123,55 @@ body .facts-panel.is-blind #factsContent:not(.is-revealed) .facts-compare-guess-
   width: 56px;
   height: 38px;
 }
+
+/* Answers shown again after a re-render do not replay their effects. */
+body #factsContent .facts-compare .facts-compare-metric[data-restored]:not(#_),
+body #factsContent .facts-compare .facts-compare-metric[data-restored] :is(.facts-compare-verdict, .facts-compare-bar > span),
+body #factsContent .facts-quiz-result[data-restored] {
+  animation: none !important;
+}
+
+/* Phones: both slots side by side, so the bar stays one row. */
+@media (max-width: 560px) {
+  body .facts-panel .facts-pick-bar-slots {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  body .facts-panel .facts-pick-bar .facts-pick-slot:not(#_):not(#_) {
+    gap: 6px;
+    min-height: 42px;
+    padding: 3px 6px 3px 4px;
+    border-left-width: 3px !important;
+    font-size: 12.5px;
+  }
+
+  body .facts-panel .facts-pick-slot-flag {
+    width: 26px;
+    height: 19px;
+  }
+
+  body .facts-panel .facts-pick-slot-plus {
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+  }
+
+  body .facts-panel .facts-pick-slot.is-empty .facts-pick-slot-name {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-size: 11.5px;
+    line-height: 1.15;
+  }
+
+  body .facts-panel .facts-pick-slot-x {
+    font-size: 15px;
+  }
+
+  body .facts-panel .facts-pick-bar .facts-pick-bar-action:not(#_):not(#_) {
+    min-width: 62px;
+    min-height: 42px;
+    font-size: 12px;
+  }
+}
