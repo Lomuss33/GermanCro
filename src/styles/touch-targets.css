@@ -30,11 +30,11 @@
     border-radius: 50%;
   }
 
-  /* "New cards" text button: 20px tall. */
+  /* "New cards" button: 34px tall (compact.css), a few px of slack. */
   body #catPanel #authorToggleBtn::after {
     content: "";
     position: absolute;
-    inset: -10px -4px;
+    inset: -4px;
   }
 }
 

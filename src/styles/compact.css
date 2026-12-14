@@ -192,3 +192,39 @@ body #factsContent > .facts-view > .facts-list-section {
   text-wrap: balance;
   line-height: 1.4;
 }
+
+/* Settings footer: "Neue Karten" was a 20px (phone) / 26px text pill beside
+   the 34px Effekte switch. Give it the switch's height, type and corners,
+   plus a small "+" badge so it reads as the add-cards action. */
+body #catPanel .cat-panel-bottom-actions > .author-toggle-btn:not(#_) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  height: auto;
+  padding: 5px 12px 5px 9px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .02em;
+  line-height: 1;
+}
+
+body #catPanel .cat-panel-bottom-actions > .author-toggle-btn:not(#_)::before {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: rgba(var(--v-accent-rgb, 125, 211, 252), .18);
+  color: var(--v-accent, #7dd3fc);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  transition: transform 220ms var(--fx-ease-spring, ease);
+}
+
+body #catPanel .cat-panel-bottom-actions > .author-toggle-btn[aria-expanded="true"]:not(#_)::before {
+  transform: rotate(45deg);
+}
