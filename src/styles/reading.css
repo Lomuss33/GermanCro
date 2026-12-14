@@ -287,8 +287,17 @@ body #readingPanel .reading-result:not(#_) {
 #readingPanel .reading-article {
   display: grid;
   gap: 10px;
-  padding: 0 var(--rd-pad) 2px;
+  padding: 0 clamp(0px, 1.4vw, 18px) 2px;
   container-type: inline-size;
+}
+
+/* An open article gets a wider reading sheet than the other panels on
+   desktop: a comfortable text column next to the side column. */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  body #readingPanel[data-view="article"]:not(#_) {
+    width: min(calc(100vw - 48px), 1160px) !important;
+    max-width: none !important;
+  }
 }
 
 /* Head: back + title on one row, facts and links under the title. */
@@ -467,9 +476,10 @@ body #readingPanel .reading-toggle-all:not(#_) {
   display: none;
 }
 
+
 @container (min-width: 780px) {
   #readingPanel .reading-body {
-    grid-template-columns: minmax(0, 1fr) clamp(260px, 35%, 330px);
+    grid-template-columns: minmax(0, 1fr) clamp(270px, 32%, 350px);
   }
 
   #readingPanel .reading-aside {
@@ -704,7 +714,7 @@ body #readingPanel .reading-section-toggle:not(#_):active {
    in the margin. */
 #readingPanel .reading-para {
   position: relative;
-  max-width: 72ch;
+  max-width: 78ch;
   margin: 0;
   padding-left: 14px;
   border-left: 2px solid var(--rd-easy);
@@ -1097,6 +1107,30 @@ body #readingPanel .reading-tool:disabled {
 #readingPanel .reading-note[data-type="prepCase"] { border-left-color: var(--role-prep); }
 #readingPanel .reading-note:is([data-type="subordinate"], [data-type="relative"], [data-type="zuInfinitive"]) { border-left-color: var(--role-conj); }
 #readingPanel .reading-note[data-type="clitic"] { border-left-color: var(--role-clitic); }
+
+/* Mid widths (no side column): a narrower indent so the text gets the
+   width; wide sheets: a slightly larger book size. */
+@container (max-width: 779px) {
+  #readingPanel .reading-section {
+    --sec-num: 24px;
+    --sec-gap: 8px;
+  }
+
+  #readingPanel .reading-section-body {
+    padding-left: calc(var(--sec-num) + var(--sec-gap) - 14px);
+  }
+
+  #readingPanel .reading-para {
+    padding-left: 12px;
+  }
+}
+
+@container (min-width: 1000px) {
+  #readingPanel .reading-text {
+    font-size: 19px;
+    line-height: 1.72;
+  }
+}
 
 /* ── Phones ─────────────────────────────────────────────────────────── */
 @media (max-width: 560px) {
