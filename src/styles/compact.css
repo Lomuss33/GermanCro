@@ -1,0 +1,77 @@
+/* Height compaction: trims slack spacing between and inside sections without
+   shrinking touch targets below ~38px or changing the game card (its reserved
+   heights keep the card from jumping while you type).
+   Loaded last; every value here only tightens an existing one. */
+
+/* ------------------------------------------------------ settings panel */
+body #catPanel .cat-panel-head {
+  margin-bottom: 8px;
+}
+
+body #catPanel .cat-panel-toolbar {
+  margin-bottom: 10px;
+}
+
+body #catPanel .category-selection {
+  margin-top: 4px;
+}
+
+body #catPanel .subcategory-filter {
+  padding-top: 6px;
+}
+
+/* Word types matched the 48px of a two-line control while holding one line;
+   they now share the topic buttons' height. */
+body #catPanel #subcategoryButtons .subcategory-btn {
+  min-height: 40px;
+  height: auto;
+  padding-block: 5px;
+}
+
+body #catPanel .cat-panel-bottom-actions {
+  margin-top: 6px;
+}
+
+/* ----------------------------------------------------- grammar section */
+/* On phones each level filter is ~80px wide and its stacked-cards icon took
+   half of that, wrapping "Alle Stufen" over the icon into two lines. The
+   narrow filters drop the decoration and centre one line of text. */
+@media (max-width: 560px) {
+  body #searchPanel .grammar-reference-filter {
+    min-height: 38px;
+    padding-inline: 6px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  body #searchPanel .grammar-reference-filter::before,
+  body #searchPanel .grammar-reference-filter::after {
+    content: none;
+  }
+}
+
+@media (max-width: 360px) {
+  body #searchPanel .grammar-reference-filter {
+    font-size: 11px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+}
+
+/* ------------------------------------------------------- facts panel */
+body .facts-panel .facts-controls {
+  margin-bottom: 6px;
+}
+
+body #factsContent > .facts-view {
+  row-gap: 10px;
+}
+
+body #factsContent .facts-overview-sentence {
+  line-height: 1.42;
+}
+
+body #factsContent > .facts-view > .facts-list-section {
+  padding-top: 6px;
+  padding-bottom: 7px;
+}

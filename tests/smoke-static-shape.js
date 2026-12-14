@@ -425,6 +425,11 @@ assert(
   "only editable fields may show the text cursor and caret",
 );
 
+assert(
+  (await readText("color-polish.css")).includes("compact.css") && (await readText("src/styles/index.css")).includes("compact.css"),
+  "compact.css must load in both stylesheet chains",
+);
+
 const installGuideCss = await readText("src/styles/install-guide.css");
 const installGuideJs = await readText("src/ui/install-guide.js");
 assert(
