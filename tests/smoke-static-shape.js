@@ -175,6 +175,16 @@ assert(
     /body\[data-learning-mode="hr"\] \{[^}]*--v-accent: #ff3048;/s.test(vibrantCss),
   "The page palette must load in dev and build and give START the learning language's gradient",
 );
+assert(
+  (await readText("color-polish.css")).includes('@import "./src/styles/touch-targets.css";') &&
+    (await readText("src/styles/index.css")).includes('@import "./touch-targets.css";') &&
+    (await readText("src/styles/touch-targets.css")).includes("@media (pointer: coarse)"),
+  "Small game controls must get comfortable touch hit areas in dev and build",
+);
+assert(
+  (await readText("src/styles/theme.css")).includes("body.layout-phone-portrait > .facts-panel { --facts-overview-inline-bleed: 0px; }"),
+  "Phone facts sections must not bleed past the screen edge",
+);
 const welcomeAnchorSource = await readText("src/onboarding/welcome-card-anchor.js");
 assert(
   /removeProperty\("--onboarding-card-height"\);\s*const naturalHeight = Math\.ceil\(cardHost\.getBoundingClientRect\(\)\.height\)/.test(welcomeAnchorSource),

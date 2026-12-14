@@ -953,7 +953,17 @@ body :is(.onboarding-scrim, .onboarding-welcome-scrim) {
   body > .facts-panel {
     padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
   }
-  body > .facts-panel { --facts-overview-inline-bleed: 0px; }
+  /* Matches body.layout-phone-portrait .facts-panel in 06-responsive.css, which
+     would otherwise pull sections 18px past the screen edge. */
+  body > .facts-panel,
+  body.layout-phone-portrait > .facts-panel { --facts-overview-inline-bleed: 0px; }
+  #factsContent .facts-head-overview {
+    padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
+  }
+  /* Keep the footer link clear of the floating language dock (bottom right). */
+  body > .site-footer {
+    padding-inline: 8px calc(118px + env(safe-area-inset-right));
+  }
   /* Section backgrounds reach the screen edge; only their content is inset. */
   body #searchPanel,
   body #searchToolsPanel,

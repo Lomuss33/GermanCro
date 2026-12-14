@@ -12,6 +12,18 @@ import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js";
 
+// Narrow picker buttons wrap long single-word names. Browsers without a
+// hyphenation dictionary would break them at any letter ("Niedersachse/n"),
+// so offer a soft hyphen at the compound boundary instead. The button's
+// aria-label keeps the plain name.
+const PICKER_LABEL_BREAKS = new Map([
+  ["Niedersachsen", "Nieder\u00ADsachsen"],
+]);
+
+function addPickerLabelBreaks(label) {
+  return PICKER_LABEL_BREAKS.get(label) || label;
+}
+
 function waitForIdleTurn() {
   return new Promise((resolve) => {
     if (typeof window.scheduler?.postTask === "function") {
@@ -298,7 +310,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
 
         const label = document.createElement("span");
         label.className = "state-picker-btn-label";
-        label.textContent = item.label;
+        label.textContent = addPickerLabelBreaks(item.label);
 
         copy.appendChild(flag);
         copy.appendChild(label);
@@ -306,7 +318,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       } else {
         const label = document.createElement("span");
         label.className = "state-picker-btn-label";
-        label.textContent = item.label;
+        label.textContent = addPickerLabelBreaks(item.label);
         button.appendChild(label);
       }
       button.setAttribute("aria-label", item.ariaLabel);
