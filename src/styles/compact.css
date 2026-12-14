@@ -127,3 +127,57 @@ body #factsContent > .facts-view > .facts-list-section {
     animation: none;
   }
 }
+
+/* Phones: the round toolbar and the word-type/topic box are both full-width
+   bands. Bleed each by exactly the panel's own inline padding (the toolbar
+   used 18px x scale against 12px of padding and overshot the screen by ~3px,
+   while the selection box stayed inset), and inset their content to match. */
+@media (max-width: 700px) {
+  body.layout-phone-portrait #catPanel :is(.cat-panel-toolbar, .category-selection) {
+    --cat-bleed-left: max(12px, env(safe-area-inset-left));
+    --cat-bleed-right: max(12px, env(safe-area-inset-right));
+    width: auto;
+    margin-left: calc(-1 * var(--cat-bleed-left));
+    margin-right: calc(-1 * var(--cat-bleed-right));
+    padding-left: calc(var(--cat-bleed-left) + 10px);
+    padding-right: calc(var(--cat-bleed-right) + 10px);
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
+}
+
+/* Facts lists: every section title is centred with a line on each side.
+   The old zigzag (first left, second centred, third right) read as broken
+   wherever the sections stack, which is every width. */
+#factsContent > .facts-view > .facts-list-section:nth-of-type(n) .facts-list-title {
+  justify-content: center;
+  text-align: center;
+}
+
+#factsContent > .facts-view > .facts-list-section:nth-of-type(n) .facts-list-title::before,
+#factsContent > .facts-view > .facts-list-section:nth-of-type(n) .facts-list-title::after {
+  content: "";
+}
+
+/* Notable people: drop the offset left timeline (rail + ticks), so the group
+   titles centre on the page like every other title, and keep each arrow next
+   to its name instead of pinned to the far edge of the cell. */
+#factsContent .facts-notable-people-groups > .facts-notable-people-group:not(#_),
+#factsContent .facts-notable-people-groups > .facts-notable-people-group:nth-child(even):not(#_),
+#factsContent .facts-notable-people-groups > .facts-notable-people-group:hover:not(#_) {
+  padding-left: 0;
+  border-left-color: transparent !important;
+}
+
+#factsContent .facts-notable-people-group:not(#_)::before {
+  content: none;
+}
+
+#factsContent .facts-notable-people-group .facts-chip-link:not(#_) {
+  justify-content: center;
+}
+
+#factsContent .facts-notable-people-group .facts-chip-label:not(#_) {
+  flex: 0 1 auto;
+}
