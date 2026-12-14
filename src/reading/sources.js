@@ -72,10 +72,18 @@ export async function fetchArticle(language, title) {
   if (!page || page.missing || !page.extract) {
     return null;
   }
+  // English reading uses Simple English Wikipedia, so its link wins over
+  // the full English one; an article only on en.wikipedia is still linked,
+  // but cannot be opened in the reader (readable: false).
   const links = {};
+  const pageUrl = (host, linkTitle) => `https://${host}/wiki/${encodeURIComponent(linkTitle.replace(/ /g, "_"))}`;
   (page.langlinks || []).forEach((link) => {
-    if (["de", "hr", "en"].includes(link.lang)) {
-      links[link.lang] = { title: link.title, url: `https://${link.lang}.wikipedia.org/wiki/${encodeURIComponent(link.title.replace(/ /g, "_"))}` };
+    if (link.lang === "simple") {
+      links.en = { title: link.title, url: pageUrl("simple.wikipedia.org", link.title), readable: true };
+    } else if (link.lang === "en" && !links.en?.readable) {
+      links.en = { title: link.title, url: pageUrl("en.wikipedia.org", link.title), readable: false };
+    } else if (link.lang === "de" || link.lang === "hr") {
+      links[link.lang] = { title: link.title, url: pageUrl(`${link.lang}.wikipedia.org`, link.title), readable: true };
     }
   });
   return { title: page.title, extract: page.extract, url: page.fullurl, links };

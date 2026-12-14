@@ -259,6 +259,31 @@ body #readingPanel .reading-result:not(#_) {
   transition: background-color 140ms ease;
 }
 
+/* The result being opened: a tinted tile with a running bar. */
+body #readingPanel .reading-result.is-loading:not(#_) {
+  position: relative;
+  overflow: hidden;
+  background: rgba(var(--tone-rgb), .14) !important;
+  cursor: progress;
+}
+
+#readingPanel .reading-result.is-loading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 35%;
+  height: 2px;
+  background: var(--tone);
+  box-shadow: 0 0 10px var(--tone);
+  animation: readingResultLoad 900ms ease-in-out infinite;
+}
+
+@keyframes readingResultLoad {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
 #readingPanel .reading-result-title {
   font-size: 14.5px;
   font-weight: 800;
@@ -1470,6 +1495,7 @@ body #readingPanel .reading-tool:disabled {
 
 @media (prefers-reduced-motion: reduce) {
   #readingPanel :is(.reading-inspector, .reading-section-body) { animation: none !important; }
+  #readingPanel .reading-result.is-loading::after { animation-duration: 2.4s; }
 }
 
 html[data-effects="reduced"] #readingPanel :is(.reading-inspector, .reading-section-body) {

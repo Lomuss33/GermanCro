@@ -55,6 +55,9 @@ export function createReadingController({ getLocale, getCards }) {
   let query = "";
   let results = [];
   let status = "";
+  // The result being opened: it shows the loading state itself, so the list
+  // does not jump under the finger.
+  let loadingTitle = "";
   let article = null;
   let level = readLevel();
   let sentences = [];
@@ -124,7 +127,7 @@ export function createReadingController({ getLocale, getCards }) {
     const wrap = node("div", "reading-results-wrap");
     wrap.setAttribute("aria-live", "polite");
     if (status) {
-      wrap.append(node("p", "reading-status", status));
+      wrap.append(node("p", loadingTitle ? "reading-status visually-hidden" : "reading-status", status));
     }
     if (results.length) {
       const list = node("ol", "reading-results");
@@ -132,6 +135,10 @@ export function createReadingController({ getLocale, getCards }) {
         const item = node("li");
         const open = button("reading-result", null, () => openArticle(result.title));
         open.dataset.tone = String(index % TONES);
+        if (result.title === loadingTitle) {
+          open.classList.add("is-loading");
+          open.setAttribute("aria-busy", "true");
+        }
         open.append(
           node("span", "reading-result-title", result.title),
           node("span", "reading-result-snippet", result.snippet ? `${result.snippet} …` : ""),
@@ -149,6 +156,7 @@ export function createReadingController({ getLocale, getCards }) {
     if (query.length < 2) return;
     const token = ++requestToken;
     results = [];
+    loadingTitle = "";
     status = copy().searching;
     render({ keepFocus: true });
     const found = await searchWikipedia(language, query);
@@ -159,13 +167,15 @@ export function createReadingController({ getLocale, getCards }) {
   }
 
   // ── Article ──────────────────────────────────────────────────────────
-  async function openArticle(title) {
+  async function openArticle(title, { scroll = true } = {}) {
     const token = ++requestToken;
     status = copy().loading;
+    loadingTitle = results.some((result) => result.title === title) ? title : "";
     view = "home";
     render();
     const loaded = await fetchArticle(language, title);
     if (token !== requestToken) return;
+    loadingTitle = "";
     if (!loaded) {
       status = copy().offline;
       render();
@@ -177,6 +187,13 @@ export function createReadingController({ getLocale, getCards }) {
     openSections = new Set([0]);
     view = "article";
     render();
+    if (scroll) scrollPanelIntoView();
+  }
+
+  // Bring the panel's top into view when it is above the screen (after a
+  // long article, or on opening one from the results).
+  function scrollPanelIntoView({ onlyIfAbove = false } = {}) {
+    if (onlyIfAbove && panel.getBoundingClientRect().top >= 0) return;
     panel.scrollIntoView({ block: "start", behavior: prefersReducedEffects() ? "instant" : "smooth" });
   }
 
@@ -229,6 +246,7 @@ export function createReadingController({ getLocale, getCards }) {
       view = "home";
       closeInspector();
       render();
+      scrollPanelIntoView({ onlyIfAbove: true });
     });
     back.setAttribute("aria-label", c.back);
     back.title = c.back;
@@ -939,12 +957,16 @@ export function createReadingController({ getLocale, getCards }) {
     if (!panel) return;
     const locale = getLocale();
     if (locale !== language) {
-      // The text is in the learning language: a new language starts fresh.
+      // The text is in the learning language. Reading an article that
+      // exists in the new language carries over to it; otherwise start fresh.
+      const carry = view === "article" && article?.links?.[locale]?.readable ? article.links[locale].title : "";
+      if (carry) Promise.resolve().then(() => openArticle(carry, { scroll: false }));
       language = locale;
       view = "home";
       article = null;
       results = [];
       status = "";
+      loadingTitle = "";
       query = "";
       sentences = [];
     }

@@ -109,3 +109,32 @@ test("the card lexicon finds inflected forms and splits compounds", () => {
   assert.equal(lexicon.lookup("houses", "en")?.card.de, "das Haus");
   assert.deepEqual(splitCompound("Kaffeebohnen", (stem) => lexicon.hasStem(stem)), ["Kaffee", "Bohnen"]);
 });
+
+test("article links: Simple English wins over en.wikipedia and only readable links carry over", async () => {
+  const { fetchArticle } = await import("../src/reading/sources.js");
+  const original = globalThis.fetch;
+  const page = (langlinks) => ({
+    ok: true,
+    json: async () => ({ query: { pages: [{ title: "Kaffee", extract: "Kaffee ist ein Getränk.", fullurl: "https://de.wikipedia.org/wiki/Kaffee", langlinks }] } }),
+  });
+  try {
+    globalThis.fetch = async () => page([
+      { lang: "en", title: "Coffee" },
+      { lang: "simple", title: "Coffee" },
+      { lang: "hr", title: "Kava" },
+      { lang: "fr", title: "Café" },
+    ]);
+    const both = await fetchArticle("de", "Kaffee");
+    assert.equal(both.links.en.url, "https://simple.wikipedia.org/wiki/Coffee");
+    assert.equal(both.links.en.readable, true);
+    assert.equal(both.links.hr.title, "Kava");
+    assert.equal(both.links.fr, undefined);
+
+    globalThis.fetch = async () => page([{ lang: "en", title: "Filter coffee" }]);
+    const fullOnly = await fetchArticle("de", "Filterkaffee");
+    assert.equal(fullOnly.links.en.url, "https://en.wikipedia.org/wiki/Filter_coffee");
+    assert.equal(fullOnly.links.en.readable, false);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
