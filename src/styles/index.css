@@ -16,5 +16,6 @@
 @import "./vibrant.css";
 @import "./touch-targets.css";
 @import "./button-states.css";
+@import "./pointer-and-selection.css";
 @import "../../interaction-lock.css";
 @import "./10-mobile-keyboard.css";

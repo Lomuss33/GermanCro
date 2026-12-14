@@ -415,6 +415,16 @@ assert(
   "an empty Enter must nudge the answer field instead of scoring a mistake",
 );
 
+const pointerCss = await readText("src/styles/pointer-and-selection.css");
+assert(
+  (await readText("color-polish.css")).includes("pointer-and-selection.css") && (await readText("src/styles/index.css")).includes("pointer-and-selection.css"),
+  "pointer-and-selection.css must load in both stylesheet chains",
+);
+assert(
+  /html \{[^}]*cursor: default;[^}]*caret-color: transparent;/.test(pointerCss) && pointerCss.includes("cursor: text;\n  caret-color: auto;"),
+  "only editable fields may show the text cursor and caret",
+);
+
 const installGuideCss = await readText("src/styles/install-guide.css");
 const installGuideJs = await readText("src/ui/install-guide.js");
 assert(

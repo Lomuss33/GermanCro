@@ -1,0 +1,68 @@
+/* The text cursor (I-beam) and the typing caret belong to fields you can
+   type in, nowhere else.
+   - Everything else shows the normal arrow; buttons and links keep their
+     pointer from their own rules.
+   - The caret is transparent outside editable fields, so it can never blink
+     on a heading or label (caret browsing, a tap on static text).
+   - Game and control surfaces are not text-selectable, so a double-tap or
+     long-press there never starts a selection with handles. Reading content
+     (facts, grammar, prompts in lessons) stays selectable for copying.
+   :where() keeps these defaults at zero specificity, so component rules
+   (e.g. the answer field's white caret) still win. */
+
+html {
+  cursor: default;
+  caret-color: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(
+  input:not([type="range"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="file"]),
+  textarea,
+  [contenteditable]:not([contenteditable="false"])
+) {
+  cursor: text;
+  caret-color: auto;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+:where(select, summary, label[for], [role="button"], [role="tab"]) {
+  cursor: pointer;
+}
+
+:where(
+  button,
+  a[href],
+  [role="button"],
+  [role="tab"],
+  summary,
+  #heroStage,
+  #mainCard,
+  #catPanel,
+  #searchToolsPanel,
+  .language-dock,
+  .arrow-dock,
+  .site-footer,
+  .stats-bar,
+  .cat-buttons-label,
+  .facts-list-title,
+  .facts-card-label,
+  .grammar-reference-title,
+  .search-tools-label,
+  .settings-panel-title
+) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+:where(button, a[href]) {
+  -webkit-touch-callout: none;
+}
+
+/* iOS Safari will not type into a field whose ancestor is unselectable
+   unless the field opts back in explicitly. */
+:where(#mainCard, #catPanel) :where(input, textarea, select) {
+  -webkit-user-select: text;
+  user-select: text;
+}
