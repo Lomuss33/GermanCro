@@ -467,8 +467,8 @@ const settingsPanelCss = await readText("src/styles/settings-panel.css");
 assert(
   (await readText("color-polish.css")).includes("settings-panel.css") && (await readText("src/styles/index.css")).includes("settings-panel.css")
     && /difficulty-panel button\[data-diff="easy"\]\.active[^{]*\{[^}]*background: linear-gradient/.test(settingsPanelCss)
-    && settingsPanelCss.includes("--fill-to") && (await readText("src/game/category-panel.js")).includes("ROUND_SIZE_MOODS"),
-  "settings: per-difficulty selected colours, rainbow rounds slider with mood badge, loaded in both chains",
+    && settingsPanelCss.includes("--fill-to") && settingsPanelCss.includes("--round-fill: linear-gradient(90deg, var(--v-from"),
+  "settings: per-difficulty selected colours, rounds track filled in the language gradient, loaded in both chains",
 );
 assert(
   (await readText("src/game/category-panel.js")).includes("round-ticks") && settingsPanelCss.includes(".round-bubble"),
@@ -477,8 +477,8 @@ assert(
 const footerCss = await readText("src/styles/footer.css");
 assert(
   (await readText("color-polish.css")).includes("footer.css") && (await readText("src/styles/index.css")).includes("footer.css")
-    && footerCss.includes("#siteFooterLink") && !footerCss.includes("clip-path: polygon"),
-  "site footer: glass bar with monogram link, loaded in both chains",
+    && footerCss.includes("#siteFooterLink") && !footerCss.includes("clip-path: polygon") && !footerCss.includes("conic-gradient"),
+  "site footer: quiet bar with wordmark, themed hairline and arrow-tile link, loaded in both chains",
 );
 
 const installGuideCss = await readText("src/styles/install-guide.css");

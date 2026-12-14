@@ -140,7 +140,7 @@ body #catPanel .cat-panel-meta .slider-label > #sliderLabel {
 }
 
 /* Track: a 4px groove (drawn in the content box so the 28px input stays
-   easy to grab), filled with the theme gradient up to the thumb centre. */
+   easy to grab), filled with the whole theme gradient up to the thumb centre. */
 body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_) {
   --fill-to: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--fill, .1));
   grid-column: 2;
@@ -153,8 +153,8 @@ body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_) {
   border: 0;
   border-radius: 999px;
   background:
-    linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)) right center / calc(100% - var(--fill-to)) 100% no-repeat,
-    var(--round-fill) 0 0 / 100% 100% no-repeat;
+    var(--round-fill) left center / var(--fill-to) 100% no-repeat,
+    rgba(255, 255, 255, .1);
   background-clip: content-box;
   background-origin: content-box;
   box-shadow: none;
