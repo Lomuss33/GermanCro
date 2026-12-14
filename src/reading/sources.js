@@ -1,0 +1,143 @@
+// Reading mode, sources: Wikipedia for texts, Wiktionary for words and a
+// free translation service for sentences. All three answer browsers
+// directly (CORS), so the static site needs no server and no key. Requests
+// only happen when the learner searches, opens an article or asks for a
+// word or translation, and answers are cached for the visit.
+import { BoundedCache } from "../core/bounded-cache.js";
+
+const TIMEOUT_MS = 9000;
+const cache = new BoundedCache(80);
+
+// English learners read Simple English Wikipedia: shorter sentences and
+// common words.
+export function wikipediaHost(language) {
+  return language === "en" ? "simple.wikipedia.org" : `${language === "hr" ? "hr" : "de"}.wikipedia.org`;
+}
+
+async function getJson(url) {
+  if (cache.has(url)) {
+    return cache.get(url);
+  }
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), TIMEOUT_MS) : 0;
+  try {
+    const response = await fetch(url, controller ? { signal: controller.signal } : {});
+    if (!response.ok) {
+      return null;
+    }
+    const data = await response.json();
+    cache.set(url, data);
+    return data;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const stripTags = (html) => String(html || "")
+  .replace(/<[^>]+>/g, "")
+  .replace(/&nbsp;/g, " ")
+  .replace(/&amp;/g, "&")
+  .replace(/&quot;/g, "\"")
+  .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+  .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCharCode(parseInt(code, 16)))
+  .replace(/&lt;/g, "<")
+  .replace(/&gt;/g, ">")
+  .replace(/\s+/g, " ")
+  .trim();
+
+export async function searchWikipedia(language, query) {
+  const q = String(query || "").trim();
+  if (q.length < 2) {
+    return [];
+  }
+  const url = `https://${wikipediaHost(language)}/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}`
+    + "&srlimit=7&srprop=snippet|wordcount&format=json&formatversion=2&origin=*";
+  const data = await getJson(url);
+  return (data?.query?.search || []).map((item) => ({
+    title: item.title,
+    snippet: stripTags(item.snippet),
+    words: item.wordcount || 0,
+  }));
+}
+
+// The article as plain text, with its links to the other two languages.
+export async function fetchArticle(language, title) {
+  const url = `https://${wikipediaHost(language)}/w/api.php?action=query&prop=extracts|langlinks|info&inprop=url`
+    + `&explaintext=1&exsectionformat=plain&lllimit=500&redirects=1&titles=${encodeURIComponent(title)}`
+    + "&format=json&formatversion=2&origin=*";
+  const data = await getJson(url);
+  const page = data?.query?.pages?.[0];
+  if (!page || page.missing || !page.extract) {
+    return null;
+  }
+  const links = {};
+  (page.langlinks || []).forEach((link) => {
+    if (["de", "hr", "en"].includes(link.lang)) {
+      links[link.lang] = { title: link.title, url: `https://${link.lang}.wikipedia.org/wiki/${encodeURIComponent(link.title.replace(/ /g, "_"))}` };
+    }
+  });
+  return { title: page.title, extract: page.extract, url: page.fullurl, links };
+}
+
+// Wiktionary keeps Croatian under Serbo-Croatian ("sh").
+const WIKTIONARY_SECTIONS = { de: ["de"], en: ["en"], hr: ["hr", "sh"] };
+
+// Definitions (in English) for a word in the given language. An inflected
+// form ("ging") points to its base form ("gehen"), which is fetched too.
+export async function lookupWiktionary(word, language, depth = 0) {
+  const url = `https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(word)}`;
+  let data = await getJson(url);
+  if (!data && depth === 0) {
+    const alt = /^\p{Lu}/u.test(word) ? word.toLowerCase() : word.charAt(0).toUpperCase() + word.slice(1);
+    data = await getJson(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(alt)}`);
+  }
+  const sections = (WIKTIONARY_SECTIONS[language] || []).flatMap((code) => data?.[code] || []);
+  const senses = sections.slice(0, 3).map((section) => ({
+    partOfSpeech: section.partOfSpeech,
+    definitions: (section.definitions || [])
+      .map((entry) => stripTags(entry.definition))
+      .filter(Boolean)
+      .slice(0, 3),
+  })).filter((sense) => sense.definitions.length);
+  let lemma = "";
+  for (const sense of senses) {
+    for (const definition of sense.definitions) {
+      const match = definition.match(/\bof ([\p{L}\p{M}-]+(?: [\p{L}\p{M}-]+)?)\s*(?:\(|$|:|;)/u);
+      if (match && /(plural|singular|participle|inflection|form|preterite|past|genitive|dative|accusative|nominative|comparative|superlative|feminine|masculine|neuter|person)/i.test(definition)) {
+        lemma = match[1];
+        break;
+      }
+    }
+    if (lemma) break;
+  }
+  let base = null;
+  if (lemma && depth === 0 && lemma.toLowerCase() !== String(word).toLowerCase()) {
+    base = await lookupWiktionary(lemma, language, 1);
+  }
+  return {
+    word,
+    lemma,
+    senses,
+    base,
+    url: `https://en.wiktionary.org/wiki/${encodeURIComponent(word)}`,
+  };
+}
+
+const MYMEMORY_LANG = { de: "de-DE", hr: "hr-HR", en: "en-GB" };
+
+// Machine translation of a short passage (≤ 480 characters).
+export async function translateText(text, from, to) {
+  const q = String(text || "").trim().slice(0, 480);
+  if (!q || from === to) {
+    return null;
+  }
+  const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${MYMEMORY_LANG[from]}|${MYMEMORY_LANG[to]}`;
+  const data = await getJson(url);
+  const translated = data?.responseData?.translatedText;
+  if (!translated || data?.quotaFinished || /MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(translated)) {
+    return null;
+  }
+  return stripTags(translated);
+}

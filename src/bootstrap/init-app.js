@@ -41,6 +41,7 @@ import {
   loadSessionAuthoringCards,
 } from "../authoring/card-authoring.js";
 import { createFactsController } from "../facts/controller.js";
+import { createReadingController } from "../reading/controller.js";
 import { renderSiteTitleLineContent } from "../ui/site-title.js";
 import {
   SESSION_SIZE,
@@ -90,6 +91,7 @@ import {
   progressTrackEl,
   statsBarEl,
   tutorialReplayBtnEl,
+  readingPanelEl,
   searchPanelEl,
   grammarGridEl,
   searchLinksEl,
@@ -291,8 +293,10 @@ if (statsBarEl && mainCard && progressTrackEl) {
   mainCard.insertBefore(statsBarEl, progressTrackEl);
 }
 
-if (authorPanelEl && searchPanelEl && searchPanelEl.parentNode) {
-  searchPanelEl.parentNode.insertBefore(authorPanelEl, searchPanelEl);
+// The card editor opens right under the settings panel it is toggled from.
+const catPanelForAuthor = document.getElementById("catPanel");
+if (authorPanelEl && catPanelForAuthor?.parentNode) {
+  catPanelForAuthor.after(authorPanelEl);
 }
 
 // The loader intro (aurora, halo, wordmark, progress sweep) is pure CSS in
@@ -697,6 +701,7 @@ function switchLearningMode(nextLanguage) {
     categoryPanelController.buildTopicPanel();
     updateStats();
     factsController.render();
+    readingController.render();
     if (isRenderableCard(sessionCards[sessionIndex], nextLanguage)) {
       loadCard({ focusInput: false });
     } else {
@@ -1435,6 +1440,7 @@ async function initApp() {
 
   cardAuthoringController.renderMode();
   factsController.init();
+  readingController.init();
   renderStaticUi();
   categoryPanelController.buildTopicPanel();
   hasBootstrappedApp = true;
@@ -1443,6 +1449,7 @@ async function initApp() {
       { element: heroStageEl },
       { element: mainCard, isMainCard: true },
       { element: document.getElementById("catPanel") },
+      { element: readingPanelEl },
       { element: searchPanelEl },
       { element: factsPanelEl, requiresLoadedContent: true, isLoaded: () => factsController.isLoaded },
     ],
@@ -1463,6 +1470,7 @@ async function initApp() {
 }
 
 const factsController = createFactsController({ t, getLocale, getLocaleBundle, getTargetLanguage });
+const readingController = createReadingController({ getLocale, getCards: () => allCards });
 
 window.startSession = startSession;
 viewportController.init();

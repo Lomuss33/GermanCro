@@ -494,6 +494,14 @@ assert(
 );
 const factsCompareCss = await readText("src/styles/facts-compare.css");
 assert(
+  (await readText("index.html")).includes('id="readingPanel"')
+    && (await readText("color-polish.css")).includes("reading.css") && (await readText("src/styles/index.css")).includes("reading.css")
+    && (await readText("src/reading/sources.js")).includes("origin=*")
+    && (await readText("src/reading/controller.js")).includes("openSelection(") && (await readText("src/reading/controller.js")).includes("lookupWiktionary(")
+    && !(await readText("src/reading/sources.js")).includes("api_key"),
+  "reading mode: Wikipedia texts with word cards and sentence structure, keyless and static-site friendly",
+);
+assert(
   (await readText("src/facts/compare-view.js")).includes("facts-compare-swap") && (await readText("src/facts/compare-view.js")).includes("createTravel(")
     && (await readText("src/facts/compare-view.js")).includes("createWords(") && (await readText("src/facts/controller.js")).includes("QUIZ_STORAGE_KEY") && (await readText("src/facts/controller.js")).includes("BLIND_TARGETS")
     && (await readText("index.html")).includes(`id="factsQuizToggle"`) && (await readText("index.html")).includes(`id="factsBlindToggle"`)

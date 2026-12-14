@@ -150,6 +150,8 @@ export const newGameBtn = document.getElementById("newGameBtn");
 
 export const searchPanelEl = document.getElementById("searchPanel");
 
+export const readingPanelEl = document.getElementById("readingPanel");
+
 export const searchPanelTitleEl = document.getElementById("searchPanelTitle");
 
 export const searchPanelSubtitleEl = document.getElementById("searchPanelSubtitle");
