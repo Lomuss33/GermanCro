@@ -177,7 +177,9 @@ export function setupPrimaryButtonContent(elements) {
       return item;
     };
     // Show as many items as fit on the strip's single line; the rest collapse
-    // into a "+N" item. The strip is centred, so measure the items' real extent.
+    // into a "+N" item. Items are joined by flexible connector lines, so the
+    // row always spans the full width as one horizontal ornament; measure the
+    // real extent to detect overflow (connectors then sit at their minimum).
     const renderStrip = (strip, items) => {
       if (!items.length) {
         strip.replaceChildren(createStripItem("—"));
@@ -187,13 +189,19 @@ export function setupPrimaryButtonContent(elements) {
       const available = strip.clientWidth - parseFloat(style.paddingLeft || "0") - parseFloat(style.paddingRight || "0");
       let shown = available > 0 ? items.length : Math.min(3, items.length);
       for (;;) {
-        // A plain comma-separated list: "Alltag, Mobilität, Natur & Umwelt +11".
-        const nodes = items.slice(0, shown).map((item, index) => (
-          createStripItem(index < shown - 1 ? `${item.label},` : item.label)
-        ));
+        // "Alltag ── Mobilität ── Natur & Umwelt ── +11"
+        const labels = items.slice(0, shown).map((item) => createStripItem(item.label));
         if (shown < items.length) {
-          nodes.push(createStripItem(`+${items.length - shown}`, "is-more"));
+          labels.push(createStripItem(`+${items.length - shown}`, "is-more"));
         }
+        const nodes = labels.flatMap((label, index) => {
+          if (index === 0) {
+            return [label];
+          }
+          const link = document.createElement("span");
+          link.className = "onboarding-primary-strip-link";
+          return [link, label];
+        });
         strip.replaceChildren(...nodes);
         const used = nodes[nodes.length - 1].getBoundingClientRect().right - nodes[0].getBoundingClientRect().left;
         if (available <= 0 || shown <= 1 || used <= available + 1) {
@@ -246,13 +254,17 @@ export function setupPrimaryButtonContent(elements) {
         .filter((item) => item.label);
 
       const topicButtons = Array.from(document.querySelectorAll("#catButtons .cat-btn[data-topic]"));
-      const allTopics = Boolean(document.querySelector("#catButtons .cat-btn.mixed.active"));
-      topics = topicButtons
-        .filter((button) => allTopics || button.classList.contains("active"))
-        .map((button) => ({
-          label: button.querySelector(".cat-btn-label")?.textContent?.trim() || "",
-        }))
-        .filter((item) => item.label);
+      const allTopicsButton = document.querySelector("#catButtons .cat-btn.mixed.active");
+      // Every topic selected reads as the "All topics" button's own label.
+      const allTopicsLabel = allTopicsButton?.querySelector(".cat-btn-label")?.textContent?.trim() || "";
+      topics = allTopicsLabel
+        ? [{ label: allTopicsLabel }]
+        : topicButtons
+          .filter((button) => allTopicsButton || button.classList.contains("active"))
+          .map((button) => ({
+            label: button.querySelector(".cat-btn-label")?.textContent?.trim() || "",
+          }))
+          .filter((item) => item.label);
 
       const activeDifficulty = document.querySelector(".difficulty-panel button.active");
       const roundCount = getRoundCount();
