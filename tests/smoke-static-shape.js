@@ -167,6 +167,14 @@ assert(
   /#onboardingDialog:not\(\.is-card-start\.is-welcome\) :is\([^)]*\.onboarding-primary-hint[^)]*\.onboarding-primary-strip[^)]*\.onboarding-primary-settings[^)]*\)\s*\{\s*display: none;/s.test(welcomeCss),
   "The shared primary button must not show the launch-card summary on tour steps (\"Next\" / \"Start\")",
 );
+const vibrantCss = await readText("src/styles/vibrant.css");
+assert(
+  (await readText("color-polish.css")).includes('@import "./src/styles/vibrant.css";') &&
+    (await readText("src/styles/index.css")).includes('@import "./vibrant.css";') &&
+    /\.new-game-btn \{\s*background: var\(--v-gradient\) !important;/.test(vibrantCss) &&
+    /body\[data-learning-mode="hr"\] \{[^}]*--v-accent: #ff3048;/s.test(vibrantCss),
+  "The page palette must load in dev and build and give START the learning language's gradient",
+);
 const welcomeAnchorSource = await readText("src/onboarding/welcome-card-anchor.js");
 assert(
   /removeProperty\("--onboarding-card-height"\);\s*const naturalHeight = Math\.ceil\(cardHost\.getBoundingClientRect\(\)\.height\)/.test(welcomeAnchorSource),

@@ -1,0 +1,375 @@
+/* Page-wide palette that matches the welcome launch card:
+   - surfaces are solid OLED-dark (no milky glass sheen over the flag),
+   - controls are crisp, solid and lightly edged,
+   - selected options carry the learning language's accent,
+   - the main action and highlight bars use the language's gradient
+     (German red -> orange, English navy -> blue -> red, Croatian red -> violet -> blue).
+   Loaded after theme.css and visual-effects.css so it wins without fighting
+   their layout; colours only. */
+
+/* ---------------------------------------------------------------- tokens */
+:root:root {
+  --v-surface: #0d1017;
+  --v-surface-raised: #141924;
+  --v-surface-hover: #1a2030;
+  --v-surface-deep: #07090d;
+  --v-edge: rgba(255, 255, 255, .09);
+  --v-edge-strong: rgba(255, 255, 255, .17);
+  --v-ink: #f6f7f9;
+  --v-ink-soft: #b9c0cc;
+
+  /* Shared glass tokens from theme.css / visual-effects.css, made solid. */
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, .035), transparent 46%);
+  --glass-panel: rgba(9, 11, 17, .97);
+  --glass-popup: #0b0e15;
+  --glass-inset: rgba(17, 21, 31, .5);
+  --glass-control: #11151e;
+  --reading-glass: linear-gradient(180deg, rgba(255, 255, 255, .03), transparent 30%), rgba(9, 11, 17, .97);
+  --ui-line: rgba(255, 255, 255, .12);
+}
+
+body,
+body[data-learning-mode="de"] {
+  --v-accent: #ffce00;
+  --v-accent-rgb: 255, 206, 0;
+  --v-accent-text: #ffd84a;
+  --v-from: #b80019;
+  --v-mid: #ec1230;
+  --v-to: #ff7a00;
+  --v-glow: 255, 48, 32;
+  --glass-accent: 255, 206, 0;
+}
+
+body[data-learning-mode="en"] {
+  --v-accent: #4d7cff;
+  --v-accent-rgb: 77, 124, 255;
+  --v-accent-text: #86a6ff;
+  --v-from: #0a2690;
+  --v-mid: #2446e6;
+  --v-to: #d5102f;
+  --v-glow: 52, 92, 255;
+  --glass-accent: 77, 124, 255;
+}
+
+body[data-learning-mode="hr"] {
+  --v-accent: #ff3048;
+  --v-accent-rgb: 255, 48, 72;
+  --v-accent-text: #ff6b7d;
+  --v-from: #d60f2b;
+  --v-mid: #a3189a;
+  --v-to: #1d3be6;
+  --v-glow: 140, 60, 255;
+  --glass-accent: 255, 48, 72;
+}
+
+body {
+  --v-gradient: linear-gradient(115deg, var(--v-from) 0%, var(--v-mid) 52%, var(--v-to) 100%);
+  --v-line: linear-gradient(90deg, transparent, var(--v-from) 18%, var(--v-mid) 50%, var(--v-to) 82%, transparent);
+  --v-selected:
+    linear-gradient(180deg, rgba(var(--v-accent-rgb), .22), rgba(var(--v-accent-rgb), .06)),
+    var(--v-surface);
+  --v-control: linear-gradient(180deg, var(--v-surface-raised), var(--v-surface));
+  --accent: var(--v-accent);
+  --ui-lime: var(--v-accent);
+}
+
+/* ---------------------------------------------------------------- panels */
+body #mainCard::before,
+body #catPanel::after,
+body #searchPanel::after,
+body #searchToolsPanel::after,
+body > .facts-panel::after,
+body .author-panel::after {
+  background:
+    radial-gradient(ellipse 60% 200px at 0 0, rgba(var(--v-accent-rgb), .07), transparent),
+    linear-gradient(180deg, rgba(12, 15, 22, .97), rgba(6, 8, 12, .97)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07) !important;
+}
+
+body #mainCard,
+body #catPanel,
+body #searchPanel,
+body #searchToolsPanel,
+body > .facts-panel,
+body .author-panel {
+  border-color: rgba(var(--v-accent-rgb), .3) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .4) !important;
+}
+
+/* Thin top light on each panel, in the language gradient. */
+body .cat-panel::before,
+body .search-panel::before,
+body .author-panel::before,
+body > .facts-panel::before {
+  background: var(--v-line) !important;
+  box-shadow: 0 0 8px rgba(var(--v-glow), .22) !important;
+}
+
+/* Inner boxes: one step up from the panel, solid. */
+body #mainCard .answer-guide,
+body #catPanel .cat-panel-head,
+body #catPanel .cat-panel-toolbar,
+body #catPanel .category-selection,
+body .facts-panel .facts-controls,
+body .facts-panel .state-picker-wrap {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .025), transparent 40%), rgba(15, 19, 28, .72) !important;
+  border-color: var(--v-edge-strong) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+}
+
+body #catPanel .cat-panel-toolbar,
+body #catPanel .category-selection {
+  border-color: var(--v-edge) !important;
+}
+
+/* --------------------------------------------------------------- controls */
+body .facts-panel :is(.facts-switch-btn, .state-picker-btn):not(.active),
+body #searchPanel .search-link,
+body #searchToolsPanel .search-link,
+body #catPanel #catButtons .cat-btn:not(.active),
+body #catPanel .subcategory-btn:not(.active),
+body #catPanel .tutorial-replay-btn,
+body #catPanel .difficulty-panel button:not(.active),
+body #searchPanel .grammar-reference-filter {
+  background: var(--v-control) !important;
+}
+
+body #catPanel .difficulty-panel button:not(.active) {
+  border-color: var(--v-edge-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 2px 0 rgba(0, 0, 0, .5);
+}
+
+body #catPanel .difficulty-panel button:not(.active):hover,
+body .facts-panel :is(.facts-switch-btn, .state-picker-btn):not(.active):is(:hover, :focus-visible) {
+  background: linear-gradient(180deg, var(--v-surface-hover), var(--v-surface-raised)) !important;
+  border-color: rgba(var(--v-accent-rgb), .7) !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 1px rgba(var(--v-accent-rgb), .18), 0 0 14px rgba(var(--v-accent-rgb), .16) !important;
+}
+
+/* Selected options: the language accent, like the chosen language card. */
+body #catPanel .difficulty-panel button.active,
+body #catPanel .difficulty-panel button[data-diff].active,
+body #catPanel #catButtons .cat-btn.mixed.active,
+body #catPanel .subcategory-btn.active,
+body .facts-panel .facts-switch-btn.active,
+body .facts-panel .state-picker-btn.active,
+body #searchPanel .grammar-reference-filter[aria-pressed="true"] {
+  background: var(--v-selected) !important;
+  border-color: var(--v-accent) !important;
+  color: #fff !important;
+  text-shadow: none !important;
+  filter: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .1),
+    0 0 0 1px rgba(var(--v-accent-rgb), .35),
+    0 0 18px rgba(var(--v-accent-rgb), .22) !important;
+}
+
+body #catPanel #catButtons .cat-btn.mixed.active :is(.cat-btn-icon, .cat-btn-label),
+body .facts-panel :is(.facts-switch-btn, .state-picker-btn).active * {
+  color: #fff !important;
+}
+
+/* A selected topic or word type keeps its own colour, on a dark surface. */
+body #catPanel #catButtons .cat-btn.active:not(.mixed) {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--cat-color) 34%, transparent), color-mix(in srgb, var(--cat-color) 12%, transparent)),
+    var(--v-surface) !important;
+  color: #fff !important;
+  filter: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .12),
+    0 0 0 1px color-mix(in srgb, var(--cat-color) 40%, transparent),
+    0 0 16px color-mix(in srgb, var(--cat-color) 32%, transparent) !important;
+}
+
+body #catPanel #catButtons .cat-btn.active:not(.mixed) .cat-btn-icon {
+  color: #fff !important;
+}
+
+body #catPanel .subcategory-btn.active[style*="--subcategory-color"] {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--subcategory-color) 34%, transparent), color-mix(in srgb, var(--subcategory-color) 12%, transparent)),
+    var(--v-surface) !important;
+  border-color: var(--subcategory-color) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .12),
+    0 0 0 1px color-mix(in srgb, var(--subcategory-color) 40%, transparent),
+    0 0 16px color-mix(in srgb, var(--subcategory-color) 30%, transparent) !important;
+}
+
+/* Main action: same gradient as "Practise German" on the welcome card. */
+body #catPanel .cat-panel-toolbar > .new-game-btn,
+body #catPanel .new-game-btn {
+  background: var(--v-gradient) !important;
+  border: 1px solid rgba(255, 255, 255, .24) !important;
+  border-bottom: 3px solid rgba(0, 0, 0, .42) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 28px rgba(var(--v-glow), .3) !important;
+}
+
+body #catPanel .cat-panel-toolbar > .new-game-btn:hover,
+body #catPanel .new-game-btn:hover {
+  filter: saturate(1.12) brightness(1.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 12px 32px rgba(var(--v-glow), .42) !important;
+}
+
+body #catPanel .tutorial-replay-btn {
+  border-color: var(--v-edge-strong) !important;
+  color: var(--v-ink) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 2px 0 rgba(0, 0, 0, .5) !important;
+}
+
+body #catPanel .tutorial-replay-btn:hover {
+  background: linear-gradient(180deg, var(--v-surface-hover), var(--v-surface-raised)) !important;
+  border-color: rgba(var(--v-accent-rgb), .6) !important;
+}
+
+/* Round size and card count. */
+body #catPanel .cat-panel-meta :is(.cat-count, .slider-label) {
+  background: var(--v-surface) !important;
+  border-color: var(--v-edge-strong) !important;
+  color: var(--v-ink) !important;
+}
+
+body #catPanel .session-slider-wrap input[type="range"] {
+  accent-color: var(--v-accent);
+}
+
+/* Bottom row: effects switch and author toggle. */
+body #catPanel :is(.visual-effects-btn, .author-toggle-btn),
+body .site-footer a {
+  background: var(--v-surface) !important;
+  border-color: var(--v-edge-strong) !important;
+  color: var(--v-ink-soft) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+}
+
+/* Grammar level filters: the first ("all levels") takes the language accent. */
+body #searchPanel .grammar-reference-filter:nth-child(1) {
+  --filter-accent: var(--v-accent);
+}
+
+body #searchPanel .grammar-reference-intro {
+  background: radial-gradient(70% 95% at 50% 0, rgba(var(--v-accent-rgb), .07), transparent) !important;
+}
+
+/* ------------------------------------------------------------------ game */
+body #mainCard .stat-value {
+  color: var(--v-accent-text) !important;
+}
+
+body #mainCard .progress-fill {
+  background-color: var(--v-mid) !important;
+  background-image:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent),
+    linear-gradient(90deg, var(--v-from), var(--v-mid) 50%, var(--v-to)) !important;
+}
+
+/* -------------------------------------------------------- floating docks */
+body .language-dock {
+  background: rgba(10, 13, 20, .92) !important;
+  border-color: var(--v-edge-strong) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .5) !important;
+}
+
+body .arrow-dock-btn {
+  background: linear-gradient(180deg, var(--v-surface-raised), var(--v-surface)) !important;
+  border-color: var(--v-edge-strong) !important;
+  color: var(--v-ink) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 3px 0 rgba(0, 0, 0, .55) !important;
+}
+
+/* Answer field and guide: dark fields with a calm edge; focus lights up in the
+   language accent instead of a white frame. */
+body #mainCard .input-shell input {
+  background: linear-gradient(180deg, #10141d, #0a0d13);
+  border-color: rgba(255, 255, 255, .3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px rgba(0, 0, 0, .4), 0 8px 22px rgba(0, 0, 0, .3);
+}
+
+body #mainCard .input-shell input:focus {
+  border-color: var(--v-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .08),
+    0 0 0 2px rgba(var(--v-accent-rgb), .22),
+    0 0 22px rgba(var(--v-accent-rgb), .16);
+}
+
+body #mainCard .answer-guide {
+  border-color: rgba(255, 255, 255, .26) !important;
+}
+
+body #mainCard .answer-guide :is(.skip-card-btn, .hint-btn, .key-badge) {
+  background: linear-gradient(180deg, var(--v-surface-raised), var(--v-surface));
+  border-color: rgba(255, 255, 255, .26);
+}
+
+body #mainCard .answer-guide :is(.skip-card-btn, .hint-btn):is(:hover, :focus-visible) {
+  border-color: rgba(var(--v-accent-rgb), .75);
+  background: linear-gradient(180deg, var(--v-surface-hover), var(--v-surface-raised));
+}
+
+/* Link-style buttons: accent hover instead of the old lime wash. */
+body :is(.search-link, .author-toggle-btn):hover {
+  border-color: rgba(var(--v-accent-rgb), .75) !important;
+  background: linear-gradient(180deg, var(--v-surface-hover), var(--v-surface-raised)) !important;
+}
+
+/* Tour steps (the shared onboarding dialog outside the welcome card). */
+body #onboardingDialog.onboarding-dialog:not(.is-welcome) .onboarding-panel {
+  background:
+    radial-gradient(ellipse at 0 0, rgba(var(--v-accent-rgb), .1), transparent 60%),
+    linear-gradient(180deg, #10131b, #0a0c12) !important;
+  border-color: rgba(var(--v-accent-rgb), .45) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 18px 42px rgba(0, 0, 0, .55) !important;
+}
+
+body #onboardingDialog.onboarding-dialog:not(.is-welcome) .onboarding-primary-btn {
+  background: var(--v-gradient) !important;
+  border: 1px solid rgba(255, 255, 255, .24) !important;
+  border-bottom: 3px solid rgba(0, 0, 0, .42) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 26px rgba(var(--v-glow), .3) !important;
+}
+
+body #onboardingDialog.onboarding-dialog:not(.is-welcome) .onboarding-primary-btn:hover {
+  filter: saturate(1.12) brightness(1.08);
+}
+
+body #onboardingDialog.onboarding-dialog:not(.is-welcome) :is(.onboarding-back-btn, .onboarding-skip-btn) {
+  color: var(--v-ink-soft);
+}
+
+body #onboardingDialog.onboarding-dialog:not(.is-welcome) .onboarding-progress {
+  color: var(--v-accent-text) !important;
+}
+
+/* Round results: "New round" is the main action, settings is secondary. */
+body #mainCard .session-end .restart-btn {
+  background: var(--v-gradient) !important;
+  border: 1px solid rgba(255, 255, 255, .24) !important;
+  border-bottom: 3px solid rgba(0, 0, 0, .42) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 28px rgba(var(--v-glow), .3) !important;
+}
+
+body #mainCard .session-end .restart-btn:hover {
+  filter: saturate(1.12) brightness(1.08);
+}
+
+body #mainCard .session-end .session-settings-btn {
+  background: linear-gradient(180deg, var(--v-surface-raised), var(--v-surface)) !important;
+  border-color: var(--v-edge-strong) !important;
+  color: var(--v-ink) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 2px 0 rgba(0, 0, 0, .5) !important;
+}
+
+body #mainCard .session-end .session-settings-btn:hover {
+  background: linear-gradient(180deg, var(--v-surface-hover), var(--v-surface-raised)) !important;
+  border-color: rgba(var(--v-accent-rgb), .6) !important;
+}
