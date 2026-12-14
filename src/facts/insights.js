@@ -5,7 +5,7 @@ const SCHENGEN = new Set("frankreich spanien schweden polen oesterreich ungarn k
 const NATO = new Set("frankreich spanien schweden polen ungarn kroatien griechenland bulgarien rumaenien tschechien slowakei slowenien italien niederlande belgien daenemark finnland norwegen portugal luxemburg montenegro albanien nordmazedonien tuerkei kanada usa".split(" "));
 
 const COPY = {
-  de: { density: "Bevölkerungsdichte", size: "Größe im Vergleich", roughly: "etwa", times: "× Deutschland", share: "% von Deutschland", people: "Einw./km²", context: "Einordnung", federal: "Bundesland · Deutschland", constituent: "Landesteil · Vereinigtes Königreich", eu: "EU", euro: "Eurozone", schengen: "Schengen", nato: "NATO", un: "UN" },
+  de: { density: "Bevölkerungs\u00ADdichte", size: "Größe im Vergleich", roughly: "etwa", times: "× Deutschland", share: "% von Deutschland", people: "Einw./km²", context: "Einordnung", federal: "Bundesland · Deutschland", constituent: "Landesteil · Vereinigtes Königreich", eu: "EU", euro: "Eurozone", schengen: "Schengen", nato: "NATO", un: "UN" },
   en: { density: "Population density", size: "Size compared", roughly: "about", times: "× Germany", share: "% of Germany", people: "people/km²", context: "In context", federal: "Federal state · Germany", constituent: "Constituent country · United Kingdom", eu: "EU", euro: "Euro area", schengen: "Schengen", nato: "NATO", un: "UN" },
   hr: { density: "Gustoća naseljenosti", size: "Usporedba površine", roughly: "oko", times: "× Njemačka", share: "% Njemačke", people: "stan./km²", context: "Pripadnost", federal: "Savezna pokrajina · Njemačka", constituent: "Dio zemlje · Ujedinjena Kraljevina", eu: "EU", euro: "Eurozona", schengen: "Schengen", nato: "NATO", un: "UN" },
 };

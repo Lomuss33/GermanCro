@@ -586,21 +586,35 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     return row;
   }
 
+  // Differing values stay side by side; values both share collapse into
+  // one compact tile grid instead of a tall stack of centred rows.
   function createDetails(a, b, rows) {
     const section = createSection(t("facts.compare.details"), "is-details");
     const list = node("div", "facts-compare-rows");
+    const shared = node("div", "facts-compare-shared");
     rows.forEach(([key, label, valueA, valueB]) => {
-      const row = createRow(label, valueA, valueB);
-      row.dataset.field = key;
-    if (BLIND_FIELDS.has(key)) {
-      row.dataset.blind = "";
-    }
-      list.appendChild(row);
+      const equal = isNonEmptyFactValue(valueA) && sameText(valueA, valueB);
+      const item = equal
+        ? node("div", "facts-compare-shared-tile")
+        : createRow(label, valueA, valueB);
+      if (equal) {
+        item.append(node("span", "facts-compare-shared-label", label), node("span", "facts-compare-shared-value", String(valueA)));
+      }
+      item.dataset.field = key;
+      if (BLIND_FIELDS.has(key)) {
+        item.dataset.blind = "";
+      }
+      (equal ? shared : list).appendChild(item);
     });
     if (a.context.length || b.context.length) {
       list.appendChild(createListRow(t("facts.compare.memberships"), a.context, b.context));
     }
     section.appendChild(list);
+    if (shared.children.length) {
+      const block = node("div", "facts-compare-shared-block");
+      block.append(node("div", "facts-compare-shared-head", `= ${t("facts.compare.inCommon")}`), shared);
+      section.appendChild(block);
+    }
     return section;
   }
 

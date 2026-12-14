@@ -1,0 +1,422 @@
+/* Facts, premium finish.
+   Fewer hairlines, more shape: facts become tiles with an icon, lists
+   become coloured chips, people become cards. Every section has one fixed
+   colour by meaning (neighbours cyan, borders lime, places amber, nature
+   green, people per field) so the eye learns where to look. Loaded last. */
+
+body .facts-panel #factsContent > .facts-view:not(.facts-compare) {
+  --fp-tile: #090c13;
+  --fp-tile-hover: #10141e;
+  --fp-line: rgba(255, 255, 255, .1);
+  --fp-soft: rgba(236, 241, 250, .66);
+}
+
+/* ── Hairline decorations off ──────────────────────────────────────────── */
+body .facts-panel #factsContent :is(.facts-grid, .facts-list-section, .facts-list-title,
+  .facts-notable-people-title, .facts-notable-people-group, .facts-context-chip):not(#_)::before,
+body .facts-panel #factsContent :is(.facts-grid, .facts-list-section, .facts-list-title,
+  .facts-notable-people-title, .facts-notable-people-group, .facts-context-chip):not(#_)::after {
+  display: none !important;
+}
+
+body .facts-panel #factsContent :is(.facts-notable-people, .facts-notable-people-title,
+  .facts-context-strip, .facts-list-section, .facts-chip):not(#_) {
+  background-image: none !important;
+}
+
+body .facts-panel #factsContent .facts-icon {
+  flex: none;
+  font-size: 1.15em;
+  line-height: 1;
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  filter: saturate(1.15);
+}
+
+/* ── Context line under the head: a small tag, no rule ─────────────────── */
+body .facts-panel #factsContent .facts-context-strip:not(#_) {
+  justify-content: center;
+  margin: 2px 0 0 !important;
+  padding: 10px 0 2px !important;
+}
+
+body .facts-panel #factsContent .facts-context-chip:not(#_) {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  padding: 4px 10px !important;
+  border: 1px solid rgba(125, 211, 252, .35) !important;
+  background: rgba(125, 211, 252, .08) !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+}
+
+/* ── Fact grid: tiles with icon + label, big value ─────────────────────── */
+body .facts-panel #factsContent .facts-view > .facts-grid:not(#_) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 176px), 1fr)) !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 12px 16px 4px !important;
+}
+
+body .facts-panel #factsContent .facts-grid > .facts-card:not(#_):not(#_) {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 5px;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 10px 12px 11px !important;
+  border: 1px solid var(--fp-line) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .035), transparent 60%),
+    var(--fp-tile) !important;
+  box-shadow: inset 0 -2px 0 rgba(var(--v-accent-rgb), .0) !important;
+  text-align: left !important;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-label:not(#_) {
+  display: flex !important;
+  align-items: center;
+  gap: 7px;
+  margin: 0 !important;
+  color: var(--fp-soft) !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: .07em !important;
+  line-height: 1.25 !important;
+  text-align: left !important;
+  text-transform: uppercase !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: auto;
+  -webkit-text-fill-color: currentColor;
+  background: none !important;
+}
+
+body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-label .facts-icon {
+  font-size: 16px;
+}
+
+body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-value:not(#_) {
+  display: block !important;
+  color: #fff !important;
+  font-size: clamp(15.5px, 2vw, 18px) !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  text-align: left !important;
+  overflow-wrap: anywhere;
+}
+
+body .facts-panel #factsContent .facts-grid > .facts-card.facts-card--dense .facts-card-value:not(#_) {
+  font-size: 15px !important;
+}
+
+body .facts-panel #factsContent .facts-grid > .facts-card.facts-card--very-dense .facts-card-value:not(#_) {
+  font-size: 13.5px !important;
+}
+
+@media (hover: hover) {
+  body .facts-panel #factsContent .facts-grid > a.facts-card:not(#_):not(#_):hover {
+    border-color: rgba(var(--v-accent-rgb), .6) !important;
+    background:
+      linear-gradient(180deg, rgba(var(--v-accent-rgb), .14), transparent 75%),
+      var(--fp-tile-hover) !important;
+    box-shadow: inset 0 -2px 0 rgb(var(--v-accent-rgb)), 0 0 20px rgba(var(--v-accent-rgb), .16) !important;
+    transform: translateY(-1px);
+  }
+}
+
+/* ── List sections: icon title + coloured chips ────────────────────────── */
+body .facts-panel #factsContent .facts-list-section:not(#_) {
+  --kind: var(--list-accent, rgb(var(--v-accent-rgb)));
+}
+
+body .facts-panel #factsContent .facts-list-section[data-kind="neighbors"]:not(#_) { --kind: #22d3ee; }
+body .facts-panel #factsContent .facts-list-section[data-kind="borders"]:not(#_) { --kind: #a3e635; }
+body .facts-panel #factsContent .facts-list-section[data-kind="places"]:not(#_) { --kind: #fbbf24; }
+body .facts-panel #factsContent .facts-list-section[data-kind="nature"]:not(#_) { --kind: #34d399; }
+body .facts-panel #factsContent .facts-list-section[data-kind="institutions"]:not(#_) { --kind: #a78bfa; }
+body .facts-panel #factsContent .facts-list-section[data-kind="seas"]:not(#_) { --kind: #38bdf8; }
+body .facts-panel #factsContent .facts-list-section[data-kind="languages"]:not(#_) { --kind: #f472b6; }
+body .facts-panel #factsContent .facts-list-section[data-kind="time"]:not(#_) { --kind: #c4b5fd; }
+body .facts-panel #factsContent .facts-list-section[data-kind="science"]:not(#_) { --kind: #22d3ee; }
+body .facts-panel #factsContent .facts-list-section[data-kind="engineering"]:not(#_) { --kind: #fb923c; }
+body .facts-panel #factsContent .facts-list-section[data-kind="art"]:not(#_) { --kind: #f472b6; }
+body .facts-panel #factsContent .facts-list-section[data-kind="politics"]:not(#_) { --kind: #a78bfa; }
+
+body .facts-panel #factsContent .facts-view > .facts-list-section:not(#_) {
+  display: grid !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 12px 16px 2px !important;
+  border: 0 !important;
+  text-align: left !important;
+}
+
+body .facts-panel #factsContent :is(.facts-list-title, .facts-notable-people-title):not(#_) {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 8px;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--kind) !important;
+  font-size: 13.5px !important;
+  font-weight: 900 !important;
+  letter-spacing: .1em !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+  text-transform: uppercase !important;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: 0 0 14px color-mix(in srgb, var(--kind) 40%, transparent);
+}
+
+body .facts-panel #factsContent :is(.facts-list-title, .facts-notable-people-title) .facts-icon {
+  font-size: 17px;
+  text-shadow: none;
+}
+
+body .facts-panel #factsContent .facts-list-section .facts-chip-list:not(#_) {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body .facts-panel #factsContent .facts-list-section .facts-chip:not(#_):not(#_) {
+  display: inline-flex !important;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: auto !important;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0 !important;
+  padding: 6px 12px 6px 11px !important;
+  border: 1px solid color-mix(in srgb, var(--kind) 38%, transparent) !important;
+  border-left: 3px solid var(--kind) !important;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--kind) 16%, transparent), color-mix(in srgb, var(--kind) 4%, transparent)),
+    #05070b !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 750 !important;
+  letter-spacing: .01em !important;
+  line-height: 1.25 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+body .facts-panel #factsContent .facts-list-section .facts-chip-label:not(#_) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body .facts-panel #factsContent .facts-list-section .facts-chip:not(#_):not(#_)::after {
+  position: static !important;
+  margin: 0 !important;
+  color: var(--kind) !important;
+  font-size: 13px;
+  opacity: .9;
+  transform: none !important;
+}
+
+@media (hover: hover) {
+  body .facts-panel #factsContent .facts-list-section .facts-chip:not(#_):not(#_):hover {
+    border-color: var(--kind) !important;
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--kind) 30%, transparent), color-mix(in srgb, var(--kind) 8%, transparent)),
+      #05070b !important;
+    box-shadow: 0 0 18px color-mix(in srgb, var(--kind) 28%, transparent) !important;
+    transform: translateY(-1px);
+  }
+}
+
+/* ── Notable people: one card per field ────────────────────────────────── */
+body .facts-panel #factsContent .facts-view > .facts-notable-people:not(#_) {
+  --kind: #fde047;
+  display: grid !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 16px 16px 4px !important;
+  border: 0 !important;
+}
+
+body .facts-panel #factsContent .facts-notable-people-groups:not(#_) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)) !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+
+body .facts-panel #factsContent .facts-notable-people .facts-notable-people-group:not(#_):not(#_) {
+  grid-column: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  display: grid !important;
+  align-content: start;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 10px 10px 11px !important;
+  border: 1px solid color-mix(in srgb, var(--kind) 30%, transparent) !important;
+  border-top: 3px solid var(--kind) !important;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--kind) 13%, transparent), transparent 70%),
+    #05070b !important;
+}
+
+body .facts-panel #factsContent .facts-notable-people-group .facts-list-title:not(#_) {
+  font-size: 12.5px !important;
+}
+
+body .facts-panel #factsContent .facts-notable-people-group .facts-chip-list:not(#_) {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 4px !important;
+}
+
+body .facts-panel #factsContent .facts-notable-people-group .facts-chip:not(#_):not(#_) {
+  justify-content: space-between;
+  min-height: 34px;
+  border-color: transparent !important;
+  border-left-width: 2px !important;
+  background: rgba(255, 255, 255, .035) !important;
+  font-size: 14.5px !important;
+}
+
+/* ── Compare view: tighter rhythm, bigger type ─────────────────────────── */
+body #factsContent > .facts-view.facts-compare:not(#_) {
+  gap: 20px;
+}
+
+body #factsContent .facts-compare .facts-compare-notes:not(#_) {
+  margin: -6px 0 0;
+}
+
+body #factsContent .facts-compare .facts-compare-note:not(#_) {
+  font-size: 14px;
+}
+
+body #factsContent .facts-compare .facts-compare-section-title:not(#_) {
+  color: rgb(var(--v-accent-rgb));
+  font-size: 13.5px;
+  text-shadow: 0 0 14px rgba(var(--v-accent-rgb), .35);
+}
+
+body #factsContent .facts-compare .facts-compare-section-rule:not(#_) {
+  background: linear-gradient(90deg, rgba(var(--v-accent-rgb), .35), transparent);
+}
+
+body #factsContent .facts-compare .facts-compare-metric:not(#_) {
+  gap: 6px 16px;
+  padding: 10px 0 12px;
+}
+
+body #factsContent .facts-compare .facts-compare-metric-num:not(#_) {
+  font-size: clamp(18px, 2.6vw, 25px);
+}
+
+body #factsContent .facts-compare .facts-compare-metric-label:not(#_),
+body #factsContent .facts-compare .facts-compare-label:not(#_) {
+  color: rgba(236, 241, 250, .7);
+  font-size: 11.5px;
+}
+
+body #factsContent .facts-compare .facts-compare-scale-stage:not(#_) {
+  --stage: 128px;
+}
+
+body #factsContent .facts-compare .facts-compare-scale:not(#_) {
+  margin-top: 6px;
+}
+
+body #factsContent .facts-compare .facts-compare-row:not(#_) {
+  gap: 14px;
+  padding: 9px 0;
+}
+
+body #factsContent .facts-compare .facts-compare-cell:not(#_) {
+  font-size: 15.5px;
+  font-weight: 750;
+}
+
+/* Values both share: one tile grid instead of a tall centred stack. */
+body #factsContent .facts-compare .facts-compare-shared-block {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+body #factsContent .facts-compare .facts-compare-shared-head {
+  color: rgba(236, 241, 250, .78);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+body #factsContent .facts-compare .facts-compare-shared {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+  gap: 6px;
+}
+
+body #factsContent .facts-compare .facts-compare-shared-tile {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  background:
+    linear-gradient(90deg, var(--cmp-a) 50%, var(--cmp-b) 50%) top / 100% 2px no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, .04), transparent 70%),
+    #090c13;
+}
+
+body #factsContent .facts-compare .facts-compare-shared-label {
+  color: rgba(236, 241, 250, .62);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+body #factsContent .facts-compare .facts-compare-shared-value {
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  body #factsContent > .facts-view.facts-compare:not(#_) {
+    gap: 16px;
+  }
+
+  body #factsContent .facts-compare .facts-compare-scale-stage:not(#_) {
+    --stage: 104px;
+  }
+
+  body .facts-panel #factsContent .facts-list-section .facts-chip:not(#_):not(#_) {
+    font-size: 14px !important;
+  }
+}
+
+body #factsContent .facts-compare .facts-compare-shared:not(#_) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr));
+}
+
+body #factsContent .facts-compare .facts-compare-side:not(#_) {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}

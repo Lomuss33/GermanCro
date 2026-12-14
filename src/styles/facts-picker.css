@@ -412,7 +412,8 @@ body .facts-panel.is-blind #factsContent:not(.is-revealed) :is(
   .facts-compare-portrait,
   .facts-compare-board-city,
   .facts-compare-scale-name,
-  .facts-compare-row[data-blind] .facts-compare-cell
+  .facts-compare-row[data-blind] .facts-compare-cell,
+  .facts-compare-shared-tile[data-blind] .facts-compare-shared-value
 ) {
   filter: blur(7px);
   opacity: .55;
@@ -431,7 +432,8 @@ body .facts-panel.is-blind #factsContent:not(.is-revealed) :is(
   .facts-compare-portrait,
   .facts-compare-board-city,
   .facts-compare-scale-name,
-  .facts-compare-row[data-blind] .facts-compare-cell
+  .facts-compare-row[data-blind] .facts-compare-cell,
+  .facts-compare-shared-tile[data-blind]
 ) {
   cursor: pointer;
 }

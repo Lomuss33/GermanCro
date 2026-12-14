@@ -346,3 +346,213 @@ body #catPanel .cat-panel-head:not(#_) {
   border-color: transparent !important;
   box-shadow: none !important;
 }
+
+/* ── Second premium pass ───────────────────────────────────────────────
+   The tabs on the answer guide share its frame; difficulty keys carry their
+   own colour; search links show each site's icon; inputs stand out. */
+
+/* Answer guide: one frame, tabs cut from the same line. */
+body #mainCard #answerGuide.answer-guide:not(#_) {
+  --guide-frame: rgba(var(--v-accent-rgb), .42);
+  border: 2px solid var(--guide-frame) !important;
+  background:
+    radial-gradient(90% 70% at 50% 0, rgba(var(--v-accent-rgb), .07), transparent 70%),
+    #020306 !important;
+  box-shadow: 0 0 26px rgba(var(--v-accent-rgb), .08) !important;
+}
+
+body #mainCard #answerGuide :is(#hintBtn, #skipCardBtn, #enterKeyBtn):not(#_):not(#_) {
+  border: 2px solid var(--guide-frame) !important;
+  background:
+    linear-gradient(180deg, rgba(var(--v-accent-rgb), .14), rgba(var(--v-accent-rgb), .04)),
+    #05070b !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+@media (hover: hover) {
+  body #mainCard #answerGuide :is(#hintBtn, #skipCardBtn, #enterKeyBtn):not(#_):not(#_):hover {
+    border-color: rgb(var(--v-accent-rgb)) !important;
+    background:
+      linear-gradient(180deg, rgba(var(--v-accent-rgb), .3), rgba(var(--v-accent-rgb), .08)),
+      #05070b !important;
+    box-shadow: 0 0 18px rgba(var(--v-accent-rgb), .28) !important;
+  }
+}
+
+/* The answer field: brighter frame and placeholder, easy to find. */
+body #mainCard #answer:not(#_):not(:focus) {
+  border: 2px solid rgba(var(--v-accent-rgb), .5) !important;
+  background:
+    radial-gradient(80% 120% at 50% 0, rgba(var(--v-accent-rgb), .1), transparent 70%),
+    #000 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 22px rgba(var(--v-accent-rgb), .12) !important;
+}
+
+body #mainCard #answer:not(#_)::placeholder {
+  color: rgba(255, 255, 255, .62) !important;
+  opacity: 1;
+}
+
+/* Tutorial: a clean key with an accent "?" chip, like "Neue Karten". */
+body #catPanel .cat-panel-toolbar > .tutorial-replay-btn:not(#_):not(#_) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid rgba(255, 255, 255, .2) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 70%),
+    #05070b !important;
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+body #catPanel .cat-panel-toolbar > .tutorial-replay-btn:not(#_):not(#_)::before {
+  content: "?";
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  background: rgb(var(--v-accent-rgb));
+  color: #000;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Difficulty: every key wears its colour, the chosen one glows. */
+body #catPanel .difficulty-panel button[data-diff]:not(.active):not(#_):not(#_) {
+  border: 1px solid rgba(var(--diff-rgb), .5) !important;
+  background:
+    linear-gradient(180deg, rgba(var(--diff-rgb), .26), rgba(var(--diff-rgb), .07) 80%),
+    #05070b !important;
+  color: #fff !important;
+}
+
+@media (hover: hover) {
+  body #catPanel .difficulty-panel button[data-diff]:not(.active):not(#_):not(#_):hover {
+    border-color: rgb(var(--diff-rgb)) !important;
+    background:
+      linear-gradient(180deg, rgba(var(--diff-rgb), .4), rgba(var(--diff-rgb), .12) 80%),
+      #05070b !important;
+  }
+}
+
+body #catPanel .difficulty-panel button[data-diff].active:not(#_):not(#_) {
+  background:
+    radial-gradient(120% 110% at 50% 0, rgba(var(--diff-rgb), .62), rgba(var(--diff-rgb), .16) 75%),
+    #05070b !important;
+  font-weight: 900 !important;
+}
+
+body #catPanel .difficulty-panel button[data-diff]:not(#_):not(#_) {
+  font-size: 14px !important;
+}
+
+/* Search links: site icon + bigger name. */
+body #searchToolsPanel #searchLinks .search-link:not(#_):not(#_) {
+  height: auto;
+  min-height: 42px;
+  padding: 6px 22px 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--search-link-accent) 55%, transparent) !important;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--search-link-accent) 16%, transparent), transparent 85%),
+    #05070b !important;
+}
+
+body #searchToolsPanel #searchLinks .search-link-main:not(#_) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+body #searchToolsPanel #searchLinks .search-link-favicon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .25);
+}
+
+body #searchToolsPanel #searchLinks .search-link-name:not(#_) {
+  color: #fff;
+  font-size: clamp(12.5px, 1.9vw, 15px) !important;
+  font-weight: 800 !important;
+  letter-spacing: .01em !important;
+  text-transform: none !important;
+}
+
+@media (max-width: 420px) {
+  body #searchToolsPanel #searchLinks .search-link:not(#_):not(#_) {
+    padding: 6px 14px 6px 6px;
+  }
+
+  body #searchToolsPanel #searchLinks .search-link-main:not(#_) {
+    gap: 5px;
+  }
+
+  body #searchToolsPanel #searchLinks .search-link-favicon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Reading search: a bold frame, a lens and a readable placeholder. */
+body #readingPanel .reading-search:not(#_) {
+  position: relative;
+  border: 2px solid rgba(var(--rd-accent-rgb, var(--v-accent-rgb)), .55);
+  background:
+    radial-gradient(70% 140% at 0 50%, rgba(var(--rd-accent-rgb, var(--v-accent-rgb)), .12), transparent 70%),
+    #000;
+  box-shadow: 0 0 24px rgba(var(--rd-accent-rgb, var(--v-accent-rgb)), .12);
+}
+
+body #readingPanel .reading-search:not(#_)::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 14px;
+  background: rgb(var(--rd-accent-rgb, var(--v-accent-rgb)));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='square'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='square'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+body #readingPanel .reading-search-input:not(#_):not(#_) {
+  height: 48px;
+  padding: 0 12px;
+  font-size: 16.5px;
+}
+
+body #readingPanel .reading-search-input:not(#_)::placeholder {
+  color: rgba(255, 255, 255, .62);
+}
+
+body #readingPanel .reading-search-btn:not(#_):not(#_) {
+  height: 48px;
+  font-size: 13px;
+}
+
+body #searchToolsPanel .search-tools-label:not(#_) {
+  font-size: clamp(11px, 1.6vw, 13px) !important;
+}
+
+@media (max-width: 520px) {
+  body #searchToolsPanel #searchLinks .search-link:not(#_):not(#_) {
+    padding: 6px 4px !important;
+  }
+
+  body #searchToolsPanel #searchLinks .search-link-arrow:not(#_) {
+    display: none !important;
+  }
+
+  body #searchToolsPanel #searchLinks .search-link-name:not(#_) {
+    font-size: 12.5px !important;
+    white-space: nowrap;
+  }
+}

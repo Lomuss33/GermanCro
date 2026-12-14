@@ -253,7 +253,9 @@ export function updateSearchLinks(card) {
     link.setAttribute("aria-label", `${site.name} – open in a new tab`);
     link.title = `Open ${site.name} in a new tab`;
     link.innerHTML =
-      `<span class="search-link-main"><span class="search-link-name">${site.name}</span></span>` +
+      `<span class="search-link-main">` +
+      (site.favicon ? `<img class="search-link-favicon" src="${site.favicon}" alt="" width="18" height="18" decoding="async">` : "") +
+      `<span class="search-link-name">${site.name}</span></span>` +
       `<span class="search-link-arrow" aria-hidden="true">&#8599;</span>`;
     searchLinksEl.appendChild(link);
   });

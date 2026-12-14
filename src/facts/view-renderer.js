@@ -97,6 +97,45 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
     });
   }
 
+  // Emoji cues so each fact reads at a glance. Labels are localized, so
+  // the lookup goes label -> key per locale.
+  const FIELD_ICONS = {
+    capital: "🏛️", largestCity: "🏙️", anthem: "🎵", founded: "📜", stateForm: "⚖️", nationalDay: "🎉",
+    population: "👥", area: "📐", statesCount: "🗺️", euMemberStates: "🤝", currency: "💶", language: "🗣️",
+    timeZone: "🕒", callingCode: "📞", internetTld: "🌐", bordersCount: "🧭", gdp: "💰", euSince: "🤝",
+    abbreviation: "🔤", stateType: "🏷️", region: "📍", joined: "📜", headOfGovernment: "👤", parliament: "🏛️",
+    landlocked: "⛰️", headquarters: "🏢", institutionSeats: "🏢", organizationType: "🏷️", europeDay: "🎉",
+    unDay: "🎉", euroAreaMembers: "💶", neighboringPartsCount: "🧭", memberStates: "🌍", secretaryGeneral: "👤",
+    officialLanguages: "🗣️",
+  };
+  const LIST_KINDS = {
+    neighbors: ["🧭", "neighbors"], neighboringParts: ["🧭", "neighbors"], neighborStates: ["🧭", "neighbors"],
+    borders: ["🛂", "borders"], highlights: ["📸", "places"], knownFor: ["⭐", "places"], nature: ["🌲", "nature"],
+    institutions: ["🏛️", "institutions"], seas: ["🌊", "seas"], languages: ["🗣️", "languages"], timezones: ["🕒", "time"],
+    science: ["🔬", "science"], engineering: ["⚙️", "engineering"], art: ["🎨", "art"], politics: ["🏛️", "politics"],
+  };
+  const iconCache = new Map();
+  function getIconLookup() {
+    const locale = getLocale();
+    if (!iconCache.has(locale)) {
+      const fields = new Map(Object.entries(FIELD_ICONS).map(([key, icon]) => [t(`facts.fields.${key}`), icon]));
+      const insight = factsInsightCopy(locale);
+      fields.set(insight.density, "🏘️");
+      fields.set(insight.size, "📏");
+      const lists = new Map(Object.entries(LIST_KINDS).map(([key, kind]) => [t(`facts.lists.${key}`), kind]));
+      iconCache.set(locale, { fields, lists });
+    }
+    return iconCache.get(locale);
+  }
+
+  function createIcon(icon) {
+    const iconEl = document.createElement("span");
+    iconEl.className = "facts-icon";
+    iconEl.setAttribute("aria-hidden", "true");
+    iconEl.textContent = icon;
+    return iconEl;
+  }
+
   function createFactsField(field, contextName = "") {
     const normalized = normalizeFactsField(field);
     if (!normalized) {
@@ -142,7 +181,11 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
 
     const cardLabel = document.createElement("div");
     cardLabel.className = "facts-card-label";
-    cardLabel.textContent = label;
+    const fieldIcon = getIconLookup().fields.get(label);
+    if (fieldIcon) {
+      cardLabel.appendChild(createIcon(fieldIcon));
+    }
+    cardLabel.append(label);
 
     const cardValue = document.createElement("div");
     cardValue.className = "facts-card-value";
@@ -177,7 +220,12 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
 
     const title = document.createElement("div");
     title.className = "facts-list-title";
-    title.textContent = label;
+    const [listIcon, listKind] = getIconLookup().lists.get(label) || [];
+    if (listIcon) {
+      title.appendChild(createIcon(listIcon));
+      section.dataset.kind = listKind;
+    }
+    title.append(label);
 
     const list = document.createElement("div");
     list.className = "facts-chip-list";
@@ -242,7 +290,7 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
 
     const title = document.createElement("div");
     title.className = "facts-notable-people-title";
-    title.textContent = t("facts.lists.notablePeople");
+    title.append(createIcon("🌟"), t("facts.lists.notablePeople"));
     section.appendChild(title);
 
     const groupsEl = document.createElement("div");
