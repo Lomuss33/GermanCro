@@ -359,3 +359,192 @@ body #catPanel .cat-panel-meta .cat-count:not(#_):focus-visible {
   .round-ticks > *,
   .round-lock > .round-lock-shackle { transition: none; }
 }
+
+/* ── Word type & topics: folded behind one big toggle ───────────────────
+   Closed by default. Full width, square, lit in the language accent with
+   a bright action block so it reads as "open me" at a glance; the line
+   under the title always says what is picked. */
+body #catPanel .cat-select-toggle:not(#_) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  margin: 6px 0 2px;
+  padding: 8px 8px 8px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(var(--v-accent-rgb, 255, 206, 0), .6) !important;
+  border-left: 4px solid var(--v-accent, #ffce00) !important;
+  border-radius: 0 !important;
+  background:
+    linear-gradient(90deg, rgba(var(--v-accent-rgb, 255, 206, 0), .16), rgba(var(--v-accent-rgb, 255, 206, 0), .03) 60%),
+    #000 !important;
+  box-shadow: 0 0 24px rgba(var(--v-accent-rgb, 255, 206, 0), .2), inset 0 1px 0 rgba(255, 255, 255, .06) !important;
+  color: #fff !important;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow 160ms ease, background-color 160ms ease;
+}
+
+/* A light sweep crosses the closed toggle now and then. */
+body #catPanel .cat-select-toggle:not(#_)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .16), transparent);
+  pointer-events: none;
+  animation: catToggleSweep 5.5s ease-in-out 1s infinite;
+}
+
+body #catPanel .cat-select-toggle[aria-expanded="true"]:not(#_)::after {
+  display: none;
+}
+
+@keyframes catToggleSweep {
+  0%, 70% { transform: translateX(0); }
+  100% { transform: translateX(560%); }
+}
+
+@media (hover: hover) {
+  body #catPanel .cat-select-toggle:not(#_):hover {
+    box-shadow: 0 0 34px rgba(var(--v-accent-rgb, 255, 206, 0), .38), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+  }
+}
+
+body #catPanel .cat-select-toggle:not(#_):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Four squares in the word-type colours. */
+body #catPanel .cat-select-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 12px);
+  gap: 4px;
+}
+
+body #catPanel .cat-select-toggle-grid > span {
+  width: 12px;
+  height: 12px;
+  background: #47a6ff;
+}
+
+body #catPanel .cat-select-toggle-grid > span:nth-child(2) { background: #ff8a3d; }
+body #catPanel .cat-select-toggle-grid > span:nth-child(3) { background: #3dffa2; }
+body #catPanel .cat-select-toggle-grid > span:nth-child(4) { background: #ff4fd8; }
+
+body #catPanel .cat-select-toggle-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+body #catPanel .cat-select-toggle-title {
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+body #catPanel .cat-select-toggle-summary {
+  overflow: hidden;
+  color: rgba(236, 241, 250, .7);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body #catPanel .cat-select-toggle-summary:empty {
+  display: none;
+}
+
+body #catPanel .cat-select-toggle-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 14px;
+  background: var(--v-accent, #ffce00);
+  color: #000;
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+body #catPanel .cat-select-toggle-chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition: rotate 200ms ease, translate 200ms ease;
+}
+
+/* Open: the action turns into a quiet "done". */
+body #catPanel .cat-select-toggle[aria-expanded="true"] .cat-select-toggle-action {
+  border: 1px solid rgba(var(--v-accent-rgb, 255, 206, 0), .7);
+  background: #000;
+  color: var(--v-accent-text, #ffd84a);
+}
+
+body #catPanel .cat-select-toggle[aria-expanded="true"] .cat-select-toggle-chevron {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+body #catPanel .category-selection[hidden] {
+  display: none !important;
+}
+
+body #catPanel .category-selection.is-opening {
+  animation: catSelectionIn 260ms cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes catSelectionIn {
+  from { opacity: 0; translate: 0 -8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 480px) {
+  body #catPanel .cat-select-toggle:not(#_) {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding-left: 10px;
+  }
+
+  body #catPanel .cat-select-toggle-grid {
+    grid-template-columns: repeat(2, 10px);
+    gap: 3px;
+  }
+
+  body #catPanel .cat-select-toggle-grid > span {
+    width: 10px;
+    height: 10px;
+  }
+
+  body #catPanel .cat-select-toggle-action {
+    padding: 0 10px;
+    letter-spacing: .06em;
+  }
+}
+
+html[data-effects="reduced"] body #catPanel .cat-select-toggle::after,
+html[data-effects="reduced"] body #catPanel .category-selection.is-opening {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body #catPanel .cat-select-toggle::after,
+  body #catPanel .category-selection.is-opening {
+    animation: none;
+  }
+}

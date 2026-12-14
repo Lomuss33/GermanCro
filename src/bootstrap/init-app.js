@@ -42,6 +42,7 @@ import {
 } from "../authoring/card-authoring.js";
 import { createFactsController } from "../facts/controller.js";
 import { createReadingController } from "../reading/controller.js";
+import { createCategoryToggleController } from "../game/category-toggle.js";
 import { renderSiteTitleLineContent } from "../ui/site-title.js";
 import {
   SESSION_SIZE,
@@ -699,6 +700,7 @@ function switchLearningMode(nextLanguage) {
     installGuideController.maybeShow();
     cardAuthoringController.renderMode();
     categoryPanelController.buildTopicPanel();
+    categoryToggleController.render();
     updateStats();
     factsController.render();
     readingController.render();
@@ -851,8 +853,7 @@ function submitCurrentAnswer({ finishNow = false } = {}) {
     // corrected answer still gets a (smaller) green confirmation.
     showFeedbackBurst("success", countsTowardStreak && streak >= 3);
     if (countsTowardStreak) {
-      showCombo(streak, t);
-      showToast(getEncouragement(streak), { tone: "cheer" });
+      showCombo(streak, t, getEncouragement(streak));
     }
     inputEl.className = "correct";
     updateStats({ event: "correct" });
@@ -1443,6 +1444,7 @@ async function initApp() {
   readingController.init();
   renderStaticUi();
   categoryPanelController.buildTopicPanel();
+  categoryToggleController.init();
   hasBootstrappedApp = true;
   initPageScrollAssist({
     targets: () => [
@@ -1471,6 +1473,7 @@ async function initApp() {
 
 const factsController = createFactsController({ t, getLocale, getLocaleBundle, getTargetLanguage });
 const readingController = createReadingController({ getLocale, getCards: () => allCards });
+const categoryToggleController = createCategoryToggleController({ translate: t });
 
 window.startSession = startSession;
 viewportController.init();

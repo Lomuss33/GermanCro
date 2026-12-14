@@ -196,27 +196,72 @@ export function showEnterTimeBurst({ currentCardShownAt, getElapsedMs }) {
   createBurst(formatEnterBurstTime(roundTimeMs), "enter-time-burst-total", 3200);
 }
 
-export function showCombo(streak, translate) {
+// Streak burst: centred over the card, square rings expand, shards fan
+// out, and the count lands in the middle with one line of praise.
+const COMBO_SHARDS = { 1: 10, 2: 14, 3: 20 };
+
+export function showCombo(streak, translate, message = null) {
   if (streak < 3 || !comboPop) {
     return;
   }
 
-  const label = translate(`combo.${Math.min(streak, 8)}`);
-  const count = document.createElement("span");
-  count.className = "combo-count";
-  count.textContent = `\u00D7${streak}`;
-  comboPop.replaceChildren(count);
-  if (label && label !== `combo.${Math.min(streak, 8)}`) {
-    const text = document.createElement("span");
-    text.className = "combo-label";
-    text.textContent = label;
-    comboPop.append(text);
+  const key = `combo.${Math.min(streak, 8)}`;
+  const comboLabel = translate(key);
+  const label = message || (comboLabel && comboLabel !== key ? comboLabel : "");
+  const tier = streak >= 8 ? "3" : streak >= 5 ? "2" : "1";
+
+  const span = (className, text) => {
+    const element = document.createElement("span");
+    element.className = className;
+    if (text) element.textContent = text;
+    return element;
+  };
+
+  const rings = span("combo-rings");
+  for (let index = 0; index < 3; index += 1) {
+    const ring = span("combo-ring");
+    ring.style.setProperty("--i", String(index));
+    rings.append(ring);
   }
-  comboPop.dataset.tier = streak >= 8 ? "3" : streak >= 5 ? "2" : "1";
+
+  const shards = span("combo-shards");
+  const shardCount = COMBO_SHARDS[tier];
+  for (let index = 0; index < shardCount; index += 1) {
+    const shard = span("combo-shard");
+    shard.style.setProperty("--a", `${(360 / shardCount) * index + (index % 2 ? 6 : -6)}deg`);
+    shard.style.setProperty("--d", `${index % 3 === 0 ? 1.25 : index % 3 === 1 ? 1 : .8}`);
+    shard.style.setProperty("--c", String(index % 6));
+    shards.append(shard);
+  }
+
+  const core = span("combo-core");
+  const count = span("combo-count");
+  count.append(span("combo-times", "\u00D7"), document.createTextNode(String(streak)));
+  core.append(count);
+  if (label) {
+    const text = span("combo-label");
+    [...label].forEach((character, index) => {
+      const letter = span("combo-letter", character === " " ? "\u00A0" : character);
+      letter.style.setProperty("--i", String(index));
+      text.append(letter);
+    });
+    text.setAttribute("aria-label", label);
+    core.append(text);
+  }
+
+  comboPop.replaceChildren(rings, shards, core);
+  comboPop.dataset.tier = tier;
   comboPop.classList.remove("animate");
   void comboPop.offsetWidth;
   comboPop.classList.add("animate");
+  clearTimeout(comboTimer);
+  comboTimer = setTimeout(() => {
+    comboPop.classList.remove("animate");
+    comboPop.replaceChildren();
+  }, 1700);
 }
+
+let comboTimer = 0;
 
 export function showToast(message, { tone = "" } = {}) {
   if (!message) {

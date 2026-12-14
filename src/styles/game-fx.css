@@ -137,60 +137,143 @@ body #mainCard .input-shell.fx-error::after {
   80% { transform: translateX(2px); }
 }
 
-/* ── Combo chip: ×N in spectrum glass, pops in, floats away ─────────────── */
+/* ── Streak burst: centred over the card. Square rings expand and turn,
+   shards fan out, the count lands in a black tile with a gradient frame
+   and the praise letters fan in, then everything expands and fades. ──── */
 #gameArea > .combo-pop {
-  z-index: 9;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 4px 10px 5px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  border-radius: 999px;
-  background: rgba(10, 13, 20, .78);
-  -webkit-backdrop-filter: blur(10px) saturate(1.4);
-  backdrop-filter: blur(10px) saturate(1.4);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .38), 0 0 18px rgba(var(--fx-green-rgb), .18);
+  --combo-1: #19d27a;
+  --combo-2: #12c2e6;
+  --combo-3: #9be22d;
+  --combo-glow: 25, 210, 122;
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
   color: #fff;
-  font-size: calc(11px * var(--type-scale-body));
-  letter-spacing: .08em;
+  opacity: 1;
+  pointer-events: none;
+  text-transform: none;
+  letter-spacing: 0;
   white-space: nowrap;
-  transform-origin: 100% 50%;
+}
+
+#gameArea > .combo-pop[data-tier="2"] {
+  --combo-1: #12c2e6;
+  --combo-2: #3d7bff;
+  --combo-3: #8b5cff;
+  --combo-glow: 61, 123, 255;
+}
+
+#gameArea > .combo-pop[data-tier="3"] {
+  --combo-1: #ffc400;
+  --combo-2: #ff3fa4;
+  --combo-3: #8b5cff;
+  --combo-glow: 255, 63, 164;
 }
 
 #gameArea > .combo-pop:not(.animate) {
   visibility: hidden;
 }
 
+/* The pieces animate themselves; the layer stays put and opaque. */
+#gameArea > .combo-pop.animate {
+  animation: none;
+}
+
+#gameArea > .combo-pop :is(.combo-rings, .combo-shards) {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+#gameArea > .combo-pop .combo-ring {
+  position: absolute;
+  left: -56px;
+  top: -56px;
+  width: 112px;
+  height: 112px;
+  border: 2px solid var(--combo-1);
+  box-shadow: 0 0 18px rgba(var(--combo-glow), .45), inset 0 0 12px rgba(var(--combo-glow), .3);
+  opacity: 0;
+  animation: fxComboRing 950ms cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 120ms) both;
+}
+
+#gameArea > .combo-pop .combo-ring:nth-child(2) { border-color: var(--combo-2); }
+#gameArea > .combo-pop .combo-ring:nth-child(3) { border-color: var(--combo-3); border-width: 1px; }
+
+@keyframes fxComboRing {
+  0% { opacity: 0; transform: rotate(45deg) scale(.15); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(135deg) scale(2.8); }
+}
+
+#gameArea > .combo-pop .combo-shard {
+  position: absolute;
+  left: -3px;
+  top: -12px;
+  width: 6px;
+  height: 24px;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: var(--combo-1);
+  opacity: 0;
+  animation: fxComboShard 900ms var(--fx-ease-out) 70ms both;
+}
+
+#gameArea > .combo-pop .combo-shard:nth-child(6n + 2) { background: var(--combo-2); }
+#gameArea > .combo-pop .combo-shard:nth-child(6n + 3) { background: var(--combo-3); }
+#gameArea > .combo-pop .combo-shard:nth-child(6n + 4) { background: #fff; }
+#gameArea > .combo-pop .combo-shard:nth-child(6n + 5) { background: var(--combo-2); height: 16px; }
+#gameArea > .combo-pop .combo-shard:nth-child(6n) { background: var(--combo-1); height: 30px; }
+
+@keyframes fxComboShard {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(-14px) scale(.3); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(-150px * var(--d))) scale(1); }
+}
+
+#gameArea > .combo-pop .combo-core {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 10px 24px 12px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#000, #000) padding-box,
+    linear-gradient(115deg, var(--combo-1), var(--combo-2), var(--combo-3)) border-box;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), 0 0 42px rgba(var(--combo-glow), .45), 0 18px 40px rgba(0, 0, 0, .55);
+  animation: fxComboCore 1500ms var(--fx-ease-out) both;
+}
+
+@keyframes fxComboCore {
+  0% { opacity: 0; transform: scale(.3) rotate(-10deg); filter: blur(8px); }
+  14% { opacity: 1; transform: scale(1.14) rotate(2deg); filter: blur(0); }
+  24% { transform: scale(1) rotate(0); }
+  74% { opacity: 1; transform: scale(1); filter: blur(0); }
+  100% { opacity: 0; transform: scale(1.35); filter: blur(6px); }
+}
+
 #gameArea > .combo-pop .combo-count {
-  background: linear-gradient(90deg, #9be22d, #19d27a, #12c2e6);
+  background: linear-gradient(100deg, var(--combo-1), var(--combo-2) 55%, var(--combo-3));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  font-size: 1.45em;
-  font-weight: 900;
-  letter-spacing: -.02em;
-  line-height: 1;
-}
-
-#gameArea > .combo-pop .combo-label {
-  color: rgba(255, 255, 255, .9);
-  font-weight: 800;
-}
-
-#gameArea > .combo-pop[data-tier="2"] {
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .38), 0 0 20px rgba(18, 194, 230, .26);
-}
-
-#gameArea > .combo-pop[data-tier="2"] .combo-count {
-  background-image: linear-gradient(90deg, #19d27a, #12c2e6, #3d7bff, #8b5cff);
-}
-
-#gameArea > .combo-pop[data-tier="3"] {
-  border-color: transparent;
-  background:
-    linear-gradient(rgba(10, 13, 20, .86), rgba(10, 13, 20, .86)) padding-box,
-    var(--fx-spectrum) border-box;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .38), 0 0 24px rgba(255, 63, 164, .3);
+  filter: drop-shadow(0 0 14px rgba(var(--combo-glow), .55));
+  font-size: calc(46px * var(--type-scale-body, 1));
+  font-weight: 950;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.03em;
+  line-height: .95;
 }
 
 #gameArea > .combo-pop[data-tier="3"] .combo-count {
@@ -199,16 +282,30 @@ body #mainCard .input-shell.fx-error::after {
   animation: fxSpectrumSlide 1.2s linear both;
 }
 
-#gameArea > .combo-pop.animate {
-  animation: fxComboPop 1250ms var(--fx-ease-out) forwards;
+#gameArea > .combo-pop .combo-times {
+  margin-right: 2px;
+  font-size: .55em;
+  vertical-align: .32em;
 }
 
-@keyframes fxComboPop {
-  0% { opacity: 0; transform: translateY(8px) scale(.55); filter: blur(6px); }
-  16% { opacity: 1; transform: translateY(0) scale(1.1); filter: blur(0); }
-  28% { transform: translateY(0) scale(1); }
-  72% { opacity: 1; transform: translateY(-4px) scale(1); filter: blur(0); }
-  100% { opacity: 0; transform: translateY(-22px) scale(.94); filter: blur(3px); }
+#gameArea > .combo-pop .combo-label {
+  display: flex;
+  color: #fff;
+  font-size: calc(13px * var(--type-scale-body, 1));
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-shadow: 0 0 12px rgba(var(--combo-glow), .7);
+  text-transform: uppercase;
+}
+
+#gameArea > .combo-pop .combo-letter {
+  display: inline-block;
+  animation: fxComboLetter 560ms var(--fx-ease-out) calc(150ms + var(--i) * 30ms) both;
+}
+
+@keyframes fxComboLetter {
+  from { opacity: 0; transform: translateY(12px) scale(.3) rotate(-24deg); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
 }
 
 @keyframes fxSpectrumSlide {
@@ -429,6 +526,14 @@ html[data-effects="reduced"] #gameArea > .combo-pop.animate {
   animation: fxComboFade 1200ms linear forwards;
 }
 
+html[data-effects="reduced"] #gameArea > .combo-pop :is(.combo-rings, .combo-shards) {
+  display: none;
+}
+
+html[data-effects="reduced"] #gameArea > .combo-pop :is(.combo-core, .combo-letter, .combo-count) {
+  animation: none;
+}
+
 html[data-effects="reduced"] body > .toast {
   filter: none;
   transition: opacity 160ms linear;
@@ -457,6 +562,14 @@ html[data-effects="reduced"] body > .toast {
 
   #gameArea > .combo-pop.animate {
     animation: fxComboFade 1200ms linear forwards;
+  }
+
+  #gameArea > .combo-pop :is(.combo-rings, .combo-shards) {
+    display: none;
+  }
+
+  #gameArea > .combo-pop :is(.combo-core, .combo-letter, .combo-count) {
+    animation: none;
   }
 
   body > .toast {

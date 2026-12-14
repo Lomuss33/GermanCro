@@ -137,7 +137,10 @@
         "unit": "Karten",
         "roundsLabel": "Runden",
         "roundsUnit": { "one": "Runde", "few": "Runden", "other": "Runden" },
-        "newGame": "Neues Spiel starten"
+        "newGame": "Neues Spiel starten",
+        "toggleTitle": "Wortart & Themen",
+        "toggleOpen": "Auswählen",
+        "toggleClose": "Fertig"
       },
       "search": {
         "title": "Deutschen Ausdruck nachschlagen",
@@ -841,7 +844,10 @@
         "unit": "kartica",
         "roundsLabel": "Krugovi",
         "roundsUnit": { "one": "krug", "few": "kruga", "other": "krugova" },
-        "newGame": "Započni novu igru"
+        "newGame": "Započni novu igru",
+        "toggleTitle": "Vrsta riječi i teme",
+        "toggleOpen": "Odaberi",
+        "toggleClose": "Gotovo"
       },
       "search": {
         "title": "Potraži njemački izraz",
@@ -1537,7 +1543,10 @@
         "unit": "cards",
         "roundsLabel": "Rounds",
         "roundsUnit": { "one": "round", "few": "rounds", "other": "rounds" },
-        "newGame": "Start new game"
+        "newGame": "Start new game",
+        "toggleTitle": "Word type & topics",
+        "toggleOpen": "Choose",
+        "toggleClose": "Done"
       },
       "search": {
         "title": "Look up a German expression",
