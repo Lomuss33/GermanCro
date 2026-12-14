@@ -455,6 +455,12 @@ assert(
   "game event effects must respect reduced effects and reduced motion",
 );
 
+assert(
+  /#answerGuide\.answer-guide \.answer-guide-note \{[^}]*position: absolute;[^}]*left: calc\(var\(--guide-tab-left/.test(await readText("src/styles/compact.css"))
+    && (await readText("src/bootstrap/init-app.js")).includes('initGuideTabGap(document.getElementById("answerGuide"))'),
+  "the answer note must sit in the guide's tab row between the Skip and Tip tabs",
+);
+
 const installGuideCss = await readText("src/styles/install-guide.css");
 const installGuideJs = await readText("src/ui/install-guide.js");
 assert(
