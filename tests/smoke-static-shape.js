@@ -410,6 +410,10 @@ assert(
 );
 
 assert(appSource.includes('document.addEventListener("touchstart", () => {}, { passive: true })'), "iOS needs a touch listener for :active press styles");
+assert(
+  appSource.includes("if (!normalizeAnswer(inputEl.value)) {") && appSource.includes("nudgeEmptyAnswer();"),
+  "an empty Enter must nudge the answer field instead of scoring a mistake",
+);
 
 const installGuideCss = await readText("src/styles/install-guide.css");
 const installGuideJs = await readText("src/ui/install-guide.js");

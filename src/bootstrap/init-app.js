@@ -780,6 +780,23 @@ searchLinksEl?.addEventListener("click", (event) => {
   event.stopPropagation();
 });
 
+function nudgeEmptyAnswer() {
+  const shell = inputEl.closest(".input-shell") || inputEl;
+  if (!prefersReducedEffects()) {
+    shell.animate(
+      [
+        { translate: "0 0" },
+        { translate: "-5px 0" },
+        { translate: "4px 0" },
+        { translate: "-2px 0" },
+        { translate: "0 0" },
+      ],
+      { duration: 260, easing: "ease-out" },
+    );
+  }
+  if (document.activeElement !== inputEl) inputEl.focus({ preventScroll: true });
+}
+
 function submitCurrentAnswer({ finishNow = false } = {}) {
   if (pendingFinishAt) {
     if (finishNow) showSessionEnd();
@@ -792,6 +809,14 @@ function submitCurrentAnswer({ finishNow = false } = {}) {
   const card = sessionCards[sessionIndex];
   if (!isRenderableCard(card)) {
     void recoverPlayableSession("submit-invalid-card", sessionCards.length || SESSION_SIZE);
+    return;
+  }
+
+  if (!normalizeAnswer(inputEl.value)) {
+    // An empty Enter is not an attempt: a quick double-press after a correct
+    // answer lands on the next, still-empty card, and a stray tap on the Enter
+    // key badge should not cost the streak. Nudge the field instead.
+    nudgeEmptyAnswer();
     return;
   }
 
