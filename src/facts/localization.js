@@ -1,4 +1,5 @@
 import { joinLocalizedList } from "../core/text.js";
+import { localizeFactDate, localizeFactQuantity, localizeFactTimeZone, localizeFactYear, lookupFactTerm } from "./fact-terms.js";
 
 const FACT_LANGUAGE_MAP = {
   Deutsch: { de: "Deutsch", hr: "njemački", en: "German" },
@@ -284,6 +285,11 @@ export function createFactsTranslator({ t, getLocale, getLocaleBundle }) {
       return trimmed;
     }
 
+    const factTerm = lookupFactTerm(trimmed, getLocale());
+    if (factTerm) {
+      return factTerm;
+    }
+
     if (trimmed === "Ja") {
       return factsBundle.values?.yes || trimmed;
     }
@@ -314,6 +320,22 @@ export function createFactsTranslator({ t, getLocale, getLocaleBundle }) {
         .join(", ");
     }
     return translateCountryOrRegionName(trimmed);
+  }
+
+  function translateFactQuantity(value) {
+    return localizeFactQuantity(value, getLocale());
+  }
+
+  function translateFactDate(value) {
+    return localizeFactDate(value, getLocale());
+  }
+
+  function translateFactYear(value) {
+    return localizeFactYear(value, getLocale());
+  }
+
+  function translateFactTimeZone(value) {
+    return localizeFactTimeZone(value, getLocale());
   }
 
   function translateFactList(values) {
@@ -375,7 +397,7 @@ export function createFactsTranslator({ t, getLocale, getLocaleBundle }) {
 
     return t("facts.values.worldOverviewText", {
       memberStates: unionData.member_states,
-      headquarters: unionData.headquarters,
+      headquarters: translateFactScalar(unionData.headquarters),
       institutions: joinLocalizedList(translateFactList(unionData.institutions)),
     });
   }
@@ -384,7 +406,7 @@ export function createFactsTranslator({ t, getLocale, getLocaleBundle }) {
     return t("facts.values.stateLocationText", {
       name: stateData.name,
       region: translateFactScalar(stateData.region),
-      capital: stateData.capital,
+      capital: translateFactScalar(stateData.capital),
     });
   }
 
@@ -420,7 +442,7 @@ export function createFactsTranslator({ t, getLocale, getLocaleBundle }) {
 
     const name = getLocalizedCountryNameById(countryData.id, countryData.name);
     const region = translateFactScalar(countryData.region);
-    const capital = countryData.capital;
+    const capital = translateFactScalar(countryData.capital);
 
     if (getLocale() === "hr") {
       return `${name} se nalazi u ${region}. Glavni grad je ${capital}.`;
@@ -435,6 +457,10 @@ export function createFactsTranslator({ t, getLocale, getLocaleBundle }) {
     getLocalizedCountryNameById,
     translateFactScalar,
     translateFactList,
+    translateFactQuantity,
+    translateFactDate,
+    translateFactYear,
+    translateFactTimeZone,
     getEuropeanStateForm,
     getWorldStateForm,
     buildGermanyOverview,

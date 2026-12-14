@@ -68,72 +68,85 @@ body .facts-panel .facts-mode-switch .facts-switch-btn:not(#_)::before {
   opacity: .5;
 }
 
-/* ── State / country buttons: whole flag on the left ────────────────────── */
+/* ── State / country buttons: whole flag, full height, square left edge ── */
+/* Fixed button height; the flag fills it top to bottom, flush to a square
+   left edge, and is exactly as wide as its own proportions need
+   (--flag-ar is set from the loaded image). Two-line names still fit. */
 body .facts-panel #statePicker .state-picker-btn.has-flag:not(#_) {
-  --flag-h: calc(24px * var(--type-scale-control, 1));
+  --btn-h: calc(38px * var(--type-scale-control, 1));
+  --flag-w: min(calc(var(--btn-h) * var(--flag-ar, 1.5)), 50%);
   display: flex;
   align-items: center;
-  padding: 4px 6px 4px 5px;
+  height: var(--btn-h);
+  min-height: var(--btn-h);
+  padding: 0 6px 0 0;
+  border-radius: 0 11px 11px 0 !important;
 }
 
 body .facts-panel #statePicker .state-picker-btn.has-flag .state-picker-btn-copy:not(#_) {
-  position: relative;
+  position: static;
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 6px;
   width: 100%;
   min-height: 0;
-  padding: 0;
+  padding: 0 0 0 calc(var(--flag-w) + 6px);
 }
 
 body .facts-panel #statePicker .state-picker-btn.has-flag .state-picker-btn-flag:not(#_) {
-  position: static;
-  flex: none;
-  width: auto;
-  height: var(--flag-h);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: var(--flag-w);
+  height: 100%;
   min-height: 0;
-  max-width: 48%;
-  border-radius: 2px;
+  max-width: none;
+  border-radius: 0;
   object-fit: contain;
   object-position: left center;
   -webkit-mask-image: none;
   mask-image: none;
-  filter: drop-shadow(0 0 .5px rgba(255, 255, 255, .55)) drop-shadow(0 1px 2px rgba(0, 0, 0, .45));
+  filter: none;
   transition: filter 300ms ease, opacity 300ms ease;
 }
 
 body .facts-panel #statePicker .state-picker-btn.has-flag .state-picker-btn-label:not(#_) {
+  position: relative;
+  z-index: 2;
   flex: 1 1 auto;
   min-width: 0;
   text-align: center;
+  /* Break only at spaces, hyphens and soft hyphens; a word that is still
+     too long gets a smaller font from fitPickerLabel instead. */
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
 }
 
-body .facts-panel #statePicker .state-picker-btn .state-picker-btn-label:not(#_) {
-  position: relative;
-  z-index: 2;
-  color: inherit !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
-  transition: color 180ms ease, font-weight 0s;
-}
-
-/* ── Mode buttons: artwork on the right, mirrored ───────────────────────── */
+/* ── Mode buttons: artwork flush right at full height, square right edge ── */
+/* The artwork is 60:42; the button is a size container so the label can
+   leave exactly that much room (100cqh × 60/42). */
 body .facts-panel .facts-mode-switch .facts-switch-btn:not(#_) {
-  --mode-emblem-width: clamp(34px, 36%, 76px);
+  --mode-emblem-width: min(calc(100cqh * 60 / 42), 50%);
+  container-type: size;
+  border-radius: 11px 0 0 11px !important;
 }
 
 body .facts-panel .facts-mode-switch .facts-switch-btn .facts-switch-btn-emblem:not(#_) {
-  top: 5px;
-  bottom: 5px;
-  right: 6px;
+  top: 0;
+  bottom: 0;
+  right: 0;
   z-index: 1;
-  height: calc(100% - 10px);
-  border-radius: 3px;
+  width: var(--mode-emblem-width);
+  height: 100%;
+  border-radius: 0;
   object-fit: contain;
   object-position: right center;
   -webkit-mask-image: none;
   mask-image: none;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45));
+  filter: none;
   transition: filter 300ms ease, opacity 300ms ease;
 }
 
@@ -240,8 +253,8 @@ html[data-effects="reduced"] body .facts-panel :is(.facts-mode-switch .facts-swi
   animation: none !important;
 }
 
-/* Phones: a slightly shorter flag for the denser grid. */
+/* Phones: a shorter button and tighter padding for the denser grid. */
 body.layout-phone-portrait .facts-panel #statePicker .state-picker-btn.has-flag:not(#_) {
-  --flag-h: calc(22px * var(--type-scale-control, 1));
-  padding: 3px 4px 3px 3px;
+  --btn-h: calc(34px * var(--type-scale-control, 1));
+  padding: 0 4px 0 0;
 }

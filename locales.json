@@ -656,7 +656,18 @@
         "settings": "Einstellungen öffnen"
       }
     },
-    "footer": "Lovro Musić · lovro.info"
+    "footer": {
+      "tagline": "Wortschatz tippen statt pauken\u00a0\u2013 Deutsch, Hrvatski, English",
+      "nav": "Fußzeile",
+      "site": "lovro.info",
+      "siteHint": "Über den Autor",
+      "contact": "Kontakt",
+      "contactHint": "E-Mail schreiben",
+      "top": "Nach oben",
+      "topHint": "Zum Spiel",
+      "legal": "© {year} Lovro Musić",
+      "legalNote": "Mit Liebe zu Sprachen gemacht"
+    }
   },
   "hr": {
     "meta": {
@@ -1307,7 +1318,18 @@
         "settings": "Otvori postavke"
       }
     },
-    "footer": "Lovro Musić · lovro.info"
+    "footer": {
+      "tagline": "Riječi se uče tipkanjem, ne bubanjem\u00a0\u2013 Deutsch, Hrvatski, English",
+      "nav": "Podnožje",
+      "site": "lovro.info",
+      "siteHint": "O autoru",
+      "contact": "Kontakt",
+      "contactHint": "Pošalji e-poštu",
+      "top": "Na vrh",
+      "topHint": "Natrag na igru",
+      "legal": "© {year} Lovro Musić",
+      "legalNote": "Napravljeno s ljubavlju prema jezicima"
+    }
   },
   "en": {
     "meta": {
@@ -1962,6 +1984,17 @@
         "settings": "Open settings"
       }
     },
-    "footer": "Lovro Musić · lovro.info"
+    "footer": {
+      "tagline": "Learn vocabulary by typing, not cramming\u00a0\u2013 Deutsch, Hrvatski, English",
+      "nav": "Footer",
+      "site": "lovro.info",
+      "siteHint": "About the author",
+      "contact": "Contact",
+      "contactHint": "Send an email",
+      "top": "Back to top",
+      "topHint": "To the game",
+      "legal": "© {year} Lovro Musić",
+      "legalNote": "Made with love for languages"
+    }
   }
 }

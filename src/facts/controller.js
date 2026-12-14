@@ -25,6 +25,25 @@ function addPickerLabelBreaks(label) {
   return PICKER_LABEL_BREAKS.get(label) || label;
 }
 
+// Shrink a picker label's font in half-pixel steps until it fits its
+// button (long names next to a full-height flag on narrow phones).
+function fitPickerLabel(label, minSize = 7) {
+  if (!label) {
+    return;
+  }
+  label.style.removeProperty("font-size");
+  const box = label.closest("button");
+  if (!box || !label.clientWidth) {
+    return;
+  }
+  let size = Number.parseFloat(getComputedStyle(label).fontSize) || 10;
+  const overflows = () => label.scrollWidth > label.clientWidth + 0.5 || label.scrollHeight > box.clientHeight + 0.5;
+  while (overflows() && size > minSize) {
+    size -= 0.5;
+    label.style.fontSize = `${size}px`;
+  }
+}
+
 function waitForIdleTurn() {
   return new Promise((resolve) => {
     if (typeof window.scheduler?.postTask === "function") {
@@ -330,6 +349,13 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
           flag.hidden = true;
           button.classList.remove("has-flag");
         });
+        // The flag keeps its own proportions at full button height.
+        flag.addEventListener("load", () => {
+          if (flag.naturalWidth && flag.naturalHeight) {
+            button.style.setProperty("--flag-ar", (flag.naturalWidth / flag.naturalHeight).toFixed(4));
+            fitPickerLabel(button.querySelector(".state-picker-btn-label"));
+          }
+        });
 
         const label = document.createElement("span");
         label.className = "state-picker-btn-label";
@@ -355,6 +381,21 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     });
 
     updateFactsPickerSelection();
+    requestAnimationFrame(fitFactsPickerLabels);
+  }
+
+  function fitFactsPickerLabels() {
+    document
+      .querySelectorAll(".facts-panel :is(.state-picker-btn-label, .facts-switch-btn-label)")
+      .forEach((label) => fitPickerLabel(label));
+  }
+
+  let factsPickerFitFrame = 0;
+  if (typeof ResizeObserver === "function" && statePickerEl) {
+    new ResizeObserver(() => {
+      cancelAnimationFrame(factsPickerFitFrame);
+      factsPickerFitFrame = requestAnimationFrame(fitFactsPickerLabels);
+    }).observe(statePickerEl);
   }
 
   function renderFactsSelection() {

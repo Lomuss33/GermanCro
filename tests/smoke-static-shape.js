@@ -476,10 +476,20 @@ assert(
   "rounds row: value rides in the thumb, tap-to-jump ruler, bare padlock switch",
 );
 const footerCss = await readText("src/styles/footer.css");
+const localesJson = JSON.parse(await readText("locales.json"));
 assert(
   (await readText("color-polish.css")).includes("footer.css") && (await readText("src/styles/index.css")).includes("footer.css")
-    && footerCss.includes("#siteFooterLink") && !footerCss.includes("clip-path: polygon") && !footerCss.includes("conic-gradient"),
-  "site footer: quiet bar with wordmark, themed hairline and arrow-tile link, loaded in both chains",
+    && footerCss.includes(".site-footer-tile") && footerCss.includes(".site-footer-mark") && !footerCss.includes("clip-path: polygon") && !footerCss.includes("conic-gradient")
+    && /id="siteFooterLink"/.test(html) && /id="siteFooterContact"/.test(html) && /id="siteFooterTop"/.test(html)
+    && (await readText("src/bootstrap/init-app.js")).includes("initSiteFooter(")
+    && ["de", "hr", "en"].every((lang) => typeof localesJson[lang].footer?.tagline === "string" && typeof localesJson[lang].footer?.legal === "string"),
+  "site footer: brand mark, link tiles (site, contact, back to top) and legal row, localized, loaded in both chains",
+);
+const factsViewSource = await readText("src/facts/view-renderer.js");
+assert(
+  (await readText("src/facts/localization.js")).includes("lookupFactTerm(")
+    && factsViewSource.includes("translateFactQuantity(") && factsViewSource.includes("translateFactDate(") && factsViewSource.includes("translateFactTimeZone("),
+  "facts data: list items, capitals, quantities, dates and time zones are translated per language",
 );
 
 const factsPickerCss = await readText("src/styles/facts-picker.css");

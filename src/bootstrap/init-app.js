@@ -110,6 +110,7 @@ import { createFirstRunTour } from "../onboarding/first-run-tour.js";
 import { initPageScrollAssist } from "../ui/page-scroll-assist.js";
 import { initLanguageDockAutoHide } from "../ui/dock-autohide.js";
 import { initGuideTabGap } from "../ui/guide-tab-gap.js";
+import { initSiteFooter } from "../ui/site-footer.js";
 
 import {
   MODE_SCOPE_MAP,
@@ -1451,6 +1452,7 @@ async function initApp() {
     isEnabled: () => document.body.classList.contains("layout-phone-portrait"),
   });
   initGuideTabGap(document.getElementById("answerGuide"));
+  initSiteFooter(document.getElementById("siteFooterTop"));
   // iOS Safari only applies :active (the shared button press styles in
   // button-states.css) once the page listens for touches.
   document.addEventListener("touchstart", () => {}, { passive: true });

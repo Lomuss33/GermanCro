@@ -57,7 +57,16 @@ import {
   sessionEndLabelEl,
   sessionSettingsBtnEl,
   settingsPanelTitleTextEl,
-  siteFooterLinkEl,
+  siteFooterContactHintEl,
+  siteFooterContactLabelEl,
+  siteFooterCopyrightEl,
+  siteFooterLegalNoteEl,
+  siteFooterLinkHintEl,
+  siteFooterLinkLabelEl,
+  siteFooterNavEl,
+  siteFooterTaglineEl,
+  siteFooterTopHintEl,
+  siteFooterTopLabelEl,
   siteTitleEl,
   skipCardBtnEl,
   skipCardBtnLabelEl,
@@ -351,7 +360,16 @@ export function renderStaticLabels({
   setLocalizedText(factsCountryBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.germany");
   setLocalizedText(factsStatesBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.europe");
   setLocalizedText(factsWorldBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.world");
-  setLocalizedText(siteFooterLinkEl, "footer");
+  setLocalizedText(siteFooterTaglineEl, "footer.tagline");
+  setLocalizedAriaLabel(siteFooterNavEl, "footer.nav");
+  setLocalizedText(siteFooterLinkLabelEl, "footer.site");
+  setLocalizedText(siteFooterLinkHintEl, "footer.siteHint");
+  setLocalizedText(siteFooterContactLabelEl, "footer.contact");
+  setLocalizedText(siteFooterContactHintEl, "footer.contactHint");
+  setLocalizedText(siteFooterTopLabelEl, "footer.top");
+  setLocalizedText(siteFooterTopHintEl, "footer.topHint");
+  setLocalizedText(siteFooterCopyrightEl, "footer.legal", { year: new Date().getFullYear() });
+  setLocalizedText(siteFooterLegalNoteEl, "footer.legalNote");
   renderGrammarSection();
   scheduleCardTopbarLayoutSync();
   firstRunTour?.refreshCopy();

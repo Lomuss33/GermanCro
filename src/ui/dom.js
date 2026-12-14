@@ -248,3 +248,14 @@ export const finalStreakEl = document.getElementById("finalStreak");
 export const finalWpmEl = document.getElementById("finalWpm");
 
 export const siteFooterLinkEl = document.getElementById("siteFooterLink");
+export const siteFooterNavEl = document.getElementById("siteFooterNav");
+export const siteFooterTaglineEl = document.getElementById("siteFooterTagline");
+export const siteFooterLinkLabelEl = document.getElementById("siteFooterLinkLabel");
+export const siteFooterLinkHintEl = document.getElementById("siteFooterLinkHint");
+export const siteFooterContactLabelEl = document.getElementById("siteFooterContactLabel");
+export const siteFooterContactHintEl = document.getElementById("siteFooterContactHint");
+export const siteFooterTopEl = document.getElementById("siteFooterTop");
+export const siteFooterTopLabelEl = document.getElementById("siteFooterTopLabel");
+export const siteFooterTopHintEl = document.getElementById("siteFooterTopHint");
+export const siteFooterCopyrightEl = document.getElementById("siteFooterCopyright");
+export const siteFooterLegalNoteEl = document.getElementById("siteFooterLegalNote");
