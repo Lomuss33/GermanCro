@@ -250,6 +250,33 @@ export function animateStatsOnStart() {
   }, 1500);
 }
 
+// Must match --v-progress-spectrum in vibrant.css: the bar reveals this
+// spectrum, and its glow, border and leading spark take the colour at the
+// current progress point.
+const PROGRESS_SPECTRUM = [
+  [0, [255, 212, 0]],
+  [14, [184, 255, 46]],
+  [28, [46, 240, 138]],
+  [43, [34, 211, 238]],
+  [58, [77, 124, 255]],
+  [72, [160, 102, 255]],
+  [86, [255, 79, 184]],
+  [100, [255, 122, 26]],
+];
+
+export function progressSpectrumRgbAt(percent) {
+  const p = Math.min(100, Math.max(0, Number(percent) || 0));
+  for (let i = 1; i < PROGRESS_SPECTRUM.length; i += 1) {
+    const [stop, rgb] = PROGRESS_SPECTRUM[i];
+    if (p <= stop) {
+      const [prevStop, prevRgb] = PROGRESS_SPECTRUM[i - 1];
+      const t = (p - prevStop) / (stop - prevStop);
+      return prevRgb.map((channel, index) => Math.round(channel + (rgb[index] - channel) * t));
+    }
+  }
+  return PROGRESS_SPECTRUM[PROGRESS_SPECTRUM.length - 1][1];
+}
+
 export function renderRoundProgressBar({ sessionCards, scoredCardEvents, translate, reset = false, empty = false }) {
   const track = progFill?.parentElement;
   if (!track) return;
@@ -273,6 +300,9 @@ export function renderRoundProgressBar({ sessionCards, scoredCardEvents, transla
   track.classList.toggle("is-complete", total > 0 && completed === total);
   track.classList.toggle("is-empty", completed === 0);
   track.style.setProperty("--progress-percent", `${percent}%`);
+  // The leading edge sits just behind the fill's end, so sample a touch back.
+  const edgeRgb = progressSpectrumRgbAt(Math.max(0, percent - 1.5)).join(", ");
+  track.style.setProperty("--progress-rgb", edgeRgb);
   track.style.setProperty("--progress-step", `${100 / (total > 20 ? 4 : Math.max(1, total))}%`);
   track.dataset.completed = String(completed);
   track.dataset.total = String(total);
@@ -295,9 +325,9 @@ export function renderRoundProgressBar({ sessionCards, scoredCardEvents, transla
         { backgroundPosition: "150% 0%, 0% 0%" },
       ], { duration: 850, delay: 120, easing: "ease-in-out" });
       track.animate([
-        { boxShadow: "0 0 0 1px rgba(232,255,71,0.4), -3px 0 12px rgba(34,211,238,0.22), 3px 0 12px rgba(255,122,200,0.25)" },
-        { boxShadow: "0 0 0 1px rgba(232,255,71,0), -3px 0 12px rgba(34,211,238,0), 3px 0 12px rgba(255,122,200,0)" },
-      ], { duration: completed === total ? 900 : 550, easing: "ease-out" });
+        { boxShadow: `0 0 0 1px rgba(${edgeRgb}, 0.75), 0 0 18px 2px rgba(${edgeRgb}, 0.55)` },
+        { boxShadow: `0 0 0 1px rgba(${edgeRgb}, 0), 0 0 18px 2px rgba(${edgeRgb}, 0)` },
+      ], { duration: completed === total ? 900 : 600, easing: "ease-out" });
     }
   }
 }
