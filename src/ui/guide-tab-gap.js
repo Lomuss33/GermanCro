@@ -1,10 +1,10 @@
-// The answer guide's Skip and Tip tabs sit in its top corners. Their widths
+// The answer guide's Tip (left) and Skip (right) tabs sit in its top corners. Their widths
 // change with the UI language and the skip counter, so measure them and hand
 // the gap between them to CSS, where the answer note ("Red marks the first
 // mistake.") is centred instead of reserving its own line in the foot.
 export function initGuideTabGap(guide) {
-  const leftTab = guide?.querySelector(".skip-action");
-  const rightTab = guide?.querySelector(".hint-btn");
+  const leftTab = guide?.querySelector(".hint-btn");
+  const rightTab = guide?.querySelector(".skip-action");
   if (!guide || !leftTab || !rightTab || typeof ResizeObserver === "undefined") {
     return;
   }

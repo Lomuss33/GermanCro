@@ -901,11 +901,11 @@ body :is(.onboarding-scrim, .onboarding-welcome-scrim) {
 }
 
 /* Game actions share the guide surface and white frame, without a dark outline. */
-#mainCard #answerGuide #skipCardBtn {
+#mainCard #answerGuide #hintBtn {
   transform-origin: left top;
 }
 
-#mainCard #answerGuide #hintBtn {
+#mainCard #answerGuide #skipCardBtn {
   transform-origin: right top;
 }
 

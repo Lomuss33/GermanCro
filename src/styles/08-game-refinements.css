@@ -50,8 +50,8 @@
 }
 
 /* Finish the guide edge alignment without changing the action-row footprint. */
-#answerGuide.answer-guide .answer-guide-foot > .action-row > .skip-action { left: calc(-2px * var(--type-scale-control)); }
-#answerGuide.answer-guide .answer-guide-foot > .action-row > .hint-btn { right: calc(-2px * var(--type-scale-control)); border-left-width: 2px; }
+#answerGuide.answer-guide .answer-guide-foot > .action-row > .hint-btn { left: calc(-2px * var(--type-scale-control)); border-right-width: 2px; }
+#answerGuide.answer-guide .answer-guide-foot > .action-row > .skip-action { right: calc(-2px * var(--type-scale-control)); }
 #answerGuide.answer-guide .answer-guide-foot > .action-row > .enter-hint { margin-bottom: calc(-12px * var(--type-scale-control)); transform: none; }
 
 #answerGuide.answer-guide .round-timer {

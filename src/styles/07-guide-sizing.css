@@ -618,11 +618,12 @@ body.layout-phone-portrait .answer-guide-foot > .action-row {
   align-self: start;
 }
 
-.answer-guide-foot > .action-row > .skip-action {
+/* Tip sits in the top-left corner, Skip in the top-right one. */
+.answer-guide-foot > .action-row > .hint-btn {
   left: 0;
 }
 
-.answer-guide-foot > .action-row > .hint-btn {
+.answer-guide-foot > .action-row > .skip-action {
   right: 0;
 }
 
@@ -643,11 +644,11 @@ body.layout-phone-portrait .answer-guide-foot > .action-row {
   border-radius: 0;
 }
 
-.answer-guide-foot > .action-row > .skip-action > .skip-card-btn {
+.answer-guide-foot > .action-row > .hint-btn {
   border-top-left-radius: 16px;
 }
 
-.answer-guide-foot > .action-row > .hint-btn {
+.answer-guide-foot > .action-row > .skip-action > .skip-card-btn {
   border-top-right-radius: 16px;
 }
 

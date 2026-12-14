@@ -458,7 +458,7 @@ assert(
 assert(
   /#answerGuide\.answer-guide \.answer-guide-note \{[^}]*position: absolute;[^}]*left: calc\(var\(--guide-tab-left/.test(await readText("src/styles/compact.css"))
     && (await readText("src/bootstrap/init-app.js")).includes('initGuideTabGap(document.getElementById("answerGuide"))'),
-  "the answer note must sit in the guide's tab row between the Skip and Tip tabs",
+  "the answer note must sit in the guide's tab row between the Tip (left) and Skip (right) tabs",
 );
 
 const installGuideCss = await readText("src/styles/install-guide.css");

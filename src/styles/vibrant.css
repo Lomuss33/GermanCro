@@ -392,12 +392,12 @@ body #mainCard #answerGuide :is(#skipCardBtn, #hintBtn, #enterKeyBtn) {
   border-color: var(--guide-frame);
 }
 
-body #mainCard #answerGuide #skipCardBtn {
+body #mainCard #answerGuide #hintBtn {
   border-top-color: transparent;
   border-left-color: transparent;
 }
 
-body #mainCard #answerGuide #hintBtn {
+body #mainCard #answerGuide #skipCardBtn {
   border-top-color: transparent;
   border-right-color: transparent;
 }

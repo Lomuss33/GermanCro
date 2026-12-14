@@ -77,13 +77,13 @@ body #factsContent > .facts-view > .facts-list-section {
 }
 
 /* The answer note sits in the guide's tab row, centred in the gap between the
-   Skip and Tip tabs (measured by src/ui/guide-tab-gap.js), instead of
+   Tip and Skip tabs (measured by src/ui/guide-tab-gap.js), instead of
    reserving a line of its own above the Enter row. Up to two short lines. */
 #mainCard #answerGuide.answer-guide .answer-guide-note {
   position: absolute;
   top: calc(-2px * var(--type-scale-control));
-  left: calc(var(--guide-tab-left, 132px) + 8px);
-  right: calc(var(--guide-tab-right, 66px) + 8px);
+  left: calc(var(--guide-tab-left, 66px) + 8px);
+  right: calc(var(--guide-tab-right, 132px) + 8px);
   z-index: 2;
   display: flex;
   align-items: center;

@@ -300,7 +300,7 @@
 .answer-guide-foot > .action-row > .skip-action {
   display: inline-flex;
   align-items: center;
-  justify-self: start;
+  justify-self: end;
 }
 
 .skip-counter {
@@ -329,7 +329,7 @@
 }
 
 .answer-guide-foot > .action-row > .hint-btn {
-  justify-self: end;
+  justify-self: start;
 }
 
 .answer-guide-label {
@@ -1112,7 +1112,7 @@ input.wrong {
 }
 
 .action-row > .hint-btn {
-  justify-self: end;
+  justify-self: start;
 }
 
 .hint-btn,
