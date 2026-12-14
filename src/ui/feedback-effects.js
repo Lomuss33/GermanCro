@@ -8,20 +8,29 @@ import {
   statsBarEl,
 } from "./dom.js";
 
-const FEEDBACK_BURST_SYMBOLS = Object.freeze({
-  success: Object.freeze({
-    big: Object.freeze(["\u{1F389}", "\u2728", "\u2B50", "\u{1F4A5}", "\u{1F38A}", "\u2728", "\u2B50", "\u{1F389}", "\u{1F4AB}", "\u2728"]),
-    small: Object.freeze(["\u2728", "\u2B50", "\u{1F4AB}", "\u2728", "\u2B50", "\u2728"]),
-  }),
-  error: Object.freeze(["\u2716", "\u26A1", "\u2715", "\u26A0", "\u2716", "\u26A1"]),
+// Answer feedback is drawn from geometry, not emoji: sparks leave the edges of
+// the answer field so they never cover the typed word, while the field itself
+// answers with a light sweep (right) or a glitch flicker (wrong).
+const FX_PALETTES = Object.freeze({
+  success: Object.freeze(["#19d27a", "#5bf0a8", "#9be22d", "#12c2e6", "#d9fff0", "#ffffff"]),
+  big: Object.freeze(["#ffc400", "#9be22d", "#19d27a", "#12c2e6", "#3d7bff", "#8b5cff", "#ff3fa4", "#ff7a1a", "#ffffff"]),
+  error: Object.freeze(["#ff3048", "#ff5a3c", "#ff7a1a", "#ff3fa4", "#ffd0d6"]),
 });
+const FX_SUCCESS_SHAPES = Object.freeze(["streak", "streak", "dot", "dot", "diamond", "bar", "ring"]);
+const FX_ERROR_SHAPES = Object.freeze(["shard", "shard", "shard", "streak", "dot"]);
+const FX_SHELL_CLASSES = Object.freeze(["fx-success", "fx-success-big", "fx-error"]);
 
 let feedbackBurstTimer = null;
+let feedbackShellTimer = null;
 const feedbackBurstPieces = [];
 let toastTimer = 0;
 let statsAnimationFrame = 0;
 let statsAnimationToken = 0;
 const statsAnimationTimers = new WeakMap();
+
+function pick(list) {
+  return list[getSecureRandomRange(0, list.length - 1)];
+}
 
 function ensureFeedbackBurstPieces(count) {
   if (!feedbackBurstEl) {
@@ -39,20 +48,66 @@ function ensureFeedbackBurstPieces(count) {
   return feedbackBurstPieces;
 }
 
-function getFeedbackBurstSymbols(kind, isBig) {
-  if (kind === "success") {
-    return isBig ? FEEDBACK_BURST_SYMBOLS.success.big : FEEDBACK_BURST_SYMBOLS.success.small;
-  }
-
-  return FEEDBACK_BURST_SYMBOLS.error;
-}
-
 function resetFeedbackBurstPieces() {
   feedbackBurstPieces.forEach((piece) => {
     piece.hidden = true;
-    piece.textContent = "";
     piece.style.animation = "none";
   });
+}
+
+function getAnswerShell() {
+  return feedbackBurstEl?.parentElement?.querySelector(".input-shell") || null;
+}
+
+// Centre the burst on the answer field and return its half extents, so the
+// sparks can start on the field's outline wherever the layout put it.
+function anchorBurstToShell(shell) {
+  const area = feedbackBurstEl.offsetParent || feedbackBurstEl.parentElement;
+  if (!shell || !area) {
+    return { halfWidth: 120, halfHeight: 24 };
+  }
+
+  const shellRect = shell.getBoundingClientRect();
+  const areaRect = area.getBoundingClientRect();
+  if (!shellRect.width || !shellRect.height) {
+    return { halfWidth: 120, halfHeight: 24 };
+  }
+
+  feedbackBurstEl.style.left = `${Math.round(shellRect.left - areaRect.left + (shellRect.width / 2))}px`;
+  feedbackBurstEl.style.top = `${Math.round(shellRect.top - areaRect.top + (shellRect.height / 2))}px`;
+  return { halfWidth: shellRect.width / 2, halfHeight: shellRect.height / 2 };
+}
+
+function replayShellEffect(shell, className) {
+  if (!shell) {
+    return;
+  }
+
+  clearTimeout(feedbackShellTimer);
+  shell.classList.remove(...FX_SHELL_CLASSES);
+  void shell.offsetWidth;
+  shell.classList.add(className);
+  feedbackShellTimer = setTimeout(() => shell.classList.remove(...FX_SHELL_CLASSES), 900);
+}
+
+// A point on the field outline plus an outward direction. Long edges win more
+// often so the sparks spread along the field instead of bunching at the ends.
+function pickOutlineLaunch(halfWidth, halfHeight, kind) {
+  if (kind === "error") {
+    const x = getSecureRandomRange(-Math.round(halfWidth * 0.86), Math.round(halfWidth * 0.86));
+    return { x, y: halfHeight, nx: x / Math.max(halfWidth, 1) * 0.5, ny: 1 };
+  }
+
+  const longSide = getSecureRandomRange(0, 99) < 78;
+  if (longSide) {
+    const x = getSecureRandomRange(-Math.round(halfWidth * 0.94), Math.round(halfWidth * 0.94));
+    const top = getSecureRandomRange(0, 1) === 0;
+    return { x, y: top ? -halfHeight : halfHeight, nx: x / Math.max(halfWidth, 1) * 0.9, ny: top ? -1 : 1 };
+  }
+
+  const left = getSecureRandomRange(0, 1) === 0;
+  const y = getSecureRandomRange(-Math.round(halfHeight * 0.8), Math.round(halfHeight * 0.8));
+  return { x: left ? -halfWidth : halfWidth, y, nx: left ? -1 : 1, ny: y / Math.max(halfHeight, 1) * 0.6 };
 }
 
 export function showFeedbackBurst(kind, isBig = false) {
@@ -60,56 +115,58 @@ export function showFeedbackBurst(kind, isBig = false) {
     return;
   }
 
+  clearTimeout(feedbackBurstTimer);
   if (prefersReducedEffects()) {
-    clearTimeout(feedbackBurstTimer);
     resetFeedbackBurstPieces();
     feedbackBurstEl.className = "feedback-burst";
     return;
   }
 
-  clearTimeout(feedbackBurstTimer);
+  const isError = kind === "error";
+  const shell = getAnswerShell();
+  const { halfWidth, halfHeight } = anchorBurstToShell(shell);
+  replayShellEffect(shell, isError ? "fx-error" : (isBig ? "fx-success-big" : "fx-success"));
   feedbackBurstEl.className = `feedback-burst is-${kind}${isBig ? " is-big" : ""}`;
 
-  const pieces = getFeedbackBurstSymbols(kind, isBig);
-  const baseDistance = isBig ? 164 : 116;
-  const distanceJitter = isBig ? 42 : 30;
-  const startAngle = getSecureRandomRange(0, 359);
-  const angleStep = 360 / Math.max(pieces.length, 1);
-  const midpointPull = kind === "success" ? (isBig ? 20 : 14) : 8;
-  const burstPieces = ensureFeedbackBurstPieces(pieces.length);
+  const count = isError ? 12 : (isBig ? 26 : 18);
+  const palette = isError ? FX_PALETTES.error : (isBig ? FX_PALETTES.big : FX_PALETTES.success);
+  const shapes = isError ? FX_ERROR_SHAPES : FX_SUCCESS_SHAPES;
+  const burstPieces = ensureFeedbackBurstPieces(count);
 
   burstPieces.forEach((piece, index) => {
     piece.hidden = true;
     piece.style.animation = "none";
-    if (index >= pieces.length) {
-      piece.textContent = "";
+    if (index >= count) {
       return;
     }
 
-    const symbol = pieces[index];
-    const angleDegrees = startAngle + (angleStep * index) + getSecureRandomRange(-12, 12);
-    const angle = angleDegrees * (Math.PI / 180);
-    const distance = baseDistance + getSecureRandomRange(-distanceJitter, distanceJitter);
-    const dx = Math.round(Math.cos(angle) * distance);
-    const dy = Math.round(Math.sin(angle) * distance);
-    const mx = Math.round(dx * 0.52);
-    const my = Math.round(dy * 0.4 - midpointPull);
+    const launch = pickOutlineLaunch(halfWidth, halfHeight, kind);
+    const length = Math.hypot(launch.nx, launch.ny) || 1;
+    const travel = isError
+      ? getSecureRandomRange(26, 58)
+      : getSecureRandomRange(isBig ? 38 : 28, isBig ? 96 : 70);
+    const dx = Math.round((launch.nx / length) * travel);
+    const dy = Math.round((launch.ny / length) * travel);
+    const shape = pick(shapes);
+    const angle = Math.round(Math.atan2(dy, dx) * (180 / Math.PI));
 
-    piece.textContent = symbol;
+    piece.dataset.shape = shape;
+    piece.style.setProperty("--x0", `${Math.round(launch.x)}px`);
+    piece.style.setProperty("--y0", `${Math.round(launch.y)}px`);
     piece.style.setProperty("--dx", `${dx}px`);
     piece.style.setProperty("--dy", `${dy}px`);
-    const rotation = getSecureRandomRange(-44, 44);
-    piece.style.setProperty("--mx", `${mx}px`);
-    piece.style.setProperty("--my", `${my}px`);
-    piece.style.setProperty("--rot-mid", `${Math.round(rotation * 0.45)}deg`);
-    piece.style.setProperty("--rot", `${rotation}deg`);
-    piece.style.animationDelay = `${index * 18}ms`;
+    piece.style.setProperty("--fall", `${isError ? getSecureRandomRange(18, 34) : getSecureRandomRange(4, 14)}px`);
+    piece.style.setProperty("--a", `${shape === "streak" ? angle : getSecureRandomRange(0, 359)}deg`);
+    piece.style.setProperty("--spin", `${shape === "streak" ? 0 : getSecureRandomRange(-220, 220)}deg`);
+    piece.style.setProperty("--c", pick(palette));
+    piece.style.setProperty("--s", String(getSecureRandomRange(70, 130) / 100));
+    piece.style.animationDelay = `${getSecureRandomRange(0, isError ? 40 : 90)}ms`;
     piece.hidden = false;
   });
 
   void feedbackBurstEl.offsetWidth;
   burstPieces.forEach((piece, index) => {
-    if (index < pieces.length) {
+    if (index < count) {
       piece.style.animation = "";
     }
   });
@@ -117,7 +174,7 @@ export function showFeedbackBurst(kind, isBig = false) {
   feedbackBurstTimer = setTimeout(() => {
     resetFeedbackBurstPieces();
     feedbackBurstEl.className = "feedback-burst";
-  }, isBig ? 980 : 760);
+  }, isBig ? 1000 : 820);
 }
 
 function formatEnterBurstTime(ms) {
@@ -155,13 +212,24 @@ export function showCombo(streak, translate) {
     return;
   }
 
-  comboPop.textContent = translate(`combo.${Math.min(streak, 8)}`) || `x${streak}`;
+  const label = translate(`combo.${Math.min(streak, 8)}`);
+  const count = document.createElement("span");
+  count.className = "combo-count";
+  count.textContent = `\u00D7${streak}`;
+  comboPop.replaceChildren(count);
+  if (label && label !== `combo.${Math.min(streak, 8)}`) {
+    const text = document.createElement("span");
+    text.className = "combo-label";
+    text.textContent = label;
+    comboPop.append(text);
+  }
+  comboPop.dataset.tier = streak >= 8 ? "3" : streak >= 5 ? "2" : "1";
   comboPop.classList.remove("animate");
   void comboPop.offsetWidth;
   comboPop.classList.add("animate");
 }
 
-export function showToast(message) {
+export function showToast(message, { tone = "" } = {}) {
   if (!message) {
     return;
   }
@@ -171,9 +239,101 @@ export function showToast(message) {
     return;
   }
   toast.textContent = message;
+  toast.classList.toggle("is-cheer", tone === "cheer");
+  toast.classList.remove("show");
+  void toast.offsetWidth;
   toast.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 1400);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), tone === "cheer" ? 1700 : 1400);
+}
+
+let sessionCountFrame = 0;
+let sessionConfettiTimer = 0;
+
+function getScoreTier(pct) {
+  if (pct >= 100) return "perfect";
+  if (pct >= 80) return "strong";
+  if (pct >= 60) return "good";
+  return "practice";
+}
+
+function spawnSessionConfetti(container, amount) {
+  container.querySelector(".session-confetti")?.remove();
+  clearTimeout(sessionConfettiTimer);
+  if (!amount) {
+    return;
+  }
+
+  const layer = document.createElement("div");
+  layer.className = "session-confetti";
+  layer.setAttribute("aria-hidden", "true");
+  for (let index = 0; index < amount; index += 1) {
+    const bit = document.createElement("i");
+    bit.dataset.shape = pick(["bar", "bar", "dot", "diamond", "streak"]);
+    bit.style.setProperty("--x", `${getSecureRandomRange(2, 98)}%`);
+    bit.style.setProperty("--sway", `${getSecureRandomRange(-70, 70)}px`);
+    bit.style.setProperty("--spin", `${getSecureRandomRange(-540, 540)}deg`);
+    bit.style.setProperty("--c", pick(FX_PALETTES.big));
+    bit.style.setProperty("--s", String(getSecureRandomRange(70, 140) / 100));
+    bit.style.setProperty("--t", `${getSecureRandomRange(1700, 2900)}ms`);
+    bit.style.setProperty("--d", `${getSecureRandomRange(0, 700)}ms`);
+    layer.append(bit);
+  }
+  container.prepend(layer);
+  sessionConfettiTimer = setTimeout(() => layer.remove(), 3800);
+}
+
+// The finished round counts its score up, lights a spectrum halo whose
+// strength follows the result, and rains confetti for good rounds. Screen
+// readers get the final value once; the ticking digits are hidden from them.
+export function celebrateSessionEnd({ pct, scoreEl, container }) {
+  if (!scoreEl) {
+    return;
+  }
+
+  const finalText = `${pct}%`;
+  const tier = getScoreTier(pct);
+  const spoken = document.createElement("span");
+  spoken.className = "visually-hidden";
+  spoken.textContent = finalText;
+  const visible = document.createElement("span");
+  visible.className = "big-score-count";
+  visible.setAttribute("aria-hidden", "true");
+  scoreEl.replaceChildren(spoken, visible);
+  scoreEl.classList.remove("is-landed");
+  if (container) {
+    container.dataset.scoreTier = tier;
+  }
+
+  cancelAnimationFrame(sessionCountFrame);
+  if (prefersReducedEffects() || pct <= 0) {
+    visible.textContent = finalText;
+    scoreEl.classList.add("is-landed");
+    container?.querySelector(".session-confetti")?.remove();
+    return;
+  }
+
+  const duration = 1100;
+  const delay = 220;
+  const startedAt = performance.now();
+  visible.textContent = "0%";
+  const tick = (now) => {
+    const progress = Math.min(1, Math.max(0, (now - startedAt - delay) / duration));
+    const eased = 1 - Math.pow(1 - progress, 4);
+    visible.textContent = `${Math.round(pct * eased)}%`;
+    if (progress < 1) {
+      sessionCountFrame = requestAnimationFrame(tick);
+      return;
+    }
+    visible.textContent = finalText;
+    scoreEl.classList.add("is-landed");
+  };
+  sessionCountFrame = requestAnimationFrame(tick);
+
+  if (container) {
+    const amount = { perfect: 72, strong: 48, good: 26, practice: 0 }[tier];
+    spawnSessionConfetti(container, amount);
+  }
 }
 
 export function replayStatsClass(element, className, duration = 720) {

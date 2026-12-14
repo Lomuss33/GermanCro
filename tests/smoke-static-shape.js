@@ -435,6 +435,26 @@ assert(
   "the round progress bar must reveal the multi-colour spectrum, not one language gradient",
 );
 
+const gameFxCss = await readText("src/styles/game-fx.css");
+const feedbackJs = await readText("src/ui/feedback-effects.js");
+assert(
+  (await readText("color-polish.css")).includes("game-fx.css") && (await readText("src/styles/index.css")).includes("game-fx.css"),
+  "game-fx.css must load in both stylesheet chains",
+);
+assert(
+  !feedbackJs.includes("FEEDBACK_BURST_SYMBOLS") && feedbackJs.includes("pickOutlineLaunch") && gameFxCss.includes("@keyframes fxSpark"),
+  "answer bursts must be geometric sparks launched from the answer field outline, not emoji",
+);
+assert(
+  feedbackJs.includes("export function celebrateSessionEnd") && feedbackJs.includes('visible.setAttribute("aria-hidden", "true")')
+    && (await readText("src/bootstrap/init-app.js")).includes("celebrateSessionEnd({"),
+  "the finished round must count its score up with the ticking digits hidden from screen readers",
+);
+assert(
+  gameFxCss.includes('html[data-effects="reduced"]') && gameFxCss.includes("@media (prefers-reduced-motion: reduce)"),
+  "game event effects must respect reduced effects and reduced motion",
+);
+
 const installGuideCss = await readText("src/styles/install-guide.css");
 const installGuideJs = await readText("src/ui/install-guide.js");
 assert(

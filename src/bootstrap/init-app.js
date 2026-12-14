@@ -21,6 +21,7 @@ import {
   animateStatsOnStart,
   renderRoundProgressBar,
   replayStatsClass,
+  celebrateSessionEnd,
   showCombo,
   showEnterTimeBurst,
   showFeedbackBurst,
@@ -824,7 +825,7 @@ function submitCurrentAnswer({ finishNow = false } = {}) {
   cancelAutoSubmit();
   const scoreAlreadyRecorded = scoredCardEvents.has(card);
   if (normalizeAnswer(inputEl.value) === normalizeAnswer(target)) {
-    showFeedbackBurst("success", true);
+    let countsTowardStreak = false;
     if (!scoreAlreadyRecorded) {
       scoredCardEvents.add(card);
       totalCharsTyped += countTypingUnits(target);
@@ -836,9 +837,15 @@ function submitCurrentAnswer({ finishNow = false } = {}) {
         if (streak > bestStreak) {
           bestStreak = streak;
         }
-        showCombo(streak, t);
-        showToast(getEncouragement(streak));
+        countsTowardStreak = true;
       }
+    }
+    // A clean answer on a running streak gets the full-spectrum burst; a
+    // corrected answer still gets a (smaller) green confirmation.
+    showFeedbackBurst("success", countsTowardStreak && streak >= 3);
+    if (countsTowardStreak) {
+      showCombo(streak, t);
+      showToast(getEncouragement(streak), { tone: "cheer" });
     }
     inputEl.className = "correct";
     updateStats({ event: "correct" });
@@ -1304,7 +1311,11 @@ function showSessionEnd() {
   // and then skipped is replaced in sessionCards, but its mistake still counts.
   const scoredAttempts = Math.max(totalAttempts, sessionCards.length, 1);
   const pct = Math.round((totalCorrect / scoredAttempts) * 100);
-  document.getElementById("finalScore").textContent = `${pct}%`;
+  celebrateSessionEnd({
+    pct,
+    scoreEl: document.getElementById("finalScore"),
+    container: sessionEndEl,
+  });
 
   const secs = roundTimerStarted && sessionStart
     ? Math.round((finishedAt - sessionStart) / 1000)
