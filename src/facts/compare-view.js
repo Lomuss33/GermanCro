@@ -52,6 +52,7 @@ function firstSentences(text, count = 2) {
 }
 
 export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, translator, isQuizOn }) {
+  let quizHooks = null;
   const {
     getLocalizedCountryNameById,
     translateFactScalar,
@@ -264,15 +265,33 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
       const cell = node("div", `facts-compare-metric-value is-${side}`);
       cell.appendChild(node("span", "facts-compare-metric-num", text));
       if (quiz) {
-        const guess = node("button", "facts-compare-guess", profile.name);
+        const guess = node("button", `facts-compare-guess is-${side}`);
         guess.type = "button";
+        guess.dataset.side = side;
+        if (isNonEmptyFactValue(profile.flag)) {
+          const flag = node("img", "facts-compare-guess-flag");
+          flag.src = profile.flag;
+          flag.alt = "";
+          flag.decoding = "async";
+          guess.appendChild(flag);
+        }
+        guess.appendChild(node("span", "facts-compare-guess-name", profile.name));
+        guess.setAttribute("aria-label", `${question} ${profile.name}`);
         guess.addEventListener("click", () => {
+          if (row.dataset.quiz === "done") {
+            return;
+          }
           const right = lead === "tie" || lead === side;
           row.dataset.quiz = "done";
           row.dataset.verdict = right ? "right" : "wrong";
           row.dataset.guess = side;
+          row.querySelectorAll(".facts-compare-guess").forEach((button) => {
+            button.disabled = true;
+            button.classList.toggle("is-picked", button.dataset.side === side);
+            button.classList.toggle("is-correct", lead === "tie" || button.dataset.side === lead);
+          });
           verdict.textContent = right ? `✓ ${t("facts.compare.quizRight")}` : `✗ ${t("facts.compare.quizWrong")}`;
-          quiz.onAnswer(key);
+          quiz.onAnswer(key, right);
         });
         cell.appendChild(guess);
       }
@@ -376,8 +395,17 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     const quizOn = Boolean(isQuizOn?.());
     const score = node("span", "facts-compare-quiz-score");
     score.setAttribute("aria-live", "polite");
+    const dots = node("span", "facts-quiz-dots");
+    dots.setAttribute("aria-hidden", "true");
+    if (quizOn) {
+      items.forEach((item) => {
+        const dot = node("span", "facts-quiz-dot");
+        dot.dataset.key = item.key;
+        dots.appendChild(dot);
+      });
+    }
     const tools = node("div", "facts-compare-section-tools");
-    tools.append(score);
+    tools.append(dots, score);
 
     const section = createSection(t("facts.compare.glance"), "is-numbers", tools);
     const metrics = node("div", "facts-compare-metrics");
@@ -390,13 +418,22 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     };
     const quiz = quizOn
       ? {
-          onAnswer: (key) => {
+          onAnswer: (key, right) => {
             answered += 1;
             updateScore();
+            const dot = dots.querySelector(`[data-key="${key}"]`);
+            if (dot) {
+              dot.dataset.state = right ? "right" : "wrong";
+            }
+            quizHooks?.onAnswer?.(right);
             if (key === "area") {
               scale?.classList.remove("is-veiled");
             }
-            section.classList.toggle("is-quiz-done", answered === items.length);
+            const done = answered === items.length;
+            section.classList.toggle("is-quiz-done", done);
+            if (done) {
+              section.appendChild(createQuizResult(metrics.querySelectorAll('[data-verdict="right"]').length, items.length));
+            }
           },
         }
       : null;
@@ -421,6 +458,35 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
       section.appendChild(scale);
     }
     return section;
+  }
+
+  // The end of a duel: the score in big type and the way to the next one.
+  function createQuizResult(right, total) {
+    const result = node("div", "facts-quiz-result");
+    result.dataset.grade = right === total ? "perfect" : right * 2 >= total ? "good" : "low";
+    const headline = right === total
+      ? t("facts.compare.quizPerfect")
+      : right * 2 >= total ? t("facts.compare.quizGood") : t("facts.compare.quizLow");
+    const copy = node("div", "facts-quiz-result-copy");
+    copy.append(
+      node("div", "facts-quiz-result-score", `${right}/${total}`),
+      node("div", "facts-quiz-result-title", headline),
+    );
+    result.appendChild(copy);
+    if (quizHooks?.onNext) {
+      const next = node("button", "facts-quiz-next");
+      next.type = "button";
+      next.append(node("span", "facts-quiz-next-icon", "⚔️"), node("span", "", t("facts.modes.duelNext")));
+      next.querySelector(".facts-quiz-next-icon").setAttribute("aria-hidden", "true");
+      next.addEventListener("click", () => quizHooks.onNext());
+      result.appendChild(next);
+    }
+    requestAnimationFrame(() => {
+      if (result.getBoundingClientRect().bottom > window.innerHeight) {
+        result.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    });
+    return result;
   }
 
   // ── Distance & time: a departures-board strip ────────────────────────
@@ -620,7 +686,8 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
 
   // ── Render ────────────────────────────────────────────────────────────
   function renderComparison(pickA, pickB, options = {}) {
-    const { germany = {}, onRemove, onSwap } = options;
+    const { germany = {}, onRemove, onSwap, quiz = null } = options;
+    quizHooks = quiz;
     const a = getProfile(pickA, germany);
     const b = getProfile(pickB, germany);
     const rows = getFieldRows(a, b);

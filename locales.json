@@ -380,6 +380,9 @@
         "quizScore": "{n} von {total} richtig",
         "quizRight": "Richtig!",
         "quizWrong": "Leider nein",
+        "quizPerfect": "Perfekt! 🎯",
+        "quizGood": "Stark! 💪",
+        "quizLow": "Nächstes Mal! 🍀",
         "qPopulation": "Wer hat mehr Einwohner?",
         "qArea": "Wer ist größer?",
         "qDensity": "Wo leben mehr Menschen pro km²?",
@@ -421,6 +424,11 @@
       },
       "picker": {
         "statesAria": "Bundesländer auswählen",
+        "second": "2. Ort wählen",
+        "toFacts": "Ansehen",
+        "toCompare": "Vergleich",
+        "toQuiz": "Zum Quiz",
+        "toFlags": "Flaggen",
         "countriesAria": "Europäische Länder auswählen",
         "stateButton": "Bundesland {name} auswählen",
         "countryButton": "Land {name} auswählen"
@@ -632,7 +640,14 @@
         "randomNext": "Nächstes Land",
         "randomHint": "Flagge & Fakten sind die Hinweise – wer ist es?",
         "revealBtn": "Auflösen",
-        "revealed": "Aufgelöst"
+        "revealed": "Aufgelöst",
+        "duelTitle": "Zufälliges Duell",
+        "duelNext": "Nächstes Duell",
+        "duelHint": "Zwei Orte, ein paar Fragen – wer hat mehr?",
+        "blindDuel": "Blindes Duell",
+        "statsRight": "richtig",
+        "statsStreak": "Serie",
+        "statsBest": "Rekord"
       }
     },
     "installGuide": {
@@ -1084,6 +1099,9 @@
         "quizScore": "{n} od {total} točno",
         "quizRight": "Točno!",
         "quizWrong": "Nažalost ne",
+        "quizPerfect": "Savršeno! 🎯",
+        "quizGood": "Odlično! 💪",
+        "quizLow": "Idući put! 🍀",
         "qPopulation": "Tko ima više stanovnika?",
         "qArea": "Tko je veći?",
         "qDensity": "Gdje živi više ljudi po km²?",
@@ -1125,6 +1143,11 @@
       },
       "picker": {
         "statesAria": "Odaberi saveznu zemlju",
+        "second": "Odaberi 2. mjesto",
+        "toFacts": "Pogledaj",
+        "toCompare": "Usporedba",
+        "toQuiz": "Na kviz",
+        "toFlags": "Zastave",
         "countriesAria": "Odaberi europsku državu",
         "stateButton": "Odaberi saveznu zemlju {name}",
         "countryButton": "Odaberi državu {name}"
@@ -1336,7 +1359,14 @@
         "randomNext": "Sljedeća zemlja",
         "randomHint": "Zastava i činjenice su tragovi – koja je to zemlja?",
         "revealBtn": "Otkrij",
-        "revealed": "Otkriveno"
+        "revealed": "Otkriveno",
+        "duelTitle": "Nasumični dvoboj",
+        "duelNext": "Sljedeći dvoboj",
+        "duelHint": "Dva mjesta, nekoliko pitanja – tko ima više?",
+        "blindDuel": "Dvoboj naslijepo",
+        "statsRight": "točno",
+        "statsStreak": "Niz",
+        "statsBest": "Rekord"
       }
     },
     "installGuide": {
@@ -1792,6 +1822,9 @@
         "quizScore": "{n} of {total} right",
         "quizRight": "Correct!",
         "quizWrong": "Not quite",
+        "quizPerfect": "Perfect! 🎯",
+        "quizGood": "Nice one! 💪",
+        "quizLow": "Next time! 🍀",
         "qPopulation": "Who has more people?",
         "qArea": "Which is bigger?",
         "qDensity": "Where do more people live per km²?",
@@ -1833,6 +1866,11 @@
       },
       "picker": {
         "statesAria": "Choose a German state",
+        "second": "Pick a 2nd place",
+        "toFacts": "View",
+        "toCompare": "Compare",
+        "toQuiz": "To the quiz",
+        "toFlags": "Flags",
         "countriesAria": "Choose a European country",
         "stateButton": "Choose state {name}",
         "countryButton": "Choose country {name}"
@@ -2044,7 +2082,14 @@
         "randomNext": "Next country",
         "randomHint": "The flag and facts are your clues – which one is it?",
         "revealBtn": "Reveal",
-        "revealed": "Revealed"
+        "revealed": "Revealed",
+        "duelTitle": "Random duel",
+        "duelNext": "Next duel",
+        "duelHint": "Two places, a few questions – which has more?",
+        "blindDuel": "Blind duel",
+        "statsRight": "right",
+        "statsStreak": "Streak",
+        "statsBest": "Best"
       }
     },
     "installGuide": {
