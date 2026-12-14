@@ -300,10 +300,11 @@ if (authorPanelEl && catPanelForAuthor?.parentNode) {
   catPanelForAuthor.after(authorPanelEl);
 }
 
-// The loader intro (aurora, halo, wordmark, progress sweep) is pure CSS in
-// 01-foundation.css and starts at first paint. Keep it up long enough for the
-// wordmark to resolve, measured from page start rather than from module init.
-const APP_LOADER_MIN_VISIBLE_MS = 1400;
+// The loader intro (wordmark zoom, hairline, tagline wipe) is pure CSS in
+// 01-foundation.css and starts at first paint. The loader stays until the
+// tagline has been fully shown for a second, however fast the app is ready.
+const APP_LOADER_READ_MS = 1000;
+const APP_LOADER_MAX_WAIT_MS = 5000;
 
 function initAppLoader() {
   appLoaderSpinnerEl?.replaceChildren();
@@ -314,11 +315,29 @@ function hideAppLoader() {
     return;
   }
 
-  const delay = Math.max(0, APP_LOADER_MIN_VISIBLE_MS - performance.now());
+  let hidden = false;
+  const hide = () => {
+    if (!hidden) {
+      hidden = true;
+      appLoaderEl.classList.add("is-hidden");
+    }
+  };
+  // Safety net: never keep the app behind the loader for long.
+  window.setTimeout(hide, APP_LOADER_MAX_WAIT_MS);
 
-  window.setTimeout(() => {
-    appLoaderEl.classList.add("is-hidden");
-  }, delay);
+  const tagline = appLoaderEl.querySelector(".app-loader-title");
+  const wipe = tagline?.getAnimations?.().find((animation) => animation.animationName === "loaderWipe");
+  const holdAfterWipe = () => {
+    const now = document.timeline?.currentTime ?? performance.now();
+    const end = wipe?.effect?.getComputedTiming?.().endTime;
+    const shownAt = wipe && wipe.startTime !== null && Number.isFinite(end) ? wipe.startTime + end : now;
+    window.setTimeout(hide, Math.max(0, shownAt + APP_LOADER_READ_MS - now));
+  };
+  if (wipe && wipe.playState !== "finished") {
+    wipe.finished.then(holdAfterWipe, holdAfterWipe);
+  } else {
+    holdAfterWipe();
+  }
 }
 
 function getCurrentScopeMode() {

@@ -178,10 +178,10 @@ body > * { position: relative; z-index: 1; }
 /* ---------------------------------------------------------------------------
    App loader: a clean typographic intro on pure OLED black (#000).
    0ms      black screen (inline critical style in index.html paints it first)
-   ~150ms   wordmark letters rise one by one out of a mask
-   ~650ms   a hairline draws out from the centre; a short flag-colour light
+   ~60ms    the wordmark zooms in from far away, fading in and sharpening
+   ~520ms   a hairline draws out from the centre; a short flag-colour light
             then runs along it while the app finishes loading
-   ~850ms   tagline fades in
+   ~650ms   the tagline is revealed left to right, then held for 1 s
    exit     content lifts and fades, then the black lifts to reveal the app
    --------------------------------------------------------------------------- */
 .app-loader {
@@ -226,8 +226,9 @@ body > * { position: relative; z-index: 1; }
 /* Wordmark: each letter rises out of the brand's clipped box. */
 .app-loader-brand {
   display: flex;
-  overflow: hidden;
   padding: 0.04em 0.06em 0.08em;
+  transform-origin: 50% 55%;
+  animation: loaderZoomIn 1150ms var(--loader-ease-out) 60ms both;
   font-family: "Inter", "SF Pro Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: clamp(38px, 11vw, 80px);
   font-weight: 700;
@@ -238,8 +239,6 @@ body > * { position: relative; z-index: 1; }
 
 .app-loader-brand > span {
   display: block;
-  transform: translateY(110%);
-  animation: loaderLetterUp 900ms var(--loader-ease-out) calc(150ms + var(--i) * 45ms) both;
 }
 
 /* Hairline: draws out from the centre, then a short light runs along it. */
@@ -251,7 +250,7 @@ body > * { position: relative; z-index: 1; }
   overflow: hidden;
   background: rgba(255, 255, 255, 0.14);
   transform: scaleX(0);
-  animation: loaderLineDraw 800ms var(--loader-ease-out) 650ms both;
+  animation: loaderLineDraw 800ms var(--loader-ease-out) 520ms both;
 }
 
 .app-loader-spinner::before {
@@ -264,22 +263,39 @@ body > * { position: relative; z-index: 1; }
   animation: loaderRun 1.6s cubic-bezier(0.65, 0, 0.35, 1) 1250ms infinite;
 }
 
+/* Tagline: revealed left to right by a soft-edged mask, so it reads in
+   order; the loader then holds it for a second (init-app.js). */
 .app-loader-title {
-  margin-top: clamp(14px, 2.4vh, 20px);
+  margin-top: clamp(16px, 2.6vh, 22px);
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: clamp(10px, 1.4vw, 12px);
-  font-weight: 500;
-  letter-spacing: 0.38em;
-  padding-left: 0.38em;
+  font-size: clamp(13px, 2.4vw, 17px);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
-  opacity: 0;
-  animation: loaderFadeIn 900ms var(--loader-ease-out) 850ms both;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 18px rgba(255, 206, 0, 0.25);
+  -webkit-mask-image: linear-gradient(90deg, #000 0 42%, transparent 58% 100%);
+  mask-image: linear-gradient(90deg, #000 0 42%, transparent 58% 100%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation: loaderWipe 950ms cubic-bezier(0.45, 0, 0.25, 1) 650ms both;
 }
 
-@keyframes loaderLetterUp {
-  from { transform: translateY(110%); }
-  to { transform: translateY(0); }
+/* From far away: tiny, blurred and transparent, then sharp at full size. */
+@keyframes loaderZoomIn {
+  0% { opacity: 0; transform: scale(0.16); filter: blur(14px); }
+  45% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+@keyframes loaderWipe {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
 }
 
 @keyframes loaderLineDraw {
