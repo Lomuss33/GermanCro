@@ -1,7 +1,9 @@
 import {
+  factsBlindToggle,
   factsContentEl,
   factsCountryBtn,
   factsPanelEl,
+  factsQuizToggle,
   factsStatesBtn,
   factsWorldBtn,
   statePickerEl,
@@ -45,6 +47,41 @@ function fitPickerLabel(label, minSize = 7) {
   }
 }
 
+// Panel modes from the header switches, remembered between visits.
+// Quiz: comparisons ask before they show. Blind: names and other giveaways
+// are hidden until tapped, so the flag and the facts are the clues.
+const QUIZ_STORAGE_KEY = "germancro.factsCompareQuiz";
+const BLIND_STORAGE_KEY = "germancro.factsBlind";
+const BLIND_TARGETS = [
+  ".facts-view-name",
+  ".facts-head-overview",
+  ".facts-title-links",
+  ".facts-card[data-blind]",
+  ".facts-compare-name",
+  ".facts-compare-capital",
+  ".facts-compare-words td",
+  ".facts-compare-portrait",
+  ".facts-compare-board-city",
+  ".facts-compare-scale-name",
+  ".facts-compare-row[data-blind] .facts-compare-cell",
+].join(", ");
+
+function readFlag(key) {
+  try {
+    return window.localStorage?.getItem(key) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function writeFlag(key, on) {
+  try {
+    window.localStorage?.setItem(key, on ? "1" : "0");
+  } catch {
+    // Private mode: the switch still works for this visit.
+  }
+}
+
 function waitForIdleTurn() {
   return new Promise((resolve) => {
     if (typeof window.scheduler?.postTask === "function") {
@@ -80,13 +117,22 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   let factsPickerHintEl = null;
   let factsPickTrayEl = null;
 
+  let factsQuizOn = readFlag(QUIZ_STORAGE_KEY);
+  let factsBlindOn = readFlag(BLIND_STORAGE_KEY);
+
   let factsPickerRenderKey = "";
   const factsPickerButtons = new Map();
 
   const translator = createFactsTranslator({ t, getLocale, getLocaleBundle });
   const { getLocalizedCountryNameById } = translator;
 
-  const comparisonRenderer = createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, translator });
+  const comparisonRenderer = createFactsComparisonRenderer({
+    t,
+    getLocale,
+    getLocaleBundle,
+    translator,
+    isQuizOn: () => factsQuizOn,
+  });
 
   const viewRenderer = createFactsViewRenderer({
     t,
@@ -312,7 +358,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       chip.type = "button";
       chip.className = `facts-pick-chip is-${index === 0 ? "a" : "b"}`;
       chip.setAttribute("aria-label", t("facts.compare.remove", { name: label }));
-      chip.title = t("facts.compare.remove", { name: label });
+      chip.title = factsBlindOn ? "" : t("facts.compare.remove", { name: label });
       const flagSrc = getPickFlag(pick, entry);
       if (flagSrc) {
         const flag = document.createElement("img");
@@ -350,7 +396,11 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     }
     const count = factsPicks.length;
     factsPickerHintEl.dataset.count = String(count);
-    factsPickerHintEl.textContent = t(["facts.compare.hintNone", "facts.compare.hintOne", "facts.compare.hintTwo"][count]);
+    factsPickerHintEl.textContent = factsBlindOn && count < 2
+      ? t("facts.modes.blindPick")
+      : factsQuizOn && count < 2
+        ? t("facts.modes.quizPick")
+        : t(["facts.compare.hintNone", "facts.compare.hintOne", "facts.compare.hintTwo"][count]);
     updateFactsPickTray(pickerMode);
   }
 
@@ -470,6 +520,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   }
 
   function renderFactsSelection() {
+    syncFactsModeToggles();
     const pickerMode = getFactsPickerMode();
     const collection = pickerMode === "germany"
       ? germanyFacts
@@ -482,6 +533,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       return;
     }
 
+    factsContentEl?.classList.remove("is-revealed");
     const picked = factsPicks
       .map((pick) => ({ ...pick, data: getPickEntry(pick) }))
       .filter((pick) => pick.data);
@@ -608,7 +660,46 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     await factsLoadPromise;
   }
 
+  function syncFactsModeToggles() {
+    factsQuizToggle?.setAttribute("aria-pressed", String(factsQuizOn));
+    factsBlindToggle?.setAttribute("aria-pressed", String(factsBlindOn));
+    factsPanelEl?.classList.toggle("is-blind", factsBlindOn);
+    factsContentEl?.setAttribute("data-reveal-hint", t("facts.modes.reveal"));
+  }
+
+  function initFactsModeToggles() {
+    syncFactsModeToggles();
+    factsQuizToggle?.addEventListener("click", () => {
+      factsQuizOn = !factsQuizOn;
+      writeFlag(QUIZ_STORAGE_KEY, factsQuizOn);
+      syncFactsModeToggles();
+      renderFactsSelection();
+      if (factsQuizOn && factsPicks.length === 2) {
+        scheduleFactsScroll(() => factsContentEl?.querySelector(".facts-compare-section.is-numbers"));
+      }
+    });
+    factsBlindToggle?.addEventListener("click", () => {
+      factsBlindOn = !factsBlindOn;
+      writeFlag(BLIND_STORAGE_KEY, factsBlindOn);
+      syncFactsModeToggles();
+      renderFactsSelection();
+    });
+    // Blind: the first tap on a hidden name uncovers the whole view (and
+    // does not follow a link underneath).
+    factsContentEl?.addEventListener("click", (event) => {
+      if (!factsBlindOn || factsContentEl.classList.contains("is-revealed")) {
+        return;
+      }
+      if (event.target instanceof Element && event.target.closest(BLIND_TARGETS)) {
+        event.preventDefault();
+        event.stopPropagation();
+        factsContentEl.classList.add("is-revealed");
+      }
+    }, true);
+  }
+
   function initFactsPanel() {
+    initFactsModeToggles();
     // The mode buttons' artwork also tints the selected button's surface.
     for (const button of [factsCountryBtn, factsStatesBtn, factsWorldBtn]) {
       const emblem = button?.querySelector(".facts-switch-btn-emblem");

@@ -495,7 +495,8 @@ assert(
 const factsCompareCss = await readText("src/styles/facts-compare.css");
 assert(
   (await readText("src/facts/compare-view.js")).includes("facts-compare-swap") && (await readText("src/facts/compare-view.js")).includes("createTravel(")
-    && (await readText("src/facts/compare-view.js")).includes("createWords(") && (await readText("src/facts/compare-view.js")).includes("QUIZ_STORAGE_KEY")
+    && (await readText("src/facts/compare-view.js")).includes("createWords(") && (await readText("src/facts/controller.js")).includes("QUIZ_STORAGE_KEY") && (await readText("src/facts/controller.js")).includes("BLIND_TARGETS")
+    && (await readText("index.html")).includes(`id="factsQuizToggle"`) && (await readText("index.html")).includes(`id="factsBlindToggle"`)
     && (await readText("src/facts/controller.js")).includes("onSwap:") && (await readText("src/facts/controller.js")).includes("factsPicks.push({ list, id })")
     && factsCompareCss.includes(".facts-compare-metric") && factsCompareCss.includes(".facts-compare-square")
     && factsCompareCss.includes(".facts-compare-board") && !/border-radius: (?!0)[^;]+;/.test(factsCompareCss)

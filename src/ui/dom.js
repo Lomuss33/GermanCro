@@ -205,6 +205,10 @@ export const factsPanelTitleEl = document.getElementById("factsPanelTitle");
 
 export const factsPanelSubtitleEl = document.getElementById("factsPanelSubtitle");
 
+export const factsQuizToggle = document.getElementById("factsQuizToggle");
+
+export const factsBlindToggle = document.getElementById("factsBlindToggle");
+
 export const factsCountryBtn = document.getElementById("factsCountryBtn");
 
 export const factsStatesBtn = document.getElementById("factsStatesBtn");

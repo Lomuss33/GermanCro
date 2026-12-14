@@ -17,29 +17,15 @@ import {
 
 // Facts comparison: any two picks side by side, across lists (a German
 // state against a country anywhere). Sections, top to bottom:
-//   header cards + swap, relationship chips, ratio tiles (optionally as a
-//   guessing quiz) with the areas to scale, distance & time between the
+//   the two halves facing each other + swap, relationship notes, mirrored
+//   number rows (a guessing quiz when the panel's Quiz switch is on) with
+//   the areas to scale, distance & time between the
 //   capitals, both names in all three languages, short portraits, and every
 //   remaining field row by row.
 
-const QUIZ_STORAGE_KEY = "germancro.factsCompareQuiz";
+// Fields that name the place outright: hidden in the panel's blind mode.
+const BLIND_FIELDS = new Set(["capital", "largestCity", "internetTld"]);
 const WORD_LANGUAGES = [["de", "Deutsch"], ["hr", "Hrvatski"], ["en", "English"]];
-
-function readQuizPreference() {
-  try {
-    return window.localStorage?.getItem(QUIZ_STORAGE_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function writeQuizPreference(on) {
-  try {
-    window.localStorage?.setItem(QUIZ_STORAGE_KEY, on ? "1" : "0");
-  } catch {
-    // Private mode: the toggle still works for this visit.
-  }
-}
 
 function asList(value) {
   return Array.isArray(value) ? value.filter(isNonEmptyFactValue) : [];
@@ -65,7 +51,7 @@ function firstSentences(text, count = 2) {
   return sentences ? sentences.slice(0, count).join("").trim() : String(text || "").trim();
 }
 
-export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, translator }) {
+export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, translator, isQuizOn }) {
   const {
     getLocalizedCountryNameById,
     translateFactScalar,
@@ -79,8 +65,6 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     buildCountryOverview,
   } = translator;
 
-  let quizOn = readQuizPreference();
-  let lastRender = null;
 
   const languageTag = () => ({ hr: "hr-HR", en: "en-GB" }[getLocale()] || "de-DE");
   const formatNumber = (value, options = {}) => new Intl.NumberFormat(languageTag(), options).format(value);
@@ -387,23 +371,13 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
       return null;
     }
 
-    // Quiz: each row asks first (tap a side), then reveals; the scale
-    // figure stays hidden until the area question is answered.
-    const toggle = node("button", "facts-compare-quiz-toggle", t("facts.compare.quiz"));
-    toggle.type = "button";
-    toggle.setAttribute("aria-pressed", String(quizOn));
-    toggle.addEventListener("click", () => {
-      quizOn = !quizOn;
-      writeQuizPreference(quizOn);
-      if (lastRender) {
-        renderComparison(...lastRender);
-        factsContentEl.querySelector(".facts-compare-section.is-numbers")?.scrollIntoView({ block: "nearest" });
-      }
-    });
+    // Quiz (switched in the panel header): each row asks first (tap a side),
+    // then reveals; the scale stays veiled until the area question is answered.
+    const quizOn = Boolean(isQuizOn?.());
     const score = node("span", "facts-compare-quiz-score");
     score.setAttribute("aria-live", "polite");
     const tools = node("div", "facts-compare-section-tools");
-    tools.append(score, toggle);
+    tools.append(score);
 
     const section = createSection(t("facts.compare.glance"), "is-numbers", tools);
     const metrics = node("div", "facts-compare-metrics");
@@ -618,6 +592,9 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     rows.forEach(([key, label, valueA, valueB]) => {
       const row = createRow(label, valueA, valueB);
       row.dataset.field = key;
+    if (BLIND_FIELDS.has(key)) {
+      row.dataset.blind = "";
+    }
       list.appendChild(row);
     });
     if (a.context.length || b.context.length) {
@@ -629,7 +606,6 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
 
   // ── Render ────────────────────────────────────────────────────────────
   function renderComparison(pickA, pickB, options = {}) {
-    lastRender = [pickA, pickB, options];
     const { germany = {}, onRemove, onSwap } = options;
     const a = getProfile(pickA, germany);
     const b = getProfile(pickB, germany);

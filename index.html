@@ -16,9 +16,9 @@
   .app-loader { position: fixed; inset: 0; z-index: 30; background: #000; }
   .app-loader > * { opacity: 0; }
 </style>
-  <link rel="stylesheet" href="style.css?v=2026-12-14-ux45">
+  <link rel="stylesheet" href="style.css?v=2026-12-14-ux46">
     <link rel="stylesheet" href="onboarding.css?v=2026-08-31-shared-surface1">
-    <link rel="stylesheet" href="color-polish.css?v=2026-12-14-ux45">
+    <link rel="stylesheet" href="color-polish.css?v=2026-12-14-ux46">
     <link rel="stylesheet" href="interaction-lock.css?v=2026-09-26-people-contract2">
 </head>
 <body>
@@ -343,6 +343,14 @@
 </div>
 
 <div class="facts-panel">
+  <header class="facts-intro">
+    <h2 class="facts-intro-title" id="factsPanelTitle">L&auml;nder entdecken, Sprache lernen!</h2>
+    <p class="facts-intro-description" id="factsPanelSubtitle">Flaggen, Fakten &amp; Vergleiche &ndash; in drei Sprachen.</p>
+    <div class="facts-intro-modes">
+      <button class="facts-mode-toggle is-quiz" id="factsQuizToggle" type="button" aria-pressed="false"><span class="facts-mode-toggle-switch" aria-hidden="true"><span></span></span><span class="facts-mode-toggle-copy"><span class="facts-mode-toggle-title" id="factsQuizToggleTitle">Quiz</span><span class="facts-mode-toggle-hint" id="factsQuizToggleHint">Erst raten, dann sehen</span></span></button>
+      <button class="facts-mode-toggle is-blind" id="factsBlindToggle" type="button" aria-pressed="false"><span class="facts-mode-toggle-copy"><span class="facts-mode-toggle-title" id="factsBlindToggleTitle">Blind</span><span class="facts-mode-toggle-hint" id="factsBlindToggleHint">Namen verdeckt &ndash; erkennst du das Land?</span></span><span class="facts-mode-toggle-switch" aria-hidden="true"><span></span></span></button>
+    </div>
+  </header>
   <div class="facts-controls">
     <div class="facts-mode-switch">
       <button class="facts-switch-btn active" id="factsCountryBtn" type="button"><span class="facts-switch-btn-label">Deutschland</span><img class="facts-switch-btn-emblem" src="assets/flags/de-mode.svg" alt="" aria-hidden="true"></button>
@@ -368,6 +376,6 @@
   <div class="site-footer-title" id="siteFooterTitle" aria-hidden="true"><span class="site-title-letter band-1" data-letter="G">G</span><span class="site-title-letter band-1" data-letter="e">e</span><span class="site-title-letter band-1" data-letter="r">r</span><span class="site-title-letter band-2" data-letter="M">M</span><span class="site-title-letter band-2" data-letter="a">a</span><span class="site-title-letter band-2" data-letter="n">n</span><span class="site-title-letter band-3" data-letter="C">C</span><span class="site-title-letter band-3" data-letter="r">r</span><span class="site-title-letter band-3" data-letter="o">o</span></div>
 </footer>
 
-  <script type="module" src="app.js?v=2026-12-14-ux45"></script>
+  <script type="module" src="app.js?v=2026-12-14-ux46"></script>
 </body>
 </html>

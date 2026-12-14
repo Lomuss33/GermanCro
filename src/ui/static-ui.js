@@ -30,7 +30,9 @@ import {
   difficultyMediumBtn,
   enterHintLabelEl,
   enterKeyBtnEl,
+  factsBlindToggle,
   factsCountryBtn,
+  factsQuizToggle,
   factsPanelSubtitleEl,
   factsPanelTitleEl,
   factsStatesBtn,
@@ -357,6 +359,10 @@ export function renderStaticLabels({
   fillAuthoringSelects();
   setLocalizedText(factsPanelTitleEl, "facts.panelTitle");
   setLocalizedText(factsPanelSubtitleEl, "facts.panelSubtitle");
+  setLocalizedText(factsQuizToggle?.querySelector(".facts-mode-toggle-title"), "facts.modes.quiz");
+  setLocalizedText(factsQuizToggle?.querySelector(".facts-mode-toggle-hint"), "facts.modes.quizHint");
+  setLocalizedText(factsBlindToggle?.querySelector(".facts-mode-toggle-title"), "facts.modes.blind");
+  setLocalizedText(factsBlindToggle?.querySelector(".facts-mode-toggle-hint"), "facts.modes.blindHint");
   setLocalizedText(factsCountryBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.germany");
   setLocalizedText(factsStatesBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.europe");
   setLocalizedText(factsWorldBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.world");

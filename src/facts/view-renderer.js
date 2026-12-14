@@ -120,6 +120,10 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
     if (unavailable) {
       card.classList.add("facts-card--unavailable");
     }
+    // Blind mode (panel switch) hides the fields that name the place.
+    if (label === t("facts.fields.capital") || label === t("facts.fields.largestCity")) {
+      card.dataset.blind = "";
+    }
     if (featured) {
       card.classList.add("featured");
     } else if (!unavailable) {

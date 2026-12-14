@@ -258,3 +258,202 @@ body.layout-phone-portrait .facts-panel #statePicker .state-picker-btn.has-flag:
   --btn-h: calc(34px * var(--type-scale-control, 1));
   padding: 0 4px 0 0;
 }
+
+/* ── Panel header: title, subtitle, and the two mode switches ───────────
+   Same voice as the grammar panel's header: a bright centred title and a
+   quiet line under it. Quiz sits on the left, Blind on the right; each is a
+   plain label with a square switch, no pill and no fill. */
+body .facts-panel > .facts-intro {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 10px;
+  padding: 4px 12px 0;
+  text-align: center;
+}
+
+body .facts-panel .facts-intro-title:not(#_) {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(16px, 3.4vw, 21px);
+  font-weight: 850;
+  letter-spacing: .005em;
+  line-height: 1.2;
+  text-shadow: 0 0 14px rgba(var(--v-accent-rgb, 255, 206, 0), .32), 0 1px 0 rgba(4, 16, 38, .8);
+  text-wrap: balance;
+}
+
+body .facts-panel .facts-intro-description:not(#_) {
+  margin: 0;
+  color: rgba(234, 240, 252, .7);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+body .facts-panel .facts-intro-modes {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+body .facts-panel .facts-mode-toggle:not(#_) {
+  --toggle-rgb: 255, 138, 61;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  max-width: 50%;
+  margin: 0;
+  padding: 4px 2px;
+  border: 0 !important;
+  border-radius: 0;
+  background: none !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+body .facts-panel .facts-mode-toggle.is-blind:not(#_) {
+  --toggle-rgb: 71, 166, 255;
+  text-align: right;
+}
+
+.facts-mode-toggle-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.facts-mode-toggle-title {
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.facts-mode-toggle-hint {
+  color: rgba(234, 240, 252, .55);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* The switch: a square track with a square knob. */
+.facts-mode-toggle-switch {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(255, 255, 255, .35);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.facts-mode-toggle-switch > span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  background: rgba(255, 255, 255, .55);
+  transition: translate 200ms cubic-bezier(.2, .8, .2, 1), background-color 160ms ease;
+}
+
+.facts-mode-toggle[aria-pressed="true"] .facts-mode-toggle-switch {
+  border-color: rgb(var(--toggle-rgb));
+  background: rgba(var(--toggle-rgb), .22);
+}
+
+.facts-mode-toggle[aria-pressed="true"] .facts-mode-toggle-switch > span {
+  translate: 16px 0;
+  background: rgb(var(--toggle-rgb));
+}
+
+.facts-mode-toggle[aria-pressed="true"] .facts-mode-toggle-title {
+  color: rgb(var(--toggle-rgb));
+}
+
+@media (hover: hover) {
+  body .facts-panel .facts-mode-toggle:not(#_):hover .facts-mode-toggle-switch {
+    border-color: rgba(255, 255, 255, .7);
+  }
+}
+
+body .facts-panel .facts-mode-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .facts-mode-toggle-hint {
+    font-size: 10.5px;
+  }
+}
+
+/* ── Blind mode: names and other giveaways stay hidden until tapped ───── */
+body .facts-panel.is-blind #statePicker .state-picker-btn-label,
+body .facts-panel.is-blind .facts-pick-chip-name,
+body .facts-panel.is-blind #factsContent:not(.is-revealed) :is(
+  .facts-view-name,
+  .facts-head-overview,
+  .facts-title-links,
+  .facts-card[data-blind] .facts-card-value,
+  .facts-compare-name,
+  .facts-compare-capital,
+  .facts-compare-words td,
+  .facts-compare-portrait,
+  .facts-compare-board-city,
+  .facts-compare-scale-name,
+  .facts-compare-row[data-blind] .facts-compare-cell
+) {
+  filter: blur(7px);
+  opacity: .55;
+  user-select: none;
+  transition: filter 300ms ease, opacity 300ms ease;
+}
+
+body .facts-panel.is-blind #factsContent:not(.is-revealed) :is(
+  .facts-view-name,
+  .facts-head-overview,
+  .facts-title-links,
+  .facts-card[data-blind],
+  .facts-compare-name,
+  .facts-compare-capital,
+  .facts-compare-words td,
+  .facts-compare-portrait,
+  .facts-compare-board-city,
+  .facts-compare-scale-name,
+  .facts-compare-row[data-blind] .facts-compare-cell
+) {
+  cursor: pointer;
+}
+
+/* A note above the view says how to uncover it. */
+body .facts-panel.is-blind #factsContent:not(.is-revealed)::before {
+  content: attr(data-reveal-hint);
+  display: block;
+  margin: 0 0 8px;
+  color: rgb(71, 166, 255);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+body .facts-panel.is-blind #factsContent.is-revealed :is(.facts-view-name, .facts-compare-name) {
+  animation: factsRevealIn 420ms cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes factsRevealIn {
+  from { filter: blur(7px); opacity: .55; }
+  to { filter: none; opacity: 1; }
+}

@@ -414,45 +414,6 @@ body #factsContent .facts-compare :is(button):focus-visible {
   gap: 14px;
 }
 
-/* Quiz switch: a square box and a label, no fill. */
-body #factsContent .facts-compare-quiz-toggle:not(#_) {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 28px;
-  margin: 0;
-  padding: 0 10px;
-  border: 1px solid var(--cmp-rule-strong) !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: var(--cmp-soft) !important;
-  font: inherit;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .1em;
-  line-height: 1;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-body #factsContent .facts-compare-quiz-toggle:not(#_)::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  box-sizing: border-box;
-  border: 1.5px solid currentColor;
-}
-
-body #factsContent .facts-compare-quiz-toggle[aria-pressed="true"]:not(#_) {
-  border-color: rgba(255, 255, 255, .6) !important;
-  color: #fff !important;
-}
-
-body #factsContent .facts-compare-quiz-toggle[aria-pressed="true"]:not(#_)::before {
-  border-color: #fff;
-  background: linear-gradient(90deg, var(--cmp-a) 50%, var(--cmp-b) 50%);
-}
-
 .facts-compare-quiz-score {
   color: var(--cmp-soft);
   font-size: 12px;

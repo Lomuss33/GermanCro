@@ -374,7 +374,6 @@
         "germanState": "Bundesland",
         "neighbors": "Nachbarn",
         "glance": "Auf einen Blick",
-        "quiz": "Erst raten",
         "quizScore": "{n} von {total} richtig",
         "quizRight": "Richtig!",
         "quizWrong": "Leider nein",
@@ -402,8 +401,8 @@
         "hintOne": "Noch eine wählen zum Vergleichen – auch aus Deutschland, Europa oder Welt",
         "hintTwo": "Vergleich · erneut tippen zum Abwählen, eine dritte ersetzt die ältere"
       },
-      "panelTitle": "Deutsche Geographie",
-      "panelSubtitle": "Deutschland, Bundesländer, Europa und Welt im Überblick.",
+      "panelTitle": "Länder entdecken, Sprache lernen!",
+      "panelSubtitle": "Flaggen, Fakten & Vergleiche – in drei Sprachen.",
       "tabs": {
         "germany": "Deutschland",
         "europe": "Europa",
@@ -617,6 +616,15 @@
         "stateProfileText": "{name} ist bekannt für {knownFor}.",
         "countryOverviewText": "{name} liegt in {region}. Hauptstadt ist {capital}. Nachbarländer sind {neighbors}.",
         "worldOverviewText": "Die UN vereint {memberStates} Mitgliedstaaten. Hauptsitz ist {headquarters}; zentrale Organe sind {institutions}."
+      },
+      "modes": {
+        "quiz": "Quiz",
+        "quizHint": "Erst raten, dann sehen",
+        "blind": "Blind",
+        "blindHint": "Namen verdeckt – erkennst du das Land?",
+        "quizPick": "Quiz an: zwei Flaggen wählen und raten, was größer ist",
+        "blindPick": "Blind: Flagge wählen, Hinweise lesen, Namen antippen zum Aufdecken",
+        "reveal": "Antippen zum Aufdecken"
       }
     },
     "installGuide": {
@@ -1062,7 +1070,6 @@
         "germanState": "Savezna zemlja",
         "neighbors": "Susjedi",
         "glance": "Na prvi pogled",
-        "quiz": "Prvo pogodi",
         "quizScore": "{n} od {total} točno",
         "quizRight": "Točno!",
         "quizWrong": "Nažalost ne",
@@ -1090,8 +1097,8 @@
         "hintOne": "Odaberi još jednu za usporedbu – i iz Njemačke, Europe ili svijeta",
         "hintTwo": "Usporedba · ponovno dodirni za poništavanje, treća zamjenjuje stariju"
       },
-      "panelTitle": "Njemačka geografija",
-      "panelSubtitle": "Njemačka, savezne zemlje, Europa i svijet na jednom mjestu.",
+      "panelTitle": "Otkrij zemlje, uči jezik!",
+      "panelSubtitle": "Zastave, činjenice i usporedbe – na tri jezika.",
       "tabs": {
         "germany": "Njemačka",
         "europe": "Europa",
@@ -1305,6 +1312,15 @@
         "stateProfileText": "{name} je poznat po {knownFor}.",
         "countryOverviewText": "{name} se nalazi u regiji {region}. Glavni grad je {capital}. Susjedne zemlje su {neighbors}.",
         "worldOverviewText": "UN okuplja {memberStates} države članice. Glavno sjedište je u {headquarters}, a glavna tijela su {institutions}."
+      },
+      "modes": {
+        "quiz": "Kviz",
+        "quizHint": "Prvo pogodi, onda pogledaj",
+        "blind": "Naslijepo",
+        "blindHint": "Imena skrivena – prepoznaješ li zemlju?",
+        "quizPick": "Kviz uključen: odaberi dvije zastave i pogodi što je veće",
+        "blindPick": "Naslijepo: odaberi zastavu, čitaj tragove, dodirni ime za otkrivanje",
+        "reveal": "Dodirni za otkrivanje"
       }
     },
     "installGuide": {
@@ -1754,7 +1770,6 @@
         "germanState": "German state",
         "neighbors": "Neighbours",
         "glance": "At a glance",
-        "quiz": "Guess first",
         "quizScore": "{n} of {total} right",
         "quizRight": "Correct!",
         "quizWrong": "Not quite",
@@ -1782,8 +1797,8 @@
         "hintOne": "Pick one more to compare – from Germany, Europe or the world",
         "hintTwo": "Comparing · tap again to deselect, a third replaces the older one"
       },
-      "panelTitle": "German geography",
-      "panelSubtitle": "Germany, its states, Europe, and the world at a glance.",
+      "panelTitle": "Discover countries, learn the language!",
+      "panelSubtitle": "Flags, facts & comparisons – in three languages.",
       "tabs": {
         "germany": "Germany",
         "europe": "Europe",
@@ -1997,6 +2012,15 @@
         "stateProfileText": "{name} is known for {knownFor}.",
         "countryOverviewText": "{name} is in {region}. Its capital is {capital}. Neighboring countries are {neighbors}.",
         "worldOverviewText": "The UN brings together {memberStates} member states. Its headquarters are in {headquarters}, and key bodies include {institutions}."
+      },
+      "modes": {
+        "quiz": "Quiz",
+        "quizHint": "Guess first, then see",
+        "blind": "Blind",
+        "blindHint": "Names hidden – can you tell the country?",
+        "quizPick": "Quiz on: pick two flags and guess which is bigger",
+        "blindPick": "Blind: pick a flag, read the clues, tap a name to reveal",
+        "reveal": "Tap to reveal"
       }
     },
     "installGuide": {
