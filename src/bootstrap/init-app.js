@@ -1275,7 +1275,10 @@ function showSessionEnd() {
   setGameSurfaceMode(true);
   updateSkipCardButtonState();
 
-  const pct = Math.round((totalCorrect / sessionCards.length) * 100);
+  // Score with the same attempts the live ACC stat used: a card answered wrong
+  // and then skipped is replaced in sessionCards, but its mistake still counts.
+  const scoredAttempts = Math.max(totalAttempts, sessionCards.length, 1);
+  const pct = Math.round((totalCorrect / scoredAttempts) * 100);
   document.getElementById("finalScore").textContent = `${pct}%`;
 
   const secs = roundTimerStarted && sessionStart
