@@ -4,7 +4,7 @@
 // article, so the panel costs nothing on startup.
 import { readingPanelEl } from "../ui/dom.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
-import { readingCopy, fill, caseLabel, prepCaseLabel } from "./copy.js";
+import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js";
 import { analyzeSentence, describeWord, notesForRange, splitCompound } from "./grammar.js";
 import { createLexicon } from "./lexicon.js";
 import { fetchArticle, lookupWiktionary, searchWikipedia, translateText } from "./sources.js";
@@ -61,6 +61,9 @@ export function createReadingController({ getLocale, getCards }) {
   let requestToken = 0;
   let selectionTimer = 0;
   let textEl = null;
+  let asideEl = null;
+  // Sections open in the current article: only the first when it loads.
+  let openSections = new Set([0]);
 
   const copy = () => readingCopy(language);
 
@@ -164,6 +167,7 @@ export function createReadingController({ getLocale, getCards }) {
     status = "";
     article = { ...loaded, blocks: splitParagraphs(loaded.extract) };
     prepareSentences();
+    openSections = new Set([0]);
     view = "article";
     render();
     panel.scrollIntoView({ block: "start", behavior: prefersReducedEffects() ? "instant" : "smooth" });
@@ -223,8 +227,8 @@ export function createReadingController({ getLocale, getCards }) {
     const prose = article.blocks.filter((block) => block.text).length;
     const meta = node("p", "reading-article-meta");
     meta.append(
-      node("span", "", fill(c.paragraphs, { n: prose })),
-      node("span", "", fill(c.words, { n: totalWords })),
+      node("span", "", count(c.paragraphs, prose, language)),
+      node("span", "", count(c.words, totalWords, language)),
       node("span", "", fill(c.minutes, { n: Math.max(1, Math.round(totalWords / WORDS_PER_MINUTE)) })),
     );
     const source = node("a", "reading-article-source", c.sourceLink);
@@ -250,7 +254,18 @@ export function createReadingController({ getLocale, getCards }) {
     }
     wrap.append(head);
 
-    // Toolbar: how far the difficulty goes, and how to use the text.
+    // Sections: the introduction, then one per Wikipedia heading.
+    const maxLevel = level === "all" ? 3 : Number(level);
+    const sectionList = [];
+    article.blocks.forEach((block) => {
+      if (block.heading || !sectionList.length) {
+        sectionList.push({ title: block.heading || c.intro, paragraphs: [] });
+      }
+      if (block.text) sectionList[sectionList.length - 1].paragraphs.push(block);
+    });
+    const sectionsWithText = sectionList.filter((section) => section.paragraphs.length);
+
+    // Toolbar: how far the difficulty goes; open or close every section.
     const toolbar = node("div", "reading-toolbar");
     const levels = node("div", "reading-levels");
     levels.setAttribute("role", "group");
@@ -265,63 +280,146 @@ export function createReadingController({ getLocale, getCards }) {
       choice.setAttribute("aria-pressed", String(level === value));
       levels.append(choice);
     });
-    toolbar.append(levels, node("p", "reading-howto", c.howTo));
-    wrap.append(toolbar);
+    const allOpen = sectionsWithText.every((_, index) => openSections.has(index));
+    const toggleAll = button("reading-toggle-all", allOpen ? c.closeAll : c.openAll, () => {
+      const open = !sectionsWithText.every((_, index) => openSections.has(index));
+      openSections = open ? new Set(sectionsWithText.map((_, index) => index)) : new Set();
+      textEl?.querySelectorAll(".reading-section").forEach((section) => setSectionOpen(section, open));
+      toggleAll.textContent = open ? c.closeAll : c.openAll;
+      if (!open) closeInspector();
+    });
+    toolbar.append(levels, toggleAll);
 
-    // The text: paragraphs → sentences → words.
+    // Body: the text, and on wide screens a side column for the inspector.
+    const body = node("div", "reading-body");
     textEl = node("div", "reading-text");
     textEl.lang = language;
     let hidden = 0;
-    const maxLevel = level === "all" ? 3 : Number(level);
-    article.blocks.forEach((block) => {
-      if (block.heading) {
-        textEl.append(node("h4", "reading-heading", block.heading));
-        return;
-      }
-      if (block.level > maxLevel) {
-        hidden += 1;
-        return;
-      }
-      const paragraph = node("p", "reading-para");
-      paragraph.dataset.level = String(block.level);
-      paragraph.title = c.levels[block.level];
-      block.sentenceIds.forEach((id, position) => {
-        const sentence = sentences[id];
-        const span = node("span", "reading-sentence");
-        span.dataset.s = String(id);
-        sentence.tokens.forEach((token) => {
-          if (!token.word) {
-            span.append(document.createTextNode(token.text));
-            return;
-          }
-          const word = node("span", "reading-word", token.text);
-          word.dataset.s = String(id);
-          word.dataset.w = String(token.index);
-          if (/\p{L}/u.test(token.text) && token.text.length > 2 && lex.isKnown(token.text, language)) {
-            word.classList.add("is-known");
-          }
-          span.append(word);
-        });
-        paragraph.append(span);
-        if (position < block.sentenceIds.length - 1) {
-          paragraph.append(document.createTextNode(" "));
-        }
+    sectionsWithText.forEach((section, index) => {
+      const visible = section.paragraphs.filter((block) => block.level <= maxLevel);
+      hidden += section.paragraphs.length - visible.length;
+      const words = section.paragraphs.reduce((sum, block) => sum + block.sentenceIds.reduce((n, id) => n + sentences[id].words.length, 0), 0);
+
+      const sectionEl = node("section", "reading-section");
+      sectionEl.dataset.index = String(index);
+      const heading = node("h4", "reading-section-head");
+      const toggle = button("reading-section-toggle", null, () => {
+        const open = toggle.getAttribute("aria-expanded") !== "true";
+        setSectionOpen(sectionEl, open);
+        if (open) openSections.add(index);
+        else openSections.delete(index);
+        if (!open && inspectorEl && sectionEl.contains(inspectorEl)) closeInspector();
+        const everyOpen = sectionsWithText.every((_, i) => openSections.has(i));
+        toggleAll.textContent = everyOpen ? c.closeAll : c.openAll;
       });
-      textEl.append(paragraph);
-    });
-    // Drop headings left without a paragraph after filtering.
-    [...textEl.querySelectorAll(".reading-heading")].forEach((heading) => {
-      const next = heading.nextElementSibling;
-      if (!next || next.classList.contains("reading-heading")) heading.remove();
+      const bodyId = `readingSection${index}`;
+      toggle.setAttribute("aria-controls", bodyId);
+      const meta = node("span", "reading-section-count", `${count(c.paragraphs, section.paragraphs.length, language)} · ${fill(c.minutes, { n: Math.max(1, Math.round(words / WORDS_PER_MINUTE)) })}`);
+      const strip = node("span", "reading-section-levels");
+      strip.setAttribute("aria-hidden", "true");
+      section.paragraphs.slice(0, 12).forEach((block) => {
+        const square = node("span", "reading-section-level");
+        square.dataset.level = String(block.level);
+        strip.append(square);
+      });
+      toggle.append(
+        node("span", "reading-section-num", String(index + 1).padStart(2, "0")),
+        node("span", "reading-section-title", section.title),
+        meta,
+        strip,
+        node("span", "reading-section-chevron"),
+      );
+      heading.append(toggle);
+      sectionEl.append(heading);
+
+      const content = node("div", "reading-section-body");
+      content.id = bodyId;
+      if (!visible.length) {
+        content.append(node("p", "reading-hidden-note", c.sectionHidden));
+      }
+      visible.forEach((block) => content.append(renderParagraph(block, lex)));
+      sectionEl.append(content);
+      setSectionOpen(sectionEl, openSections.has(index));
+      textEl.append(sectionEl);
     });
     if (hidden) {
       textEl.append(node("p", "reading-hidden-note", fill(c.hiddenHard, { n: hidden })));
     }
     bindText(textEl);
-    wrap.append(textEl);
+    const main = node("div", "reading-main");
+    main.append(toolbar, node("p", "reading-howto", c.howTo), textEl);
+    body.append(main);
+
+    asideEl = node("aside", "reading-aside");
+    asideEl.append(renderGuide());
+    body.append(asideEl);
+    wrap.append(body);
     wrap.append(node("p", "reading-attribution", c.attribution));
     return wrap;
   }
+
+  function setSectionOpen(sectionEl, open) {
+    const toggle = sectionEl.querySelector(".reading-section-toggle");
+    const content = sectionEl.querySelector(".reading-section-body");
+    toggle?.setAttribute("aria-expanded", String(open));
+    sectionEl.classList.toggle("is-open", open);
+    if (content) content.hidden = !open;
+  }
+
+  function renderParagraph(block, lex) {
+    const c = copy();
+    const paragraph = node("p", "reading-para");
+    paragraph.dataset.level = String(block.level);
+    paragraph.title = c.levels[block.level];
+    block.sentenceIds.forEach((id, position) => {
+      const sentence = sentences[id];
+      const span = node("span", "reading-sentence");
+      span.dataset.s = String(id);
+      sentence.tokens.forEach((token) => {
+        if (!token.word) {
+          span.append(document.createTextNode(token.text));
+          return;
+        }
+        const word = node("span", "reading-word", token.text);
+        word.dataset.s = String(id);
+        word.dataset.w = String(token.index);
+        if (/\p{L}/u.test(token.text) && token.text.length > 2 && lex.isKnown(token.text, language)) {
+          word.classList.add("is-known");
+        }
+        span.append(word);
+      });
+      paragraph.append(span);
+      if (position < block.sentenceIds.length - 1) {
+        paragraph.append(document.createTextNode(" "));
+      }
+    });
+    return paragraph;
+  }
+
+  // The side column's resting state: how to use the text, and what the
+  // colours of the sentence structure mean.
+  function renderGuide() {
+    const c = copy();
+    const guide = node("div", "reading-guide");
+    guide.append(node("p", "reading-subhead", c.guideTitle));
+    const steps = node("ol", "reading-guide-steps");
+    c.guide.forEach((step) => steps.append(node("li", "", step)));
+    guide.append(steps);
+    guide.append(node("p", "reading-subhead", c.legendTitle));
+    const legend = node("ul", "reading-legend");
+    const roles = language === "hr"
+      ? ["verb", "verb-end", "prep", "np", "conj", "clitic"]
+      : ["subject", "verb", "verb-end", "np", "prep", "conj"];
+    roles.forEach((role) => {
+      const item = node("li", "reading-legend-item", c.legend[role]);
+      item.dataset.role = role;
+      legend.append(item);
+    });
+    guide.append(legend);
+    return guide;
+  }
+
+  const sideColumnActive = () => Boolean(asideEl && asideEl.isConnected && getComputedStyle(asideEl).display !== "none");
 
   // ── Selection → inspector ────────────────────────────────────────────
   function bindText(container) {
@@ -379,8 +477,7 @@ export function createReadingController({ getLocale, getCards }) {
   }
 
   function closeInspector() {
-    inspectorEl?.remove();
-    inspectorEl = null;
+    closeInspectorOnly();
     clearHighlights();
     window.speechSynthesis?.cancel?.();
   }
@@ -401,6 +498,14 @@ export function createReadingController({ getLocale, getCards }) {
     inspectorEl = node("section", "reading-inspector");
     inspectorEl.setAttribute("aria-live", "polite");
     inspectorEl.append(...content);
+    // Wide screens: the side column, next to the text. Narrow: right under
+    // the paragraph.
+    if (sideColumnActive()) {
+      inspectorEl.classList.add("is-side");
+      asideEl.replaceChildren(inspectorEl);
+      asideEl.scrollTop = 0;
+      return;
+    }
     if (paragraph) {
       paragraph.after(inspectorEl);
     } else {
@@ -415,8 +520,12 @@ export function createReadingController({ getLocale, getCards }) {
   }
 
   function closeInspectorOnly() {
+    const wasSide = inspectorEl?.classList.contains("is-side");
     inspectorEl?.remove();
     inspectorEl = null;
+    if (wasSide && asideEl) {
+      asideEl.replaceChildren(renderGuide());
+    }
   }
 
   function inspectorHead(quote, { onSentence, text }) {
@@ -714,6 +823,7 @@ export function createReadingController({ getLocale, getCards }) {
     const hadFocus = keepFocus && document.activeElement?.id === "readingSearchInput";
     closeInspectorOnly();
     textEl = null;
+    asideEl = null;
     panel.dataset.view = view;
     panel.dataset.langMode = language;
     panel.setAttribute("aria-labelledby", "readingTitle");
@@ -737,6 +847,13 @@ export function createReadingController({ getLocale, getCards }) {
     document.addEventListener("selectionchange", onSelectionChange);
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && inspectorEl) closeInspector();
+    });
+    // The layout switches between side column and inline at a width: an
+    // inspector in the wrong place closes rather than hiding.
+    window.addEventListener("resize", () => {
+      if (inspectorEl && inspectorEl.classList.contains("is-side") !== sideColumnActive()) {
+        closeInspector();
+      }
     });
   }
 

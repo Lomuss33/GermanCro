@@ -7,6 +7,13 @@ const fill = (template, params = {}) => String(template).replace(/\{(\w+)\}/g, (
 const COPY = {
   de: {
     title: "Lesen mit echten Texten!",
+    intro: "Einleitung",
+    openAll: "Alle aufklappen",
+    closeAll: "Alle zuklappen",
+    sectionHidden: "In diesem Abschnitt ist alles schwerer als dein Filter.",
+    guideTitle: "So liest du",
+    guide: ["Wort antippen: Wortart, Fall, Grundform und Übersetzung.", "Mehrere Wörter markieren: Satzbau mit Farben und Erklärungen.", "Abschnitte antippen zum Auf- und Zuklappen."],
+    legendTitle: "Farben im Satzbau",
     description: "Wikipedia-Artikel lesen – Wörter antippen, Satzteile markieren, Grammatik verstehen.",
     searchLabel: "Wikipedia durchsuchen",
     searchPlaceholder: "Thema suchen, z. B. Kaffee",
@@ -17,9 +24,9 @@ const COPY = {
     noResults: "Nichts gefunden. Ein anderes Wort versuchen?",
     offline: "Wikipedia ist gerade nicht erreichbar.",
     loading: "Artikel wird geladen …",
-    words: "{n} Wörter",
+    words: { one: "{n} Wort", other: "{n} Wörter" },
     minutes: "≈ {n} Min.",
-    paragraphs: "{n} Absätze",
+    paragraphs: { one: "{n} Absatz", other: "{n} Absätze" },
     alsoIn: "Auch auf",
     back: "Andere Texte",
     levelAll: "Alle",
@@ -98,6 +105,13 @@ const COPY = {
   },
   hr: {
     title: "Čitaj prave tekstove!",
+    intro: "Uvod",
+    openAll: "Otvori sve",
+    closeAll: "Zatvori sve",
+    sectionHidden: "Sve je u ovom odjeljku teže od tvog filtra.",
+    guideTitle: "Kako čitati",
+    guide: ["Dodirni riječ: vrsta riječi, padež, osnovni oblik i prijevod.", "Označi više riječi: građa rečenice u bojama s objašnjenjima.", "Dodirni odjeljak da ga otvoriš ili zatvoriš."],
+    legendTitle: "Boje u građi rečenice",
     description: "Članci s Wikipedije – dodirni riječ, označi dio rečenice, razumij gramatiku.",
     searchLabel: "Pretraži Wikipediju",
     searchPlaceholder: "Traži temu, npr. kava",
@@ -108,9 +122,9 @@ const COPY = {
     noResults: "Ništa nije pronađeno. Pokušaj drugu riječ?",
     offline: "Wikipedija trenutačno nije dostupna.",
     loading: "Učitavam članak …",
-    words: "{n} riječi",
+    words: { one: "{n} riječ", few: "{n} riječi", other: "{n} riječi" },
     minutes: "≈ {n} min",
-    paragraphs: "{n} odlomaka",
+    paragraphs: { one: "{n} odlomak", few: "{n} odlomka", other: "{n} odlomaka" },
     alsoIn: "Također na",
     back: "Drugi tekstovi",
     levelAll: "Sve",
@@ -169,6 +183,13 @@ const COPY = {
   },
   en: {
     title: "Read real texts!",
+    intro: "Introduction",
+    openAll: "Open all",
+    closeAll: "Close all",
+    sectionHidden: "Everything in this section is harder than your filter.",
+    guideTitle: "How to read",
+    guide: ["Tap a word: word type, base form and translation.", "Mark several words: the sentence structure in colour, explained.", "Tap a section to open or close it."],
+    legendTitle: "Colours in the structure",
     description: "Simple English Wikipedia – tap a word, mark part of a sentence, see how it works.",
     searchLabel: "Search Wikipedia",
     searchPlaceholder: "Search a topic, e.g. coffee",
@@ -179,9 +200,9 @@ const COPY = {
     noResults: "Nothing found. Try another word?",
     offline: "Wikipedia can't be reached right now.",
     loading: "Loading the article …",
-    words: "{n} words",
+    words: { one: "{n} word", other: "{n} words" },
     minutes: "≈ {n} min",
-    paragraphs: "{n} paragraphs",
+    paragraphs: { one: "{n} paragraph", other: "{n} paragraphs" },
     alsoIn: "Also in",
     back: "Other texts",
     levelAll: "All",
@@ -247,6 +268,13 @@ export function readingCopy(locale) {
 }
 
 export { fill };
+
+// "{n} Absätze" in the right plural form for the language.
+export function count(forms, n, locale) {
+  if (typeof forms === "string") return fill(forms, { n });
+  const rule = new Intl.PluralRules(locale).select(n);
+  return fill(forms[rule] || forms.other, { n: new Intl.NumberFormat(locale).format(n) });
+}
 
 // "N.m" → "Nominativ maskulin".
 export function caseLabel(copy, code) {

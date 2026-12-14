@@ -20,6 +20,8 @@ body #readingPanel {
   --role-conj: #3ee6b0;
   --role-coord: #9aa4b2;
   --role-clitic: #ffd166;
+  --rd-pad: clamp(12px, 3.2vw, 30px);
+  --rd-column: 760px;
   color: var(--rd-ink);
   border-color: rgba(var(--v-accent-rgb, 255, 206, 0), .3) !important;
   box-shadow: 0 14px 34px rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .4) !important;
@@ -28,6 +30,11 @@ body #readingPanel {
 body #readingPanel {
   isolation: isolate;
   background: transparent !important;
+}
+
+/* clip (not hidden) so the side column can stay in view while reading. */
+body #readingPanel:not(#_) {
+  overflow: clip !important;
 }
 
 body #readingPanel::after {
@@ -58,7 +65,7 @@ body #readingPanel::after {
 #readingPanel .reading-intro {
   display: grid;
   gap: 4px;
-  padding: 2px 12px 12px;
+  padding: 2px var(--rd-pad) 14px;
   text-align: center;
 }
 
@@ -82,9 +89,14 @@ body #readingPanel::after {
 }
 
 /* ── Search ─────────────────────────────────────────────────────────── */
+/* Home: one centred column for search, ideas and results. */
+#readingPanel :is(.reading-search, .reading-ideas, .reading-results-wrap) {
+  width: min(calc(100% - 2 * var(--rd-pad)), var(--rd-column));
+  margin-inline: auto;
+}
+
 #readingPanel .reading-search {
   display: flex;
-  margin: 0 12px;
   border: 1px solid var(--rd-rule-strong);
   transition: border-color 160ms ease;
 }
@@ -141,7 +153,7 @@ body #readingPanel .reading-search-btn:not(#_) {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 0;
-  margin: 12px 12px 0;
+  margin-top: 12px;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -187,7 +199,8 @@ body #readingPanel .reading-idea:not(#_) {
 
 /* Results: hairline list. */
 #readingPanel .reading-results-wrap {
-  margin: 10px 12px 0;
+  margin-top: 10px;
+  container-type: inline-size;
 }
 
 #readingPanel .reading-status {
@@ -207,6 +220,14 @@ body #readingPanel .reading-idea:not(#_) {
 
 #readingPanel .reading-results > li {
   border-bottom: 1px solid var(--rd-rule);
+}
+
+@container (min-width: 620px) {
+  #readingPanel .reading-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
 }
 
 body #readingPanel .reading-result:not(#_) {
@@ -261,7 +282,8 @@ body #readingPanel .reading-result:not(#_) {
 #readingPanel .reading-article {
   display: grid;
   gap: 14px;
-  padding: 0 12px 4px;
+  padding: 0 var(--rd-pad) 4px;
+  container-type: inline-size;
 }
 
 #readingPanel .reading-article-head {
@@ -347,7 +369,7 @@ body #readingPanel .reading-back:not(#_) {
 #readingPanel [data-lang="en"] > .reading-lang::before,
 #readingPanel .reading-article-also-link[data-lang="en"]::before { background: #4d7cff; }
 
-/* ── Toolbar: difficulty and how-to ─────────────────────────────────── */
+/* ── Toolbar: difficulty filter, open/close all ──────────────────────── */
 #readingPanel .reading-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -364,10 +386,11 @@ body #readingPanel .reading-back:not(#_) {
 body #readingPanel .reading-level:not(#_) {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  height: 30px;
+  height: 32px;
   margin: 0;
-  padding: 0 12px;
+  padding: 0 13px;
   border: 0 !important;
   background: none !important;
   box-shadow: none !important;
@@ -399,38 +422,294 @@ body #readingPanel .reading-level[aria-pressed="true"]:not(#_) {
   color: #fff !important;
 }
 
-#readingPanel .reading-howto {
+body #readingPanel .reading-toggle-all:not(#_) {
+  height: 32px;
   margin: 0;
+  padding: 0 2px;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--rd-soft) !important;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: var(--rd-rule-strong);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  body #readingPanel .reading-toggle-all:not(#_):hover {
+    color: #fff !important;
+  }
+}
+
+/* Narrow screens: one line of how-to (wide screens show the guide aside). */
+#readingPanel .reading-howto {
+  margin: -4px 0 0;
   color: var(--rd-dim);
   font-size: 12px;
   font-weight: 650;
 }
 
+#readingPanel .reading-main {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* ── Body: text, plus a side column on wide screens ─────────────────── */
+#readingPanel .reading-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+
+#readingPanel .reading-aside {
+  display: none;
+}
+
+@container (min-width: 780px) {
+  #readingPanel .reading-body {
+    grid-template-columns: minmax(0, 1fr) clamp(260px, 36%, 330px);
+  }
+
+  #readingPanel .reading-aside {
+    display: block;
+    position: sticky;
+    top: 12px;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  #readingPanel .reading-howto {
+    display: none;
+  }
+
+  /* The header uses the same two columns: title left, facts right. */
+  #readingPanel .reading-article-head {
+    grid-template-columns: minmax(0, 1fr) clamp(260px, 36%, 330px);
+    grid-template-areas:
+      "back back"
+      "title meta"
+      "title also";
+    column-gap: 28px;
+    align-items: end;
+  }
+
+  #readingPanel .reading-back { grid-area: back; }
+  #readingPanel .reading-article-title { grid-area: title; align-self: end; }
+  #readingPanel .reading-article-meta { grid-area: meta; }
+  #readingPanel .reading-article-also { grid-area: also; align-self: start; }
+
+  #readingPanel .reading-aside .reading-guide,
+  #readingPanel .reading-aside .reading-inspector {
+    margin-top: 0;
+  }
+}
+
+/* Guide: the side column at rest. */
+#readingPanel .reading-guide {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px 16px;
+  border-top: 2px solid var(--rd-rule-strong);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+#readingPanel .reading-guide-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+  counter-reset: guide;
+}
+
+#readingPanel .reading-guide-steps > li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  color: rgba(240, 244, 252, .86);
+  counter-increment: guide;
+}
+
+#readingPanel .reading-guide-steps > li::before {
+  content: counter(guide);
+  color: rgb(var(--v-accent-rgb, 255, 206, 0));
+  font-weight: 900;
+}
+
+#readingPanel .reading-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#readingPanel .reading-legend-item {
+  padding-bottom: 4px;
+  border-bottom: 3px solid var(--role);
+  color: rgba(240, 244, 252, .86);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#readingPanel .reading-legend-item[data-role="verb-end"] {
+  border-bottom-style: double;
+}
+
 /* ── The text ───────────────────────────────────────────────────────── */
 #readingPanel .reading-text {
   display: grid;
-  gap: 18px;
-  max-width: 70ch;
-  margin: 4px auto 0;
+  align-content: start;
+  min-width: 0;
+  border-top: 1px solid var(--rd-rule-strong);
   font-family: "Iowan Old Style", "Charter", "Bitstream Charter", "Source Serif 4", Georgia, "Times New Roman", serif;
   font-size: 18px;
   line-height: 1.72;
   color: rgba(244, 246, 250, .94);
 }
 
-#readingPanel .reading-heading {
-  margin: 10px 0 -6px;
-  color: #fff;
+/* ── Sections: numbered, closed until tapped ────────────────────────── */
+#readingPanel .reading-section {
+  --sec-num: 34px;
+  --sec-gap: 12px;
+  border-bottom: 1px solid var(--rd-rule);
+}
+
+#readingPanel .reading-section-head {
+  margin: 0;
+  font: inherit;
+}
+
+body #readingPanel .reading-section-toggle:not(#_) {
+  display: grid;
+  grid-template-columns: var(--sec-num) minmax(0, 1fr) auto 76px 22px;
+  grid-template-areas: "num title meta levels chevron";
+  align-items: center;
+  column-gap: var(--sec-gap);
+  width: 100%;
+  min-height: 54px;
+  margin: 0;
+  padding: 10px 0;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: #fff !important;
   font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+#readingPanel .reading-section-num {
+  grid-area: num;
+  color: var(--rd-dim);
   font-size: 12px;
   font-weight: 850;
-  letter-spacing: .16em;
-  line-height: 1.3;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+}
+
+#readingPanel .reading-section-title {
+  grid-area: title;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+#readingPanel .reading-section-count {
+  grid-area: meta;
+  justify-self: end;
+  color: var(--rd-dim);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#readingPanel .reading-section-levels {
+  grid-area: levels;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+#readingPanel .reading-section-level {
+  width: 6px;
+  height: 10px;
+  background: var(--rd-easy);
+  opacity: .85;
+}
+
+#readingPanel .reading-section-level[data-level="2"] { background: var(--rd-medium); }
+#readingPanel .reading-section-level[data-level="3"] { background: var(--rd-hard); }
+
+#readingPanel .reading-section-chevron {
+  grid-area: chevron;
+  justify-self: end;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--rd-soft);
+  border-bottom: 2px solid var(--rd-soft);
+  rotate: 45deg;
+  translate: 0 -3px;
+  transition: rotate 200ms ease, translate 200ms ease;
+}
+
+#readingPanel .reading-section.is-open .reading-section-chevron {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+#readingPanel .reading-section.is-open .reading-section-num {
+  color: rgb(var(--v-accent-rgb, 255, 206, 0));
+}
+
+@media (hover: hover) {
+  body #readingPanel .reading-section-toggle:not(#_):hover .reading-section-title {
+    text-decoration: underline;
+    text-decoration-color: var(--rd-rule-strong);
+    text-underline-offset: 5px;
+  }
+}
+
+/* Paragraph text starts where the section title starts; the level line
+   and the section number hang in the margin. */
+#readingPanel .reading-section-body {
+  display: grid;
+  gap: 18px;
+  padding: 4px 0 24px calc(var(--sec-num) + var(--sec-gap) - 18px);
+}
+
+#readingPanel .reading-section-body[hidden] {
+  display: none;
+}
+
+#readingPanel .reading-section.is-open .reading-section-body {
+  animation: readingSectionIn 260ms cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes readingSectionIn {
+  from { opacity: 0; translate: 0 -6px; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 #readingPanel .reading-para {
   position: relative;
+  max-width: 70ch;
   margin: 0;
   padding-left: 16px;
   border-left: 2px solid var(--rd-easy);
@@ -478,14 +757,14 @@ body #readingPanel .reading-level[aria-pressed="true"]:not(#_) {
 }
 
 /* Grammar roles as underlines: the text stays readable. */
-#readingPanel :is(.reading-word, .reading-group)[data-role] { --role: var(--role-coord); }
-#readingPanel :is(.reading-word, .reading-group, .reading-kind)[data-role="subject"] { --role: var(--role-subject); }
-#readingPanel :is(.reading-word, .reading-group, .reading-kind)[data-role="verb"],
-#readingPanel :is(.reading-word, .reading-group, .reading-kind)[data-role="verb-end"] { --role: var(--role-verb); }
-#readingPanel :is(.reading-word, .reading-group, .reading-kind)[data-role="np"] { --role: var(--role-np); }
-#readingPanel :is(.reading-word, .reading-group, .reading-kind)[data-role="prep"] { --role: var(--role-prep); }
-#readingPanel :is(.reading-word, .reading-group, .reading-kind)[data-role="conj"] { --role: var(--role-conj); }
-#readingPanel :is(.reading-word, .reading-group, .reading-kind)[data-role="clitic"] { --role: var(--role-clitic); }
+#readingPanel :is(.reading-word, .reading-group, .reading-legend-item)[data-role] { --role: var(--role-coord); }
+#readingPanel :is(.reading-word, .reading-group, .reading-kind, .reading-legend-item)[data-role="subject"] { --role: var(--role-subject); }
+#readingPanel :is(.reading-word, .reading-group, .reading-kind, .reading-legend-item)[data-role="verb"],
+#readingPanel :is(.reading-word, .reading-group, .reading-kind, .reading-legend-item)[data-role="verb-end"] { --role: var(--role-verb); }
+#readingPanel :is(.reading-word, .reading-group, .reading-kind, .reading-legend-item)[data-role="np"] { --role: var(--role-np); }
+#readingPanel :is(.reading-word, .reading-group, .reading-kind, .reading-legend-item)[data-role="prep"] { --role: var(--role-prep); }
+#readingPanel :is(.reading-word, .reading-group, .reading-kind, .reading-legend-item)[data-role="conj"] { --role: var(--role-conj); }
+#readingPanel :is(.reading-word, .reading-group, .reading-kind, .reading-legend-item)[data-role="clitic"] { --role: var(--role-clitic); }
 
 #readingPanel .reading-word.is-selected[data-role] {
   text-decoration-style: solid;
@@ -513,6 +792,7 @@ body #readingPanel .reading-level[aria-pressed="true"]:not(#_) {
 }
 
 #readingPanel .reading-hidden-note {
+  padding: 12px 0;
   text-align: center;
   letter-spacing: .04em;
 }
@@ -534,6 +814,17 @@ body #readingPanel .reading-level[aria-pressed="true"]:not(#_) {
   font-size: 14px;
   line-height: 1.5;
   animation: readingInspectorIn 240ms cubic-bezier(.2, .8, .2, 1);
+}
+
+/* In the side column: a framed card instead of a band in the text. */
+#readingPanel .reading-inspector.is-side {
+  margin: 0;
+  border: 1px solid var(--rd-rule-strong);
+  border-top: 2px solid rgb(var(--v-accent-rgb, 255, 206, 0));
+}
+
+#readingPanel .reading-inspector.is-side .reading-inspector-quote {
+  font-size: 18px;
 }
 
 @keyframes readingInspectorIn {
@@ -831,18 +1122,53 @@ body #readingPanel .reading-tool:disabled {
     padding-left: 12px;
   }
 
+  #readingPanel .reading-section-body {
+    padding-left: calc(var(--sec-num) + var(--sec-gap) - 14px);
+  }
+
+  #readingPanel .reading-section-count {
+    justify-self: start;
+  }
+
+  #readingPanel .reading-section-levels {
+    justify-self: end;
+  }
+
   #readingPanel .reading-toolbar {
-    flex-direction: column;
     align-items: stretch;
   }
 
   #readingPanel .reading-levels {
-    align-self: stretch;
+    flex: 1 1 100%;
   }
 
   body #readingPanel .reading-level:not(#_) {
     flex: 1 1 0;
-    justify-content: center;
+    height: 40px;
+  }
+
+  body #readingPanel .reading-toggle-all:not(#_) {
+    height: 36px;
+  }
+
+  #readingPanel .reading-section {
+    --sec-num: 24px;
+    --sec-gap: 10px;
+  }
+
+  body #readingPanel .reading-section-toggle:not(#_) {
+    grid-template-columns: var(--sec-num) auto minmax(0, 1fr) 18px;
+    grid-template-areas:
+      "num title title chevron"
+      ". meta levels levels";
+    row-gap: 6px;
+    column-gap: 10px;
+    min-height: 60px;
+    padding: 12px 0;
+  }
+
+  #readingPanel .reading-section-title {
+    font-size: 15.5px;
   }
 
   #readingPanel .reading-inspector-head,
@@ -853,12 +1179,20 @@ body #readingPanel .reading-tool:disabled {
   #readingPanel .reading-inspector-quote {
     font-size: 18px;
   }
+
+  body #readingPanel .reading-tool:not(#_) {
+    height: 36px;
+  }
+
+  #readingPanel .reading-inspector-tools {
+    width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #readingPanel .reading-inspector { animation: none; }
+  #readingPanel :is(.reading-inspector, .reading-section-body) { animation: none !important; }
 }
 
-html[data-effects="reduced"] #readingPanel .reading-inspector {
-  animation: none;
+html[data-effects="reduced"] #readingPanel :is(.reading-inspector, .reading-section-body) {
+  animation: none !important;
 }

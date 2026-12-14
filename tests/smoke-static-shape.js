@@ -498,8 +498,10 @@ assert(
     && (await readText("color-polish.css")).includes("reading.css") && (await readText("src/styles/index.css")).includes("reading.css")
     && (await readText("src/reading/sources.js")).includes("origin=*")
     && (await readText("src/reading/controller.js")).includes("openSelection(") && (await readText("src/reading/controller.js")).includes("lookupWiktionary(")
-    && !(await readText("src/reading/sources.js")).includes("api_key"),
-  "reading mode: Wikipedia texts with word cards and sentence structure, keyless and static-site friendly",
+    && !(await readText("src/reading/sources.js")).includes("api_key")
+    && (await readText("src/reading/controller.js")).includes("openSections = new Set([0])")
+    && (await readText("src/styles/reading.css")).includes(".reading-section-toggle") && (await readText("src/styles/reading.css")).includes(".reading-aside"),
+  "reading mode: Wikipedia texts in collapsible sections (first open), word cards and sentence structure in a side column on wide screens, keyless",
 );
 assert(
   (await readText("src/facts/compare-view.js")).includes("facts-compare-swap") && (await readText("src/facts/compare-view.js")).includes("createTravel(")

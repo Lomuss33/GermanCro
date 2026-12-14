@@ -32,7 +32,7 @@ function isHeadingLine(line) {
 
 // Paragraphs of prose, up to the first source section. Headings are kept as
 // { heading } entries so the reader can show where a section starts.
-export function splitParagraphs(extract, { maxParagraphs = 16, minLength = 50 } = {}) {
+export function splitParagraphs(extract, { maxParagraphs = 40, minLength = 50 } = {}) {
   const lines = String(extract || "")
     .split(/\n+/)
     .map((line) => line.replace(/\s+/g, " ").trim())
