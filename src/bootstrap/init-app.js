@@ -107,6 +107,7 @@ import { createPretextBlockController } from "../layout/pretext.js";
 import { renderGrammarReference } from "../grammar/reference-view.js";
 import { createFirstRunTour } from "../onboarding/first-run-tour.js";
 import { initPageScrollAssist } from "../ui/page-scroll-assist.js";
+import { initLanguageDockAutoHide } from "../ui/dock-autohide.js";
 
 import {
   MODE_SCOPE_MAP,
@@ -1405,6 +1406,9 @@ async function initApp() {
       { element: factsPanelEl, requiresLoadedContent: true, isLoaded: () => factsController.isLoaded },
     ],
     shouldPause: () => onboardingPending || firstRunTour?.isOpen() || Boolean(onboardingDialogEl?.open),
+  });
+  initLanguageDockAutoHide(document.getElementById("languageDock"), {
+    isEnabled: () => document.body.classList.contains("layout-phone-portrait"),
   });
   await recoverPlayableSession("init-app", SESSION_SIZE);
   if (onboardingPending) {

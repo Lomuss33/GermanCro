@@ -373,7 +373,7 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
 
 /* Start-button summary in three places:
    top edge    - full-width strip with the word classes (Wortarten)
-   bottom edge - full-width strip with the topics (Kategorien), colour-dotted
+   bottom edge - full-width strip with the topics (Kategorien), comma-separated
    right side  - difficulty with the number of rounds below it */
 body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   --welcome-strip-h: 20px;
@@ -387,7 +387,7 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 14px;
+  gap: .5em;
   box-sizing: border-box;
   height: var(--welcome-strip-h);
   padding: 0 14px;
@@ -419,16 +419,6 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 5px;
-}
-
-#onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip-item.has-dot::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--item-color, #fff);
-  box-shadow: 0 0 6px var(--item-color, transparent);
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip-item.is-more {
@@ -584,9 +574,7 @@ body.is-keyboard-navigation #onboardingDialog.is-card-start.is-welcome button:fo
   body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn { --welcome-strip-h: 17px; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-copy { gap: 3px; padding-inline: 76px 86px; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-hint { font-size: 9px; }
-  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip { gap: 9px; padding-inline: 8px; font-size: 9px; }
-  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip-item { gap: 4px; }
-  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip-item.has-dot::before { width: 5px; height: 5px; }
+  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip { padding-inline: 8px; font-size: 9px; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings { max-width: 86px; padding-right: 8px; gap: 2px; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-difficulty { font-size: 10px; letter-spacing: .06em; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-rounds { font-size: 9.5px; }

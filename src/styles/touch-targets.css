@@ -70,3 +70,27 @@ body #catPanel .cat-panel-meta #sessionSizeSlider:focus-visible {
   outline: 2px solid var(--v-accent, #ffce00);
   outline-offset: 2px;
 }
+
+/* Language dock steps aside while scrolling down on phones (dock-autohide.js).
+   `translate` composes with the dock's zoom `transform`. */
+.language-dock {
+  transition:
+    transform .2s ease,
+    translate .24s cubic-bezier(.2, .8, .2, 1),
+    opacity .2s ease,
+    background .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease;
+}
+
+.language-dock.is-scroll-hidden {
+  translate: 0 calc(100% + 16px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .language-dock {
+    transition: opacity .12s linear;
+  }
+}

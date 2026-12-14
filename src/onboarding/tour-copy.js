@@ -170,30 +170,29 @@ export function setupPrimaryButtonContent(elements) {
 
     let wordClasses = [];
     let topics = [];
-    const createStripItem = ({ label, color = "" }, extraClass = "") => {
+    const createStripItem = (label, extraClass = "") => {
       const item = document.createElement("span");
       item.className = `onboarding-primary-strip-item${extraClass ? ` ${extraClass}` : ""}`;
       item.textContent = label;
-      if (color) {
-        item.classList.add("has-dot");
-        item.style.setProperty("--item-color", color);
-      }
       return item;
     };
     // Show as many items as fit on the strip's single line; the rest collapse
     // into a "+N" item. The strip is centred, so measure the items' real extent.
     const renderStrip = (strip, items) => {
       if (!items.length) {
-        strip.replaceChildren(createStripItem({ label: "—" }));
+        strip.replaceChildren(createStripItem("—"));
         return;
       }
       const style = window.getComputedStyle(strip);
       const available = strip.clientWidth - parseFloat(style.paddingLeft || "0") - parseFloat(style.paddingRight || "0");
       let shown = available > 0 ? items.length : Math.min(3, items.length);
       for (;;) {
-        const nodes = items.slice(0, shown).map((item) => createStripItem(item));
+        // A plain comma-separated list: "Alltag, Mobilität, Natur & Umwelt +11".
+        const nodes = items.slice(0, shown).map((item, index) => (
+          createStripItem(index < shown - 1 ? `${item.label},` : item.label)
+        ));
         if (shown < items.length) {
-          nodes.push(createStripItem({ label: `+${items.length - shown}` }, "is-more"));
+          nodes.push(createStripItem(`+${items.length - shown}`, "is-more"));
         }
         strip.replaceChildren(...nodes);
         const used = nodes[nodes.length - 1].getBoundingClientRect().right - nodes[0].getBoundingClientRect().left;
@@ -252,7 +251,6 @@ export function setupPrimaryButtonContent(elements) {
         .filter((button) => allTopics || button.classList.contains("active"))
         .map((button) => ({
           label: button.querySelector(".cat-btn-label")?.textContent?.trim() || "",
-          color: button.style.getPropertyValue("--cat-color").trim(),
         }))
         .filter((item) => item.label);
 

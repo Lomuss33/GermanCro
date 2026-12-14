@@ -185,6 +185,16 @@ assert(
   (await readText("src/styles/theme.css")).includes("body.layout-phone-portrait > .facts-panel { --facts-overview-inline-bleed: 0px; }"),
   "Phone facts sections must not bleed past the screen edge",
 );
+assert(
+  !tourSource.includes("has-dot") && tourSource.includes("`${item.label},`") &&
+    !(await readText("src/styles/welcome.css")).includes("has-dot"),
+  "The start button lists word types and topics as plain comma-separated text, without colour dots",
+);
+assert(
+  (await readText("src/bootstrap/init-app.js")).includes("initLanguageDockAutoHide(") &&
+    (await readText("src/styles/touch-targets.css")).includes(".language-dock.is-scroll-hidden"),
+  "The floating language dock steps aside while scrolling down on phones",
+);
 const welcomeAnchorSource = await readText("src/onboarding/welcome-card-anchor.js");
 assert(
   /removeProperty\("--onboarding-card-height"\);\s*const naturalHeight = Math\.ceil\(cardHost\.getBoundingClientRect\(\)\.height\)/.test(welcomeAnchorSource),
