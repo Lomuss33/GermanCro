@@ -471,8 +471,9 @@ assert(
   "settings: per-difficulty selected colours, rounds track filled in the language gradient, loaded in both chains",
 );
 assert(
-  (await readText("src/game/category-panel.js")).includes("round-ticks") && settingsPanelCss.includes(".round-bubble"),
-  "rounds row: tap-to-jump ruler and drag bubble must stay wired",
+  (await readText("src/game/category-panel.js")).includes("round-ticks") && (await readText("src/game/category-panel.js")).includes("ROUND_LOCK_ICON")
+    && /\.slider-label:not\(#_\) \{[^}]*margin: 0 0 0 calc\(var\(--thumb\) \/ 2/.test(settingsPanelCss),
+  "rounds row: value rides in the thumb, tap-to-jump ruler, bare padlock switch",
 );
 const footerCss = await readText("src/styles/footer.css");
 assert(

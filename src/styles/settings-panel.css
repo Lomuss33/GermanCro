@@ -85,7 +85,8 @@ body[data-learning-mode="en"] #catPanel .cat-panel-meta .new-game-row:not(#_) {
 }
 
 body #catPanel .cat-panel-meta .session-slider-wrap:not(#_) {
-  --thumb: 18px;
+  --thumb: 38px;
+  --thumb-h: 24px;
   position: relative;
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -97,59 +98,68 @@ body #catPanel .cat-panel-meta .session-slider-wrap:not(#_) {
   padding: 2px 0 0;
 }
 
-/* Caption + count, left-aligned like a stat. */
+/* Row label only; the value itself lives in the thumb. */
 body #catPanel .cat-panel-meta .slider-prefix:not(#_) {
   grid-column: 1;
   grid-row: 1;
-  align-self: end;
+  align-self: center;
   justify-self: start;
-  margin: 0 0 3px;
-  color: rgba(234, 240, 252, .52);
-  font-size: 9.5px;
+  margin: 0;
+  color: rgba(234, 240, 252, .6);
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: .14em;
   line-height: 1;
   text-transform: uppercase;
 }
 
+/* The count rides inside the white thumb pill. It shares the input's grid
+   cell; percentage margins resolve against that cell, so the same formula
+   that places the native thumb places the number. */
 body #catPanel .cat-panel-meta .slider-label:not(#_) {
-  grid-column: 1;
-  grid-row: 2;
-  align-self: start;
+  grid-column: 2;
+  grid-row: 1;
+  z-index: 2;
+  align-self: center;
   justify-self: start;
-  display: inline-flex;
-  align-items: baseline;
+  display: grid;
+  place-items: center;
+  width: var(--thumb);
   min-width: 0;
+  height: var(--thumb-h);
   min-height: 0;
+  margin: 0 0 0 calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--fill, .1));
   padding: 0;
   border: 0 !important;
   border-radius: 0;
   background: none !important;
   box-shadow: none;
-  color: #f4f6fb !important;
-  font-size: clamp(22px, calc(24px * var(--type-scale-body)), 28px);
+  color: #0b0e14 !important;
+  font-size: 12.5px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.03em;
+  letter-spacing: -.01em;
   line-height: 1;
   text-shadow: none;
+  translate: -50% 0;
+  pointer-events: none;
 }
 
 body #catPanel .cat-panel-meta .slider-label > #sliderLabel {
-  min-width: 2ch;
+  min-width: 0;
 }
 
-/* Track: a 4px groove (drawn in the content box so the 28px input stays
-   easy to grab), filled with the whole theme gradient up to the thumb centre. */
+/* Track: a 4px groove (drawn in the content box so the input stays easy to
+   grab), filled with the whole theme gradient up to the thumb centre. */
 body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_) {
   --fill-to: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--fill, .1));
   grid-column: 2;
   grid-row: 1;
   box-sizing: border-box;
   width: 100%;
-  height: 28px;
+  height: 30px;
   margin: 0;
-  padding: 12px 0;
+  padding: 13px 0;
   border: 0;
   border-radius: 999px;
   background:
@@ -174,10 +184,10 @@ body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_)::-moz-range-track {
 
 body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_)::-webkit-slider-thumb {
   width: var(--thumb);
-  height: var(--thumb);
-  margin-top: calc((4px - var(--thumb)) / 2);
+  height: var(--thumb-h);
+  margin-top: calc((4px - var(--thumb-h)) / 2);
   border: 0;
-  border-radius: 50%;
+  border-radius: 999px;
   background: #fff;
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, .35),
@@ -188,9 +198,9 @@ body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_)::-webkit-slider-thumb 
 
 body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_)::-moz-range-thumb {
   width: var(--thumb);
-  height: var(--thumb);
+  height: var(--thumb-h);
   border: 0;
-  border-radius: 50%;
+  border-radius: 999px;
   background: #fff;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .45);
 }
@@ -211,7 +221,8 @@ body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_):focus-visible {
   outline-offset: 4px;
 }
 
-/* Ruler: hairline ticks on every step, labels at friendly values. */
+/* Ruler: hairline ticks on every step, labels at friendly values. The label
+   under the thumb steps aside, since the thumb already shows the value. */
 body #catPanel .cat-panel-meta .round-ticks {
   position: relative;
   grid-column: 2;
@@ -235,7 +246,7 @@ body #catPanel .cat-panel-meta .round-ticks {
 }
 
 .round-ticks > .round-tick-dot.is-passed {
-  background: rgba(255, 255, 255, .42);
+  background: rgba(var(--round-rgb), .55);
 }
 
 .round-ticks > .round-tick-label {
@@ -247,16 +258,15 @@ body #catPanel .cat-panel-meta .round-ticks {
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
   cursor: pointer;
-  transition: color 160ms ease;
+  transition: color 160ms ease, opacity 160ms ease;
 }
 
 .round-ticks > .round-tick-label.is-passed {
-  color: rgba(234, 240, 252, .66);
+  color: rgba(234, 240, 252, .62);
 }
 
 .round-ticks > .round-tick-label.is-current {
-  color: var(--round-ink);
-  font-weight: 800;
+  opacity: 0;
 }
 
 @media (hover: hover) {
@@ -265,46 +275,87 @@ body #catPanel .cat-panel-meta .round-ticks {
   }
 }
 
-/* Live value readout above the thumb while it is held. */
-.round-ticks > .round-bubble {
-  position: absolute;
-  bottom: calc(100% + 30px);
-  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--fill, 0));
-  z-index: 3;
-  min-width: 28px;
-  padding: 5px 8px;
-  border: 1px solid rgba(var(--round-rgb), .55);
-  border-radius: 7px;
-  background: #0b0e14;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  text-align: center;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .45);
-  opacity: 0;
-  pointer-events: none;
-  translate: -50% 4px;
-  transition: opacity 140ms ease, translate 180ms cubic-bezier(.2, .8, .2, 1);
-}
-
-.session-slider-wrap.is-dragging > .round-ticks > .round-bubble {
-  opacity: 1;
-  translate: -50% 0;
-}
-
-/* Card count / unlock chip: same height family as the controls around it. */
+/* Round-limit switch: a bare padlock, no chip. Locked it sits muted; open,
+   the shackle lifts and the lock takes the theme colour. */
 body #catPanel .cat-panel-meta .cat-count:not(#_) {
-  min-height: 34px;
-  padding: 5px 12px 5px 10px;
+  align-self: start;
+  margin-top: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0 !important;
   border-radius: 10px;
-  font-size: 11px;
-  font-weight: 700;
+  background: none !important;
+  box-shadow: none !important;
+  color: rgba(234, 240, 252, .5) !important;
+  font-size: 0;
+  transform: none;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+body #catPanel .cat-panel-meta .cat-count:not(#_)::before {
+  content: none;
+}
+
+body #catPanel .cat-panel-meta .cat-count[aria-pressed="true"]:not(#_) {
+  color: var(--v-accent-text, #ffd84a) !important;
+}
+
+@media (hover: hover) {
+  body #catPanel .cat-panel-meta .cat-count:not(#_):hover {
+    background: rgba(255, 255, 255, .06) !important;
+    color: #fff !important;
+    transform: none;
+  }
+}
+
+body #catPanel .cat-panel-meta .cat-count:not(#_):focus-visible {
+  outline: 2px solid rgba(var(--v-accent-rgb, 255, 206, 0), .9);
+  outline-offset: 1px;
+}
+
+.cat-count > .round-lock {
+  width: 21px;
+  height: 21px;
+  overflow: visible;
+}
+
+.round-lock > .round-lock-shackle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: opacity 200ms ease, translate 240ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.round-lock > .round-lock-shackle.is-open {
+  opacity: 0;
+}
+
+.round-lock > .round-lock-body {
+  fill: currentColor;
+}
+
+.round-lock > .round-lock-key {
+  fill: #0c0f16;
+}
+
+.cat-count[aria-pressed="true"] > .round-lock > .round-lock-shackle.is-closed {
+  opacity: 0;
+  translate: 0 -2px;
+}
+
+.cat-count[aria-pressed="true"] > .round-lock > .round-lock-shackle.is-open {
+  opacity: 1;
+  translate: 0 -1.5px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_)::-webkit-slider-thumb,
   .round-ticks > *,
-  .round-ticks > .round-bubble { transition: none; }
+  .round-lock > .round-lock-shackle { transition: none; }
 }

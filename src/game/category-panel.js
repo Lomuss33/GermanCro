@@ -53,16 +53,7 @@ function ensureRoundSliderParts(wrap) {
       sessionSizeSliderEl.dispatchEvent(new Event("input", { bubbles: true }));
       sessionSizeSliderEl.dispatchEvent(new Event("change", { bubbles: true }));
     });
-    const bubble = document.createElement("span");
-    bubble.className = "round-bubble";
-    ticks.append(bubble);
     wrap.append(ticks);
-
-    // The value bubble shows while the thumb is held.
-    const release = () => wrap.classList.remove("is-dragging");
-    sessionSizeSliderEl?.addEventListener("pointerdown", () => wrap.classList.add("is-dragging"));
-    window.addEventListener("pointerup", release);
-    window.addEventListener("pointercancel", release);
   }
   return ticks;
 }
@@ -76,7 +67,6 @@ function syncRoundTicks(wrap, value, min, max) {
   const key = `${min}:${max}:${step}`;
   if (key !== roundTicksKey) {
     roundTicksKey = key;
-    const bubble = ticks.querySelector(".round-bubble");
     const parts = [];
     const steps = Math.round((max - min) / step);
     if (steps > 0 && steps <= 24) {
@@ -96,9 +86,8 @@ function syncRoundTicks(wrap, value, min, max) {
       label.style.setProperty("--at", String(max > min ? (tickValue - min) / (max - min) : 0));
       parts.push(label);
     }
-    ticks.replaceChildren(...parts, bubble);
+    ticks.replaceChildren(...parts);
   }
-  ticks.querySelector(".round-bubble").textContent = String(value);
   for (const tick of ticks.querySelectorAll("[data-value]")) {
     const tickValue = Number(tick.dataset.value);
     tick.classList.toggle("is-passed", tickValue <= value);
@@ -106,7 +95,8 @@ function syncRoundTicks(wrap, value, min, max) {
   }
 }
 
-// Keeps the count, the track fill and the ruler in step with the slider.
+// Keeps the count (drawn inside the thumb), the track fill and the ruler in
+// step with the slider.
 // Called on every input and whenever the range changes programmatically.
 export function syncSessionSizeLabel() {
   if (!sliderLabelEl || !sessionSizeSliderEl) {
@@ -184,6 +174,14 @@ export function updateOnboardingCategoryPreviewTarget() {
   target.style.height = `${Math.max(0, previewBottom - previewTop)}px`;
 }
 
+// The round-limit switch is a bare padlock; its shackle lifts open when
+// rounds above 50 are unlocked. The count and action live in aria-label.
+const ROUND_LOCK_ICON = '<svg class="round-lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+  + '<path class="round-lock-shackle is-closed" d="M8 11V7.5a4 4 0 0 1 8 0V11"/>'
+  + '<path class="round-lock-shackle is-open" d="M8 11V7.5a4 4 0 0 1 7.75-1.4"/>'
+  + '<rect class="round-lock-body" x="5" y="11" width="14" height="10" rx="2.5"/>'
+  + '<circle class="round-lock-key" cx="12" cy="16" r="1.4"/></svg>';
+
 export function createCategoryPanelController({
   translate,
   getTopicLabel,
@@ -231,7 +229,9 @@ export function createCategoryPanelController({
       const action = translate(extendedRoundSize
         ? "messages.categories.roundLimitLock"
         : "messages.categories.roundLimitUnlock");
-      catCountEl.textContent = `${available} ${unit}`;
+      if (!catCountEl.querySelector(".round-lock")) {
+        catCountEl.innerHTML = ROUND_LOCK_ICON;
+      }
       catCountEl.dataset.available = String(available);
       catCountEl.setAttribute("aria-pressed", String(extendedRoundSize));
       catCountEl.setAttribute("aria-label", `${available} ${unit}. ${action}`);

@@ -50,7 +50,7 @@ if (!browser) {
     const url = `http://127.0.0.1:${server.address().port}/`;
     const { stdout } = await run(browser, browserArgs(url),
       { timeout: 20000, maxBuffer: 10 * 1024 * 1024 });
-    const count = stdout.match(/id="catCount"[^>]*>\s*([\d.,]+)/)?.[1];
+    const count = stdout.match(/id="catCount"[^>]*\bdata-available="(\d+)"/)?.[1];
     assert.ok(count && Number(count.replace(/\D/g, "")) > 0,
       "Production startup must load a nonempty card deck");
     assert.match(stdout, /data-topic="basics"/, "Category controls must render");
