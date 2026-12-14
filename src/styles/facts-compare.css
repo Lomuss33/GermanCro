@@ -353,24 +353,6 @@ body #factsContent .facts-compare :is(button):focus-visible {
   background: var(--cmp-rule-strong);
 }
 
-.facts-compare-section-tools {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 14px;
-}
-
-.facts-compare-quiz-score {
-  color: var(--cmp-soft);
-  font-size: 12px;
-  font-weight: 750;
-  font-variant-numeric: tabular-nums;
-}
-
-.facts-compare-section.is-quiz-done .facts-compare-quiz-score {
-  color: #fff;
-}
-
 /* ── Metric rows ────────────────────────────────────────────────────── */
 .facts-compare-metrics {
   display: grid;
@@ -497,79 +479,6 @@ body #factsContent .facts-compare :is(button):focus-visible {
   to { transform: scaleX(1); }
 }
 
-/* Quiz rows: ask first, then reveal. */
-.facts-compare-guess,
-.facts-compare-question,
-.facts-compare-verdict {
-  display: none;
-}
-
-.facts-compare-metric[data-quiz="open"] :is(.facts-compare-metric-num, .facts-compare-metric-ratio, .facts-compare-bars) {
-  display: none;
-}
-
-.facts-compare-metric[data-quiz="open"] .facts-compare-question {
-  display: block;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1.25;
-  text-wrap: balance;
-}
-
-body #factsContent .facts-compare-metric[data-quiz="open"] .facts-compare-guess:not(#_) {
-  display: inline-block;
-  max-width: 100%;
-  margin: 0;
-  padding: 9px 16px;
-  border: 1px solid var(--cmp-a) !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: #fff !important;
-  font: inherit;
-  font-size: 13.5px;
-  font-weight: 800;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-  cursor: pointer;
-  transition: background-color 150ms ease, transform 120ms ease;
-}
-
-body #factsContent .facts-compare-metric[data-quiz="open"] .is-b .facts-compare-guess:not(#_) {
-  border-color: var(--cmp-b) !important;
-}
-
-@media (hover: hover) {
-  body #factsContent .facts-compare-metric[data-quiz="open"] .is-a .facts-compare-guess:not(#_):hover {
-    background: rgba(var(--pick-a-rgb), .16) !important;
-  }
-
-  body #factsContent .facts-compare-metric[data-quiz="open"] .is-b .facts-compare-guess:not(#_):hover {
-    background: rgba(var(--pick-b-rgb), .16) !important;
-  }
-}
-
-body #factsContent .facts-compare-metric[data-quiz="open"] .facts-compare-guess:not(#_):active {
-  transform: scale(.96);
-}
-
-.facts-compare-metric[data-quiz="done"] .facts-compare-verdict {
-  display: block;
-  font-size: 11.5px;
-  font-weight: 850;
-  letter-spacing: .04em;
-  animation: factsBadgeIn 260ms cubic-bezier(.2, .8, .2, 1);
-}
-
-.facts-compare-metric[data-verdict="right"] .facts-compare-verdict { color: #6ee7a0; }
-.facts-compare-metric[data-verdict="wrong"] .facts-compare-verdict { color: #ff8f8f; }
-
-/* The world share would give the population answer away: veiled until it is answered. */
-.facts-compare-metrics:has(.facts-compare-metric[data-key="population"][data-quiz="open"]) .facts-compare-metric[data-key="share"] :is(.facts-compare-metric-num, .facts-compare-metric-ratio, .facts-compare-bars) {
-  filter: blur(8px);
-  opacity: .3;
-}
-
 /* ── Area to scale: squares on one baseline ─────────────────────────── */
 .facts-compare-scale {
   display: grid;
@@ -642,11 +551,6 @@ body #factsContent .facts-compare-metric[data-quiz="open"] .facts-compare-guess:
   letter-spacing: .14em;
   text-align: center;
   text-transform: uppercase;
-}
-
-.facts-compare-scale.is-veiled :is(.facts-compare-square, .facts-compare-scale-area) {
-  filter: blur(8px);
-  opacity: .3;
 }
 
 /* ── Distance & time: departures board ──────────────────────────────── */
@@ -1076,12 +980,11 @@ body #factsContent .facts-compare-metric[data-quiz="open"] .facts-compare-guess:
   .facts-compare-flag,
   .facts-compare-bar > span,
   .facts-compare-square,
-  .facts-compare-verdict,
   body .facts-panel #statePicker .state-picker-btn[data-pick] .state-picker-btn-pick {
     animation: none;
   }
 }
 
-html[data-effects="reduced"] :is(body #factsContent > .facts-view.facts-compare, .facts-compare-flag, .facts-compare-bar > span, .facts-compare-square, .facts-compare-verdict) {
+html[data-effects="reduced"] :is(body #factsContent > .facts-view.facts-compare, .facts-compare-flag, .facts-compare-bar > span, .facts-compare-square) {
   animation: none;
 }

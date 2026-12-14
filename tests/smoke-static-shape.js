@@ -514,7 +514,18 @@ assert(
     && factsCompareCss.includes(".facts-compare-metric") && factsCompareCss.includes(".facts-compare-square")
     && factsCompareCss.includes(".facts-compare-board") && !/border-radius: (?!0)[^;]+;/.test(factsCompareCss)
     && !/var\(--flag-url[^)]*\)[^;]*cover/.test(factsCompareCss) && !factsCompareCss.includes("blur(22px)"),
-  "facts comparison: picks across lists, swap, mirrored metric rows (with quiz), area squares to scale, distance & time board, names in three languages, square corners, no blurred flag wash",
+  "facts comparison: picks across lists, swap, mirrored metric rows, area squares to scale, distance & time board, names in three languages, square corners, no blurred flag wash",
+);
+const factsQuizJs = await readText("src/facts/country-quiz.js");
+const factsQuizCss = await readText("src/styles/facts-quiz.css");
+assert(
+  factsQuizJs.includes("QUIZ_ROUND_LENGTH = 5") && factsQuizJs.includes("OPTION_COUNT = 3")
+    && factsQuizJs.includes("function useTip(") && factsQuizJs.includes("function distinct(")
+    && (await readText("src/facts/controller.js")).includes("countryQuiz.show(")
+    && (await readText("color-polish.css")).includes("facts-quiz.css") && (await readText("src/styles/index.css")).includes("facts-quiz.css")
+    && factsQuizCss.includes(".fq-option.is-answer") && factsQuizCss.includes("fxEmojiFloat")
+    && factsQuizCss.includes("prefers-reduced-motion") && !/border-radius: (?!0)[^;]+;/.test(factsQuizCss),
+  "facts quiz: rounds of 5, one fact plus a tip fact, 3 answers that do not also fit the clue, game-style effects, square corners, reduced motion",
 );
 
 const factsPickerCss = await readText("src/styles/facts-picker.css");

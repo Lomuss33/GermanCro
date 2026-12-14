@@ -15,6 +15,7 @@ import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js";
 import { createFactsComparisonRenderer } from "./compare-view.js";
 import { createFactsPickBar } from "./pick-bar.js";
+import { createCountryQuiz } from "./country-quiz.js";
 import { STATE_NAMES } from "./compare-geo.js";
 
 // Narrow picker buttons wrap long single-word names. Browsers without a
@@ -49,12 +50,12 @@ function fitPickerLabel(label, minSize = 7) {
   }
 }
 
-// Panel modes from the header switches, remembered between visits.
-// Quiz: comparisons ask before they show. Blind: names and other giveaways
-// are hidden until tapped, so the flag and the facts are the clues.
+// Panel modes from the header switches, remembered between visits (one at a
+// time). Quiz: rounds of five questions about the open list (country-quiz.js).
+// Blind: names and other giveaways are hidden until tapped, so the flag and
+// the facts are the clues.
 const QUIZ_STORAGE_KEY = "germancro.factsCompareQuiz";
 const BLIND_STORAGE_KEY = "germancro.factsBlind";
-const QUIZ_BEST_STORAGE_KEY = "germancro.factsQuizBest";
 const BLIND_TARGETS = [
   ".facts-view-name",
   ".facts-head-overview",
@@ -82,22 +83,6 @@ function writeFlag(key, on) {
     window.localStorage?.setItem(key, on ? "1" : "0");
   } catch {
     // Private mode: the switch still works for this visit.
-  }
-}
-
-function readNumber(key) {
-  try {
-    return Math.max(0, Number.parseInt(window.localStorage?.getItem(key) || "0", 10) || 0);
-  } catch {
-    return 0;
-  }
-}
-
-function writeNumber(key, value) {
-  try {
-    window.localStorage?.setItem(key, String(value));
-  } catch {
-    // Private mode: the best streak lasts for this visit.
   }
 }
 
@@ -136,7 +121,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   let factsPickerHintEl = null;
   
   let factsQuizOn = readFlag(QUIZ_STORAGE_KEY);
-  let factsBlindOn = readFlag(BLIND_STORAGE_KEY);
+  let factsBlindOn = readFlag(BLIND_STORAGE_KEY) && !factsQuizOn;
 
   let factsPickerRenderKey = "";
   const factsPickerButtons = new Map();
@@ -149,10 +134,19 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     getLocale,
     getLocaleBundle,
     translator,
-    isQuizOn: () => factsQuizOn,
   });
 
   const pickBar = createFactsPickBar({ t, contentEl: factsContentEl, pickerWrap: statePickerWrap, prefersReducedEffects });
+
+  const countryQuiz = createCountryQuiz({
+    t,
+    translator,
+    contentEl: factsContentEl,
+    getEntries: (list) => getListEntries(list),
+    getLabel: (list, entry) => getPickLabel({ list }, entry),
+    getFlag: (list, entry) => getPickFlag({ list }, entry),
+    prefersReducedEffects,
+  });
 
   const viewRenderer = createFactsViewRenderer({
     t,
@@ -273,7 +267,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     const showGermanyPicker = factsMode === "germany" && Boolean(germanyFacts);
     const showEuropePicker = factsMode === "europe" && Boolean(europeFacts);
     const showWorldPicker = factsMode === "world" && Boolean(worldFacts);
-    statePickerWrap.classList.toggle("is-open", showGermanyPicker || showEuropePicker || showWorldPicker);
+    statePickerWrap.classList.toggle("is-open", !factsQuizOn && (showGermanyPicker || showEuropePicker || showWorldPicker));
   }
 
   function getFactsPickerMode() {
@@ -335,12 +329,9 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
 
   function scrollToFactsResult() {
     requestAnimationFrame(() => {
-      const target = factsQuizOn
-        ? factsContentEl?.querySelector(".facts-compare-section.is-numbers") || factsContentEl
-        : factsContentEl;
-      const top = target?.getBoundingClientRect().top ?? 0;
+      const top = factsContentEl?.getBoundingClientRect().top ?? 0;
       if (top > window.innerHeight * 0.3 || top < 0) {
-        pickBar.scrollToElement(target);
+        pickBar.scrollToElement(factsContentEl);
       }
     });
   }
@@ -369,8 +360,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   // Picks live in the sticky pick bar (any list, flag + name, tap removes).
   function syncPickBar() {
     pickBar.render({
-      hidden: factsBlindOn,
-      quiz: factsQuizOn,
+      hidden: factsBlindOn || factsQuizOn,
       picks: factsPicks
         .map((pick) => {
           const entry = getPickEntry(pick);
@@ -396,9 +386,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     factsPickerHintEl.dataset.count = String(count);
     factsPickerHintEl.textContent = factsBlindOn && count < 2
       ? t("facts.modes.blindPick")
-      : factsQuizOn && count < 2
-        ? t("facts.modes.quizPick")
-        : t(["facts.compare.hintNone", "facts.compare.hintOne", "facts.compare.hintTwo"][count]);
+      : t(["facts.compare.hintNone", "facts.compare.hintOne", "facts.compare.hintTwo"][count]);
     syncPickBar();
   }
 
@@ -553,6 +541,15 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       return;
     }
 
+    if (factsQuizOn) {
+      countryQuiz.show(pickerMode);
+      updateFactsModeButtons();
+      buildFactsPicker();
+      updateStatePickerVisibility();
+      return;
+    }
+    countryQuiz.stop();
+
     // A reveal holds while the same places stay on screen (language switch).
     const revealKey = getPairKey();
     if (revealKey !== lastRevealKey) {
@@ -570,21 +567,6 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
         onSwap: () => {
           factsPicks.reverse();
           renderFactsSelection();
-        },
-        quiz: {
-          isBlind: () => factsBlindOn,
-          savedPick: (key) => quizAnswers.get(getPairKey())?.get(key) || null,
-          onAnswer: (key, right, guessedId) => {
-            const pairKey = getPairKey();
-            if (!quizAnswers.has(pairKey)) {
-              quizAnswers.set(pairKey, new Map());
-            }
-            quizAnswers.get(pairKey).set(key, guessedId);
-            recordQuizAnswer(right);
-          },
-          onNext: () => {
-            void dealRandomDuel();
-          },
         },
       });
     } else if (picked.length === 1) {
@@ -611,7 +593,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     updateStatePickerVisibility();
     syncBlindDeck();
     syncBlindTitles();
-    if (factsBlindOn && factsPicks.length !== (factsQuizOn ? 2 : 1) && !blindDealing) {
+    if (factsBlindOn && factsPicks.length !== 1 && !blindDealing) {
       void dealRandomPlace();
     }
   }
@@ -715,7 +697,6 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     factsPanelEl?.classList.toggle("is-quiz", factsQuizOn);
     factsContentEl?.setAttribute("data-reveal-hint", t("facts.modes.reveal"));
     syncBlindDeck();
-    syncQuizDeck();
   }
 
   // ── Blind deck ─────────────────────────────────────────────────────────
@@ -769,13 +750,8 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     }
     const revealed = factsContentEl?.classList.contains("is-revealed") === true;
     const hasPick = factsPicks.length >= 1;
-    blindRandomBtn.querySelector(".facts-random-die").textContent = factsQuizOn ? "⚔️" : "🎲";
-    blindRandomBtn.querySelector(".facts-random-title").textContent = factsQuizOn
-      ? (blindRolls ? t("facts.modes.duelNext") : t("facts.modes.blindDuel"))
-      : (blindRolls ? t("facts.modes.randomNext") : t("facts.modes.randomTitle"));
-    blindRandomBtn.querySelector(".facts-random-hint").textContent = factsQuizOn
-      ? t("facts.modes.duelHint")
-      : t("facts.modes.randomHint");
+    blindRandomBtn.querySelector(".facts-random-title").textContent = blindRolls ? t("facts.modes.randomNext") : t("facts.modes.randomTitle");
+    blindRandomBtn.querySelector(".facts-random-hint").textContent = t("facts.modes.randomHint");
     blindRandomBtn.querySelector(".facts-random-count").textContent = blindRolls ? `#${blindRolls}` : "";
     blindRevealBtn.textContent = revealed ? `✓ ${t("facts.modes.revealed")}` : `👁 ${t("facts.modes.revealBtn")}`;
     blindRevealBtn.disabled = revealed || !hasPick;
@@ -784,10 +760,6 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
 
   let blindDealing = false;
   async function dealRandomPlace() {
-    if (factsQuizOn) {
-      await dealRandomDuel();
-      return;
-    }
     if (blindDealing) {
       return;
     }
@@ -826,133 +798,9 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     scrollFactsContentIntoView();
   }
 
-  // ── Quiz: random duels and a running score ─────────────────────────────
-  // Quiz on: a duel button deals two places from one list (states with
-  // states, countries with countries) and every comparison asks first.
-  // Answers feed a score for the visit, a streak and a stored best streak.
-  const quizStats = { right: 0, total: 0, streak: 0, best: readNumber(QUIZ_BEST_STORAGE_KEY) };
-  // Answers per pair (either order), so a re-render (language, swap) shows
-  // them again instead of asking twice. A newly dealt duel starts fresh.
-  const quizAnswers = new Map();
+  // Both picks, either order: a reveal holds while they stay on screen.
   function getPairKey() {
     return factsPicks.map((pick) => `${pick.list}:${pick.id}`).sort().join("|");
-  }
-  let quizDeckEl = null;
-  let duelBtn = null;
-  let duelRolls = 0;
-
-  function createQuizStats() {
-    const stats = document.createElement("div");
-    stats.className = "facts-quiz-stats";
-    stats.setAttribute("aria-live", "polite");
-    return stats;
-  }
-
-  function syncQuizStats() {
-    const cells = [
-      ["is-score", "✓", `${quizStats.right}/${quizStats.total}`, t("facts.modes.statsRight")],
-      ["is-streak", "🔥", String(quizStats.streak), t("facts.modes.statsStreak")],
-      ["is-best", "🏆", String(quizStats.best), t("facts.modes.statsBest")],
-    ];
-    factsPanelEl?.querySelectorAll(".facts-quiz-stats").forEach((stats) => {
-      stats.replaceChildren(...cells.map(([modifier, icon, value, label]) => {
-        const cell = document.createElement("span");
-        cell.className = `facts-quiz-stat ${modifier}`;
-        cell.title = label;
-        cell.innerHTML = '<span class="facts-quiz-stat-icon" aria-hidden="true"></span><b></b><small></small>';
-        cell.firstChild.textContent = icon;
-        cell.querySelector("b").textContent = value;
-        cell.querySelector("small").textContent = label;
-        return cell;
-      }));
-    });
-  }
-
-  function ensureQuizDeck() {
-    const controls = statePickerWrap?.parentElement;
-    if (quizDeckEl || !controls) {
-      return;
-    }
-    quizDeckEl = document.createElement("div");
-    quizDeckEl.className = "facts-quiz-deck";
-    duelBtn = document.createElement("button");
-    duelBtn.type = "button";
-    duelBtn.className = "facts-random-btn facts-duel-btn";
-    duelBtn.innerHTML =
-      '<span class="facts-random-die" aria-hidden="true">⚔️</span>' +
-      '<span class="facts-random-copy"><span class="facts-random-title"></span><span class="facts-random-hint"></span></span>';
-    duelBtn.addEventListener("click", () => {
-      void dealRandomDuel();
-    });
-    quizDeckEl.append(duelBtn, createQuizStats());
-    controls.insertBefore(quizDeckEl, controls.firstChild);
-  }
-
-  function syncQuizDeck() {
-    if (!factsQuizOn && !quizDeckEl) {
-      return;
-    }
-    ensureQuizDeck();
-    if (!quizDeckEl) {
-      return;
-    }
-    duelBtn.querySelector(".facts-random-title").textContent = duelRolls ? t("facts.modes.duelNext") : t("facts.modes.duelTitle");
-    duelBtn.querySelector(".facts-random-hint").textContent = t("facts.modes.duelHint");
-    if (factsQuizOn && blindDeckEl && !blindDeckEl.querySelector(".facts-quiz-stats")) {
-      blindDeckEl.appendChild(createQuizStats());
-    }
-    syncQuizStats();
-  }
-
-  function recordQuizAnswer(right) {
-    quizStats.total += 1;
-    quizStats.right += right ? 1 : 0;
-    quizStats.streak = right ? quizStats.streak + 1 : 0;
-    if (quizStats.streak > quizStats.best) {
-      quizStats.best = quizStats.streak;
-      writeNumber(QUIZ_BEST_STORAGE_KEY, quizStats.best);
-    }
-    syncQuizStats();
-  }
-
-  async function dealRandomDuel() {
-    if (blindDealing) {
-      return;
-    }
-    blindDealing = true;
-    duelBtn?.setAttribute("aria-busy", "true");
-    blindRandomBtn?.setAttribute("aria-busy", "true");
-    try {
-      await Promise.all([loadGermanyFacts(), loadEuropeFacts(), loadWorldFacts()]);
-    } finally {
-      blindDealing = false;
-      duelBtn?.removeAttribute("aria-busy");
-      blindRandomBtn?.removeAttribute("aria-busy");
-    }
-    const lists = ["germany", "europe", "world"].filter((list) => getListEntries(list).filter((entry) => entry?.id).length >= 2);
-    if (!lists.length) {
-      return;
-    }
-    const list = lists[Math.floor(Math.random() * lists.length)];
-    const entries = getListEntries(list).filter((entry) => entry?.id);
-    const fresh = entries.filter((entry) => !blindRecent.includes(entry.id));
-    const pool = fresh.length >= 2 ? fresh : entries;
-    const first = pool[Math.floor(Math.random() * pool.length)];
-    const rest = pool.filter((entry) => entry.id !== first.id);
-    const second = rest[Math.floor(Math.random() * rest.length)];
-    blindRecent.push(first.id, second.id);
-    while (blindRecent.length > 12) {
-      blindRecent.shift();
-    }
-    duelRolls += 1;
-    if (factsBlindOn) {
-      blindRolls += 1;
-    }
-    factsPicks.splice(0, factsPicks.length, { list, id: first.id }, { list, id: second.id });
-    quizAnswers.delete(getPairKey());
-    factsMode = list;
-    renderFactsSelection();
-    scrollToFactsResult();
   }
 
   function initFactsModeToggles() {
@@ -960,19 +808,23 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     factsQuizToggle?.addEventListener("click", () => {
       factsQuizOn = !factsQuizOn;
       writeFlag(QUIZ_STORAGE_KEY, factsQuizOn);
-      syncFactsModeToggles();
-      if (factsQuizOn && !factsBlindOn && factsPicks.length < 2) {
-        void dealRandomDuel();
-        return;
+      if (factsQuizOn && factsBlindOn) {
+        factsBlindOn = false;
+        writeFlag(BLIND_STORAGE_KEY, false);
       }
+      syncFactsModeToggles();
       renderFactsSelection();
-      if (factsQuizOn && factsPicks.length === 2) {
-        scheduleFactsScroll(() => factsContentEl?.querySelector(".facts-compare-section.is-numbers"));
+      if (factsQuizOn) {
+        scrollFactsContentIntoView();
       }
     });
     factsBlindToggle?.addEventListener("click", () => {
       factsBlindOn = !factsBlindOn;
       writeFlag(BLIND_STORAGE_KEY, factsBlindOn);
+      if (factsBlindOn && factsQuizOn) {
+        factsQuizOn = false;
+        writeFlag(QUIZ_STORAGE_KEY, false);
+      }
       syncFactsModeToggles();
       if (factsBlindOn) {
         void dealRandomPlace();

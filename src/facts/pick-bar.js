@@ -115,8 +115,8 @@ export function createFactsPickBar({ t, contentEl, pickerWrap, prefersReducedEff
     return slot;
   }
 
-  // picks: [{ label, flag, onRemove }] (0–2); hidden: e.g. in blind mode.
-  function render({ picks, hidden = false, quiz = false }) {
+  // picks: [{ label, flag, onRemove }] (0–2); hidden: in blind and quiz mode.
+  function render({ picks, hidden = false }) {
     ensure();
     if (!barEl) {
       return;
@@ -133,9 +133,7 @@ export function createFactsPickBar({ t, contentEl, pickerWrap, prefersReducedEff
     vs.textContent = t("facts.compare.vs");
     slotsEl.replaceChildren(createSlot(picks[0], "a"), vs, createSlot(picks[1], "b"));
     labels = {
-      down: picks.length === 2
-        ? (quiz ? t("facts.picker.toQuiz") : t("facts.picker.toCompare"))
-        : t("facts.picker.toFacts"),
+      down: picks.length === 2 ? t("facts.picker.toCompare") : t("facts.picker.toFacts"),
       up: t("facts.picker.toFlags"),
     };
     syncAction();
