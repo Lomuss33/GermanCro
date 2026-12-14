@@ -234,7 +234,6 @@ export function createReadingController({ getLocale, getCards }) {
     back.title = c.back;
     back.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" /></svg>';
     head.append(back, node("h3", "reading-article-title", article.title));
-    const totalWords = sentences.reduce((sum, sentence) => sum + sentence.words.length, 0);
     const link = (className, href) => {
       const anchor = node("a", className);
       anchor.href = href;
@@ -242,40 +241,6 @@ export function createReadingController({ getLocale, getCards }) {
       anchor.rel = "noopener noreferrer";
       return anchor;
     };
-
-    // Facts: length, reading time and the source.
-    const meta = node("p", "reading-article-meta");
-    const source = link("reading-article-source", article.url);
-    source.textContent = "Wikipedia ↗";
-    meta.append(
-      node("span", "reading-meta-item", count(c.words, totalWords, language)),
-      node("span", "reading-meta-item", fill(c.minutes, { n: Math.max(1, Math.round(totalWords / WORDS_PER_MINUTE)) })),
-      source,
-    );
-
-    // The title in all three languages, with the flags of the language
-    // dock: the one being read is marked, the others open that Wikipedia.
-    const langs = node("p", "reading-article-langs");
-    ["de", "en", "hr"].forEach((code) => {
-      const other = code === language ? { title: article.title } : article.links?.[code];
-      if (!other) return;
-      const tile = code === language ? node("span", "reading-article-lang") : link("reading-article-lang", other.url);
-      tile.dataset.lang = code;
-      tile.title = `${LANGUAGE_NAMES[code]}: ${other.title}`;
-      if (code === language) tile.setAttribute("aria-current", "true");
-      const flag = node("img", "reading-flag");
-      flag.src = LANGUAGE_FLAG_SOURCES[code];
-      flag.alt = "";
-      flag.decoding = "async";
-      flag.setAttribute("aria-hidden", "true");
-      const name = node("span", "reading-article-lang-title", other.title);
-      name.lang = code;
-      tile.append(flag, name);
-      langs.append(tile);
-    });
-    head.append(meta);
-    if (langs.childElementCount > 1) head.append(langs);
-    wrap.append(head);
 
     // Sections: the introduction, then one per Wikipedia heading.
     const maxLevel = level === "all" ? 3 : Number(level);
@@ -287,6 +252,78 @@ export function createReadingController({ getLocale, getCards }) {
       if (block.text) sectionList[sectionList.length - 1].paragraphs.push(block);
     });
     const sectionsWithText = sectionList.filter((section) => section.paragraphs.length);
+
+    // Stats: length, reading time, sections, how much the learner already
+    // knows from the cards, and the difficulty mix of the paragraphs.
+    let totalWords = 0;
+    let checkedWords = 0;
+    let knownWords = 0;
+    sentences.forEach((sentence) => {
+      totalWords += sentence.words.length;
+      sentence.words.forEach((word) => {
+        if (!/\p{L}/u.test(word) || word.length < 3) return;
+        checkedWords += 1;
+        if (lex.isKnown(word, language)) knownWords += 1;
+      });
+    });
+    const levelCounts = [0, 0, 0];
+    sectionsWithText.forEach((section) => section.paragraphs.forEach((block) => {
+      levelCounts[Math.min(3, Math.max(1, block.level || 1)) - 1] += 1;
+    }));
+    const paragraphTotal = levelCounts.reduce((sum, n) => sum + n, 0) || 1;
+    const numberFormat = new Intl.NumberFormat(language);
+    const plural = (forms, n) => (typeof forms === "string" ? forms : forms[new Intl.PluralRules(language).select(n)] || forms.other);
+    const stat = (value, label, extra = "") => {
+      const item = node("span", `reading-stat${extra ? ` ${extra}` : ""}`);
+      item.append(node("strong", "reading-stat-value", value), node("span", "reading-stat-label", label));
+      return item;
+    };
+    const stats = node("p", "reading-article-stats");
+    const minutes = Math.max(1, Math.round(totalWords / WORDS_PER_MINUTE));
+    const knownShare = checkedWords ? Math.round((knownWords / checkedWords) * 100) : 0;
+    stats.append(
+      stat(numberFormat.format(totalWords), plural(c.statWords, totalWords)),
+      stat(`≈ ${numberFormat.format(minutes)}`, c.statMinutes),
+      stat(numberFormat.format(sectionsWithText.length), plural(c.statSections, sectionsWithText.length)),
+      stat(`${numberFormat.format(knownShare)} %`, c.statKnown, "is-known"),
+    );
+    const mix = stat("", c.statLevel, "is-mix");
+    const bar = node("span", "reading-mix-bar");
+    levelCounts.forEach((n, index) => {
+      if (!n) return;
+      const part = node("span", "reading-mix-part");
+      part.dataset.level = String(index + 1);
+      part.style.flexGrow = String(n);
+      part.title = `${c.levels[index + 1]}: ${Math.round((n / paragraphTotal) * 100)} %`;
+      bar.append(part);
+    });
+    mix.firstChild.replaceWith(bar);
+    stats.append(mix);
+    head.append(stats);
+
+    // The article in all three languages as Wikipedia links with the flags
+    // of the language dock; the one being read is marked.
+    const langs = node("p", "reading-article-langs");
+    ["de", "en", "hr"].forEach((code) => {
+      const other = code === language ? { title: article.title, url: article.url } : article.links?.[code];
+      if (!other?.url) return;
+      const tile = link("reading-article-lang", other.url);
+      tile.dataset.lang = code;
+      tile.title = `Wikipedia · ${LANGUAGE_NAMES[code]}: ${other.title}`;
+      if (code === language) tile.setAttribute("aria-current", "true");
+      const flag = node("img", "reading-flag");
+      flag.src = LANGUAGE_FLAG_SOURCES[code];
+      flag.alt = "";
+      flag.decoding = "async";
+      flag.setAttribute("aria-hidden", "true");
+      const name = node("span", "reading-article-lang-title", other.title);
+      name.lang = code;
+      tile.append(flag, name, node("span", "reading-article-lang-go", "↗"));
+      langs.append(tile);
+    });
+    langs.style.setProperty("--tiles", String(langs.childElementCount || 1));
+    head.append(langs);
+    wrap.append(head);
 
     // Toolbar: how far the difficulty goes; open or close every section.
     const toolbar = node("div", "reading-toolbar");
@@ -493,8 +530,8 @@ export function createReadingController({ getLocale, getCards }) {
   }
 
   function clearHighlights() {
-    textEl?.querySelectorAll(".reading-word[data-role], .reading-word.is-selected").forEach((span) => {
-      span.classList.remove("is-selected", "is-focus");
+    textEl?.querySelectorAll(".reading-word[data-role], .reading-word.is-selected, .reading-word.is-note-hit").forEach((span) => {
+      span.classList.remove("is-selected", "is-focus", "is-note-hit");
       delete span.dataset.role;
     });
   }
@@ -761,10 +798,12 @@ export function createReadingController({ getLocale, getCards }) {
           run = { role, start: w };
           const group = node("span", "reading-group");
           if (role) group.dataset.role = role;
+          group.dataset.from = String(w);
           group.append(node("span", "reading-group-words"), node("span", "reading-group-label", role ? c.legend[role] || "" : ""));
           diagram.append(group);
           run.el = group;
         }
+        run.el.dataset.to = String(w);
         run.el.firstChild.textContent = textOf(sentence, run.start, w).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\-)]+$/gu, "");
       }
       body.append(diagram);
@@ -775,15 +814,81 @@ export function createReadingController({ getLocale, getCards }) {
         notes.forEach((note) => {
           const text = noteText(note, analysis);
           if (!text) return;
-          const item = node("li", "reading-note", text);
-          item.dataset.type = note.construction || note.type;
-          list.append(item);
+          list.append(renderNote(note, text, s, diagram));
         });
         if (list.childElementCount) body.append(list);
       }
     });
     parts.push(body);
     placeInspector(ranges[0].s, parts);
+  }
+
+  // A note as a small card: a coloured heading, the words it talks about
+  // highlighted, cases as coloured tags. Hovering or tapping it lights up
+  // its words in the text and in the diagram above.
+  function renderNote(note, text, s, diagram) {
+    const c = copy();
+    const type = note.construction || note.type;
+    const item = node("li", "reading-note");
+    item.dataset.type = type;
+    item.tabIndex = 0;
+    const title = c.noteTitles?.[type] || "";
+    let bodyText = text;
+    const colon = text.indexOf(": ");
+    if (title && colon > 0 && colon <= 28 && !/[„“”"]/.test(text.slice(0, colon))) {
+      bodyText = text.slice(colon + 2);
+    }
+    if (title) item.append(node("span", "reading-note-title", title));
+    item.append(richNoteText(bodyText));
+
+    const [from, to] = note.words;
+    const hits = () => [
+      ...wordSpans(s, from, to),
+      ...Array.from(diagram.children).filter((group) => Number(group.dataset.to) >= from && Number(group.dataset.from) <= to),
+    ];
+    const light = (on) => hits().forEach((element) => element.classList.toggle("is-note-hit", on));
+    item.addEventListener("pointerenter", () => light(true));
+    item.addEventListener("pointerleave", () => { if (document.activeElement !== item) light(false); });
+    item.addEventListener("focus", () => light(true));
+    item.addEventListener("blur", () => light(false));
+    return item;
+  }
+
+  function richNoteText(text) {
+    const c = copy();
+    const out = node("span", "reading-note-text");
+    const caseEntries = Object.entries(c.caseNames || {}).filter(([, name]) => name);
+    const casePattern = caseEntries.length
+      ? new RegExp(`(?<!\\p{L})(${caseEntries.map(([, name]) => name).join("|")})(?!\\p{L})`, "giu")
+      : null;
+    const appendPlain = (plain) => {
+      if (!casePattern) {
+        out.append(document.createTextNode(plain));
+        return;
+      }
+      let last = 0;
+      plain.replace(casePattern, (match, _name, offset) => {
+        if (offset > last) out.append(document.createTextNode(plain.slice(last, offset)));
+        const tag = node("span", "reading-case", match);
+        const entry = caseEntries.find(([, name]) => name.toLowerCase() === match.toLowerCase());
+        if (entry) tag.dataset.case = entry[0];
+        out.append(tag);
+        last = offset + match.length;
+        return match;
+      });
+      if (last < plain.length) out.append(document.createTextNode(plain.slice(last)));
+    };
+    let last = 0;
+    text.replace(/„([^“]+)“|“([^”]+)”/g, (match, de, en, offset) => {
+      if (offset > last) appendPlain(text.slice(last, offset));
+      const quoted = node("q", "reading-note-quote", de ?? en);
+      quoted.lang = language;
+      out.append(quoted);
+      last = offset + match.length;
+      return match;
+    });
+    if (last < text.length) appendPlain(text.slice(last));
+    return out;
   }
 
   function noteText(note, analysis) {
