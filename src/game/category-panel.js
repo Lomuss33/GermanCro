@@ -8,7 +8,6 @@ import {
   sliderLabelEl,
   subcategoryButtonsEl,
 } from "../ui/dom.js";
-import { progressSpectrumRgbAt } from "../ui/feedback-effects.js";
 
 export function resolveSessionSize(size, fallback = SESSION_SIZE) {
   const parsed = Number(size);
@@ -22,19 +21,8 @@ export function getRequestedSessionSize() {
   return resolveSessionSize(sessionSizeSliderEl?.value, SESSION_SIZE);
 }
 
-// Round length moods, shown beside the number: a quick warm-up up to a
-// marathon. Thresholds are inclusive upper bounds.
-const ROUND_SIZE_MOODS = Object.freeze([
-  [10, "\u{1F423}"],
-  [20, "\u{1F3C3}"],
-  [30, "\u{1F680}"],
-  [45, "\u{1F525}"],
-  [Infinity, "\u{1F3C6}"],
-]);
-let roundSizeBumpTimer = 0;
-
-// A ruler under the rounds slider: a dot for each step (when there are few
-// enough) and labels at friendly values that jump the slider when tapped.
+// A ruler under the rounds slider: a hairline for each step (when there are
+// few enough) and labels at friendly values that jump the slider when tapped.
 // Purely a pointer shortcut; the slider itself stays the accessible control.
 let roundTicksKey = "";
 
@@ -118,10 +106,9 @@ function syncRoundTicks(wrap, value, min, max) {
   }
 }
 
-// Keeps the number badge, the rainbow fill and the thumb glow in step with
-// the slider. Called on every input (event set: the badge also pops) and
-// whenever the range changes programmatically.
-export function syncSessionSizeLabel(event) {
+// Keeps the count, the track fill and the ruler in step with the slider.
+// Called on every input and whenever the range changes programmatically.
+export function syncSessionSizeLabel() {
   if (!sliderLabelEl || !sessionSizeSliderEl) {
     return;
   }
@@ -130,28 +117,13 @@ export function syncSessionSizeLabel(event) {
   const min = Number(sessionSizeSliderEl.min) || 0;
   const max = Number(sessionSizeSliderEl.max) || 100;
   const ratio = max > min ? Math.min(1, Math.max(0, (value - min) / (max - min))) : 0;
-  const [, mood] = ROUND_SIZE_MOODS.find(([limit]) => value <= limit);
   sliderLabelEl.textContent = sessionSizeSliderEl.value;
 
-  const label = sliderLabelEl.parentElement;
   const wrap = sessionSizeSliderEl.closest(".session-slider-wrap");
-  const [r, g, b] = progressSpectrumRgbAt(Math.max(1, ratio * 100));
   for (const element of [sessionSizeSliderEl, wrap]) {
     element?.style.setProperty("--fill", ratio.toFixed(4));
-    element?.style.setProperty("--slider-rgb", `${r}, ${g}, ${b}`);
   }
   syncRoundTicks(wrap, value, min, max);
-  if (label) {
-    label.dataset.mood = mood;
-    label.style.setProperty("--slider-rgb", `${r}, ${g}, ${b}`);
-    if (event) {
-      label.classList.remove("is-bumping");
-      void label.offsetWidth;
-      label.classList.add("is-bumping");
-      window.clearTimeout(roundSizeBumpTimer);
-      roundSizeBumpTimer = window.setTimeout(() => label.classList.remove("is-bumping"), 320);
-    }
-  }
 }
 
 export function getTopicColor(topic) {
