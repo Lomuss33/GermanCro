@@ -582,17 +582,17 @@
       "fallbackBrowser": "Browser",
       "fallbackDesktop": "Desktop",
       "fallbackMobile": "Mobile",
-      "cta": "Lesezeichen setzen 🌟",
+      "cta": "Lese\u00ADzeichen setzen 🌟",
       "paths": {
         "default": "Menü > Installieren",
         "iosShare": "Teilen > Home",
         "samsung": "Menü > Seite > Home",
         "edgeAndroid": "... > Zum Handy",
         "opera": "Menü > Installieren",
-        "firefoxMobile": "Menü > Lesezeichen",
-        "chromeAndroid": "... > Startbildschirm",
+        "firefoxMobile": "Menü > Lese\u00ADzeichen",
+        "chromeAndroid": "⋮ > Start\u00ADbild\u00ADschirm",
         "edgeDesktop": "... > Apps > Installieren",
-        "chromeDesktop": "... > Installieren",
+        "chromeDesktop": "⋮ > Installieren",
         "firefoxDesktop": "Lesezeichen speichern"
       }
     },
@@ -1228,9 +1228,9 @@
         "edgeAndroid": "... > Dodaj na mobitel",
         "opera": "Izbornik > Instaliraj",
         "firefoxMobile": "Izbornik > Oznaka",
-        "chromeAndroid": "... > Početni zaslon",
+        "chromeAndroid": "⋮ > Početni zaslon",
         "edgeDesktop": "... > Apps > Instaliraj",
-        "chromeDesktop": "... > Instaliraj",
+        "chromeDesktop": "⋮ > Instaliraj",
         "firefoxDesktop": "Spremi oznaku"
       }
     },
@@ -1870,9 +1870,9 @@
         "edgeAndroid": "... > Add to phone",
         "opera": "Menu > Install",
         "firefoxMobile": "Menu > Bookmark",
-        "chromeAndroid": "... > Home screen",
+        "chromeAndroid": "⋮ > Home screen",
         "edgeDesktop": "... > Apps > Install",
-        "chromeDesktop": "... > Install",
+        "chromeDesktop": "⋮ > Install",
         "firefoxDesktop": "Save bookmark"
       }
     },

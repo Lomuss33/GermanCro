@@ -57,12 +57,22 @@ export function createInstallGuideController({ translate, siteTitleController, s
       ? translate("installGuide.paths.default")
       : localizedPath;
     const browserPrefix = translate("installGuide.browserPrefix");
-    const browserText = browserPrefix === "installGuide.browserPrefix"
-      ? `${context.browserLabel}: ${resolvedPath}`
-      : `${browserPrefix} ${context.browserLabel}: ${resolvedPath}`;
+    const browserName = browserPrefix === "installGuide.browserPrefix"
+      ? `${context.browserLabel}:`
+      : `${browserPrefix} ${context.browserLabel}:`;
+    const browserText = `${browserName} ${resolvedPath}`;
     const stepsText = translate("installGuide.cta");
 
-    if (installGuideBrowserEl.textContent !== browserText) installGuideBrowserEl.textContent = browserText;
+    if (installGuideBrowserEl.textContent !== browserText) {
+      // Separate spans let narrow phone headers drop the browser name and keep the actionable path.
+      const nameEl = document.createElement("span");
+      nameEl.className = "title-guide-browser-name";
+      nameEl.textContent = `${browserName} `;
+      const pathEl = document.createElement("span");
+      pathEl.className = "title-guide-browser-path";
+      pathEl.textContent = resolvedPath;
+      installGuideBrowserEl.replaceChildren(nameEl, pathEl);
+    }
     if (installGuideStepsEl.textContent !== stepsText) installGuideStepsEl.textContent = stepsText;
     renderPhoneInstallGuide(browserText, stepsText);
   }

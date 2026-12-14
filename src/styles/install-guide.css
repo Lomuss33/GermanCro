@@ -68,3 +68,29 @@
   grid-column: 3;
   text-align: right;
 }
+
+/* Phone headers leave ~50px per guide: keep the actionable menu path visible
+   and give it a third line instead of clipping it behind "auf Chrome:". */
+body.layout-phone-portrait #heroStage .title-guide :is(.title-guide-browser, .title-guide-steps) {
+  -webkit-line-clamp: 3;
+  max-height: 3.2em;
+  /* Locale strings carry soft hyphens (Start\00ADbild\00ADschirm) for these narrow columns. */
+  hyphens: manual;
+}
+
+body.layout-phone-portrait #heroStage .title-guide-browser-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+body.layout-phone-portrait #heroStage > .site-title-row.has-install-guides > .title-guide-left {
+  padding-inline-start: max(4px, env(safe-area-inset-left));
+}
+
+body.layout-phone-portrait #heroStage > .site-title-row.has-install-guides > .title-guide-right {
+  padding-inline-end: max(4px, env(safe-area-inset-right));
+}

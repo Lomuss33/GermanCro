@@ -396,6 +396,14 @@ for (const [className, color] of [
   );
 }
 
+const installGuideCss = await readText("src/styles/install-guide.css");
+const installGuideJs = await readText("src/ui/install-guide.js");
+assert(
+  installGuideJs.includes("title-guide-browser-path") && installGuideCss.includes("body.layout-phone-portrait #heroStage .title-guide-browser-name"),
+  "phone install guides must keep the menu path visible and move the browser name out of the narrow column",
+);
+assert(installGuideCss.includes("-webkit-line-clamp: 3") && installGuideCss.includes("hyphens: manual"), "phone install guides need three lines and soft-hyphen breaks");
+
 assert(!appSource.includes("LANGUAGE_FLAGS"), "src/bootstrap/init-app.js must not use native flag emoji constants");
 assert(
   !/\.textContent\s*=\s*LANGUAGE_FLAG/.test(appSource),
