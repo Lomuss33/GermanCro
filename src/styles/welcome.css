@@ -403,9 +403,10 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   left: 0;
   right: 0;
   display: flex;
-  justify-content: space-between;
+  /* Items share the full width evenly; one label ("Alle Themen") centres. */
+  justify-content: space-evenly;
   align-items: center;
-  gap: .6em;
+  gap: 1.1em;
   box-sizing: border-box;
   height: var(--welcome-strip-h);
   padding: 0 12px;
@@ -435,28 +436,6 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-}
-
-/* Items are joined by flexible hairlines, so every row spans the full width
-   as one ornament whatever the count; a lone label ("Alle Themen") gets a
-   line on each side. */
-#onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip-link,
-#onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip:has(> .onboarding-primary-strip-item:only-child)::before,
-#onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip:has(> .onboarding-primary-strip-item:only-child)::after {
-  content: "";
-  flex: 1 1 0;
-  min-width: 8px;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .55) 50%, rgba(255, 255, 255, .12));
-  box-shadow: 0 1px 1px rgba(0, 0, 0, .18);
-}
-
-#onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip:has(> .onboarding-primary-strip-item:only-child)::before {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55));
-}
-
-#onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip:has(> .onboarding-primary-strip-item:only-child)::after {
-  background: linear-gradient(90deg, rgba(255, 255, 255, .55), transparent);
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip-item.is-more {

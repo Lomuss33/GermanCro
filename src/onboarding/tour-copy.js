@@ -177,9 +177,8 @@ export function setupPrimaryButtonContent(elements) {
       return item;
     };
     // Show as many items as fit on the strip's single line; the rest collapse
-    // into a "+N" item. Items are joined by flexible connector lines, so the
-    // row always spans the full width as one horizontal ornament; measure the
-    // real extent to detect overflow (connectors then sit at their minimum).
+    // into a "+N" item. The row spreads its items evenly over the full width;
+    // measure their real extent to detect overflow.
     const renderStrip = (strip, items) => {
       if (!items.length) {
         strip.replaceChildren(createStripItem("—"));
@@ -189,19 +188,11 @@ export function setupPrimaryButtonContent(elements) {
       const available = strip.clientWidth - parseFloat(style.paddingLeft || "0") - parseFloat(style.paddingRight || "0");
       let shown = available > 0 ? items.length : Math.min(3, items.length);
       for (;;) {
-        // "Alltag ── Mobilität ── Natur & Umwelt ── +11"
-        const labels = items.slice(0, shown).map((item) => createStripItem(item.label));
+        // "Alltag   Mobilität   Natur & Umwelt   +11", evenly spaced.
+        const nodes = items.slice(0, shown).map((item) => createStripItem(item.label));
         if (shown < items.length) {
-          labels.push(createStripItem(`+${items.length - shown}`, "is-more"));
+          nodes.push(createStripItem(`+${items.length - shown}`, "is-more"));
         }
-        const nodes = labels.flatMap((label, index) => {
-          if (index === 0) {
-            return [label];
-          }
-          const link = document.createElement("span");
-          link.className = "onboarding-primary-strip-link";
-          return [link, label];
-        });
         strip.replaceChildren(...nodes);
         const used = nodes[nodes.length - 1].getBoundingClientRect().right - nodes[0].getBoundingClientRect().left;
         if (available <= 0 || shown <= 1 || used <= available + 1) {
@@ -247,15 +238,28 @@ export function setupPrimaryButtonContent(elements) {
 
     const syncSettingsSummary = () => {
       const classButtons = Array.from(document.querySelectorAll("#subcategoryButtons button"));
-      const allClasses = classButtons.some((button) => button.dataset.subcategory === "all" && button.classList.contains("active"));
-      wordClasses = classButtons
-        .filter((button) => button.dataset.subcategory !== "all" && (allClasses || button.classList.contains("active")))
-        .map((button) => ({ label: button.querySelector(".subcategory-btn-label")?.textContent?.trim() || "" }))
-        .filter((item) => item.label);
+      const classAllButton = classButtons.find((button) => button.dataset.subcategory === "all");
+      const singleClassButtons = classButtons.filter((button) => button !== classAllButton);
+      // "All" or every single class picked reads as the "All word classes" label.
+      const allClassesButton = classAllButton?.classList.contains("active")
+        || (singleClassButtons.length > 0 && singleClassButtons.every((button) => button.classList.contains("active")))
+        ? classAllButton
+        : null;
+      const allClassesLabel = allClassesButton?.querySelector(".subcategory-btn-label")?.textContent?.trim() || "";
+      wordClasses = allClassesLabel
+        ? [{ label: allClassesLabel }]
+        : classButtons
+          .filter((button) => button.dataset.subcategory !== "all" && (allClassesButton || button.classList.contains("active")))
+          .map((button) => ({ label: button.querySelector(".subcategory-btn-label")?.textContent?.trim() || "" }))
+          .filter((item) => item.label);
 
       const topicButtons = Array.from(document.querySelectorAll("#catButtons .cat-btn[data-topic]"));
-      const allTopicsButton = document.querySelector("#catButtons .cat-btn.mixed.active");
-      // Every topic selected reads as the "All topics" button's own label.
+      const topicsAllButton = document.querySelector("#catButtons .cat-btn.mixed");
+      // "All" or every single topic picked reads as the "All topics" label.
+      const allTopicsButton = topicsAllButton?.classList.contains("active")
+        || (topicButtons.length > 0 && topicButtons.every((button) => button.classList.contains("active")))
+        ? topicsAllButton
+        : null;
       const allTopicsLabel = allTopicsButton?.querySelector(".cat-btn-label")?.textContent?.trim() || "";
       topics = allTopicsLabel
         ? [{ label: allTopicsLabel }]

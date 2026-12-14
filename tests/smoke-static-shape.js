@@ -186,10 +186,11 @@ assert(
   "Phone facts sections must not bleed past the screen edge",
 );
 assert(
-  !tourSource.includes("has-dot") && tourSource.includes("onboarding-primary-strip-link") && tourSource.includes("allTopicsLabel") &&
+  !tourSource.includes("has-dot") && !tourSource.includes("onboarding-primary-strip-link")
+    && tourSource.includes("allTopicsLabel") && tourSource.includes("allClassesLabel") &&
     !(await readText("src/styles/welcome.css")).includes("has-dot") &&
-    /\.onboarding-primary-strip \{[^}]*justify-content: space-between;/.test(await readText("src/styles/welcome.css")),
-  "The start button spreads word types and topics over the full width, joined by hairlines (no colour dots), and shows the All-topics label when every topic is selected",
+    /\.onboarding-primary-strip \{[^}]*justify-content: space-evenly;/.test(await readText("src/styles/welcome.css")),
+  "The start button spreads word types and topics evenly over the full width without separators, and shows the All labels when everything is selected",
 );
 assert(
   (await readText("src/bootstrap/init-app.js")).includes("initLanguageDockAutoHide(") &&
