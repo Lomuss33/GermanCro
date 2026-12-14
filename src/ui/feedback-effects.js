@@ -8,16 +8,14 @@ import {
   statsBarEl,
 } from "./dom.js";
 
-// Answer feedback is drawn from geometry, not emoji: sparks leave the edges of
-// the answer field so they never cover the typed word, while the field itself
-// answers with a light sweep (right) or a glitch flicker (wrong).
-const FX_PALETTES = Object.freeze({
-  success: Object.freeze(["#19d27a", "#5bf0a8", "#9be22d", "#12c2e6", "#d9fff0", "#ffffff"]),
-  big: Object.freeze(["#ffc400", "#9be22d", "#19d27a", "#12c2e6", "#3d7bff", "#8b5cff", "#ff3fa4", "#ff7a1a", "#ffffff"]),
-  error: Object.freeze(["#ff3048", "#ff5a3c", "#ff7a1a", "#ff3fa4", "#ffd0d6"]),
+// Answer feedback: emoji pop up out of the answer field and float away in
+// soft arcs (right), or tumble down from it (wrong). A clean answer on a
+// streak gets the bigger party set.
+const FEEDBACK_BURST_SYMBOLS = Object.freeze({
+  success: Object.freeze(["\u2728", "\u2B50", "\u{1F4AB}", "\u2728", "\u{1F31F}", "\u2B50", "\u2728", "\u{1F4AB}"]),
+  big: Object.freeze(["\u{1F389}", "\u2728", "\u2B50", "\u{1F38A}", "\u{1F31F}", "\u{1F4AB}", "\u{1F389}", "\u2728", "\u{1F973}", "\u2B50", "\u{1F38A}", "\u2728"]),
+  error: Object.freeze(["\u274C", "\u{1F4A2}", "\u{1F62C}", "\u274C", "\u{1F4A6}"]),
 });
-const FX_SUCCESS_SHAPES = Object.freeze(["streak", "streak", "dot", "dot", "diamond", "bar", "ring"]);
-const FX_ERROR_SHAPES = Object.freeze(["shard", "shard", "shard", "streak", "dot"]);
 const FX_SHELL_CLASSES = Object.freeze(["fx-success", "fx-success-big", "fx-error"]);
 
 let feedbackBurstTimer = null;
@@ -31,6 +29,8 @@ const statsAnimationTimers = new WeakMap();
 function pick(list) {
   return list[getSecureRandomRange(0, list.length - 1)];
 }
+
+const FX_PALETTE_BIG = Object.freeze(["#ffc400", "#9be22d", "#19d27a", "#12c2e6", "#3d7bff", "#8b5cff", "#ff3fa4", "#ff7a1a", "#ffffff"]);
 
 function ensureFeedbackBurstPieces(count) {
   if (!feedbackBurstEl) {
@@ -90,26 +90,6 @@ function replayShellEffect(shell, className) {
   feedbackShellTimer = setTimeout(() => shell.classList.remove(...FX_SHELL_CLASSES), 900);
 }
 
-// A point on the field outline plus an outward direction. Long edges win more
-// often so the sparks spread along the field instead of bunching at the ends.
-function pickOutlineLaunch(halfWidth, halfHeight, kind) {
-  if (kind === "error") {
-    const x = getSecureRandomRange(-Math.round(halfWidth * 0.86), Math.round(halfWidth * 0.86));
-    return { x, y: halfHeight, nx: x / Math.max(halfWidth, 1) * 0.5, ny: 1 };
-  }
-
-  const longSide = getSecureRandomRange(0, 99) < 78;
-  if (longSide) {
-    const x = getSecureRandomRange(-Math.round(halfWidth * 0.94), Math.round(halfWidth * 0.94));
-    const top = getSecureRandomRange(0, 1) === 0;
-    return { x, y: top ? -halfHeight : halfHeight, nx: x / Math.max(halfWidth, 1) * 0.9, ny: top ? -1 : 1 };
-  }
-
-  const left = getSecureRandomRange(0, 1) === 0;
-  const y = getSecureRandomRange(-Math.round(halfHeight * 0.8), Math.round(halfHeight * 0.8));
-  return { x: left ? -halfWidth : halfWidth, y, nx: left ? -1 : 1, ny: y / Math.max(halfHeight, 1) * 0.6 };
-}
-
 export function showFeedbackBurst(kind, isBig = false) {
   if (!feedbackBurstEl) {
     return;
@@ -128,39 +108,48 @@ export function showFeedbackBurst(kind, isBig = false) {
   replayShellEffect(shell, isError ? "fx-error" : (isBig ? "fx-success-big" : "fx-success"));
   feedbackBurstEl.className = `feedback-burst is-${kind}${isBig ? " is-big" : ""}`;
 
-  const count = isError ? 12 : (isBig ? 26 : 18);
-  const palette = isError ? FX_PALETTES.error : (isBig ? FX_PALETTES.big : FX_PALETTES.success);
-  const shapes = isError ? FX_ERROR_SHAPES : FX_SUCCESS_SHAPES;
+  const symbols = isError ? FEEDBACK_BURST_SYMBOLS.error : (isBig ? FEEDBACK_BURST_SYMBOLS.big : FEEDBACK_BURST_SYMBOLS.success);
+  const count = symbols.length;
   const burstPieces = ensureFeedbackBurstPieces(count);
+  // Launch points spread along the field; the reach scales with its width so
+  // wide desktop fields and narrow phones both get a balanced fan.
+  const spreadX = Math.max(60, Math.min(halfWidth * 0.82, 300));
 
   burstPieces.forEach((piece, index) => {
     piece.hidden = true;
     piece.style.animation = "none";
     if (index >= count) {
+      piece.textContent = "";
       return;
     }
 
-    const launch = pickOutlineLaunch(halfWidth, halfHeight, kind);
-    const length = Math.hypot(launch.nx, launch.ny) || 1;
-    const travel = isError
-      ? getSecureRandomRange(26, 58)
-      : getSecureRandomRange(isBig ? 38 : 28, isBig ? 96 : 70);
-    const dx = Math.round((launch.nx / length) * travel);
-    const dy = Math.round((launch.ny / length) * travel);
-    const shape = pick(shapes);
-    const angle = Math.round(Math.atan2(dy, dx) * (180 / Math.PI));
+    // Even slots across the field with a little jitter, so nothing clumps.
+    const slot = count > 1 ? (index / (count - 1)) * 2 - 1 : 0;
+    const x0 = Math.round(slot * spreadX * 0.7 + getSecureRandomRange(-12, 12));
+    const outward = slot * getSecureRandomRange(isBig ? 34 : 24, isBig ? 74 : 52);
+    let dx;
+    let dy;
+    let fall;
+    if (isError) {
+      // Hop up off the field and sink back onto it, clear of the guide note.
+      dx = Math.round(outward * 0.6);
+      dy = -getSecureRandomRange(24, 42);
+      fall = getSecureRandomRange(30, 48);
+    } else {
+      dx = Math.round(outward);
+      dy = -getSecureRandomRange(isBig ? 62 : 46, isBig ? 112 : 84);
+      fall = getSecureRandomRange(14, 28);
+    }
 
-    piece.dataset.shape = shape;
-    piece.style.setProperty("--x0", `${Math.round(launch.x)}px`);
-    piece.style.setProperty("--y0", `${Math.round(launch.y)}px`);
+    piece.textContent = symbols[index];
+    piece.style.setProperty("--x0", `${x0}px`);
+    piece.style.setProperty("--y0", `${Math.round(-halfHeight * 0.35)}px`);
     piece.style.setProperty("--dx", `${dx}px`);
     piece.style.setProperty("--dy", `${dy}px`);
-    piece.style.setProperty("--fall", `${isError ? getSecureRandomRange(18, 34) : getSecureRandomRange(4, 14)}px`);
-    piece.style.setProperty("--a", `${shape === "streak" ? angle : getSecureRandomRange(0, 359)}deg`);
-    piece.style.setProperty("--spin", `${shape === "streak" ? 0 : getSecureRandomRange(-220, 220)}deg`);
-    piece.style.setProperty("--c", pick(palette));
-    piece.style.setProperty("--s", String(getSecureRandomRange(70, 130) / 100));
-    piece.style.animationDelay = `${getSecureRandomRange(0, isError ? 40 : 90)}ms`;
+    piece.style.setProperty("--fall", `${fall}px`);
+    piece.style.setProperty("--rot", `${getSecureRandomRange(-38, 38)}deg`);
+    piece.style.setProperty("--s-pop", String(getSecureRandomRange(110, 128) / 100));
+    piece.style.animationDelay = `${(index % 4) * 45 + getSecureRandomRange(0, 40)}ms`;
     piece.hidden = false;
   });
 
@@ -174,7 +163,7 @@ export function showFeedbackBurst(kind, isBig = false) {
   feedbackBurstTimer = setTimeout(() => {
     resetFeedbackBurstPieces();
     feedbackBurstEl.className = "feedback-burst";
-  }, isBig ? 1000 : 820);
+  }, isBig ? 1600 : 1400);
 }
 
 function formatEnterBurstTime(ms) {
@@ -273,7 +262,7 @@ function spawnSessionConfetti(container, amount) {
     bit.style.setProperty("--x", `${getSecureRandomRange(2, 98)}%`);
     bit.style.setProperty("--sway", `${getSecureRandomRange(-70, 70)}px`);
     bit.style.setProperty("--spin", `${getSecureRandomRange(-540, 540)}deg`);
-    bit.style.setProperty("--c", pick(FX_PALETTES.big));
+    bit.style.setProperty("--c", pick(FX_PALETTE_BIG));
     bit.style.setProperty("--s", String(getSecureRandomRange(70, 140) / 100));
     bit.style.setProperty("--t", `${getSecureRandomRange(1700, 2900)}ms`);
     bit.style.setProperty("--d", `${getSecureRandomRange(0, 700)}ms`);

@@ -1,7 +1,7 @@
 /* Game event effects: right, wrong, combo, toast and the finished round.
-   Geometry and light instead of emoji: sparks leave the answer field's outline,
-   the field answers with a sweep or a glitch, and the results screen counts up
-   under a spectrum halo. Everything collapses to a static state when effects
+   Emoji float up out of the answer field in soft arcs, the field answers with
+   a calm glow (or a gentle shake), and the results screen counts up under a
+   spectrum halo. Everything collapses to a static state when effects
    are reduced (html[data-effects="reduced"] or prefers-reduced-motion). */
 
 :root {
@@ -14,156 +14,82 @@
   --fx-spectrum: linear-gradient(90deg, #ffc400, #9be22d, #19d27a, #12c2e6, #3d7bff, #8b5cff, #ff3fa4, #ff7a1a);
 }
 
-/* ── Burst layer: a zero-size anchor on the answer field's centre ────────── */
+/* ── Emoji burst: a zero-size anchor on the answer field's centre ───────── */
+/* Emoji pop up out of the field, float out in soft arcs, settle a little
+   under gravity and fade. Unhurried (about a second), no neon. */
 #gameArea > .feedback-burst {
   top: 50%;
   z-index: 8;
 }
 
 #gameArea > .feedback-burst .burst-piece {
-  --c: #fff;
-  --s: 1;
   left: 0;
   top: 0;
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  border-radius: 50%;
-  background: var(--c);
-  box-shadow: 0 0 6px var(--c), 0 0 14px color-mix(in srgb, var(--c) 45%, transparent);
-  font-size: 0;
+  font-size: calc(20px * var(--type-scale-body));
+  line-height: 1;
   opacity: 0;
-  transform: translate(var(--x0), var(--y0)) rotate(var(--a)) scale(0);
-  animation: fxSpark 680ms var(--fx-ease-out) both;
-}
-
-#gameArea > .feedback-burst .burst-piece[data-shape="streak"] {
-  width: 18px;
-  height: 2px;
-  margin: -1px 0 0 -9px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, var(--c) 55%, #fff);
-  animation-name: fxStreak;
-}
-
-#gameArea > .feedback-burst .burst-piece[data-shape="bar"] {
-  width: 3px;
-  height: 11px;
-  margin: -5px 0 0 -1px;
-  border-radius: 2px;
-}
-
-#gameArea > .feedback-burst .burst-piece[data-shape="diamond"] {
-  width: 7px;
-  height: 7px;
-  border-radius: 1px;
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-}
-
-#gameArea > .feedback-burst .burst-piece[data-shape="ring"] {
-  width: 9px;
-  height: 9px;
-  margin: -4px 0 0 -4px;
-  background: transparent;
-  border: 2px solid var(--c);
-  box-shadow: 0 0 8px var(--c);
-}
-
-#gameArea > .feedback-burst .burst-piece[data-shape="shard"] {
-  width: 8px;
-  height: 11px;
-  margin: -5px 0 0 -4px;
-  border-radius: 0;
-  clip-path: polygon(50% 0, 100% 72%, 34% 100%, 0 38%);
-  box-shadow: none;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .35));
+  transform: translate(calc(-50% + var(--x0)), calc(-50% + var(--y0))) scale(.3);
+  will-change: transform, opacity;
+  animation: fxEmojiFloat 1150ms cubic-bezier(.22, .8, .3, 1) both;
 }
 
 #gameArea > .feedback-burst.is-big .burst-piece {
-  animation-duration: 860ms;
+  font-size: calc(25px * var(--type-scale-display));
+  animation-duration: 1350ms;
 }
 
 #gameArea > .feedback-burst.is-error .burst-piece {
-  animation-name: fxShard;
-  animation-duration: 620ms;
-  animation-timing-function: cubic-bezier(.2, .7, .4, 1);
+  font-size: calc(18px * var(--type-scale-body));
+  animation: fxEmojiDrop 1000ms cubic-bezier(.3, .6, .4, 1) both;
 }
 
-#gameArea > .feedback-burst.is-error .burst-piece[data-shape="streak"] {
-  animation-name: fxStreak;
-}
-
-@keyframes fxSpark {
+@keyframes fxEmojiFloat {
   0% {
     opacity: 0;
-    transform: translate(var(--x0), var(--y0)) rotate(var(--a)) scale(0);
+    transform: translate(calc(-50% + var(--x0)), calc(-50% + var(--y0))) scale(.3) rotate(0deg);
   }
-  12% {
+  18% {
     opacity: 1;
-    transform: translate(var(--x0), var(--y0)) rotate(var(--a)) scale(calc(var(--s) * 1.35));
+    transform: translate(calc(-50% + var(--x0) + var(--dx) * .35), calc(-50% + var(--y0) + var(--dy) * .55)) scale(var(--s-pop, 1.18)) rotate(calc(var(--rot) * .3));
   }
-  70% {
+  60% {
     opacity: 1;
+    transform: translate(calc(-50% + var(--x0) + var(--dx) * .85), calc(-50% + var(--y0) + var(--dy))) scale(1) rotate(calc(var(--rot) * .75));
   }
   100% {
     opacity: 0;
-    transform:
-      translate(calc(var(--x0) + var(--dx)), calc(var(--y0) + var(--dy) + var(--fall)))
-      rotate(calc(var(--a) + var(--spin)))
-      scale(calc(var(--s) * .35));
+    transform: translate(calc(-50% + var(--x0) + var(--dx)), calc(-50% + var(--y0) + var(--dy) + var(--fall))) scale(.82) rotate(var(--rot));
   }
 }
 
-@keyframes fxStreak {
+@keyframes fxEmojiDrop {
   0% {
     opacity: 0;
-    transform: translate(var(--x0), var(--y0)) rotate(var(--a)) scaleX(.2);
+    transform: translate(calc(-50% + var(--x0)), calc(-50% + var(--y0))) scale(.4);
   }
-  14% {
+  16% {
     opacity: 1;
-    transform: translate(var(--x0), var(--y0)) rotate(var(--a)) scaleX(calc(var(--s) * 1.5));
-  }
-  100% {
-    opacity: 0;
-    transform:
-      translate(calc(var(--x0) + var(--dx)), calc(var(--y0) + var(--dy)))
-      rotate(var(--a))
-      scaleX(.15);
-  }
-}
-
-@keyframes fxShard {
-  0% {
-    opacity: 0;
-    transform: translate(var(--x0), var(--y0)) rotate(var(--a)) scale(0);
-  }
-  10% {
-    opacity: 1;
-    transform: translate(var(--x0), var(--y0)) rotate(var(--a)) scale(var(--s));
+    transform: translate(calc(-50% + var(--x0) + var(--dx) * .3), calc(-50% + var(--y0) + var(--dy) * .6)) scale(1.1) rotate(calc(var(--rot) * .3));
   }
   45% {
     opacity: 1;
-    transform:
-      translate(calc(var(--x0) + var(--dx) * .6), calc(var(--y0) + var(--dy) * .5))
-      rotate(calc(var(--a) + var(--spin) * .5))
-      scale(var(--s));
+    transform: translate(calc(-50% + var(--x0) + var(--dx) * .7), calc(-50% + var(--y0) + var(--dy))) scale(1) rotate(calc(var(--rot) * .6));
   }
   100% {
     opacity: 0;
-    transform:
-      translate(calc(var(--x0) + var(--dx)), calc(var(--y0) + var(--dy) + var(--fall) * 2))
-      rotate(calc(var(--a) + var(--spin)))
-      scale(calc(var(--s) * .6));
+    transform: translate(calc(-50% + var(--x0) + var(--dx)), calc(-50% + var(--y0) + var(--dy) + var(--fall))) scale(.85) rotate(var(--rot));
   }
 }
 
-/* ── The answer field reacts ────────────────────────────────────────────── */
+/* ── The answer field reacts: calm colour and a soft glow, no glitch ────── */
 body #mainCard .input-shell input.correct,
 body #mainCard .input-shell input.correct:focus {
   border-color: var(--fx-green);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .08),
-    0 0 0 2px rgba(var(--fx-green-rgb), .24),
-    0 0 24px rgba(var(--fx-green-rgb), .22);
+    0 0 0 2px rgba(var(--fx-green-rgb), .2),
+    0 0 20px rgba(var(--fx-green-rgb), .18);
 }
 
 body #mainCard .input-shell input.wrong,
@@ -171,98 +97,44 @@ body #mainCard .input-shell input.wrong:focus {
   border-color: var(--fx-red);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .06),
-    0 0 0 2px rgba(var(--fx-red-rgb), .24),
-    0 0 22px rgba(var(--fx-red-rgb), .2);
-  animation: fxShake 360ms cubic-bezier(.36, .07, .19, .97), fxGlitch 420ms steps(1, end);
+    0 0 0 2px rgba(var(--fx-red-rgb), .2),
+    0 0 18px rgba(var(--fx-red-rgb), .16);
+  animation: fxShake 420ms cubic-bezier(.36, .07, .19, .97);
 }
 
-/* Light sweep over the field (right) and an outline that ripples outward. */
-body #mainCard .input-shell::before,
+/* One soft halo that breathes out of the field (green right, red wrong). */
 body #mainCard .input-shell::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 0;
   border-radius: 10px;
   pointer-events: none;
   opacity: 0;
+  box-shadow: 0 0 0 2px rgba(var(--fx-green-rgb), .45), 0 0 26px 4px rgba(var(--fx-green-rgb), .35);
 }
 
-body #mainCard .input-shell::before {
-  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .26) 46%, rgba(var(--fx-green-rgb), .22) 52%, transparent 68%) no-repeat;
-  background-size: 260% 100%;
-  background-position: 130% 0;
-  mix-blend-mode: screen;
-}
-
-body #mainCard .input-shell::after {
-  border: 2px solid var(--fx-green);
-  box-shadow: 0 0 16px rgba(var(--fx-green-rgb), .6), inset 0 0 12px rgba(var(--fx-green-rgb), .25);
-}
-
-body #mainCard .input-shell.fx-success::before,
-body #mainCard .input-shell.fx-success-big::before {
-  animation: fxSweep 560ms var(--fx-ease-out) both;
-}
-
-body #mainCard .input-shell.fx-success::after,
-body #mainCard .input-shell.fx-success-big::after {
-  animation: fxRipple 620ms var(--fx-ease-out) both;
-}
-
-/* Spectrum outline drawn as a masked ring so it keeps the field's corners. */
-body #mainCard .input-shell.fx-success-big::after {
-  padding: 2px;
-  border: 0;
-  background: var(--fx-spectrum);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  box-shadow: none;
-  filter: drop-shadow(0 0 6px rgba(139, 92, 255, .7));
-  animation-duration: 760ms;
+body #mainCard .input-shell:is(.fx-success, .fx-success-big)::after {
+  animation: fxHalo 900ms ease-out both;
 }
 
 body #mainCard .input-shell.fx-error::after {
-  border-color: var(--fx-red);
-  box-shadow: 0 0 14px rgba(var(--fx-red-rgb), .55), inset 0 0 14px rgba(var(--fx-red-rgb), .3);
-  animation: fxErrorPulse 440ms steps(4, end) both;
+  box-shadow: 0 0 0 2px rgba(var(--fx-red-rgb), .4), 0 0 22px 3px rgba(var(--fx-red-rgb), .3);
+  animation: fxHalo 760ms ease-out both;
 }
 
-@keyframes fxSweep {
-  0% { opacity: 1; background-position: 130% 0; }
-  100% { opacity: 1; background-position: -30% 0; }
-}
-
-@keyframes fxRipple {
-  0% { opacity: .95; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.015, 1.45); }
-}
-
-@keyframes fxErrorPulse {
-  0% { opacity: 1; transform: translateX(-3px); }
-  25% { opacity: .35; transform: translateX(3px); }
-  50% { opacity: .9; transform: translateX(-2px); }
-  75% { opacity: .25; transform: translateX(1px); }
-  100% { opacity: 0; transform: none; }
+@keyframes fxHalo {
+  0% { opacity: 0; transform: scale(1); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.025, 1.12); }
 }
 
 @keyframes fxShake {
   0%, 100% { transform: translateX(0); }
-  15% { transform: translateX(-7px); }
-  32% { transform: translateX(6px); }
-  50% { transform: translateX(-4px); }
-  68% { transform: translateX(3px); }
-  84% { transform: translateX(-1px); }
-}
-
-/* A short chromatic split on the typed text: the "signal error" look. */
-@keyframes fxGlitch {
-  0% { text-shadow: -2px 0 rgba(255, 48, 72, .9), 2px 0 rgba(18, 194, 230, .8); }
-  20% { text-shadow: 2px 0 rgba(255, 48, 72, .9), -2px 0 rgba(18, 194, 230, .8); }
-  40% { text-shadow: -1px 0 rgba(255, 48, 72, .8), 1px 0 rgba(18, 194, 230, .7); }
-  60% { text-shadow: 1px 0 rgba(255, 48, 72, .6), -1px 0 rgba(18, 194, 230, .5); }
-  100% { text-shadow: none; }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
 }
 
 /* ── Combo chip: ×N in spectrum glass, pops in, floats away ─────────────── */
@@ -541,7 +413,6 @@ body > .toast.is-cheer.show::before {
 
 /* ── Reduced effects: no motion, keep the static colour states ──────────── */
 html[data-effects="reduced"] :is(#gameArea > .feedback-burst .burst-piece, #sessionEnd > .session-confetti),
-html[data-effects="reduced"] body #mainCard .input-shell::before,
 html[data-effects="reduced"] body #mainCard .input-shell::after {
   display: none;
 }
@@ -572,7 +443,6 @@ html[data-effects="reduced"] body > .toast {
 @media (prefers-reduced-motion: reduce) {
   #gameArea > .feedback-burst .burst-piece,
   #sessionEnd > .session-confetti,
-  body #mainCard .input-shell::before,
   body #mainCard .input-shell::after {
     display: none;
   }

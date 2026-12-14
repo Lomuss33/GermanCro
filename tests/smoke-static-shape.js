@@ -444,8 +444,8 @@ assert(
   "game-fx.css must load in both stylesheet chains",
 );
 assert(
-  !feedbackJs.includes("FEEDBACK_BURST_SYMBOLS") && feedbackJs.includes("pickOutlineLaunch") && gameFxCss.includes("@keyframes fxSpark"),
-  "answer bursts must be geometric sparks launched from the answer field outline, not emoji",
+  feedbackJs.includes("FEEDBACK_BURST_SYMBOLS") && gameFxCss.includes("@keyframes fxEmojiFloat") && !gameFxCss.includes("fxGlitch"),
+  "answer bursts are calm emoji arcs rising out of the answer field, without the neon glitch",
 );
 assert(
   feedbackJs.includes("export function celebrateSessionEnd") && feedbackJs.includes('visible.setAttribute("aria-hidden", "true")')
