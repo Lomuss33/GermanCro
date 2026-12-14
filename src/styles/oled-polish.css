@@ -70,7 +70,6 @@ body #catPanel .subcategory-btn:not(.active):not([data-subcategory="all"]) {
 
 /* Inner boxes: black with a hairline, a whisper of accent from the left. */
 body #mainCard .answer-guide,
-body #catPanel .cat-panel-head,
 body .facts-panel .facts-controls,
 body .facts-panel .state-picker-wrap {
   background:
@@ -223,4 +222,127 @@ body #siteFooter .site-footer-btn:not(#_):not(#_) {
       linear-gradient(90deg, rgba(var(--v-accent-rgb), .16), rgba(var(--v-accent-rgb), .03) 60%),
       #000 !important;
   }
+}
+
+/* ══ Premium pass: the welcome card's language, everywhere ════════════════
+   1. Keys: a coloured 3px bottom edge, a hairline top light and a hard
+      drop under the button, so controls read as physical keys; they lift
+      a pixel on hover and press down on click.
+   2. Selected: a full edge in the option's colour and a glow falling from
+      the top (like the chosen language card), never a flat colour fill.
+   3. Titles: big white type with the gradient bar underneath, like the
+      reading panel.
+   4. The welcome card itself goes square like the rest. */
+
+/* 1 ── Keys ────────────────────────────────────────────────────────────── */
+body :is(#catPanel .difficulty-panel button, #catPanel .tutorial-replay-btn, #catPanel .visual-effects-btn,
+  #catPanel .author-toggle-btn, #searchToolsPanel .search-link, #searchPanel .grammar-reference-filter,
+  #siteFooter .site-footer-btn, .facts-panel .facts-title-link):not(#_):not(#_) {
+  --key-edge: rgba(255, 255, 255, .16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .07),
+    inset 0 -3px 0 var(--key-edge),
+    0 3px 0 #000 !important;
+  transition: transform 140ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease !important;
+}
+
+body #catPanel .difficulty-panel button:not(#_):not(#_) { --key-edge: rgba(var(--diff-rgb), .7); }
+body #searchToolsPanel .search-link:not(#_):not(#_) { --key-edge: var(--search-link-accent); }
+body #searchPanel .grammar-reference-filter:not(#_):not(#_) { --key-edge: var(--filter-accent); }
+body .facts-panel .facts-title-link:not(#_):not(#_) { --key-edge: currentColor; }
+
+/* The search links' sliding rail gives way to the full coloured edge. */
+body #searchToolsPanel #searchLinks .search-link:not(#_)::after {
+  display: none;
+}
+
+@media (hover: hover) {
+  body :is(#catPanel .difficulty-panel button, #catPanel .tutorial-replay-btn, #catPanel .visual-effects-btn,
+    #catPanel .author-toggle-btn, #searchToolsPanel .search-link, #searchPanel .grammar-reference-filter,
+    #siteFooter .site-footer-btn, .facts-panel .facts-title-link):not(#_):not(#_):hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .09),
+      inset 0 -3px 0 var(--key-edge),
+      0 4px 0 #000,
+      0 0 22px rgba(var(--v-accent-rgb), .2) !important;
+  }
+}
+
+body :is(#catPanel .difficulty-panel button, #catPanel .tutorial-replay-btn, #catPanel .visual-effects-btn,
+  #catPanel .author-toggle-btn, #searchToolsPanel .search-link, #searchPanel .grammar-reference-filter,
+  #siteFooter .site-footer-btn, .facts-panel .facts-title-link):not(#_):not(#_):active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .05),
+    inset 0 -2px 0 var(--key-edge),
+    0 1px 0 #000 !important;
+}
+
+/* 2 ── Selected: edge + glow from the top ─────────────────────────────── */
+body #catPanel .difficulty-panel button[data-diff].active:not(#_):not(#_) { --sel: rgb(var(--diff-rgb)); }
+body #searchPanel .grammar-reference-filter[aria-pressed="true"]:not(#_):not(#_) { --sel: var(--filter-accent); }
+
+body #catPanel .difficulty-panel button[data-diff].active:not(#_):not(#_),
+body #searchPanel .grammar-reference-filter[aria-pressed="true"]:not(#_):not(#_) {
+  border-color: var(--sel) !important;
+  background:
+    radial-gradient(120% 95% at 50% 0, color-mix(in srgb, var(--sel) 32%, transparent), transparent 72%),
+    #000 !important;
+  color: #fff !important;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--sel) 60%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--sel) 28%, transparent),
+    inset 0 -3px 0 var(--sel),
+    0 3px 0 #000,
+    0 10px 28px color-mix(in srgb, var(--sel) 24%, transparent) !important;
+}
+
+/* 3 ── Titles: white, confident, the gradient bar underneath ──────────── */
+body #catPanel .cat-panel-title:not(#_) {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: #fff !important;
+  font-size: clamp(17px, 3.4vw, 21px) !important;
+  font-weight: 850 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-shadow: 0 0 16px rgba(var(--v-accent-rgb), .35), 0 1px 0 rgba(0, 0, 0, .8) !important;
+  -webkit-text-fill-color: #fff;
+  background: none !important;
+}
+
+body #catPanel .cat-panel-title:not(#_)::after,
+body .facts-panel .facts-intro-title:not(#_)::after,
+body #searchPanel .grammar-reference-title:not(#_)::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 8px auto 0;
+  background: var(--v-gradient);
+}
+
+body #searchPanel .grammar-reference-title:not(#_) {
+  text-shadow: 0 0 16px rgba(var(--v-accent-rgb), .35), 0 1px 0 rgba(0, 0, 0, .8);
+}
+
+/* 4 ── Welcome card: square, deeper black ─────────────────────────────── */
+body #mainCard #onboardingDialog.is-card-start.is-welcome button:not(#_),
+body #mainCard #onboardingDialog.is-card-start.is-welcome button:not(#_)::before,
+body #mainCard #onboardingDialog.is-card-start.is-welcome button:not(#_)::after,
+#onboardingDialog:is(.is-welcome, .is-card-start):not(#_),
+#onboardingDialog :is(.onboarding-language-btn, .onboarding-primary-btn, .onboarding-secondary-btn,
+  .onboarding-settings-btn, .onboarding-actions button):not(#_),
+#onboardingDialog :is(.onboarding-language-btn, .onboarding-primary-btn):not(#_)::before,
+#onboardingDialog :is(.onboarding-language-btn, .onboarding-primary-btn):not(#_)::after {
+  border-radius: 0 !important;
+}
+
+/* The settings title sits straight on the panel, like the other titles. */
+body #catPanel .cat-panel-head:not(#_) {
+  background: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
