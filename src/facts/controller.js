@@ -367,7 +367,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   }
 
   // Picks live in the sticky pick bar (any list, flag + name, tap removes).
-  function updateFactsPickTray() {
+  function syncPickBar() {
     pickBar.render({
       hidden: factsBlindOn,
       quiz: factsQuizOn,
@@ -399,7 +399,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       : factsQuizOn && count < 2
         ? t("facts.modes.quizPick")
         : t(["facts.compare.hintNone", "facts.compare.hintOne", "facts.compare.hintTwo"][count]);
-    updateFactsPickTray(pickerMode);
+    syncPickBar();
   }
 
   function updateFactsPickerSelection() {

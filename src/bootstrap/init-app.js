@@ -78,7 +78,6 @@ import {
   siteTitleEl,
   heroStageEl,
   appLoaderEl,
-  appLoaderSpinnerEl,
   onboardingDialogEl,
   skipCardBtnEl,
   skipCounterEl,
@@ -305,10 +304,6 @@ if (authorPanelEl && catPanelForAuthor?.parentNode) {
 // tagline has been fully shown for a second, however fast the app is ready.
 const APP_LOADER_READ_MS = 1000;
 const APP_LOADER_MAX_WAIT_MS = 5000;
-
-function initAppLoader() {
-  appLoaderSpinnerEl?.replaceChildren();
-}
 
 function hideAppLoader() {
   if (!appLoaderEl) {
@@ -1501,7 +1496,6 @@ const categoryToggleController = createCategoryToggleController({ translate: t }
 
 window.startSession = startSession;
 viewportController.init();
-initAppLoader();
 initApp()
   .catch((error) => {
     console.error(error);

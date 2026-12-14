@@ -34,7 +34,6 @@ export const arrowDockLabelEls = {
 
 export const appLoaderEl = document.getElementById("appLoader");
 
-export const appLoaderSpinnerEl = document.getElementById("appLoaderSpinner");
 
 export const onboardingDialogEl = document.getElementById("onboardingDialog");
 

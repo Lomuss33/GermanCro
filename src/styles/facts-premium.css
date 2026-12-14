@@ -273,7 +273,31 @@ body .facts-panel #factsContent .facts-notable-people .facts-notable-people-grou
 }
 
 body .facts-panel #factsContent .facts-notable-people-group .facts-list-title:not(#_) {
-  font-size: 12.5px !important;
+  min-width: 0;
+  gap: 6px;
+  font-size: clamp(11.5px, 3vw, 12.5px) !important;
+  letter-spacing: .04em !important;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+body .facts-panel #factsContent .facts-notable-people-group .facts-list-title .facts-icon {
+  flex: none;
+  font-size: 15px;
+}
+
+/* Overview: calm reading text, not a wall of bold. */
+body .facts-panel #factsContent .facts-head-overview .facts-card-value:not(#_):not(#_) {
+  max-width: 68ch;
+  gap: 6px;
+  font-size: clamp(15px, 1.5vw, 17px) !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+  color: rgba(255, 255, 255, .88) !important;
+}
+
+body .facts-panel #factsContent .facts-head-overview .facts-overview-sentence:not(#_) {
+  line-height: 1.55;
 }
 
 body .facts-panel #factsContent .facts-notable-people-group .facts-chip-list:not(#_) {
@@ -812,11 +836,6 @@ body .facts-panel .facts-pick-bar[data-count="1"] .facts-pick-bar-action[data-di
     padding: 0 8px;
     font-size: 12.5px;
   }
-}
-
-/* The old in-picker tray is replaced by the bar. */
-body .facts-panel .state-picker-wrap .facts-pick-tray {
-  display: none !important;
 }
 
 /* ── Quiz deck: duel button + running score ────────────────────────────── */

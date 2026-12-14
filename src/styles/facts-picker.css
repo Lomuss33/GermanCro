@@ -400,7 +400,6 @@ body .facts-panel .facts-mode-toggle:focus-visible {
 
 /* ── Blind mode: names and other giveaways stay hidden until tapped ───── */
 body .facts-panel.is-blind #statePicker .state-picker-btn-label,
-body .facts-panel.is-blind .facts-pick-chip-name,
 body .facts-panel.is-blind #factsContent:not(.is-revealed) :is(
   .facts-view-name,
   .facts-head-overview,
