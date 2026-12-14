@@ -180,25 +180,24 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     ].filter(([, , valueA, valueB]) => isNonEmptyFactValue(valueA) || isNonEmptyFactValue(valueB));
   }
 
-  // ── Header ────────────────────────────────────────────────────────────
+  // ── Header: two halves around a centre axis ──────────────────────────
   function createSide(profile, side, onRemove) {
     const sideEl = node("div", `facts-compare-side is-${side}`);
-    const tag = node("span", "facts-compare-tag", side === "a" ? "1" : "2");
-    tag.setAttribute("aria-hidden", "true");
 
-    const stage = node("div", "facts-compare-stage");
+    const flagBox = node("div", "facts-compare-stage");
     if (isNonEmptyFactValue(profile.flag)) {
       const flag = node("img", "facts-compare-flag");
       flag.src = profile.flag;
       flag.alt = "";
       flag.decoding = "async";
-      stage.appendChild(flag);
+      flagBox.appendChild(flag);
     }
+    sideEl.appendChild(flagBox);
 
-    sideEl.append(tag, stage, node("div", "facts-compare-name", profile.name));
     if (isNonEmptyFactValue(profile.kindLine)) {
       sideEl.appendChild(node("div", "facts-compare-kind", profile.kindLine));
     }
+    sideEl.appendChild(node("h3", "facts-compare-name", profile.name));
     if (isNonEmptyFactValue(profile.capital)) {
       sideEl.appendChild(node("div", "facts-compare-capital", profile.capital));
     }
@@ -212,30 +211,29 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     return sideEl;
   }
 
-  function createSwap(onSwap) {
-    const swap = node("button", "facts-compare-swap");
+  function createAxis(onSwap) {
+    const axis = node("div", "facts-compare-axis");
+    const vs = node("span", "facts-compare-vs", t("facts.compare.vs"));
+    vs.setAttribute("aria-hidden", "true");
+    const swap = node("button", "facts-compare-swap", "⇄");
     swap.type = "button";
     swap.setAttribute("aria-label", t("facts.compare.swap"));
     swap.title = t("facts.compare.swap");
-    const icon = node("span", "facts-compare-swap-icon", "⇄");
-    const vs = node("span", "facts-compare-swap-vs", t("facts.compare.vs"));
-    icon.setAttribute("aria-hidden", "true");
-    vs.setAttribute("aria-hidden", "true");
-    swap.append(icon, vs);
     swap.addEventListener("click", () => onSwap?.());
-    return swap;
+    axis.append(vs, swap);
+    return axis;
   }
 
-  // ── Relationship chips ───────────────────────────────────────────────
+  // ── Relationship notes: plain lines, no chips ────────────────────────
   function createInsights(a, b, rows) {
-    const insights = node("div", "facts-compare-insights");
-    const add = (text, modifier = "") => insights.appendChild(node("span", `facts-compare-insight${modifier ? ` ${modifier}` : ""}`, text));
+    const notes = node("ul", "facts-compare-notes");
+    const add = (text, modifier = "") => notes.appendChild(node("li", `facts-compare-note${modifier ? ` ${modifier}` : ""}`, text));
 
     const adjacent = a.isState === b.isState
       ? a.neighbors.includes(b.rawName) || b.neighbors.includes(a.rawName)
       : (a.isState ? a.borderCountries.includes(b.rawName) : b.borderCountries.includes(a.rawName));
     if (adjacent) {
-      add(t("facts.compare.adjacent"), "is-adjacent");
+      add(t("facts.compare.adjacent"), "is-key");
     }
 
     const shared = a.isState && b.isState
@@ -251,16 +249,16 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
         && sameText(valueA, valueB))
       .map(([, label]) => label);
     if (common.length) {
-      add(`${t("facts.compare.inCommon")}: ${common.join(", ")}`, "is-common");
+      add(`${t("facts.compare.inCommon")}: ${common.join(", ")}`);
     }
-    return insights.children.length ? insights : null;
+    return notes.children.length ? notes : null;
   }
 
-  // ── Section frame ────────────────────────────────────────────────────
+  // ── Section frame: title, a rule, optional tools ─────────────────────
   function createSection(title, className, extra = null) {
     const section = node("section", `facts-compare-section ${className}`);
     const head = node("div", "facts-compare-section-head");
-    head.appendChild(node("h3", "facts-compare-section-title", title));
+    head.append(node("h3", "facts-compare-section-title", title), node("span", "facts-compare-section-rule"));
     if (extra) {
       head.appendChild(extra);
     }
@@ -268,81 +266,89 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     return section;
   }
 
-  // ── Ratio tiles (and quiz) ───────────────────────────────────────────
-  function createStat({ key, label, question, a, b, valueA, valueB, textA, textB }, quiz) {
+  // ── Metric rows: value | label + ratio | value, bars from the centre ─
+  function createMetric({ key, label, question, a, b, valueA, valueB, textA, textB }, quiz) {
     const ratio = Math.max(valueA, valueB) / Math.max(1e-9, Math.min(valueA, valueB));
     const lead = ratio < 1.02 ? "tie" : valueA > valueB ? "a" : "b";
+    const max = Math.max(valueA, valueB);
 
-    const stat = node("div", "facts-compare-stat");
-    stat.dataset.lead = lead;
-    stat.dataset.key = key;
-    stat.appendChild(node("div", "facts-compare-stat-label", label));
+    const row = node("div", "facts-compare-metric");
+    row.dataset.lead = lead;
+    row.dataset.key = key;
 
-    const result = node("div", "facts-compare-stat-result");
-    const head = node("div", "facts-compare-stat-head");
-    head.append(
-      node("span", "facts-compare-stat-ratio", lead === "tie" ? "≈" : formatRatio(ratio)),
-      node("span", "facts-compare-stat-leader", lead === "tie" ? t("facts.compare.equal") : lead === "a" ? a.name : b.name),
-    );
-
-    const split = node("div", "facts-compare-split");
-    const total = valueA + valueB;
-    split.style.setProperty("--share-a", String(Math.min(0.985, Math.max(0.015, total > 0 ? valueA / total : 0.5))));
-    split.setAttribute("aria-hidden", "true");
-    split.append(node("span"), node("span"));
-
-    const values = node("div", "facts-compare-stat-values");
-    values.append(node("span", "facts-compare-stat-value is-a", textA), node("span", "facts-compare-stat-value is-b", textB));
-    result.append(head, split, values);
-
-    if (quiz) {
-      stat.dataset.quiz = "open";
-      const ask = node("div", "facts-compare-quiz");
-      ask.appendChild(node("div", "facts-compare-quiz-q", question));
-      const answers = node("div", "facts-compare-quiz-answers");
-      [["a", a], ["b", b]].forEach(([side, profile]) => {
-        const answer = node("button", `facts-compare-quiz-answer is-${side}`, profile.name);
-        answer.type = "button";
-        answer.addEventListener("click", () => {
+    const valueCell = (side, text, profile) => {
+      const cell = node("div", `facts-compare-metric-value is-${side}`);
+      cell.appendChild(node("span", "facts-compare-metric-num", text));
+      if (quiz) {
+        const guess = node("button", "facts-compare-guess", profile.name);
+        guess.type = "button";
+        guess.addEventListener("click", () => {
           const right = lead === "tie" || lead === side;
-          stat.dataset.quiz = "done";
-          stat.dataset.verdict = right ? "right" : "wrong";
-          verdict.textContent = right ? t("facts.compare.quizRight") : t("facts.compare.quizWrong");
+          row.dataset.quiz = "done";
+          row.dataset.verdict = right ? "right" : "wrong";
+          row.dataset.guess = side;
+          verdict.textContent = right ? `✓ ${t("facts.compare.quizRight")}` : `✗ ${t("facts.compare.quizWrong")}`;
           quiz.onAnswer(key);
         });
-        answers.appendChild(answer);
-      });
-      ask.appendChild(answers);
-      const verdict = node("div", "facts-compare-quiz-verdict");
+        cell.appendChild(guess);
+      }
+      return cell;
+    };
+
+    const mid = node("div", "facts-compare-metric-mid");
+    mid.appendChild(node("div", "facts-compare-metric-label", label));
+    const ratioEl = node("div", "facts-compare-metric-ratio");
+    if (lead === "tie") {
+      ratioEl.textContent = `≈ ${t("facts.compare.equal")}`;
+    } else {
+      ratioEl.append(
+        node("span", "facts-compare-metric-arrow is-a", lead === "a" ? "◀" : ""),
+        node("span", "", formatRatio(ratio)),
+        node("span", "facts-compare-metric-arrow is-b", lead === "b" ? "▶" : ""),
+      );
+    }
+    mid.appendChild(ratioEl);
+    const verdict = node("div", "facts-compare-verdict");
+    if (quiz) {
+      mid.appendChild(node("div", "facts-compare-question", question));
       verdict.setAttribute("aria-live", "polite");
-      stat.append(ask, verdict);
+      mid.appendChild(verdict);
+      row.dataset.quiz = "open";
     }
 
-    stat.appendChild(result);
-    return stat;
+    const bars = node("div", "facts-compare-bars");
+    bars.setAttribute("aria-hidden", "true");
+    [["a", valueA], ["b", valueB]].forEach(([side, value]) => {
+      const half = node("span", `facts-compare-bar is-${side}`);
+      const fill = node("span");
+      fill.style.setProperty("--w", String(max > 0 ? Math.max(0.004, value / max) : 0));
+      half.appendChild(fill);
+      bars.appendChild(half);
+    });
+
+    row.append(valueCell("a", textA, a), mid, valueCell("b", textB, b), bars);
+    return row;
   }
 
-  // Both areas to scale: discs on a shared baseline, the larger behind.
-  function createSize(a, b) {
-    const card = node("figure", "facts-compare-size");
-    const stage = node("div", "facts-compare-size-stage");
+  // Both areas to scale: two squares on one baseline.
+  function createScale(a, b) {
+    const figure = node("figure", "facts-compare-scale");
+    const stage = node("div", "facts-compare-scale-stage");
     stage.setAttribute("role", "img");
     stage.setAttribute("aria-label", `${t("facts.compare.sizeTitle")}: ${a.name} ${a.areaText}, ${b.name} ${b.areaText}`);
     const max = Math.max(a.area, b.area);
-    [["a", a.area], ["b", b.area]]
-      .sort((left, right) => right[1] - left[1])
-      .forEach(([side, area]) => {
-        const disc = node("span", `facts-compare-disc is-${side}`);
-        disc.style.setProperty("--d", String(Math.max(0.03, Math.sqrt(area / max))));
-        stage.appendChild(disc);
-      });
-    const legend = node("div", "facts-compare-size-legend");
-    legend.append(node("span", "facts-compare-size-key is-a", a.name), node("span", "facts-compare-size-key is-b", b.name));
-    card.append(node("figcaption", "facts-compare-size-title", t("facts.compare.sizeTitle")), stage, legend);
-    return card;
+    [["a", a], ["b", b]].forEach(([side, profile]) => {
+      const column = node("div", `facts-compare-scale-item is-${side}`);
+      const square = node("span", "facts-compare-square");
+      square.style.setProperty("--s", String(Math.max(0.012, Math.sqrt(profile.area / max))));
+      column.append(square, node("span", "facts-compare-scale-name", profile.name), node("span", "facts-compare-scale-area", profile.areaText));
+      stage.appendChild(column);
+    });
+    figure.append(stage, node("figcaption", "facts-compare-scale-caption", t("facts.compare.sizeTitle")));
+    return figure;
   }
 
-  function createGlance(a, b) {
+  function createNumbers(a, b) {
     const insightCopy = factsInsightCopy(getLocale());
     const items = [];
     if (a.population && b.population) {
@@ -381,8 +387,8 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
       return null;
     }
 
-    // Quiz: the tiles ask first and reveal on an answer; the area figure
-    // stays veiled until the area question is answered.
+    // Quiz: each row asks first (tap a side), then reveals; the scale
+    // figure stays hidden until the area question is answered.
     const toggle = node("button", "facts-compare-quiz-toggle", t("facts.compare.quiz"));
     toggle.type = "button";
     toggle.setAttribute("aria-pressed", String(quizOn));
@@ -391,108 +397,107 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
       writeQuizPreference(quizOn);
       if (lastRender) {
         renderComparison(...lastRender);
+        factsContentEl.querySelector(".facts-compare-section.is-numbers")?.scrollIntoView({ block: "nearest" });
       }
     });
     const score = node("span", "facts-compare-quiz-score");
     score.setAttribute("aria-live", "polite");
-    const extra = node("div", "facts-compare-section-tools");
-    extra.append(score, toggle);
+    const tools = node("div", "facts-compare-section-tools");
+    tools.append(score, toggle);
 
-    const section = createSection(t("facts.compare.glance"), "is-glance", extra);
-    const glance = node("div", "facts-compare-glance");
-    const stats = node("div", "facts-compare-stats");
-    const size = a.area && b.area ? createSize(a, b) : null;
+    const section = createSection(t("facts.compare.glance"), "is-numbers", tools);
+    const metrics = node("div", "facts-compare-metrics");
+    const scale = a.area && b.area ? createScale(a, b) : null;
 
     let answered = 0;
-    let right = 0;
     const updateScore = () => {
+      const right = metrics.querySelectorAll('[data-verdict="right"]').length;
       score.textContent = quizOn ? t("facts.compare.quizScore", { n: right, total: items.length }) : "";
     };
     const quiz = quizOn
       ? {
           onAnswer: (key) => {
             answered += 1;
-            right = stats.querySelectorAll('[data-verdict="right"]').length;
             updateScore();
             if (key === "area") {
-              size?.classList.remove("is-veiled");
+              scale?.classList.remove("is-veiled");
             }
-            if (answered === items.length) {
-              section.classList.add("is-quiz-done");
-            }
+            section.classList.toggle("is-quiz-done", answered === items.length);
           },
         }
       : null;
-    items.forEach((item) => stats.appendChild(createStat({ ...item, a, b }, quiz)));
-    if (quizOn && size) {
-      size.classList.add("is-veiled");
+    items.forEach((item) => metrics.appendChild(createMetric({ ...item, a, b }, quiz)));
+
+    // Share of everyone on Earth: a revealed row after the quiz rows.
+    if (a.population && b.population) {
+      const percent = (profile) => `${formatNumber((profile.population / WORLD_POPULATION) * 100, { maximumSignificantDigits: 2 })} %`;
+      metrics.appendChild(createMetric({
+        key: "share", label: t("facts.compare.share"), a, b,
+        valueA: a.population, valueB: b.population, textA: percent(a), textB: percent(b),
+      }, null));
+    }
+
+    if (quizOn && scale) {
+      scale.classList.add("is-veiled");
     }
     updateScore();
     section.classList.toggle("is-quiz", quizOn);
-
-    glance.appendChild(stats);
-    if (size) {
-      glance.appendChild(size);
+    section.appendChild(metrics);
+    if (scale) {
+      section.appendChild(scale);
     }
-    section.appendChild(glance);
     return section;
   }
 
-  // ── Distance & time ──────────────────────────────────────────────────
+  // ── Distance & time: a departures-board strip ────────────────────────
   function createTravel(a, b) {
     if (!a.geo || !b.geo) {
       return null;
     }
     const section = createSection(t("facts.compare.travel"), "is-travel");
-    const grid = node("div", "facts-compare-travel");
+    const board = node("div", "facts-compare-board");
     const capitalA = capitalIn(getLocale(), a.data) || a.capital;
     const capitalB = capitalIn(getLocale(), b.data) || b.capital;
-
-    // Distance, direction, latitude.
-    const km = distanceKm(a.geo, b.geo);
-    const distance = node("div", "facts-compare-card is-distance");
-    distance.appendChild(node("div", "facts-compare-card-label", t("facts.compare.distance")));
-    distance.appendChild(node("div", "facts-compare-card-big", `${formatInt(km)} km`));
-    const route = node("div", "facts-compare-route");
-    route.append(node("span", "facts-compare-route-a", capitalA), node("span", "facts-compare-route-line"), node("span", "facts-compare-route-b", capitalB));
-    distance.appendChild(route);
-    const meta = node("div", "facts-compare-card-meta");
-    if (km >= 150) {
-      meta.appendChild(node("span", "", t("facts.compare.flight", { h: formatNumber(Math.max(1, km / 800 + 0.5), { maximumFractionDigits: km < 2400 ? 1 : 0 }) })));
-    }
-    if (km >= 5) {
-      const bearing = bearingDegrees(a.geo, b.geo);
-      const directions = t("facts.compare.directions").split("|");
-      const direction = node("span", "facts-compare-direction");
-      const arrow = node("span", "facts-compare-direction-arrow", "↑");
-      arrow.style.setProperty("--bearing", `${Math.round(bearing)}deg`);
-      arrow.setAttribute("aria-hidden", "true");
-      direction.append(arrow, node("span", "", `${t("facts.compare.direction")}: ${directions[compassPoint(bearing)] || ""}`));
-      meta.appendChild(direction);
-    }
     const latitude = (geo) => `${formatNumber(Math.abs(geo.lat), { maximumFractionDigits: 1 })}° ${geo.lat >= 0 ? "N" : "S"}`;
-    meta.appendChild(node("span", "", `${latitude(a.geo)} · ${latitude(b.geo)}`));
-    distance.appendChild(meta);
-    grid.appendChild(distance);
 
-    // Live local time in both capitals.
-    const clocks = node("div", "facts-compare-card is-clocks");
-    clocks.appendChild(node("div", "facts-compare-card-label", t("facts.compare.clock")));
-    const clockRow = node("div", "facts-compare-clocks");
-    const makeClock = (side, capital, geo) => {
-      const clock = node("div", `facts-compare-clock is-${side}`);
-      const time = node("div", "facts-compare-clock-time");
-      clock.append(time, node("div", "facts-compare-clock-city", capital));
-      return { clock, time, geo };
+    const end = (side, capital, geo) => {
+      const cell = node("div", `facts-compare-board-end is-${side}`);
+      const time = node("div", "facts-compare-board-time");
+      cell.append(node("div", "facts-compare-board-city", capital), time, node("div", "facts-compare-board-sub", latitude(geo)));
+      return { cell, time, geo };
     };
-    const clockA = makeClock("a", capitalA, a.geo);
-    const clockB = makeClock("b", capitalB, b.geo);
-    clockRow.append(clockA.clock, clockB.clock);
-    const diff = node("div", "facts-compare-card-meta is-diff");
-    clocks.append(clockRow, diff);
+    const endA = end("a", capitalA, a.geo);
+    const endB = end("b", capitalB, b.geo);
+
+    const km = distanceKm(a.geo, b.geo);
+    const middle = node("div", "facts-compare-board-mid");
+    middle.appendChild(node("div", "facts-compare-board-km", `${formatInt(km)} km`));
+    const line = node("div", "facts-compare-board-line");
+    if (km >= 5) {
+      const arrow = node("span", "facts-compare-board-arrow", "↑");
+      arrow.style.setProperty("--bearing", `${Math.round(bearingDegrees(a.geo, b.geo))}deg`);
+      arrow.setAttribute("aria-hidden", "true");
+      line.appendChild(arrow);
+    }
+    middle.appendChild(line);
+    const details = [];
+    if (km >= 5) {
+      const directions = t("facts.compare.directions").split("|");
+      details.push(`${t("facts.compare.direction")}: ${directions[compassPoint(bearingDegrees(a.geo, b.geo))] || ""}`);
+    }
+    if (km >= 150) {
+      details.push(t("facts.compare.flight", { h: formatNumber(Math.max(1, km / 800 + 0.5), { maximumFractionDigits: km < 2400 ? 1 : 0 }) }));
+    }
+    middle.appendChild(node("div", "facts-compare-board-sub", details.join(" · ")));
+    const diff = node("div", "facts-compare-board-diff");
+    middle.appendChild(diff);
+
+    board.append(endA.cell, middle, endB.cell);
+    section.append(board, node("div", "facts-compare-board-caption", `${t("facts.compare.distance")} · ${t("facts.compare.clock")}`));
+
     const tick = () => {
       const now = new Date();
-      [clockA, clockB].forEach(({ time, geo }) => {
+      [endA, endB].forEach(({ time, geo }) => {
         try {
           time.textContent = new Intl.DateTimeFormat(languageTag(), { hour: "2-digit", minute: "2-digit", timeZone: geo.timeZone }).format(now);
         } catch {
@@ -512,78 +517,48 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     };
     tick();
     const timer = window.setInterval(() => {
-      if (!clocks.isConnected) {
+      if (!board.isConnected) {
         window.clearInterval(timer);
         return;
       }
       tick();
     }, 20000);
-    grid.appendChild(clocks);
-
-    // Share of everyone on Earth.
-    if (a.population && b.population) {
-      const share = node("div", "facts-compare-card is-share");
-      share.appendChild(node("div", "facts-compare-card-label", t("facts.compare.share")));
-      const maxShare = Math.max(a.population, b.population) / WORLD_POPULATION;
-      [["a", a], ["b", b]].forEach(([side, profile]) => {
-        const fraction = profile.population / WORLD_POPULATION;
-        const row = node("div", `facts-compare-share is-${side}`);
-        const top = node("div", "facts-compare-share-top");
-        top.append(
-          node("span", "facts-compare-share-name", profile.name),
-          node("span", "facts-compare-share-value", `${formatNumber(fraction * 100, { maximumSignificantDigits: 2 })} %`),
-        );
-        const bar = node("div", "facts-compare-share-bar");
-        const fill = node("span");
-        fill.style.setProperty("--w", String(Math.max(0.006, fraction / maxShare)));
-        bar.appendChild(fill);
-        row.append(top, bar);
-        share.appendChild(row);
-      });
-      grid.appendChild(share);
-    }
-
-    section.appendChild(grid);
     return section;
   }
 
   // ── Names in all three languages ─────────────────────────────────────
   function createWords(a, b) {
     const section = createSection(t("facts.compare.words"), "is-words");
-    const table = node("div", "facts-compare-words");
-    table.setAttribute("role", "table");
-    const header = node("div", "facts-compare-words-row is-head");
-    header.setAttribute("role", "row");
-    header.appendChild(node("span", "facts-compare-words-cell"));
+    const table = node("table", "facts-compare-words");
+    const thead = node("thead");
+    const headRow = node("tr");
+    headRow.appendChild(node("th", "facts-compare-words-corner"));
     WORD_LANGUAGES.forEach(([code, label]) => {
-      const cell = node("span", "facts-compare-words-cell is-lang", label);
-      cell.dataset.lang = code;
-      cell.setAttribute("role", "columnheader");
-      header.appendChild(cell);
+      const th = node("th", "facts-compare-words-lang", label);
+      th.dataset.lang = code;
+      th.scope = "col";
+      headRow.appendChild(th);
     });
-    table.appendChild(header);
-
-    const rows = [
+    thead.appendChild(headRow);
+    const tbody = node("tbody");
+    [
       ["a", t("facts.compare.wordsName"), (locale) => nameIn(locale, a.list, a.data)],
-      ["b", t("facts.compare.wordsName"), (locale) => nameIn(locale, b.list, b.data)],
       ["a", t("facts.compare.wordsCapital"), (locale) => capitalIn(locale, a.data)],
+      ["b", t("facts.compare.wordsName"), (locale) => nameIn(locale, b.list, b.data)],
       ["b", t("facts.compare.wordsCapital"), (locale) => capitalIn(locale, b.data)],
-    ];
-    rows.forEach(([side, label, valueIn]) => {
-      const row = node("div", `facts-compare-words-row is-${side}`);
-      row.setAttribute("role", "row");
-      const head = node("span", "facts-compare-words-cell is-label", label);
-      head.setAttribute("role", "rowheader");
-      row.appendChild(head);
+    ].forEach(([side, label, valueIn], index) => {
+      const row = node("tr", `is-${side}${index === 2 ? " is-group-start" : ""}`);
+      const th = node("th", "facts-compare-words-label", label);
+      th.scope = "row";
+      row.appendChild(th);
       WORD_LANGUAGES.forEach(([code]) => {
-        const cell = node("span", "facts-compare-words-cell", valueIn(code));
-        cell.lang = code;
-        cell.dataset.lang = code;
-        cell.setAttribute("role", "cell");
-        row.appendChild(cell);
+        const td = node("td", "", valueIn(code));
+        td.lang = code;
+        row.appendChild(td);
       });
-      table.appendChild(row);
+      tbody.appendChild(row);
     });
+    table.append(thead, tbody);
     section.appendChild(table);
     return section;
   }
@@ -596,9 +571,9 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     const section = createSection(t("facts.compare.portrait"), "is-portraits");
     const grid = node("div", "facts-compare-portraits");
     [["a", a], ["b", b]].forEach(([side, profile]) => {
-      const card = node("article", `facts-compare-portrait is-${side}`);
-      card.append(node("h4", "facts-compare-portrait-name", profile.name), node("p", "facts-compare-portrait-text", profile.overview || "—"));
-      grid.appendChild(card);
+      const column = node("article", `facts-compare-portrait is-${side}`);
+      column.append(node("h4", "facts-compare-portrait-name", profile.name), node("p", "facts-compare-portrait-text", profile.overview || "—"));
+      grid.appendChild(column);
     });
     section.appendChild(grid);
     return section;
@@ -609,28 +584,27 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     const row = node("div", "facts-compare-row");
     const equal = sameText(valueA, valueB);
     row.classList.toggle("is-equal", equal);
+    const cell = (side, value) => node("div", `facts-compare-cell is-${side}`, isNonEmptyFactValue(value) ? String(value) : "—");
     const labelEl = node("div", "facts-compare-label", label);
     if (equal) {
-      labelEl.appendChild(node("span", "facts-compare-same", t("facts.compare.equal")));
+      row.append(labelEl, node("div", "facts-compare-cell is-both", String(valueA)));
+      return row;
     }
-    const cell = (side, value) => {
-      const cellEl = node("div", `facts-compare-cell is-${side}`);
-      cellEl.appendChild(node("span", "facts-compare-value", isNonEmptyFactValue(value) ? String(value) : "—"));
-      return cellEl;
-    };
     row.append(cell("a", valueA), labelEl, cell("b", valueB));
     return row;
   }
 
-  function createChipsRow(label, itemsA, itemsB) {
+  // Memberships as plain text; shared ones bright, the rest dim.
+  function createListRow(label, itemsA, itemsB) {
     const shared = new Set(itemsA.filter((item) => itemsB.includes(item)));
-    const row = node("div", "facts-compare-row is-chips");
+    const row = node("div", "facts-compare-row is-list");
     const cell = (side, items) => {
       const cellEl = node("div", `facts-compare-cell is-${side}`, items.length ? null : "—");
-      items.forEach((item) => {
-        const chip = node("span", "facts-compare-chip", item);
-        chip.classList.toggle("is-shared", shared.has(item));
-        cellEl.appendChild(chip);
+      items.forEach((item, index) => {
+        if (index) {
+          cellEl.append(" · ");
+        }
+        cellEl.appendChild(node("span", shared.has(item) ? "is-shared" : "", item));
       });
       return cellEl;
     };
@@ -647,7 +621,7 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
       list.appendChild(row);
     });
     if (a.context.length || b.context.length) {
-      list.appendChild(createChipsRow(t("facts.compare.memberships"), a.context, b.context));
+      list.appendChild(createListRow(t("facts.compare.memberships"), a.context, b.context));
     }
     section.appendChild(list);
     return section;
@@ -666,12 +640,12 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     view.setAttribute("aria-label", t("facts.compare.title", { a: a.name, b: b.name }));
 
     const head = node("div", "facts-compare-head");
-    head.append(createSide(a, "a", () => onRemove?.(pickA)), createSwap(onSwap), createSide(b, "b", () => onRemove?.(pickB)));
+    head.append(createSide(a, "a", () => onRemove?.(pickA)), createAxis(onSwap), createSide(b, "b", () => onRemove?.(pickB)));
     view.appendChild(head);
 
     [
       createInsights(a, b, rows),
-      createGlance(a, b),
+      createNumbers(a, b),
       createTravel(a, b),
       createWords(a, b),
       createPortraits(a, b),

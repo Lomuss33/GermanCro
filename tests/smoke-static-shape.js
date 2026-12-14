@@ -497,9 +497,10 @@ assert(
   (await readText("src/facts/compare-view.js")).includes("facts-compare-swap") && (await readText("src/facts/compare-view.js")).includes("createTravel(")
     && (await readText("src/facts/compare-view.js")).includes("createWords(") && (await readText("src/facts/compare-view.js")).includes("QUIZ_STORAGE_KEY")
     && (await readText("src/facts/controller.js")).includes("onSwap:") && (await readText("src/facts/controller.js")).includes("factsPicks.push({ list, id })")
-    && factsCompareCss.includes(".facts-compare-split") && factsCompareCss.includes(".facts-compare-disc")
+    && factsCompareCss.includes(".facts-compare-metric") && factsCompareCss.includes(".facts-compare-square")
+    && factsCompareCss.includes(".facts-compare-board") && !/border-radius: (?!0)[^;]+;/.test(factsCompareCss)
     && !/var\(--flag-url[^)]*\)[^;]*cover/.test(factsCompareCss) && !factsCompareCss.includes("blur(22px)"),
-  "facts comparison: picks across lists, swap, ratio tiles (with quiz), area to scale, distance & time, names in three languages, no blurred flag wash",
+  "facts comparison: picks across lists, swap, mirrored metric rows (with quiz), area squares to scale, distance & time board, names in three languages, square corners, no blurred flag wash",
 );
 
 const factsPickerCss = await readText("src/styles/facts-picker.css");
@@ -519,7 +520,7 @@ assert(
   (await readText("color-polish.css")).includes("facts-compare.css") && (await readText("src/styles/index.css")).includes("facts-compare.css")
     && factsControllerJs.includes("toggleFactsPick") && factsControllerJs.includes("factsPicks.shift()")
     && (await readText("src/facts/compare-view.js")).includes("renderComparison")
-    && factsCompareCss.includes(".facts-compare-stat") && factsCompareCss.includes("--pick-b-rgb"),
+    && factsCompareCss.includes(".facts-compare-metric-value") && factsCompareCss.includes("--pick-b-rgb"),
   "facts: pick one or two entries; two are compared side by side (third replaces the older pick)",
 );
 assert(
