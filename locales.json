@@ -627,7 +627,12 @@
         "blindHint": "Namen verdeckt – erkennst du das Land?",
         "quizPick": "Quiz an: zwei Flaggen wählen und raten, was größer ist",
         "blindPick": "Blind: Flagge wählen, Hinweise lesen, Namen antippen zum Aufdecken",
-        "reveal": "Antippen zum Aufdecken"
+        "reveal": "Antippen zum Aufdecken",
+        "randomTitle": "Zufälliges Land",
+        "randomNext": "Nächstes Land",
+        "randomHint": "Flagge & Fakten sind die Hinweise – wer ist es?",
+        "revealBtn": "Auflösen",
+        "revealed": "Aufgelöst"
       }
     },
     "installGuide": {
@@ -1326,7 +1331,12 @@
         "blindHint": "Imena skrivena – prepoznaješ li zemlju?",
         "quizPick": "Kviz uključen: odaberi dvije zastave i pogodi što je veće",
         "blindPick": "Naslijepo: odaberi zastavu, čitaj tragove, dodirni ime za otkrivanje",
-        "reveal": "Dodirni za otkrivanje"
+        "reveal": "Dodirni za otkrivanje",
+        "randomTitle": "Nasumična zemlja",
+        "randomNext": "Sljedeća zemlja",
+        "randomHint": "Zastava i činjenice su tragovi – koja je to zemlja?",
+        "revealBtn": "Otkrij",
+        "revealed": "Otkriveno"
       }
     },
     "installGuide": {
@@ -2029,7 +2039,12 @@
         "blindHint": "Names hidden – can you tell the country?",
         "quizPick": "Quiz on: pick two flags and guess which is bigger",
         "blindPick": "Blind: pick a flag, read the clues, tap a name to reveal",
-        "reveal": "Tap to reveal"
+        "reveal": "Tap to reveal",
+        "randomTitle": "Random country",
+        "randomNext": "Next country",
+        "randomHint": "The flag and facts are your clues – which one is it?",
+        "revealBtn": "Reveal",
+        "revealed": "Revealed"
       }
     },
     "installGuide": {

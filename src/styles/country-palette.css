@@ -1,0 +1,190 @@
+/* Country palettes.
+   Each learning mode gets its own eight vibrant colours drawn from its flag
+   and country, and every multicoloured element (word types, difficulty,
+   search links, grammar levels, reading tones, facts sections and tiles)
+   takes its colours from that set. Slots are --pal-1 … --pal-8 (with
+   --pal-N-rgb triplets); semantic names map onto them per mode. Loaded last. */
+
+/* Germany: schwarz-rot-gold turned up — gold, flag red, fire orange, rose, sunlight, Black Forest lime, amber, carnival magenta. */
+body,
+body[data-learning-mode="de"] {
+  --wt-1: var(--pal-1);
+  --wt-2: var(--pal-2);
+  --wt-3: var(--pal-6);
+  --wt-4: var(--pal-8);
+  --wt-5: var(--pal-3);
+  --wt-6: var(--pal-4);
+  --wt-7: var(--pal-5);
+  --wt-8: var(--pal-7);
+  --pal-1-rgb: 255, 206, 0;
+  --pal-2-rgb: 255, 48, 64;
+  --pal-3-rgb: 255, 128, 16;
+  --pal-4-rgb: 255, 82, 128;
+  --pal-5-rgb: 255, 230, 110;
+  --pal-6-rgb: 196, 255, 70;
+  --pal-7-rgb: 255, 170, 60;
+  --pal-8-rgb: 255, 60, 170;
+  --pal-1: rgb(var(--pal-1-rgb));
+  --pal-2: rgb(var(--pal-2-rgb));
+  --pal-3: rgb(var(--pal-3-rgb));
+  --pal-4: rgb(var(--pal-4-rgb));
+  --pal-5: rgb(var(--pal-5-rgb));
+  --pal-6: rgb(var(--pal-6-rgb));
+  --pal-7: rgb(var(--pal-7-rgb));
+  --pal-8: rgb(var(--pal-8-rgb));
+  --diff-hard-rgb: var(--pal-2-rgb);
+  --diff-medium-rgb: var(--pal-3-rgb);
+  --diff-easy-rgb: var(--pal-6-rgb);
+  --four-1: var(--pal-1);
+  --four-2: var(--pal-2);
+  --four-3: var(--pal-3);
+  --four-4: var(--pal-8);
+  --tone-1-rgb: var(--pal-2-rgb);
+  --tone-2-rgb: var(--pal-3-rgb);
+  --tone-3-rgb: var(--pal-6-rgb);
+  --tone-4-rgb: var(--pal-8-rgb);
+  --tone-5-rgb: var(--pal-4-rgb);
+  --k-neighbors: var(--pal-1);
+  --k-borders: var(--pal-2);
+  --k-places: var(--pal-3);
+  --k-nature: var(--pal-6);
+  --k-institutions: var(--pal-8);
+  --k-seas: var(--pal-4);
+  --k-languages: var(--pal-4);
+  --k-time: var(--pal-5);
+  --k-science: var(--pal-1);
+  --k-engineering: var(--pal-3);
+  --k-art: var(--pal-8);
+  --k-politics: var(--pal-2);
+  --k-people: var(--pal-1);
+}
+
+/* Croatia: šahovnica red and white, flag blue, Adriatic turquoise, checker pink, sky, lavender fields, Plitvice green, Dalmatian sand. */
+body[data-learning-mode="hr"] {
+  --wt-1: var(--pal-1);
+  --wt-2: var(--pal-2);
+  --wt-3: var(--pal-3);
+  --wt-4: var(--pal-6);
+  --wt-5: var(--pal-7);
+  --wt-6: var(--pal-8);
+  --wt-7: var(--pal-4);
+  --wt-8: var(--pal-5);
+  --pal-1-rgb: 255, 48, 72;
+  --pal-2-rgb: 48, 110, 255;
+  --pal-3-rgb: 0, 214, 196;
+  --pal-4-rgb: 255, 140, 170;
+  --pal-5-rgb: 90, 200, 255;
+  --pal-6-rgb: 180, 130, 255;
+  --pal-7-rgb: 70, 230, 140;
+  --pal-8-rgb: 255, 210, 110;
+  --pal-1: rgb(var(--pal-1-rgb));
+  --pal-2: rgb(var(--pal-2-rgb));
+  --pal-3: rgb(var(--pal-3-rgb));
+  --pal-4: rgb(var(--pal-4-rgb));
+  --pal-5: rgb(var(--pal-5-rgb));
+  --pal-6: rgb(var(--pal-6-rgb));
+  --pal-7: rgb(var(--pal-7-rgb));
+  --pal-8: rgb(var(--pal-8-rgb));
+  --diff-hard-rgb: var(--pal-1-rgb);
+  --diff-medium-rgb: var(--pal-2-rgb);
+  --diff-easy-rgb: var(--pal-3-rgb);
+  --four-1: var(--pal-1);
+  --four-2: var(--pal-2);
+  --four-3: var(--pal-3);
+  --four-4: var(--pal-6);
+  --tone-1-rgb: var(--pal-2-rgb);
+  --tone-2-rgb: var(--pal-3-rgb);
+  --tone-3-rgb: var(--pal-6-rgb);
+  --tone-4-rgb: var(--pal-7-rgb);
+  --tone-5-rgb: var(--pal-8-rgb);
+  --k-neighbors: var(--pal-2);
+  --k-borders: var(--pal-1);
+  --k-places: var(--pal-8);
+  --k-nature: var(--pal-7);
+  --k-institutions: var(--pal-6);
+  --k-seas: var(--pal-3);
+  --k-languages: var(--pal-4);
+  --k-time: var(--pal-5);
+  --k-science: var(--pal-5);
+  --k-engineering: var(--pal-8);
+  --k-art: var(--pal-4);
+  --k-politics: var(--pal-6);
+  --k-people: var(--pal-3);
+}
+
+/* United Kingdom: Union Jack blue and red, royal purple, crown gold, Thames cyan, Britpop pink, mint, frost white. */
+body[data-learning-mode="en"] {
+  --wt-1: var(--pal-1);
+  --wt-2: var(--pal-2);
+  --wt-3: var(--pal-4);
+  --wt-4: var(--pal-3);
+  --wt-5: var(--pal-7);
+  --wt-6: var(--pal-6);
+  --wt-7: var(--pal-5);
+  --wt-8: var(--pal-8);
+  --pal-1-rgb: 77, 124, 255;
+  --pal-2-rgb: 255, 48, 90;
+  --pal-3-rgb: 170, 110, 255;
+  --pal-4-rgb: 255, 205, 70;
+  --pal-5-rgb: 80, 215, 255;
+  --pal-6-rgb: 255, 110, 190;
+  --pal-7-rgb: 110, 240, 190;
+  --pal-8-rgb: 220, 230, 255;
+  --pal-1: rgb(var(--pal-1-rgb));
+  --pal-2: rgb(var(--pal-2-rgb));
+  --pal-3: rgb(var(--pal-3-rgb));
+  --pal-4: rgb(var(--pal-4-rgb));
+  --pal-5: rgb(var(--pal-5-rgb));
+  --pal-6: rgb(var(--pal-6-rgb));
+  --pal-7: rgb(var(--pal-7-rgb));
+  --pal-8: rgb(var(--pal-8-rgb));
+  --diff-hard-rgb: var(--pal-2-rgb);
+  --diff-medium-rgb: var(--pal-4-rgb);
+  --diff-easy-rgb: var(--pal-7-rgb);
+  --four-1: var(--pal-1);
+  --four-2: var(--pal-2);
+  --four-3: var(--pal-4);
+  --four-4: var(--pal-6);
+  --tone-1-rgb: var(--pal-2-rgb);
+  --tone-2-rgb: var(--pal-3-rgb);
+  --tone-3-rgb: var(--pal-4-rgb);
+  --tone-4-rgb: var(--pal-5-rgb);
+  --tone-5-rgb: var(--pal-6-rgb);
+  --k-neighbors: var(--pal-5);
+  --k-borders: var(--pal-2);
+  --k-places: var(--pal-4);
+  --k-nature: var(--pal-7);
+  --k-institutions: var(--pal-3);
+  --k-seas: var(--pal-1);
+  --k-languages: var(--pal-6);
+  --k-time: var(--pal-8);
+  --k-science: var(--pal-5);
+  --k-engineering: var(--pal-4);
+  --k-art: var(--pal-6);
+  --k-politics: var(--pal-3);
+  --k-people: var(--pal-4);
+}
+
+/* ── Difficulty ─────────────────────────────────────────────────────── */
+body #catPanel .difficulty-panel button[data-diff="hard"]:not(#_) { --diff-rgb: var(--diff-hard-rgb); }
+body #catPanel .difficulty-panel button[data-diff="medium"]:not(#_) { --diff-rgb: var(--diff-medium-rgb); }
+body #catPanel .difficulty-panel button[data-diff="easy"]:not(#_) { --diff-rgb: var(--diff-easy-rgb); }
+
+/* ── Search links and grammar levels ────────────────────────────────── */
+
+body #searchToolsPanel #searchLinks .search-link:nth-child(1):not(#_) { --search-link-accent: var(--four-1); }
+body #searchToolsPanel #searchLinks .search-link:nth-child(2):not(#_) { --search-link-accent: var(--four-2); }
+body #searchToolsPanel #searchLinks .search-link:nth-child(3):not(#_) { --search-link-accent: var(--four-3); }
+body #searchToolsPanel #searchLinks .search-link:nth-child(4):not(#_) { --search-link-accent: var(--four-4); }
+body #searchPanel .grammar-reference-filter:nth-child(1):not(#_) { --filter-accent: var(--four-1); }
+body #searchPanel .grammar-reference-filter:nth-child(2):not(#_) { --filter-accent: var(--four-2); }
+body #searchPanel .grammar-reference-filter:nth-child(3):not(#_) { --filter-accent: var(--four-3); }
+body #searchPanel .grammar-reference-filter:nth-child(4):not(#_) { --filter-accent: var(--four-4); }
+
+/* ── Reading tones (0 stays the accent) ─────────────────────────────── */
+body #readingPanel [data-tone="1"]:not(#_) { --tone: rgb(var(--tone-1-rgb)); --tone-rgb: var(--tone-1-rgb); }
+body #readingPanel [data-tone="2"]:not(#_) { --tone: rgb(var(--tone-2-rgb)); --tone-rgb: var(--tone-2-rgb); }
+body #readingPanel [data-tone="3"]:not(#_) { --tone: rgb(var(--tone-3-rgb)); --tone-rgb: var(--tone-3-rgb); }
+body #readingPanel [data-tone="4"]:not(#_) { --tone: rgb(var(--tone-4-rgb)); --tone-rgb: var(--tone-4-rgb); }
+body #readingPanel [data-tone="5"]:not(#_) { --tone: rgb(var(--tone-5-rgb)); --tone-rgb: var(--tone-5-rgb); }
+

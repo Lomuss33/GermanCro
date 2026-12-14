@@ -566,6 +566,10 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     updateFactsModeButtons();
     buildFactsPicker();
     updateStatePickerVisibility();
+    syncBlindDeck();
+    if (factsBlindOn && factsPicks.length !== 1 && !blindDealing) {
+      void dealRandomPlace();
+    }
   }
 
   function shouldScrollFactsTargetIntoView(targetEl, offset = 10) {
@@ -665,6 +669,106 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     factsBlindToggle?.setAttribute("aria-pressed", String(factsBlindOn));
     factsPanelEl?.classList.toggle("is-blind", factsBlindOn);
     factsContentEl?.setAttribute("data-reveal-hint", t("facts.modes.reveal"));
+    syncBlindDeck();
+  }
+
+  // ── Blind deck ─────────────────────────────────────────────────────────
+  // With Blind on, picking a flag yourself gives the answer away, so the
+  // whole picker becomes one button that deals a random place (any German
+  // state or country), plus a button to reveal it.
+  let blindDeckEl = null;
+  let blindRandomBtn = null;
+  let blindRevealBtn = null;
+  let blindRolls = 0;
+  const blindRecent = [];
+
+  function ensureBlindDeck() {
+    if (blindDeckEl || !statePickerWrap?.parentElement) {
+      return;
+    }
+    blindDeckEl = document.createElement("div");
+    blindDeckEl.className = "facts-blind-deck";
+
+    blindRandomBtn = document.createElement("button");
+    blindRandomBtn.type = "button";
+    blindRandomBtn.className = "facts-random-btn";
+    blindRandomBtn.innerHTML =
+      '<span class="facts-random-die" aria-hidden="true">🎲</span>' +
+      '<span class="facts-random-copy"><span class="facts-random-title"></span><span class="facts-random-hint"></span></span>' +
+      '<span class="facts-random-count" aria-hidden="true"></span>';
+    blindRandomBtn.addEventListener("click", () => {
+      void dealRandomPlace();
+    });
+
+    blindRevealBtn = document.createElement("button");
+    blindRevealBtn.type = "button";
+    blindRevealBtn.className = "facts-reveal-btn";
+    blindRevealBtn.addEventListener("click", () => {
+      factsContentEl?.classList.add("is-revealed");
+      syncBlindDeck();
+    });
+
+    blindDeckEl.append(blindRandomBtn, blindRevealBtn);
+    statePickerWrap.parentElement.insertBefore(blindDeckEl, statePickerWrap.parentElement.firstChild);
+  }
+
+  function syncBlindDeck() {
+    if (!factsBlindOn && !blindDeckEl) {
+      return;
+    }
+    ensureBlindDeck();
+    if (!blindDeckEl) {
+      return;
+    }
+    const revealed = factsContentEl?.classList.contains("is-revealed") === true;
+    const hasPick = factsPicks.length === 1;
+    blindRandomBtn.querySelector(".facts-random-title").textContent =
+      blindRolls ? t("facts.modes.randomNext") : t("facts.modes.randomTitle");
+    blindRandomBtn.querySelector(".facts-random-hint").textContent = t("facts.modes.randomHint");
+    blindRandomBtn.querySelector(".facts-random-count").textContent = blindRolls ? `#${blindRolls}` : "";
+    blindRevealBtn.textContent = revealed ? `✓ ${t("facts.modes.revealed")}` : `👁 ${t("facts.modes.revealBtn")}`;
+    blindRevealBtn.disabled = revealed || !hasPick;
+    blindRevealBtn.classList.toggle("is-done", revealed);
+  }
+
+  let blindDealing = false;
+  async function dealRandomPlace() {
+    if (blindDealing) {
+      return;
+    }
+    blindDealing = true;
+    blindRandomBtn?.setAttribute("aria-busy", "true");
+    try {
+      await Promise.all([loadGermanyFacts(), loadEuropeFacts(), loadWorldFacts()]);
+    } finally {
+      blindDealing = false;
+      blindRandomBtn?.removeAttribute("aria-busy");
+    }
+    const seen = new Set();
+    const pool = [];
+    for (const list of ["germany", "europe", "world"]) {
+      for (const entry of getListEntries(list)) {
+        if (entry?.id && !seen.has(entry.id)) {
+          seen.add(entry.id);
+          pool.push({ list, id: entry.id });
+        }
+      }
+    }
+    if (!pool.length) {
+      return;
+    }
+    const fresh = pool.filter((pick) => !blindRecent.includes(pick.id));
+    const choices = fresh.length ? fresh : pool;
+    const pick = choices[Math.floor(Math.random() * choices.length)];
+    blindRecent.push(pick.id);
+    if (blindRecent.length > Math.min(12, pool.length - 1)) {
+      blindRecent.shift();
+    }
+    blindRolls += 1;
+    factsPicks.splice(0, factsPicks.length, pick);
+    factsMode = pick.list;
+    renderFactsSelection();
+    scrollFactsContentIntoView();
   }
 
   function initFactsModeToggles() {
@@ -682,7 +786,11 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       factsBlindOn = !factsBlindOn;
       writeFlag(BLIND_STORAGE_KEY, factsBlindOn);
       syncFactsModeToggles();
-      renderFactsSelection();
+      if (factsBlindOn) {
+        void dealRandomPlace();
+      } else {
+        renderFactsSelection();
+      }
     });
     // Blind: the first tap on a hidden name uncovers the whole view (and
     // does not follow a link underneath).
@@ -694,6 +802,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
         event.preventDefault();
         event.stopPropagation();
         factsContentEl.classList.add("is-revealed");
+        syncBlindDeck();
       }
     }, true);
   }
