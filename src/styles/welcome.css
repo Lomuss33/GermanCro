@@ -292,7 +292,14 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   padding: 0;
   gap: 0;
   align-items: stretch;
-  background: linear-gradient(115deg, var(--cta-from) 0%, var(--cta-mid) 52%, var(--cta-to) 100%) !important;
+  /* Language gradient with depth: a soft light from the top-left, a fine
+     diagonal sheen through the middle and a gentle shade toward the base. */
+  background:
+    radial-gradient(130% 160% at 0% 0%, rgba(255, 255, 255, .2), transparent 42%),
+    linear-gradient(112deg, transparent 38%, rgba(255, 255, 255, .1) 50%, transparent 62%),
+    radial-gradient(80% 140% at 100% 110%, rgba(0, 0, 0, .26), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 45%, rgba(0, 0, 0, .14)),
+    linear-gradient(115deg, var(--cta-from) 0%, var(--cta-mid) 52%, var(--cta-to) 100%) !important;
   border: 1px solid rgba(255, 255, 255, .24);
   border-bottom: 3px solid rgba(0, 0, 0, .42);
   color: #fff;
@@ -316,9 +323,8 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   place-items: center;
   margin: 0;
   border: 0;
-  border-right: 1px solid rgba(255, 255, 255, .2);
   border-radius: 0;
-  background: rgba(0, 0, 0, .2);
+  background: transparent;
   box-shadow: none;
   transition: background-color 180ms ease;
 }
@@ -390,29 +396,27 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   gap: .5em;
   box-sizing: border-box;
   height: var(--welcome-strip-h);
-  padding: 0 14px;
+  padding: 0 10px;
   overflow: hidden;
-  background: rgba(0, 0, 0, .3);
+  background: none;
   color: rgba(255, 255, 255, .94);
-  font-size: 10.5px;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: .06em;
+  letter-spacing: .04em;
   line-height: 1;
-  text-shadow: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .38);
   white-space: nowrap;
   pointer-events: none;
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip.is-top {
   top: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, .16);
   text-transform: uppercase;
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip.is-bottom {
   bottom: 0;
-  border-top: 1px solid rgba(255, 255, 255, .16);
-  letter-spacing: .02em;
+  letter-spacing: .01em;
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip-item {
@@ -421,10 +425,14 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   align-items: center;
 }
 
+/* When the list is cut short ("+N"), spread it over the full width. */
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip:has(.is-more) {
+  justify-content: space-between;
+}
+
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip-item.is-more {
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .2);
+  color: rgba(255, 255, 255, .78);
+  font-weight: 800;
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings {
@@ -574,7 +582,7 @@ body.is-keyboard-navigation #onboardingDialog.is-card-start.is-welcome button:fo
   body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn { --welcome-strip-h: 17px; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-copy { gap: 3px; padding-inline: 76px 86px; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-hint { font-size: 9px; }
-  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip { padding-inline: 8px; font-size: 9px; }
+  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-strip { padding-inline: 7px; font-size: 8.25px; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings { max-width: 86px; padding-right: 8px; gap: 2px; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-difficulty { font-size: 10px; letter-spacing: .06em; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-settings-rounds { font-size: 9.5px; }
