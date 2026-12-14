@@ -142,6 +142,7 @@
       "search": {
         "title": "Deutschen Ausdruck nachschlagen",
         "subtitle": "Für Wörter, Wendungen oder ganze Sätze.",
+        "toolsLabel": "Mehr zu diesem Wort oder Ausdruck:",
         "authorToggle": "Neue Karten"
       },
       "authoring": {
@@ -788,6 +789,7 @@
       "search": {
         "title": "Potraži njemački izraz",
         "subtitle": "Za riječi, izraze ili cijele rečenice.",
+        "toolsLabel": "Saznaj više o ovoj riječi ili izrazu:",
         "authorToggle": "Nove kartice"
       },
       "authoring": {
@@ -1426,6 +1428,7 @@
       "search": {
         "title": "Look up a German expression",
         "subtitle": "For words, phrases, or full sentences.",
+        "toolsLabel": "Learn more about this word or phrase:",
         "authorToggle": "Add cards"
       },
       "authoring": {

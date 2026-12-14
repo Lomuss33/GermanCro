@@ -52,6 +52,7 @@ import {
   restartBtnEl,
   searchLinksEl,
   searchPanelSubtitleEl,
+  searchToolsLabelEl,
   searchPanelTitleEl,
   sessionEndLabelEl,
   sessionSettingsBtnEl,
@@ -325,6 +326,7 @@ export function renderStaticLabels({
   }
   setLocalizedText(searchPanelTitleEl, "messages.search.title");
   setLocalizedText(searchPanelSubtitleEl, "messages.search.subtitle");
+  setLocalizedText(searchToolsLabelEl, "messages.search.toolsLabel");
   setLocalizedText(authorToggleBtn, "messages.search.authorToggle");
   setLocalizedText(grammarSectionTitleEl, "grammar.title");
   setLocalizedText(authorPanelTitleEl, "messages.authoring.title");

@@ -153,6 +153,7 @@ export const searchPanelEl = document.getElementById("searchPanel");
 export const searchPanelTitleEl = document.getElementById("searchPanelTitle");
 
 export const searchPanelSubtitleEl = document.getElementById("searchPanelSubtitle");
+export const searchToolsLabelEl = document.getElementById("searchToolsLabel");
 
 export const grammarSectionTitleEl = document.getElementById("grammarSectionTitle");
 

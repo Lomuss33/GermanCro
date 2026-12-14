@@ -181,3 +181,14 @@ body #factsContent > .facts-view > .facts-list-section {
 #factsContent .facts-notable-people-group .facts-chip-label:not(#_) {
   flex: 0 1 auto;
 }
+
+/* Grammar heading: the description beside the title was clipped to one line
+   with an ellipsis on desktop ("… passend zu deinem …"). Let it wrap onto a
+   balanced second line instead. */
+#searchPanel .grammar-reference-intro > .grammar-reference-description {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  text-wrap: balance;
+  line-height: 1.4;
+}
