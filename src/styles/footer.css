@@ -1,450 +1,135 @@
-/* Site footer: the page's closing glass panel, in the same family as the
-   sections above it (accent edge, language-gradient top light, dark glass
-   over the flag backdrop).
-   - Brand: a three-bar mark in the language colours (the learning
-     language's bar raised), a one-line headline and language chips that
-     mirror the floating dock.
-   - Links: two pills (author site, contact) and a round back-to-top button.
-   - Legal line, then an oversized "GerManCro" wordmark in the language
-     gradient that fades into the bottom edge. The wordmark is decorative,
-     so the fixed corner controls (language dock, arrow pad) may sit over it
-     while every interactive part stays clear of them. */
+/* Site footer: one quiet row of four controls (author site, contact,
+   GitHub, back to top) in the same panel and control style as the rest of
+   the page. Nothing else. On phones the row spans the width and the bar
+   keeps a strip below it free for the floating language dock. */
 body > .site-footer:not(#_) {
-  --foot-accent: var(--v-accent, #ffce00);
-  --foot-accent-rgb: var(--v-accent-rgb, 255, 206, 0);
-  --foot-ink: rgba(244, 246, 250, .94);
-  --foot-soft: rgba(234, 240, 252, .6);
-  --foot-faint: rgba(234, 240, 252, .4);
-  --foot-line: rgba(255, 255, 255, .07);
   position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-content: stretch;
-  gap: 0;
+  display: flex;
+  justify-content: center;
   box-sizing: border-box;
   margin-top: 12px;
   margin-bottom: max(10px, env(safe-area-inset-bottom));
-  padding: 26px 26px 0;
-  border: 1px solid rgba(var(--foot-accent-rgb), .3);
-  border-radius: 20px;
-  background:
-    radial-gradient(70% 120% at 0% 0%, rgba(var(--foot-accent-rgb), .1), transparent 55%),
-    radial-gradient(60% 90% at 100% 100%, rgba(var(--v-glow, 255, 48, 32), .1), transparent 60%),
-    linear-gradient(180deg, rgba(13, 16, 23, .93), rgba(6, 8, 12, .96));
-  -webkit-backdrop-filter: blur(24px) saturate(1.15);
-  backdrop-filter: blur(24px) saturate(1.15);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .07),
-    0 18px 40px rgba(0, 0, 0, .45),
-    0 0 0 1px rgba(0, 0, 0, .4);
-  line-height: 1.3;
-  overflow: hidden;
+  padding: 12px;
+  border: 1px solid rgba(var(--v-accent-rgb, 255, 206, 0), .3);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(12, 15, 22, .97), rgba(6, 8, 12, .97));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 14px 34px rgba(0, 0, 0, .45);
+  line-height: 1.2;
 }
 
-/* Top light in the language gradient, as on every panel. */
-body > .site-footer:not(#_)::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--v-line, linear-gradient(90deg, transparent, #b80019 18%, #ec1230 50%, #ff7a00 82%, transparent));
-  box-shadow: 0 0 10px rgba(var(--v-glow, 255, 48, 32), .35);
-  pointer-events: none;
-}
-
+body > .site-footer:not(#_)::before,
 body > .site-footer:not(#_)::after {
   content: none;
 }
 
-/* ----------------------------------------------------------- main row */
-body > .site-footer .site-footer-main:not(#_) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px 28px;
-  padding-bottom: 22px;
-}
-
-body > .site-footer .site-footer-brand:not(#_) {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-width: 0;
-}
-
-body > .site-footer .site-footer-mark:not(#_) {
-  display: flex;
-  flex: none;
-  align-items: flex-end;
-  gap: 4px;
-  height: 46px;
-}
-
-body > .site-footer .site-footer-mark:not(#_) i {
-  display: block;
-  width: 7px;
-  height: 22px;
-  border-radius: 4px;
-  opacity: .45;
-  transition: height 420ms cubic-bezier(.2, .8, .2, 1.15), opacity 240ms ease, box-shadow 240ms ease;
-}
-
-body > .site-footer .site-footer-mark:not(#_) i[data-lang="de"] { background: linear-gradient(180deg, #ffe066, #ffce00); }
-body > .site-footer .site-footer-mark:not(#_) i[data-lang="hr"] { background: linear-gradient(180deg, #ff6b7d, #ff3048); }
-body > .site-footer .site-footer-mark:not(#_) i[data-lang="en"] { background: linear-gradient(180deg, #86a6ff, #4d7cff); }
-
-body:not([data-learning-mode]) > .site-footer .site-footer-mark:not(#_) i[data-lang="de"],
-body[data-learning-mode="de"] > .site-footer .site-footer-mark:not(#_) i[data-lang="de"],
-body[data-learning-mode="hr"] > .site-footer .site-footer-mark:not(#_) i[data-lang="hr"],
-body[data-learning-mode="en"] > .site-footer .site-footer-mark:not(#_) i[data-lang="en"] {
-  height: 46px;
-  opacity: 1;
-  box-shadow: 0 0 16px rgba(var(--foot-accent-rgb), .5);
-}
-
-body > .site-footer .site-footer-brand-copy:not(#_) {
-  display: grid;
-  gap: 10px;
-  min-width: 0;
-}
-
-body > .site-footer .site-footer-headline:not(#_) {
-  margin: 0;
-  color: var(--foot-ink);
-  font-family: var(--font-display, inherit);
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -.01em;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-/* Language chips: mirror the dock, the learning language lit. */
-body > .site-footer .site-footer-langs:not(#_) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-body > .site-footer .site-footer-lang:not(#_) {
-  --lang-rgb: 255, 206, 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 30px;
-  margin: 0;
-  padding: 0 12px 0 10px;
-  border: 1px solid rgba(255, 255, 255, .1) !important;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .035) !important;
-  box-shadow: none !important;
-  color: var(--foot-soft) !important;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .01em;
-  line-height: 1;
-  text-shadow: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 160ms ease;
-}
-
-body > .site-footer .site-footer-lang[data-lang="hr"]:not(#_) { --lang-rgb: 255, 48, 72; }
-body > .site-footer .site-footer-lang[data-lang="en"]:not(#_) { --lang-rgb: 77, 124, 255; }
-
-body > .site-footer .site-footer-lang:not(#_)::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: rgb(var(--lang-rgb));
-  opacity: .6;
-  transition: opacity 180ms ease, box-shadow 180ms ease;
-}
-
-body > .site-footer .site-footer-lang[aria-pressed="true"]:not(#_) {
-  border-color: rgba(var(--lang-rgb), .6) !important;
-  background: rgba(var(--lang-rgb), .12) !important;
-  color: #fff !important;
-}
-
-body > .site-footer .site-footer-lang[aria-pressed="true"]:not(#_)::before {
-  opacity: 1;
-  box-shadow: 0 0 8px rgba(var(--lang-rgb), .9);
-}
-
-/* ---------------------------------------------------------------- links */
 body > .site-footer .site-footer-links:not(#_) {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   margin: 0;
 }
 
-body > .site-footer .site-footer-link:not(#_) {
+body > .site-footer .site-footer-btn:not(#_) {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  box-sizing: border-box;
   width: auto;
-  max-width: 100%;
-  min-height: 42px;
-  padding: 0 6px 0 16px;
-  border: 1px solid rgba(255, 255, 255, .1) !important;
-  border-radius: 999px;
+  min-width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--v-edge-strong, rgba(255, 255, 255, .17)) !important;
+  border-radius: 10px;
   clip-path: none;
-  background: rgba(255, 255, 255, .04) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05) !important;
-  color: var(--foot-ink) !important;
+  background: var(--v-control, linear-gradient(180deg, #141924, #0d1017)) !important;
+  box-shadow: none !important;
+  color: var(--v-ink-soft, #b9c0cc) !important;
   -webkit-text-fill-color: currentColor;
-  font-size: 13.5px;
+  font: inherit;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: .01em;
   line-height: 1;
   text-decoration: none;
   text-shadow: none;
   white-space: nowrap;
+  cursor: pointer;
   animation: none;
   transform: none;
   -webkit-tap-highlight-color: transparent;
-  transition: border-color 180ms ease, background-color 180ms ease, transform 160ms ease;
+  transition: border-color 160ms ease, color 160ms ease, transform 120ms ease;
 }
 
-body > .site-footer .site-footer-link:not(#_)::before,
-body > .site-footer .site-footer-link:not(#_)::after {
+body > .site-footer .site-footer-btn:not(#_)::before,
+body > .site-footer .site-footer-btn:not(#_)::after {
   content: none;
 }
 
-body > .site-footer .site-footer-link-arrow:not(#_) {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .07);
-  color: var(--v-accent-text, #ffd84a);
-  font-size: 13px;
-  font-weight: 800;
-  transition: background-color 180ms ease, color 180ms ease, transform 280ms cubic-bezier(.2, .8, .2, 1.3);
+body > .site-footer .site-footer-icon-btn:not(#_) {
+  width: 40px;
+  padding: 0;
 }
 
-/* Back to top: a round button filled with the language gradient. */
-body > .site-footer .site-footer-top:not(#_) {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  margin: 0 0 0 4px;
-  padding: 0;
-  border: 0 !important;
-  border-radius: 50%;
-  background: var(--v-gradient, linear-gradient(115deg, #b80019, #ec1230 52%, #ff7a00)) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 8px 22px rgba(var(--v-glow, 255, 48, 32), .35) !important;
-  color: #fff !important;
-  font: inherit;
-  font-size: 17px;
-  font-weight: 800;
-  line-height: 1;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 200ms cubic-bezier(.2, .8, .2, 1.3), box-shadow 200ms ease;
+body > .site-footer .site-footer-btn:not(#_) svg {
+  display: block;
+  flex: none;
 }
 
 @media (hover: hover) {
-  body > .site-footer .site-footer-link:not(#_):hover {
-    border-color: rgba(var(--foot-accent-rgb), .55) !important;
-    background: rgba(var(--foot-accent-rgb), .08) !important;
-    color: #fff !important;
+  body > .site-footer .site-footer-btn:not(#_):hover {
+    border-color: rgba(var(--v-accent-rgb, 255, 206, 0), .7) !important;
+    background: var(--v-control, linear-gradient(180deg, #141924, #0d1017)) !important;
+    color: var(--v-ink, #f6f7f9) !important;
     animation: none;
     transform: none;
   }
-
-  body > .site-footer .site-footer-link:not(#_):hover .site-footer-link-arrow {
-    background: var(--foot-accent);
-    color: #0b0e14;
-    transform: translate(1px, -1px) scale(1.06);
-  }
-
-  body > .site-footer .site-footer-lang:not(#_):hover {
-    border-color: rgba(var(--lang-rgb), .45) !important;
-    color: #fff !important;
-  }
-
-  body > .site-footer .site-footer-top:not(#_):hover {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 10px 28px rgba(var(--v-glow, 255, 48, 32), .55) !important;
-    transform: translateY(-3px);
-  }
 }
 
-body > .site-footer :is(.site-footer-link, .site-footer-lang, .site-footer-top):not(#_):active {
+body > .site-footer .site-footer-btn:not(#_):active {
   transform: scale(.96);
 }
 
-body > .site-footer :is(.site-footer-link, .site-footer-lang, .site-footer-top):not(#_):focus-visible {
-  outline: 2px solid rgba(var(--foot-accent-rgb), .9);
-  outline-offset: 3px;
+body > .site-footer .site-footer-btn:not(#_):focus-visible {
+  outline: 2px solid rgba(var(--v-accent-rgb, 255, 206, 0), .9);
+  outline-offset: 2px;
 }
 
-/* ---------------------------------------------------------------- legal */
-body > .site-footer .site-footer-legal:not(#_) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 16px;
-  margin: 0;
-  padding: 14px 0 4px;
-  border-top: 1px solid var(--foot-line);
-  color: var(--foot-faint);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: .01em;
-  line-height: 1.35;
-}
-
-/* ------------------------------------------------------------- wordmark */
-body > .site-footer .site-footer-wordmark:not(#_) {
-  margin: 0 -26px;
-  padding: 0 12px;
-  background:
-    linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%) -160% 0 / 60% 100% no-repeat,
-    linear-gradient(90deg, var(--v-mid, #ec1230), var(--v-to, #ff7a00) 55%, var(--v-accent, #ffce00));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  font-family: "Segoe UI Black", "Arial Black", var(--font-display, sans-serif);
-  font-size: clamp(56px, 17.5cqw, 168px);
-  font-weight: 900;
-  letter-spacing: -.045em;
-  line-height: .86;
-  text-align: center;
-  white-space: nowrap;
-  opacity: .42;
-  -webkit-mask-image: linear-gradient(180deg, #000 15%, rgba(0, 0, 0, .3) 72%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 15%, rgba(0, 0, 0, .3) 72%, transparent 100%);
-  pointer-events: none;
-  user-select: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-effects="reduced"]) body > .site-footer .site-footer-wordmark:not(#_) {
-    animation: siteFooterSheen 9s ease-in-out 1.5s infinite;
-  }
-}
-
-@keyframes siteFooterSheen {
-  0%, 62% { background-position: -160% 0, 0 0; }
-  100% { background-position: 260% 0, 0 0; }
-}
-
-/* Below ~1100px the fixed corner controls reach the column. They sit over
-   the wordmark only; centre the legal line. */
-@media (max-width: 1100px) {
-  body > .site-footer .site-footer-legal:not(#_) {
-    justify-content: center;
-    text-align: center;
-  }
-}
-
-/* Phones: a full-width closing section. */
+/* Phones: full-width bar, the four controls share the row, and a strip
+   below stays free for the language dock. */
 @media (max-width: 700px) {
   body:not(#_) {
     padding-bottom: 0 !important;
   }
 
   body > .site-footer:not(#_) {
-    /* Close the body's flex gap so no seam shows above the top light. */
+    /* Close the body's flex gap so no seam shows above the bar. */
     margin-top: calc(-6px * var(--type-height-scale, 1));
     margin-bottom: 0;
-    padding: 24px max(18px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(18px, env(safe-area-inset-left));
+    padding: 12px max(12px, env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
     border-inline: 0;
     border-bottom: 0;
     border-radius: 0;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
-  }
-
-  body > .site-footer .site-footer-main:not(#_) {
-    gap: 18px;
-    padding-bottom: 18px;
-  }
-
-  body > .site-footer .site-footer-brand:not(#_) {
-    align-items: flex-start;
-    gap: 14px;
-  }
-
-  body > .site-footer .site-footer-mark:not(#_) {
-    height: 40px;
-    margin-top: 2px;
-  }
-
-  body > .site-footer .site-footer-mark:not(#_) i {
-    width: 6px;
-  }
-
-  body:not([data-learning-mode]) > .site-footer .site-footer-mark:not(#_) i[data-lang="de"],
-  body[data-learning-mode="de"] > .site-footer .site-footer-mark:not(#_) i[data-lang="de"],
-  body[data-learning-mode="hr"] > .site-footer .site-footer-mark:not(#_) i[data-lang="hr"],
-  body[data-learning-mode="en"] > .site-footer .site-footer-mark:not(#_) i[data-lang="en"] {
-    height: 40px;
-  }
-
-  body > .site-footer .site-footer-headline:not(#_) {
-    font-size: 16.5px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
   }
 
   body > .site-footer .site-footer-links:not(#_) {
     width: 100%;
-    flex-wrap: nowrap;
   }
 
-  body > .site-footer .site-footer-link:not(#_) {
+  body > .site-footer .site-footer-btn:not(#_) {
     flex: 1 1 0;
-    justify-content: space-between;
     min-width: 0;
-    padding-left: 14px;
-    font-size: 13px;
+    padding: 0 10px;
   }
 
-  body > .site-footer .site-footer-link:not(#_) > span:first-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  body > .site-footer .site-footer-top:not(#_) {
-    flex: none;
-  }
-
-  /* On touch the pills light up while pressed. */
-  body > .site-footer .site-footer-link:not(#_):active {
-    border-color: rgba(var(--foot-accent-rgb), .55) !important;
-    background: rgba(var(--foot-accent-rgb), .1) !important;
-  }
-
-  body > .site-footer .site-footer-legal:not(#_) {
-    justify-content: flex-start;
-    padding-top: 12px;
-    font-size: 11px;
-    text-align: left;
-  }
-
-  body > .site-footer .site-footer-wordmark:not(#_) {
-    margin-inline: calc(-1 * max(18px, env(safe-area-inset-left))) calc(-1 * max(18px, env(safe-area-inset-right)));
-    padding: 4px 6px 0;
-    font-size: 19cqw;
+  body > .site-footer .site-footer-icon-btn:not(#_) {
+    flex: 0 0 44px;
+    width: 44px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body > .site-footer :is(.site-footer-link, .site-footer-lang, .site-footer-top, .site-footer-link-arrow):not(#_),
-  body > .site-footer .site-footer-mark:not(#_) i { transition: none; }
+  body > .site-footer .site-footer-btn:not(#_) { transition: none; }
 }
-
-html[data-effects="reduced"] body > .site-footer :is(.site-footer-link-arrow, .site-footer-top):not(#_),
-html[data-effects="reduced"] body > .site-footer .site-footer-mark:not(#_) i { transition: none; }

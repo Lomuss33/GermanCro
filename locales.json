@@ -660,16 +660,13 @@
       }
     },
     "footer": {
-      "tagline": "Wortschatz tippen statt pauken.",
-      "langs": "Lernsprache",
       "nav": "Fußzeile",
       "site": "lovro.info",
       "siteHint": "Über den Autor",
       "contact": "Kontakt",
       "contactHint": "E-Mail schreiben",
-      "top": "Nach oben",
-      "legal": "© {year} Lovro Musić",
-      "legalNote": "Mit Liebe zu Sprachen gemacht"
+      "github": "GitHub",
+      "top": "Nach oben"
     }
   },
   "hr": {
@@ -1325,16 +1322,13 @@
       }
     },
     "footer": {
-      "tagline": "Riječi se uče tipkanjem, ne bubanjem.",
-      "langs": "Jezik učenja",
       "nav": "Podnožje",
       "site": "lovro.info",
       "siteHint": "O autoru",
       "contact": "Kontakt",
       "contactHint": "Pošalji e-poštu",
-      "top": "Na vrh",
-      "legal": "© {year} Lovro Musić",
-      "legalNote": "Napravljeno s ljubavlju prema jezicima"
+      "github": "GitHub",
+      "top": "Na vrh"
     }
   },
   "en": {
@@ -1994,16 +1988,13 @@
       }
     },
     "footer": {
-      "tagline": "Learn vocabulary by typing, not cramming.",
-      "langs": "Learning language",
       "nav": "Footer",
       "site": "lovro.info",
       "siteHint": "About the author",
       "contact": "Contact",
       "contactHint": "Send an email",
-      "top": "Back to top",
-      "legal": "© {year} Lovro Musić",
-      "legalNote": "Made with love for languages"
+      "github": "GitHub",
+      "top": "Back to top"
     }
   }
 }

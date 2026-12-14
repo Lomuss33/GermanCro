@@ -479,12 +479,12 @@ const footerCss = await readText("src/styles/footer.css");
 const localesJson = JSON.parse(await readText("locales.json"));
 assert(
   (await readText("color-polish.css")).includes("footer.css") && (await readText("src/styles/index.css")).includes("footer.css")
-    && footerCss.includes(".site-footer-wordmark") && footerCss.includes(".site-footer-mark") && footerCss.includes("backdrop-filter") && !footerCss.includes("clip-path: polygon") && !footerCss.includes("conic-gradient")
-    && /class="site-footer-lang"[^>]*data-lang="hr"/.test(html) && (await readText("src/ui/site-footer.js")).includes("#languageDock [data-lang=")
-    && /id="siteFooterLink"/.test(html) && /id="siteFooterContact"/.test(html) && /id="siteFooterTop"/.test(html)
+    && footerCss.includes(".site-footer-btn") && !footerCss.includes("clip-path: polygon") && !footerCss.includes("conic-gradient")
+    && /id="siteFooterLink"/.test(html) && /id="siteFooterContact"/.test(html) && /<a[^>]*href="https:\/\/github\.com\/[^"]*"[^>]*id="siteFooterGithub"/.test(html) && /id="siteFooterTop"/.test(html)
+    && !/site-footer-(wordmark|lang|legal|headline)/.test(html)
     && (await readText("src/bootstrap/init-app.js")).includes("initSiteFooter(")
-    && ["de", "hr", "en"].every((lang) => typeof localesJson[lang].footer?.tagline === "string" && typeof localesJson[lang].footer?.legal === "string"),
-  "site footer: glass panel with brand mark, language chips mirroring the dock, link pills, back to top, legal row and wordmark, localized, loaded in both chains",
+    && ["de", "hr", "en"].every((lang) => typeof localesJson[lang].footer?.top === "string" && typeof localesJson[lang].footer?.contact === "string"),
+  "site footer: just four controls (site, contact, GitHub, back to top), localized, loaded in both chains",
 );
 const factsViewSource = await readText("src/facts/view-renderer.js");
 assert(

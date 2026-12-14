@@ -10,7 +10,7 @@ const globals = new Set([
   "Array", "Boolean", "Object", "String", "Number", "Math", "Map", "Set", "WeakMap", "WeakSet",
   "Promise", "Date", "JSON", "Uint32Array", "globalThis", "undefined", "requestAnimationFrame",
   "cancelAnimationFrame", "encodeURIComponent", "decodeURIComponent", "setTimeout", "clearTimeout",
-  "setInterval", "clearInterval", "performance", "console", "Element", "Event", "ResizeObserver", "MutationObserver",
+  "setInterval", "clearInterval", "performance", "console", "Element", "Event", "ResizeObserver",
   "Blob", "URL", "Intl", "RegExp", "Error", "RangeError", "Infinity", "NaN", "parseFloat", "parseInt",
   "HTMLElement", "HTMLInputElement", "HTMLTextAreaElement", "HTMLDialogElement", "CustomEvent", "Node", "getComputedStyle",
 ]);

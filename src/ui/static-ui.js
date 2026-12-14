@@ -59,14 +59,10 @@ import {
   settingsPanelTitleTextEl,
   siteFooterContactEl,
   siteFooterContactLabelEl,
-  siteFooterLangsEl,
   siteFooterLinkEl,
   siteFooterTopEl,
-  siteFooterCopyrightEl,
-  siteFooterLegalNoteEl,
   siteFooterLinkLabelEl,
   siteFooterNavEl,
-  siteFooterTaglineEl,
   siteTitleEl,
   skipCardBtnEl,
   skipCardBtnLabelEl,
@@ -360,17 +356,13 @@ export function renderStaticLabels({
   setLocalizedText(factsCountryBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.germany");
   setLocalizedText(factsStatesBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.europe");
   setLocalizedText(factsWorldBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.world");
-  setLocalizedText(siteFooterTaglineEl, "footer.tagline");
   setLocalizedAriaLabel(siteFooterNavEl, "footer.nav");
-  setLocalizedAriaLabel(siteFooterLangsEl, "footer.langs");
   setLocalizedText(siteFooterLinkLabelEl, "footer.site");
   siteFooterLinkEl?.setAttribute("title", translate("footer.siteHint"));
   setLocalizedText(siteFooterContactLabelEl, "footer.contact");
   siteFooterContactEl?.setAttribute("title", translate("footer.contactHint"));
   setLocalizedAriaLabel(siteFooterTopEl, "footer.top");
   siteFooterTopEl?.setAttribute("title", translate("footer.top"));
-  setLocalizedText(siteFooterCopyrightEl, "footer.legal", { year: new Date().getFullYear() });
-  setLocalizedText(siteFooterLegalNoteEl, "footer.legalNote");
   renderGrammarSection();
   scheduleCardTopbarLayoutSync();
   firstRunTour?.refreshCopy();

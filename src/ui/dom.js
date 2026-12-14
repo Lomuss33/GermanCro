@@ -249,11 +249,7 @@ export const finalWpmEl = document.getElementById("finalWpm");
 
 export const siteFooterLinkEl = document.getElementById("siteFooterLink");
 export const siteFooterNavEl = document.getElementById("siteFooterNav");
-export const siteFooterTaglineEl = document.getElementById("siteFooterTagline");
 export const siteFooterLinkLabelEl = document.getElementById("siteFooterLinkLabel");
 export const siteFooterContactLabelEl = document.getElementById("siteFooterContactLabel");
 export const siteFooterTopEl = document.getElementById("siteFooterTop");
 export const siteFooterContactEl = document.getElementById("siteFooterContact");
-export const siteFooterLangsEl = document.getElementById("siteFooterLangs");
-export const siteFooterCopyrightEl = document.getElementById("siteFooterCopyright");
-export const siteFooterLegalNoteEl = document.getElementById("siteFooterLegalNote");
