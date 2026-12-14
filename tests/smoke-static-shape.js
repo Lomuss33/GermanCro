@@ -252,7 +252,8 @@ assert(
     /\.app-loader \{[^}]*background: #000;/.test(normalizedCss) &&
     !html.includes("app-loader-aurora") &&
     normalizedCss.includes("@keyframes loaderZoomIn") &&
-    normalizedCss.includes("@keyframes loaderWipe") &&
+    normalizedCss.includes("@keyframes loaderWordIn") &&
+    normalizedCss.includes("@keyframes loaderFlagSlice") &&
     appSource.includes("APP_LOADER_READ_MS"),
   "The loader must stay pure OLED black from the first frame, zoom its wordmark in and hold the tagline long enough to read",
 );

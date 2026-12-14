@@ -325,18 +325,23 @@ function hideAppLoader() {
   // Safety net: never keep the app behind the loader for long.
   window.setTimeout(hide, APP_LOADER_MAX_WAIT_MS);
 
+  // Wait for the last tagline word (each word arrives with its flag).
   const tagline = appLoaderEl.querySelector(".app-loader-title");
-  const wipe = tagline?.getAnimations?.().find((animation) => animation.animationName === "loaderWipe");
-  const holdAfterWipe = () => {
+  const words = (tagline?.getAnimations?.({ subtree: true }) || [])
+    .filter((animation) => animation.animationName === "loaderWordIn");
+  const holdAfterWords = () => {
     const now = document.timeline?.currentTime ?? performance.now();
-    const end = wipe?.effect?.getComputedTiming?.().endTime;
-    const shownAt = wipe && wipe.startTime !== null && Number.isFinite(end) ? wipe.startTime + end : now;
-    window.setTimeout(hide, Math.max(0, shownAt + APP_LOADER_READ_MS - now));
+    const shownAt = words.reduce((latest, animation) => {
+      const end = animation.effect?.getComputedTiming?.().endTime;
+      return animation.startTime !== null && Number.isFinite(end) ? Math.max(latest, animation.startTime + end) : latest;
+    }, words.length ? 0 : now);
+    window.setTimeout(hide, Math.max(0, (shownAt || now) + APP_LOADER_READ_MS - now));
   };
-  if (wipe && wipe.playState !== "finished") {
-    wipe.finished.then(holdAfterWipe, holdAfterWipe);
+  const pending = words.filter((animation) => animation.playState !== "finished");
+  if (pending.length) {
+    Promise.all(pending.map((animation) => animation.finished)).then(holdAfterWords, holdAfterWords);
   } else {
-    holdAfterWipe();
+    holdAfterWords();
   }
 }
 

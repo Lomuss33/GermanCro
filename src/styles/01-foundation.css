@@ -179,9 +179,8 @@ body > * { position: relative; z-index: 1; }
    App loader: a clean typographic intro on pure OLED black (#000).
    0ms      black screen (inline critical style in index.html paints it first)
    ~60ms    the wordmark zooms in from far away, fading in and sharpening
-   ~520ms   a hairline draws out from the centre; a short flag-colour light
-            then runs along it while the app finishes loading
-   ~650ms   the tagline is revealed left to right, then held for 1 s
+   ~640ms   the tagline arrives word by word, each with its flag (DE, HR,
+            EN) slicing in with a glint; then it is held for 1 s
    exit     content lifts and fades, then the black lifts to reveal the app
    --------------------------------------------------------------------------- */
 .app-loader {
@@ -223,7 +222,7 @@ body > * { position: relative; z-index: 1; }
   transform: translateY(-10px);
 }
 
-/* Wordmark: each letter rises out of the brand's clipped box. */
+/* Wordmark: zooms in from far away. */
 .app-loader-brand {
   display: flex;
   padding: 0.04em 0.06em 0.08em;
@@ -241,40 +240,85 @@ body > * { position: relative; z-index: 1; }
   display: block;
 }
 
-/* Hairline: draws out from the centre, then a short light runs along it. */
-.app-loader-spinner {
-  position: relative;
-  width: clamp(120px, 30vw, 180px);
-  height: 1px;
-  margin-top: clamp(18px, 3vh, 26px);
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.14);
-  transform: scaleX(0);
-  animation: loaderLineDraw 800ms var(--loader-ease-out) 520ms both;
+/* Tagline: three words, each arriving with its flag in turn: German,
+   Croatian, English. The flag slices in from the left with a light glint;
+   its word wipes in beneath it. The loader then holds for a second
+   (init-app.js waits for the last word). */
+.app-loader-title {
+  --loader-step: 340ms;
+  --loader-first: 640ms;
+  display: grid;
+  grid-auto-flow: column;
+  align-items: start;
+  gap: clamp(12px, 3.4vw, 26px);
+  margin-top: clamp(20px, 3.4vh, 30px);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(13px, 2.4vw, 17px);
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #fff;
 }
 
-.app-loader-spinner::before {
+.app-loader-word {
+  --at: calc(var(--loader-first) + var(--w) * var(--loader-step));
+  display: grid;
+  justify-items: center;
+  gap: clamp(9px, 1.6vh, 13px);
+}
+
+.app-loader-flag {
+  position: relative;
+  display: block;
+  width: clamp(54px, 13vw, 80px);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 0 1px #000, 0 8px 24px rgba(0, 0, 0, 0.6);
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  animation:
+    loaderFlagSlice 520ms cubic-bezier(0.7, 0, 0.2, 1) var(--at) both,
+    loaderFlagGlow 900ms ease-out calc(var(--at) + 380ms) both;
+}
+
+/* Colour behind each flag until its image has loaded. */
+.app-loader-flag--de { background: linear-gradient(#000 0 33.4%, #dd0000 0 66.7%, #ffce00 0); }
+.app-loader-flag--hr { background: linear-gradient(#ff0000 0 33.4%, #fff 0 66.7%, #171796 0); }
+.app-loader-flag--en { background: #012169; }
+
+.app-loader-flag img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A hairline frame drawn over the image, so the black stripe of the German
+   flag still has an edge against the black screen. */
+.app-loader-flag::before {
   content: "";
   position: absolute;
   inset: 0;
-  width: 34%;
-  background: linear-gradient(90deg, transparent, #ffce00, #ff2d3d, #3d6bff, transparent);
-  transform: translateX(-100%);
-  animation: loaderRun 1.6s cubic-bezier(0.65, 0, 0.35, 1) 1250ms infinite;
+  z-index: 1;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.42);
+  pointer-events: none;
 }
 
-/* Tagline: revealed left to right by a soft-edged mask, so it reads in
-   order; the loader then holds it for a second (init-app.js). */
-.app-loader-title {
-  margin-top: clamp(16px, 2.6vh, 22px);
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: clamp(13px, 2.4vw, 17px);
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  padding-left: 0.3em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
-  text-shadow: 0 0 18px rgba(255, 206, 0, 0.25);
+/* A sharp light that crosses the flag once it is in. */
+.app-loader-flag::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  z-index: 2;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: translateX(-120%) skewX(-22deg);
+  animation: loaderFlagGlint 620ms cubic-bezier(0.5, 0, 0.2, 1) calc(var(--at) + 300ms) both;
+}
+
+.app-loader-word-text {
+  display: block;
+  padding-left: 0.24em;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.18);
   -webkit-mask-image: linear-gradient(90deg, #000 0 42%, transparent 58% 100%);
   mask-image: linear-gradient(90deg, #000 0 42%, transparent 58% 100%);
   -webkit-mask-size: 250% 100%;
@@ -283,7 +327,7 @@ body > * { position: relative; z-index: 1; }
   mask-repeat: no-repeat;
   -webkit-mask-position: 100% 0;
   mask-position: 100% 0;
-  animation: loaderWipe 950ms cubic-bezier(0.45, 0, 0.25, 1) 650ms both;
+  animation: loaderWordIn 560ms cubic-bezier(0.45, 0, 0.25, 1) calc(var(--at) + 120ms) both;
 }
 
 /* From far away: tiny, blurred and transparent, then sharp at full size. */
@@ -293,24 +337,25 @@ body > * { position: relative; z-index: 1; }
   100% { opacity: 1; transform: scale(1); filter: blur(0); }
 }
 
-@keyframes loaderWipe {
-  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
-  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+@keyframes loaderFlagSlice {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transform: translateX(-10px); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: none; }
 }
 
-@keyframes loaderLineDraw {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+@keyframes loaderFlagGlint {
+  from { transform: translateX(-120%) skewX(-22deg); }
+  to { transform: translateX(320%) skewX(-22deg); }
 }
 
-@keyframes loaderRun {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(300%); }
+@keyframes loaderFlagGlow {
+  0% { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 0 1px #000, 0 0 0 rgba(255, 255, 255, 0); }
+  30% { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 0 0 1px #000, 0 0 26px rgba(255, 255, 255, 0.35); }
+  100% { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 0 1px #000, 0 8px 24px rgba(0, 0, 0, 0.6); }
 }
 
-@keyframes loaderFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes loaderWordIn {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; transform: translateX(-6px); }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; transform: none; }
 }
 
 .site-title-row {
