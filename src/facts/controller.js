@@ -145,6 +145,10 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     getEntries: (list) => getListEntries(list),
     getLabel: (list, entry) => getPickLabel({ list }, entry),
     getFlag: (list, entry) => getPickFlag({ list }, entry),
+    getNameIn: (locale, list, entry) => (list === "germany"
+      ? STATE_NAMES[entry.id]?.[locale]
+      : getLocaleBundle(locale)?.facts?.names?.countries?.[entry.id]) || entry.name || "",
+    getTargetLanguage,
     prefersReducedEffects,
   });
 

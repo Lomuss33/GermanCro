@@ -627,6 +627,39 @@ body #factsContent .facts-quiz .fq-next:active { transform: translateY(2px); }
   overflow-wrap: anywhere;
 }
 
+.facts-quiz .fq-info-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.facts-quiz .fq-info-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .03);
+  color: rgba(255, 255, 255, .82);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* The language being learnt: the accent frame and full white. */
+.facts-quiz .fq-info-word.is-target {
+  border-color: var(--q-accent);
+  background: color-mix(in srgb, var(--q-accent) 14%, transparent);
+  color: #fff;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--q-accent) 22%, transparent);
+}
+
+.facts-quiz .fq-info-word-flag {
+  width: 20px;
+  height: 14px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, .25);
+}
+
 .facts-quiz .fq-info-facts {
   display: flex;
   flex-wrap: wrap;

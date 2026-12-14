@@ -15,7 +15,9 @@ const OPTION_COUNT = 3;
 const POINTS_CLEAN = 2;
 const POINTS_WITH_TIP = 1;
 const RECENT_LIMIT = 10;
-const BEST_STORAGE_KEY = "germancro.factsQuizBestRound";
+// One record per list: 16 states are easier than 32 world countries.
+const BEST_STORAGE_PREFIX = "germancro.factsQuizBest.";
+const WORD_LANGUAGES = [["de", "de"], ["hr", "hr"], ["en", "gb"]];
 
 const PEOPLE_GROUPS = [["science", "🔬"], ["engineering", "⚙️"], ["art", "🎨"], ["politics", "🗳️"]];
 const BURST_RIGHT = ["✨", "⭐", "💫", "🌟", "✨", "⭐", "💫", "✨"];
@@ -54,17 +56,17 @@ function asList(value) {
   return Array.isArray(value) ? value.filter(isNonEmptyFactValue) : [];
 }
 
-function readBest() {
+function readBest(list) {
   try {
-    return Math.max(0, Number.parseInt(window.localStorage?.getItem(BEST_STORAGE_KEY) || "0", 10) || 0);
+    return Math.max(0, Number.parseInt(window.localStorage?.getItem(BEST_STORAGE_PREFIX + list) || "0", 10) || 0);
   } catch {
     return 0;
   }
 }
 
-function writeBest(value) {
+function writeBest(list, value) {
   try {
-    window.localStorage?.setItem(BEST_STORAGE_KEY, String(value));
+    window.localStorage?.setItem(BEST_STORAGE_PREFIX + list, String(value));
   } catch {
     // Private mode: the best round lasts for this visit.
   }
@@ -75,12 +77,18 @@ function formatClock(ms) {
   return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-export function createCountryQuiz({ t, translator, contentEl, getEntries, getLabel, getFlag, prefersReducedEffects }) {
+export function createCountryQuiz({ t, translator, contentEl, getEntries, getLabel, getFlag, getNameIn, getTargetLanguage, prefersReducedEffects }) {
   const { translateFactScalar, translateFactQuantity, translateFactYear, translateFactList } = translator;
 
   let round = null;
   let streak = 0;
-  let best = readBest();
+  const bests = new Map();
+  function bestOf(list) {
+    if (!bests.has(list)) {
+      bests.set(list, readBest(list));
+    }
+    return bests.get(list);
+  }
   const recent = [];
   let rootEl = null;
   let timerId = 0;
@@ -385,7 +393,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     set(".is-question", t("facts.quiz.question"), done ? round.questions.length : round.index + 1, `/${round.questions.length}`);
     set(".is-points", t("facts.quiz.points"), totalPoints());
     set(".is-streak", t("facts.quiz.streak"), streak);
-    set(".is-best", t("facts.quiz.best"), best);
+    set(".is-best", t("facts.quiz.best"), bestOf(round.list));
 
     rootEl.querySelectorAll(".fq-seg").forEach((segment, index) => {
       const question = round.questions[index];
@@ -592,7 +600,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       body.appendChild(flag);
     }
     const copy = node("div", "fq-info-copy");
-    copy.appendChild(node("span", "fq-info-name", getLabel(round.list, entry)));
+    copy.append(node("span", "fq-info-name", getLabel(round.list, entry)), createWords(entry));
     const facts = node("div", "fq-info-facts");
     // More about the place: the basics the two clues did not cover.
     const shownKinds = new Set(question.clues.map((clue) => clue.kind));
@@ -618,6 +626,23 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     body.appendChild(copy);
     info.append(head, body);
     return info;
+  }
+
+  // The place's name in all three languages, the one being learnt lit.
+  function createWords(entry) {
+    const words = node("div", "fq-info-words");
+    const target = getTargetLanguage?.();
+    for (const [locale, flagCode] of WORD_LANGUAGES) {
+      const word = node("span", `fq-info-word${locale === target ? " is-target" : ""}`);
+      word.lang = locale;
+      const flag = node("img", "fq-info-word-flag");
+      flag.src = `https://flagcdn.com/${flagCode}.svg`;
+      flag.alt = locale.toUpperCase();
+      flag.decoding = "async";
+      word.append(flag, node("span", "", getNameIn(locale, round.list, entry)));
+      words.appendChild(word);
+    }
+    return words;
   }
 
   function renderQuestion({ animate }) {
@@ -929,11 +954,12 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     }
     round.endedAt = performance.now();
     const points = totalPoints();
+    const best = bestOf(round.list);
     if (points > best) {
       // The first round only sets the mark; beating it is the news.
       round.newBest = best > 0;
-      best = points;
-      writeBest(best);
+      bests.set(round.list, points);
+      writeBest(round.list, points);
     }
     renderResult({ animate: true });
     syncStats();
