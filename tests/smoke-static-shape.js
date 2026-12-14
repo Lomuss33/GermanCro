@@ -470,6 +470,16 @@ assert(
     && settingsPanelCss.includes("--fill-to") && (await readText("src/game/category-panel.js")).includes("ROUND_SIZE_MOODS"),
   "settings: per-difficulty selected colours, rainbow rounds slider with mood badge, loaded in both chains",
 );
+assert(
+  (await readText("src/game/category-panel.js")).includes("round-ticks") && settingsPanelCss.includes(".round-bubble"),
+  "rounds row: tap-to-jump ruler and drag bubble must stay wired",
+);
+const footerCss = await readText("src/styles/footer.css");
+assert(
+  (await readText("color-polish.css")).includes("footer.css") && (await readText("src/styles/index.css")).includes("footer.css")
+    && footerCss.includes("#siteFooterLink") && !footerCss.includes("clip-path: polygon"),
+  "site footer: glass bar with monogram link, loaded in both chains",
+);
 
 const installGuideCss = await readText("src/styles/install-guide.css");
 const installGuideJs = await readText("src/ui/install-guide.js");

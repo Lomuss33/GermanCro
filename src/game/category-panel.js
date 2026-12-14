@@ -33,6 +33,91 @@ const ROUND_SIZE_MOODS = Object.freeze([
 ]);
 let roundSizeBumpTimer = 0;
 
+// A ruler under the rounds slider: a dot for each step (when there are few
+// enough) and labels at friendly values that jump the slider when tapped.
+// Purely a pointer shortcut; the slider itself stays the accessible control.
+let roundTicksKey = "";
+
+function getRoundTickLabels(min, max, step) {
+  if (max - min <= 0) {
+    return [min];
+  }
+  if (step === 5 && max <= 50) {
+    return [min, ...[10, 20, 30, 40, 50].filter((value) => value > min && value <= max)];
+  }
+  const span = max - min;
+  const nice = [0.25, 0.5, 0.75].map((part) => Math.round((min + span * part) / 10) * 10);
+  return [...new Set([min, ...nice, max])].filter((value) => value >= min && value <= max);
+}
+
+function ensureRoundSliderParts(wrap) {
+  let ticks = wrap.querySelector(":scope > .round-ticks");
+  if (!ticks) {
+    ticks = document.createElement("div");
+    ticks.className = "round-ticks";
+    ticks.setAttribute("aria-hidden", "true");
+    ticks.addEventListener("click", (event) => {
+      const tick = event.target.closest?.(".round-tick-label");
+      if (!tick || !sessionSizeSliderEl) {
+        return;
+      }
+      sessionSizeSliderEl.value = tick.dataset.value;
+      sessionSizeSliderEl.dispatchEvent(new Event("input", { bubbles: true }));
+      sessionSizeSliderEl.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    const bubble = document.createElement("span");
+    bubble.className = "round-bubble";
+    ticks.append(bubble);
+    wrap.append(ticks);
+
+    // The value bubble shows while the thumb is held.
+    const release = () => wrap.classList.remove("is-dragging");
+    sessionSizeSliderEl?.addEventListener("pointerdown", () => wrap.classList.add("is-dragging"));
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+  }
+  return ticks;
+}
+
+function syncRoundTicks(wrap, value, min, max) {
+  if (!wrap || !sessionSizeSliderEl) {
+    return;
+  }
+  const ticks = ensureRoundSliderParts(wrap);
+  const step = Number(sessionSizeSliderEl.step) || 1;
+  const key = `${min}:${max}:${step}`;
+  if (key !== roundTicksKey) {
+    roundTicksKey = key;
+    const bubble = ticks.querySelector(".round-bubble");
+    const parts = [];
+    const steps = Math.round((max - min) / step);
+    if (steps > 0 && steps <= 24) {
+      for (let index = 0; index <= steps; index += 1) {
+        const dot = document.createElement("span");
+        dot.className = "round-tick-dot";
+        dot.dataset.value = String(min + index * step);
+        dot.style.setProperty("--at", String(index / steps));
+        parts.push(dot);
+      }
+    }
+    for (const tickValue of getRoundTickLabels(min, max, step)) {
+      const label = document.createElement("span");
+      label.className = "round-tick-label";
+      label.dataset.value = String(tickValue);
+      label.textContent = String(tickValue);
+      label.style.setProperty("--at", String(max > min ? (tickValue - min) / (max - min) : 0));
+      parts.push(label);
+    }
+    ticks.replaceChildren(...parts, bubble);
+  }
+  ticks.querySelector(".round-bubble").textContent = String(value);
+  for (const tick of ticks.querySelectorAll("[data-value]")) {
+    const tickValue = Number(tick.dataset.value);
+    tick.classList.toggle("is-passed", tickValue <= value);
+    tick.classList.toggle("is-current", tickValue === value);
+  }
+}
+
 // Keeps the number badge, the rainbow fill and the thumb glow in step with
 // the slider. Called on every input (event set: the badge also pops) and
 // whenever the range changes programmatically.
@@ -49,9 +134,13 @@ export function syncSessionSizeLabel(event) {
   sliderLabelEl.textContent = sessionSizeSliderEl.value;
 
   const label = sliderLabelEl.parentElement;
+  const wrap = sessionSizeSliderEl.closest(".session-slider-wrap");
   const [r, g, b] = progressSpectrumRgbAt(Math.max(1, ratio * 100));
-  sessionSizeSliderEl.style.setProperty("--fill", ratio.toFixed(4));
-  sessionSizeSliderEl.style.setProperty("--slider-rgb", `${r}, ${g}, ${b}`);
+  for (const element of [sessionSizeSliderEl, wrap]) {
+    element?.style.setProperty("--fill", ratio.toFixed(4));
+    element?.style.setProperty("--slider-rgb", `${r}, ${g}, ${b}`);
+  }
+  syncRoundTicks(wrap, value, min, max);
   if (label) {
     label.dataset.mood = mood;
     label.style.setProperty("--slider-rgb", `${r}, ${g}, ${b}`);

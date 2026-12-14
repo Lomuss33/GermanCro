@@ -63,47 +63,153 @@ body #catPanel .difficulty-panel button[data-diff].active:not(#_) {
   }
 }
 
-/* ── Rounds slider ──────────────────────────────────────────────────────── */
-body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_) {
+/* ── Rounds: stat + rainbow track + tap-to-jump ruler ─────────────────── */
+/* Layout: a small caption over a large count on the left, the track with a
+   ruler under it on the right, the card-count lock chip at the far end. */
+body #catPanel .cat-panel-meta .new-game-row:not(#_) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(10px, 2vw, 18px);
+}
+
+body #catPanel .cat-panel-meta .session-slider-wrap:not(#_) {
   --thumb: 24px;
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: clamp(12px, 2.2vw, 20px);
+  row-gap: 0;
+  align-items: center;
+  min-height: 0;
+  padding: 2px 0 0;
+}
+
+body #catPanel .cat-panel-meta .slider-prefix:not(#_) {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  justify-self: start;
+  margin: 0 0 1px;
+  color: rgba(234, 240, 252, .6);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* The count: emoji + big tabular number, lit in the colour under the thumb. */
+body #catPanel .cat-panel-meta .slider-label:not(#_) {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: none !important;
+  box-shadow: none;
+  color: #fff !important;
+  font-size: clamp(20px, calc(22px * var(--type-scale-body)), 26px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+  text-shadow: 0 0 14px rgba(var(--slider-rgb, 255, 196, 0), .55);
+}
+
+body #catPanel .cat-panel-meta .slider-label > #sliderLabel {
+  min-width: 2ch;
+}
+
+body #catPanel .cat-panel-meta .slider-label[data-mood]:not(#_)::before {
+  content: attr(data-mood);
+  font-size: .78em;
+  line-height: 1;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35));
+}
+
+body #catPanel .cat-panel-meta .slider-label.is-bumping:not(#_) {
+  animation: sliderCountBump 320ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@keyframes sliderCountBump {
+  0% { scale: 1; }
+  40% { scale: 1.14; }
+  100% { scale: 1; }
+}
+
+/* Track: a 10px rounded groove (drawn in the content box; the 30px input
+   stays easy to grab), the spectrum revealed up to the thumb centre. */
+body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_) {
   --fill-to: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--fill, .1));
+  grid-column: 2;
+  grid-row: 1;
+  box-sizing: border-box;
+  width: 100%;
   height: 30px;
-  /* Rainbow underneath, a dark groove covering whatever lies past the thumb. */
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 999px;
   background:
-    linear-gradient(#262d3b, #262d3b) right center / calc(100% - var(--fill-to)) 8px no-repeat,
-    linear-gradient(90deg, #ffc400 0%, #9be22d 14%, #19d27a 28%, #12c2e6 43%, #3d7bff 58%, #8b5cff 72%, #ff3fa4 86%, #ff7a1a 100%) center / 100% 8px no-repeat;
-  filter: drop-shadow(0 0 6px rgba(var(--slider-rgb, 255, 196, 0), .28));
+    linear-gradient(#232a37, #232a37) right center / calc(100% - var(--fill-to)) 100% no-repeat,
+    linear-gradient(90deg, #ffc400 0%, #9be22d 14%, #19d27a 28%, #12c2e6 43%, #3d7bff 58%, #8b5cff 72%, #ff3fa4 86%, #ff7a1a 100%) 0 0 / 100% 100% no-repeat;
+  background-clip: content-box;
+  background-origin: content-box;
+  box-shadow: none;
+  filter: drop-shadow(0 0 8px rgba(var(--slider-rgb, 255, 196, 0), .25));
 }
 
 body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_)::-webkit-slider-thumb {
   width: var(--thumb);
   height: var(--thumb);
-  border: 3px solid rgb(var(--slider-rgb, 255, 196, 0));
-  background: radial-gradient(circle at 35% 30%, #fff, #eef1f6 60%, #d7dce6);
+  margin-top: calc((10px - var(--thumb)) / 2);
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: rgb(var(--slider-rgb, 255, 196, 0));
   box-shadow:
-    0 0 0 4px rgba(var(--slider-rgb, 255, 196, 0), .2),
-    0 2px 6px rgba(0, 0, 0, .45),
-    0 0 16px rgba(var(--slider-rgb, 255, 196, 0), .6);
-  transition: transform 180ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 180ms ease;
+    0 0 0 1px rgba(0, 0, 0, .25),
+    0 3px 8px rgba(0, 0, 0, .45),
+    0 0 18px rgba(var(--slider-rgb, 255, 196, 0), .7);
+  transition: transform 200ms cubic-bezier(.34, 1.56, .64, 1), box-shadow 200ms ease;
+}
+
+body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_)::-webkit-slider-runnable-track {
+  height: 10px;
+  background: transparent;
 }
 
 body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_)::-moz-range-thumb {
-  width: calc(var(--thumb) - 6px);
-  height: calc(var(--thumb) - 6px);
-  border: 3px solid rgb(var(--slider-rgb, 255, 196, 0));
-  background: radial-gradient(circle at 35% 30%, #fff, #eef1f6 60%, #d7dce6);
+  width: calc(var(--thumb) - 8px);
+  height: calc(var(--thumb) - 8px);
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: rgb(var(--slider-rgb, 255, 196, 0));
   box-shadow:
-    0 0 0 4px rgba(var(--slider-rgb, 255, 196, 0), .2),
-    0 2px 6px rgba(0, 0, 0, .45),
-    0 0 16px rgba(var(--slider-rgb, 255, 196, 0), .6);
+    0 0 0 1px rgba(0, 0, 0, .25),
+    0 3px 8px rgba(0, 0, 0, .45),
+    0 0 18px rgba(var(--slider-rgb, 255, 196, 0), .7);
+}
+
+body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_)::-moz-range-track {
+  height: 10px;
+  background: transparent;
 }
 
 body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_):active::-webkit-slider-thumb {
-  transform: scale(1.18);
+  transform: scale(1.22);
   box-shadow:
-    0 0 0 7px rgba(var(--slider-rgb, 255, 196, 0), .22),
-    0 2px 8px rgba(0, 0, 0, .45),
-    0 0 22px rgba(var(--slider-rgb, 255, 196, 0), .75);
+    0 0 0 8px rgba(var(--slider-rgb, 255, 196, 0), .18),
+    0 3px 10px rgba(0, 0, 0, .45),
+    0 0 24px rgba(var(--slider-rgb, 255, 196, 0), .8);
 }
 
 @media (hover: hover) {
@@ -112,45 +218,122 @@ body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_):active::-webkit-slider
   }
 }
 
-/* The number badge: "🏃 20", tinted by the current colour, pops per step. */
-body #catPanel .cat-panel-meta .slider-label:not(#_) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-width: 3.9em;
-  min-height: 28px;
-  padding: 3px 10px 3px 8px;
-  border: 1px solid rgba(var(--slider-rgb, 255, 196, 0), .55) !important;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(var(--slider-rgb, 255, 196, 0), .2), rgba(var(--slider-rgb, 255, 196, 0), .07)) !important;
-  color: #fff !important;
-  font-size: clamp(12px, calc(13px * var(--type-scale-body)), 15px);
+body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_):focus-visible {
+  outline: 2px solid rgb(var(--slider-rgb, 255, 196, 0));
+  outline-offset: 3px;
+}
+
+/* Ruler: dots on every step, labels at friendly values (tap to jump). */
+body #catPanel .cat-panel-meta .round-ticks {
+  position: relative;
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  height: 18px;
+  margin-top: 1px;
+}
+
+.round-ticks > :is(.round-tick-dot, .round-tick-label) {
+  position: absolute;
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--at));
+  translate: -50% 0;
+}
+
+.round-ticks > .round-tick-dot {
+  top: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .22);
+  transition: background 200ms ease;
+}
+
+.round-ticks > .round-tick-dot.is-passed {
+  background: rgba(255, 255, 255, .7);
+}
+
+.round-ticks > .round-tick-label {
+  top: 5px;
+  padding: 0 3px;
+  color: rgba(234, 240, 252, .45);
+  font-size: 9.5px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color 160ms ease, scale 200ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.round-ticks > .round-tick-label.is-passed {
+  color: rgba(234, 240, 252, .78);
+}
+
+.round-ticks > .round-tick-label.is-current {
+  color: rgb(var(--slider-rgb, 255, 196, 0));
+  font-weight: 900;
+  scale: 1.15;
+}
+
+@media (hover: hover) {
+  .round-ticks > .round-tick-label:hover {
+    color: #fff;
+  }
+}
+
+/* Live value bubble above the thumb while it is held. */
+.round-ticks > .round-bubble {
+  position: absolute;
+  bottom: calc(100% + 34px);
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--fill, 0));
+  z-index: 3;
+  min-width: 30px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  background: rgb(var(--slider-rgb, 255, 196, 0));
+  color: #0b0e14;
+  font-size: 13px;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
-  box-shadow: 0 0 12px rgba(var(--slider-rgb, 255, 196, 0), .22);
-  transition: border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
-}
-
-body #catPanel .cat-panel-meta .slider-label[data-mood]:not(#_)::before {
-  content: attr(data-mood);
-  font-size: 1.05em;
   line-height: 1;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .4), 0 0 16px rgba(var(--slider-rgb, 255, 196, 0), .45);
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% 6px;
+  scale: .7;
+  transition: opacity 140ms ease, translate 200ms cubic-bezier(.34, 1.56, .64, 1), scale 200ms cubic-bezier(.34, 1.56, .64, 1);
 }
 
-body #catPanel .cat-panel-meta .slider-label.is-bumping:not(#_) {
-  animation: sliderBadgeBump 300ms cubic-bezier(.34, 1.56, .64, 1);
+.round-ticks > .round-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  border: 5px solid transparent;
+  border-top-color: rgb(var(--slider-rgb, 255, 196, 0));
+  translate: -50% 0;
 }
 
-@keyframes sliderBadgeBump {
-  0% { scale: 1; }
-  40% { scale: 1.16; }
-  100% { scale: 1; }
+.session-slider-wrap.is-dragging > .round-ticks > .round-bubble {
+  opacity: 1;
+  translate: -50% 0;
+  scale: 1;
+}
+
+/* Card count / unlock chip: same height family as the controls around it. */
+body #catPanel .cat-panel-meta .cat-count:not(#_) {
+  min-height: 34px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 750;
 }
 
 @media (prefers-reduced-motion: reduce) {
   body #catPanel .cat-panel-meta .slider-label.is-bumping:not(#_) { animation: none; }
-  body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_)::-webkit-slider-thumb { transition: none; }
+  body #catPanel .cat-panel-meta #sessionSizeSlider:not(#_)::-webkit-slider-thumb,
+  .round-ticks > *,
+  .round-ticks > .round-bubble { transition: none; }
 }
 
 html[data-effects="reduced"] body #catPanel .cat-panel-meta .slider-label.is-bumping:not(#_) {
