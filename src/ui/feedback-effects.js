@@ -254,14 +254,14 @@ export function animateStatsOnStart() {
 // spectrum, and its glow, border and leading spark take the colour at the
 // current progress point.
 const PROGRESS_SPECTRUM = [
-  [0, [226, 178, 26]],
-  [14, [156, 204, 44]],
-  [28, [47, 191, 122]],
-  [43, [31, 169, 196]],
-  [58, [74, 111, 224]],
-  [72, [132, 88, 224]],
-  [86, [210, 74, 152]],
-  [100, [228, 109, 42]],
+  [0, [255, 196, 0]],
+  [14, [155, 226, 45]],
+  [28, [25, 210, 122]],
+  [43, [18, 194, 230]],
+  [58, [61, 123, 255]],
+  [72, [139, 92, 255]],
+  [86, [255, 63, 164]],
+  [100, [255, 122, 26]],
 ];
 
 export function progressSpectrumRgbAt(percent) {

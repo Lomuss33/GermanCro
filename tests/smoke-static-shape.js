@@ -431,7 +431,7 @@ assert(
 );
 
 assert(
-  /--v-progress-spectrum:[^;]*#e2b21a[^;]*#1fa9c4[^;]*#e46d2a/.test(await readText("src/styles/vibrant.css")),
+  /--v-progress-spectrum:[^;]*#ffc400[^;]*#12c2e6[^;]*#ff7a1a/.test(await readText("src/styles/vibrant.css")),
   "the round progress bar must reveal the multi-colour spectrum, not one language gradient",
 );
 
