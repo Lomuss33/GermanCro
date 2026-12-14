@@ -7,6 +7,7 @@
 @import "./07-guide-sizing.css";
 @import "./08-game-refinements.css";
 @import "./09-facts-refinements.css";
+@import "./10-mobile-keyboard.css";
 @import "./onboarding.css";
 @import "./theme.css";
 @import "./reference.css";
@@ -29,4 +30,3 @@
 @import "./facts-quiz.css";
 @import "./country-palette.css";
 @import "../../interaction-lock.css";
-@import "./10-mobile-keyboard.css";

@@ -63,7 +63,16 @@ grammar/pretext JavaScript files are small compatibility entries, not duplicate 
 `dist/` is a historical hand-maintained snapshot. It contained differences from the
 development site before this refactor, so it has **not** been overwritten or deleted.
 Do not mirror new edits there. New releases come from `npm run build` and `build/`.
-No hosting configuration or live deployment was changed by this refactor.
+
+## Deployment
+
+GitHub Pages serves `build/`, not the repository root. On every push to `main`, the
+`check` workflow runs `npm run check`; when it passes, the `pages` workflow
+(`.github/workflows/pages.yml`) builds that commit and publishes `build/`. The script
+and stylesheet names carry a content hash, so browsers fetch new versions without
+manual `?v=` bumps (those remain only for the unbundled development page).
+`src/styles/index.css` must list the stylesheets in the order `index.html` loads them;
+`tests/test-build.js` enforces this.
 
 ## Boundaries
 

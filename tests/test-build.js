@@ -29,3 +29,25 @@ const sourceBytes=Object.entries(meta.inputs).filter(([file])=>file.split("?")[0
 const outputBytes=Object.entries(meta.outputs).filter(([file])=>file.endsWith(".js")).reduce((sum,[,info])=>sum+info.bytes,0);
 assert.ok(outputBytes < sourceBytes,"Production JavaScript should be smaller than source modules");
 console.log(`Build verified: one JS entry, one bundled stylesheet; JS ${(100*(1-outputBytes/sourceBytes)).toFixed(0)}% smaller than unbundled source.`);
+
+// The bundle must cascade like the development page: the same stylesheets
+// in the same order (index.html's links and their @imports, flattened).
+async function flattenCss(file, seen = []) {
+  const source = await fs.readFile(file, "utf8");
+  for (const [, target] of source.matchAll(/@import\s+(?:url\()?["']([^"'?]+)[^"']*["']\)?/g)) {
+    await flattenCss(path.resolve(path.dirname(file), target), seen);
+  }
+  const ownRules = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@import[^;]+;/g, "").trim();
+  if (ownRules) {
+    seen.push(path.relative(repoRoot, file));
+  }
+  return seen;
+}
+const devHtml = await fs.readFile(path.join(repoRoot, "index.html"), "utf8");
+const devOrder = [];
+for (const [, href] of devHtml.matchAll(/<link rel="stylesheet" href="([^"?]+)[^"]*">/g)) {
+  await flattenCss(path.join(repoRoot, href), devOrder);
+}
+const buildOrder = await flattenCss(path.join(repoRoot, "src/styles/index.css"));
+assert.deepEqual(buildOrder, devOrder, "src/styles/index.css must list the stylesheets in the order the page loads them");
+
