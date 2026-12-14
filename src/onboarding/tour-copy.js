@@ -41,30 +41,31 @@ export const WELCOME_COPY = Object.freeze({
   de: Object.freeze({
     body: "",
     languageLabel: "Welche Sprache m\u00f6chtest du \u00fcben?",
-    // Read as one sentence with the hint: "Dr\u00fccke hier, um Deutsch zu \u00fcben".
-    play: "{language} zu \u00fcben",
-    click: "Klicke hier, um",
-    press: "Dr\u00fccke hier, um",
+    // Read as one phrase with the hint above it: "Jetzt \u00fcben: Deutsch".
+    play: "{language}",
+    click: "Jetzt \u00fcben",
+    press: "Jetzt \u00fcben",
     tour: "Kurze Einf\u00fchrung",
     settings: "Runde anpassen",
   }),
   hr: Object.freeze({
     body: "",
     languageLabel: "Koji jezik \u017eeli\u0161 vje\u017ebati?",
-    // Read with the hint: "Pritisni ovdje: Vje\u017ebaj njema\u010dki" (language names are
-    // lower case mid-sentence in Croatian).
-    play: "Vje\u017ebaj {languageLower}",
-    click: "Klikni ovdje:",
-    press: "Pritisni ovdje:",
+    // Read as one phrase with the hint above it: "Zapo\u010dni vje\u017ebati njema\u010dki"
+    // (the language stands alone on its line, so it keeps its capital).
+    play: "{language}",
+    click: "Zapo\u010dni vje\u017ebati",
+    press: "Zapo\u010dni vje\u017ebati",
     tour: "Kratki vodi\u010d",
     settings: "Prilagodi krug",
   }),
   en: Object.freeze({
     body: "",
     languageLabel: "Which language do you want to practise?",
-    play: "Practise {language}",
-    click: "Click here to",
-    press: "Press here to",
+    // Read as one phrase with the hint above it: "Start practising German".
+    play: "{language}",
+    click: "Start practising",
+    press: "Start practising",
     tour: "Quick tour",
     settings: "Customise round",
   }),

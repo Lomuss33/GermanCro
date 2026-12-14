@@ -630,7 +630,7 @@ body #mainCard #onboardingDialog.is-card-start.is-welcome .onboarding-language-b
 }
 
 /* The primary button is shared with the tour ("Next" / "Start") and the
-   replayed welcome. Its launch-card extras (play icon, "Press here to" hint,
+   replayed welcome. Its launch-card extras (play icon, "Start practising" hint,
    word-class/topic strips, settings) only belong to the welcome launch card. */
 #onboardingDialog:not(.is-card-start.is-welcome) :is(
   .onboarding-primary-icon,
