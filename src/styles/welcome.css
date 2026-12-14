@@ -363,6 +363,18 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
 }
 
+/* Without a hint line the label stands alone: one large, tracked word. */
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-hint:empty {
+  display: none;
+}
+
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-copy:has(.onboarding-primary-hint:empty) .onboarding-primary-label {
+  font-size: 1.5em;
+  font-weight: 900;
+  letter-spacing: .14em;
+  line-height: 1;
+}
+
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-label {
   position: relative;
   margin: 0;
@@ -630,7 +642,7 @@ body #mainCard #onboardingDialog.is-card-start.is-welcome .onboarding-language-b
 }
 
 /* The primary button is shared with the tour ("Next" / "Start") and the
-   replayed welcome. Its launch-card extras (play icon, "Start practising" hint,
+   replayed welcome. Its launch-card extras (play icon, optional hint,
    word-class/topic strips, settings) only belong to the welcome launch card. */
 #onboardingDialog:not(.is-card-start.is-welcome) :is(
   .onboarding-primary-icon,

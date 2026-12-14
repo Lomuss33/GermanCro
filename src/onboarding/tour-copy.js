@@ -41,31 +41,30 @@ export const WELCOME_COPY = Object.freeze({
   de: Object.freeze({
     body: "",
     languageLabel: "Welche Sprache m\u00f6chtest du \u00fcben?",
-    // Read as one phrase with the hint above it: "Jetzt \u00fcben: Deutsch".
-    play: "{language}",
-    click: "Jetzt \u00fcben",
-    press: "Jetzt \u00fcben",
+    // One word, like the settings panel's own START button.
+    play: "START",
+    click: "",
+    press: "",
     tour: "Kurze Einf\u00fchrung",
     settings: "Runde anpassen",
   }),
   hr: Object.freeze({
     body: "",
     languageLabel: "Koji jezik \u017eeli\u0161 vje\u017ebati?",
-    // Read as one phrase with the hint above it: "Zapo\u010dni vje\u017ebati njema\u010dki"
-    // (the language stands alone on its line, so it keeps its capital).
-    play: "{language}",
-    click: "Zapo\u010dni vje\u017ebati",
-    press: "Zapo\u010dni vje\u017ebati",
+    // One word, like the settings panel's own START button.
+    play: "START",
+    click: "",
+    press: "",
     tour: "Kratki vodi\u010d",
     settings: "Prilagodi krug",
   }),
   en: Object.freeze({
     body: "",
     languageLabel: "Which language do you want to practise?",
-    // Read as one phrase with the hint above it: "Start practising German".
-    play: "{language}",
-    click: "Start practising",
-    press: "Start practising",
+    // One word, like the settings panel's own START button.
+    play: "START",
+    click: "",
+    press: "",
     tour: "Quick tour",
     settings: "Customise round",
   }),
