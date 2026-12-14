@@ -1,10 +1,10 @@
 /* Facts picker (Deutschland / Europa / Welt and the state/country grid).
-   One idea throughout: the flag is part of the button, not a sticker on it.
-   - The crisp flag sits flush to the edge; its last third fades into the
-     surface. Chosen, it widens while the wash comes up behind it.
-   - A blurred wash of the same flag fills the button when it is chosen,
-     under a scrim so the label stays readable; the ring takes the accent.
-   - Once something is chosen, the other flags step back (desaturate).
+   - Every flag is shown whole at its own proportions (never cropped or
+     zoomed): a fixed height, natural width, contained.
+   - Its colours bleed into the button as a soft blurred wash, faint at
+     rest and full when chosen, so flag and surface read as one piece.
+   - Chosen: accent ring (the second pick of a comparison wears mint) and a
+     numbered badge while comparing. The others step back.
    - Buttons arrive with a short staggered rise when a list opens.
    Sizes (height, font, columns) stay with the existing layout rules. */
 
@@ -55,44 +55,58 @@ body .facts-panel :is(.facts-mode-switch .facts-switch-btn, #statePicker .state-
   transition: opacity 360ms ease;
 }
 
-/* ── State / country buttons: flag on the left ──────────────────────────── */
+/* At rest the wash only glows out from behind the flag. */
+body .facts-panel #statePicker .state-picker-btn.has-flag:not(#_)::before {
+  -webkit-mask-image: linear-gradient(90deg, #000 10%, transparent 62%);
+  mask-image: linear-gradient(90deg, #000 10%, transparent 62%);
+  opacity: .5;
+}
+
+body .facts-panel .facts-mode-switch .facts-switch-btn:not(#_)::before {
+  -webkit-mask-image: linear-gradient(270deg, #000 10%, transparent 62%);
+  mask-image: linear-gradient(270deg, #000 10%, transparent 62%);
+  opacity: .5;
+}
+
+/* ── State / country buttons: whole flag on the left ────────────────────── */
 body .facts-panel #statePicker .state-picker-btn.has-flag:not(#_) {
-  --flag-w: 40%;
+  --flag-h: calc(24px * var(--type-scale-control, 1));
   display: flex;
   align-items: center;
-  padding-block: 0;
+  padding: 4px 6px 4px 5px;
 }
 
 body .facts-panel #statePicker .state-picker-btn.has-flag .state-picker-btn-copy:not(#_) {
-  position: static;
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 6px;
   width: 100%;
   min-height: 0;
-  padding-left: calc(var(--flag-w) - 4%);
-  padding-right: 6px;
+  padding: 0;
 }
 
 body .facts-panel #statePicker .state-picker-btn.has-flag .state-picker-btn-flag:not(#_) {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1;
-  width: var(--flag-w);
-  height: 100%;
+  position: static;
+  flex: none;
+  width: auto;
+  height: var(--flag-h);
   min-height: 0;
-  max-width: none;
-  border-radius: 0;
-  object-fit: cover;
-  object-position: center;
-  -webkit-mask-image: linear-gradient(90deg, #000 64%, transparent);
-  mask-image: linear-gradient(90deg, #000 64%, transparent);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  filter: saturate(1.08);
-  transition: filter 300ms ease, opacity 300ms ease, width 420ms cubic-bezier(.2, .8, .2, 1);
+  max-width: 48%;
+  border-radius: 2px;
+  object-fit: contain;
+  object-position: left center;
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: drop-shadow(0 0 .5px rgba(255, 255, 255, .55)) drop-shadow(0 1px 2px rgba(0, 0, 0, .45));
+  transition: filter 300ms ease, opacity 300ms ease;
+}
+
+body .facts-panel #statePicker .state-picker-btn.has-flag .state-picker-btn-label:not(#_) {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
 }
 
 body .facts-panel #statePicker .state-picker-btn .state-picker-btn-label:not(#_) {
@@ -109,15 +123,17 @@ body .facts-panel .facts-mode-switch .facts-switch-btn:not(#_) {
 }
 
 body .facts-panel .facts-mode-switch .facts-switch-btn .facts-switch-btn-emblem:not(#_) {
-  top: 0;
-  bottom: 0;
-  right: 0;
+  top: 5px;
+  bottom: 5px;
+  right: 6px;
   z-index: 1;
-  height: 100%;
-  object-fit: cover;
-  -webkit-mask-image: linear-gradient(270deg, #000 60%, transparent);
-  mask-image: linear-gradient(270deg, #000 60%, transparent);
-  filter: saturate(1.05);
+  height: calc(100% - 10px);
+  border-radius: 3px;
+  object-fit: contain;
+  object-position: right center;
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45));
   transition: filter 300ms ease, opacity 300ms ease;
 }
 
@@ -174,10 +190,6 @@ body .facts-panel :is(.facts-mode-switch .facts-switch-btn, #statePicker .state-
   box-shadow: inset 0 0 0 1.5px var(--v-accent, #ffce00);
 }
 
-body .facts-panel #statePicker .state-picker-btn.has-flag.active:not(#_) {
-  --flag-w: 48%;
-}
-
 body .facts-panel :is(.facts-mode-switch .facts-switch-btn, #statePicker .state-picker-btn).active :is(.state-picker-btn-label, .facts-switch-btn-label):not(#_) {
   font-weight: 800;
   text-shadow: 0 1px 3px rgba(0, 0, 0, .75);
@@ -192,7 +204,7 @@ body .facts-panel :is(.facts-mode-switch .facts-switch-btn, #statePicker .state-
 body .facts-panel #statePicker:has(.active) .state-picker-btn:not(.active):not(:hover):not(:focus-visible) .state-picker-btn-flag:not(#_),
 body .facts-panel .facts-mode-switch .facts-switch-btn:not(.active):not(:hover):not(:focus-visible) .facts-switch-btn-emblem:not(#_) {
   filter: saturate(.75);
-  opacity: .5;
+  opacity: .55;
 }
 
 body .facts-panel #statePicker:has(.active) .state-picker-btn:not(.active):not(:hover):not(#_) {
@@ -228,11 +240,8 @@ html[data-effects="reduced"] body .facts-panel :is(.facts-mode-switch .facts-swi
   animation: none !important;
 }
 
-/* Phones: a narrower flag leaves long names (Nordmazedonien) one line. */
+/* Phones: a slightly shorter flag for the denser grid. */
 body.layout-phone-portrait .facts-panel #statePicker .state-picker-btn.has-flag:not(#_) {
-  --flag-w: 33%;
-}
-
-body.layout-phone-portrait .facts-panel #statePicker .state-picker-btn.has-flag.active:not(#_) {
-  --flag-w: 42%;
+  --flag-h: calc(22px * var(--type-scale-control, 1));
+  padding: 3px 4px 3px 3px;
 }

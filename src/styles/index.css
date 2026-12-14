@@ -22,5 +22,6 @@
 @import "./settings-panel.css";
 @import "./footer.css";
 @import "./facts-picker.css";
+@import "./facts-compare.css";
 @import "../../interaction-lock.css";
 @import "./10-mobile-keyboard.css";

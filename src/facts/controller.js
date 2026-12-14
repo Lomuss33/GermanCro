@@ -51,9 +51,12 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   let factsLoaded = false;
 
   let factsMode = "germany";
-  let selectedStateId = null;
-  let selectedEuropeCountryId = null;
-  let selectedWorldCountryId = null;
+  // Up to two picks per list, oldest first. One shows its facts; two are
+  // compared side by side. Tapping a pick again removes it; a third pick
+  // replaces the older one.
+  const factsPicks = { germany: [], europe: [], world: [] };
+  const FACTS_DETAIL_MODES = { germany: "state", europe: "europe-country", world: "world-country" };
+  let factsPickerHintEl = null;
 
   let factsPickerRenderKey = "";
   const factsPickerButtons = new Map();
@@ -204,12 +207,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
           label: state.name,
           flagSrc: getStateFlagPath(state.id),
           ariaLabel: t("facts.picker.stateButton", { name: state.name }),
-          onClick: () => {
-            factsMode = "state";
-            selectedStateId = state.id;
-            renderFactsSelection();
-            scrollFactsContentIntoView();
-          },
+          onClick: () => toggleFactsPick("germany", state.id),
         }))
       : pickerMode === "world"
       ? (worldFacts?.countries || []).map((country) => ({
@@ -219,53 +217,74 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
           ariaLabel: t("facts.picker.countryButton", {
             name: getLocalizedCountryNameById(country.id, country.name),
           }),
-          onClick: () => {
-            factsMode = "world-country";
-            selectedWorldCountryId = country.id;
-            renderFactsSelection();
-            scrollFactsContentIntoView();
-          },
+          onClick: () => toggleFactsPick("world", country.id),
         }))
       : (europeFacts?.countries || []).map((country) => ({
           id: country.id,
           label: getLocalizedCountryNameById(country.id, country.name),
           flagSrc: country.flag_image || "",
-          active: country.id === selectedEuropeCountryId,
           ariaLabel: t("facts.picker.countryButton", {
             name: getLocalizedCountryNameById(country.id, country.name),
           }),
-          onClick: () => {
-            factsMode = "europe-country";
-            selectedEuropeCountryId = country.id;
-            renderFactsSelection();
-            scrollFactsContentIntoView();
-          },
+          onClick: () => toggleFactsPick("europe", country.id),
         }));
   }
 
-  function getActiveFactsPickerId() {
-    const pickerMode = getFactsPickerMode();
-    if (pickerMode === "germany") {
-      return selectedStateId;
+  function toggleFactsPick(pickerMode, id) {
+    const picks = factsPicks[pickerMode];
+    const index = picks.indexOf(id);
+    if (index >= 0) {
+      picks.splice(index, 1);
+    } else {
+      picks.push(id);
+      if (picks.length > 2) {
+        picks.shift();
+      }
     }
-    if (pickerMode === "world") {
-      return selectedWorldCountryId;
+    factsMode = picks.length ? FACTS_DETAIL_MODES[pickerMode] : pickerMode;
+    renderFactsSelection();
+    if (picks.length) {
+      scrollFactsContentIntoView();
     }
-    return selectedEuropeCountryId;
+  }
+
+  function updateFactsPickerHint(pickerMode) {
+    if (!factsPickerHintEl && statePickerWrap) {
+      factsPickerHintEl = document.createElement("p");
+      factsPickerHintEl.className = "state-picker-hint";
+      factsPickerHintEl.setAttribute("aria-live", "polite");
+      statePickerWrap.prepend(factsPickerHintEl);
+    }
+    if (!factsPickerHintEl) {
+      return;
+    }
+    const count = factsPicks[pickerMode].length;
+    factsPickerHintEl.dataset.count = String(count);
+    factsPickerHintEl.textContent = t(["facts.compare.hintNone", "facts.compare.hintOne", "facts.compare.hintTwo"][count]);
   }
 
   function updateFactsPickerSelection() {
-    const activeId = getActiveFactsPickerId();
+    const pickerMode = getFactsPickerMode();
+    const picks = factsPicks[pickerMode];
+    const comparing = picks.length === 2;
     factsPickerButtons.forEach((button, id) => {
-      const isActive = id === activeId;
+      const pickIndex = picks.indexOf(id);
+      const isActive = pickIndex >= 0;
       button.classList.toggle("active", isActive);
       button.setAttribute("aria-pressed", String(isActive));
+      if (isActive && comparing) {
+        button.dataset.pick = String(pickIndex + 1);
+      } else {
+        delete button.dataset.pick;
+      }
       if (isActive) {
         button.setAttribute("aria-current", "true");
       } else {
         button.removeAttribute("aria-current");
       }
     });
+    statePickerEl.classList.toggle("is-comparing", comparing);
+    updateFactsPickerHint(pickerMode);
   }
 
   function buildFactsPicker() {
@@ -325,6 +344,10 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
         label.textContent = addPickerLabelBreaks(item.label);
         button.appendChild(label);
       }
+      const badge = document.createElement("span");
+      badge.className = "state-picker-btn-pick";
+      badge.setAttribute("aria-hidden", "true");
+      button.appendChild(badge);
       button.setAttribute("aria-label", item.ariaLabel);
       button.addEventListener("click", item.onClick);
       factsPickerButtons.set(item.id, button);
@@ -335,45 +358,43 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   }
 
   function renderFactsSelection() {
-    const isGermanyMode = factsMode === "germany" || factsMode === "state";
-    const isWorldMode = factsMode === "world" || factsMode === "world-country";
+    const pickerMode = getFactsPickerMode();
+    const collection = pickerMode === "germany"
+      ? germanyFacts
+      : pickerMode === "world"
+        ? worldFacts
+        : europeFacts;
 
-    if (isGermanyMode) {
-      if (!germanyFacts) {
-        viewRenderer.renderFactsError();
-        return;
-      }
+    if (!collection) {
+      viewRenderer.renderFactsError();
+      return;
+    }
 
-      const activeState = germanyFacts.states.find((state) => state.id === selectedStateId) || null;
-      if (factsMode === "state" && activeState) {
-        viewRenderer.renderStateFacts(activeState, germanyFacts.country);
+    const entries = pickerMode === "germany" ? collection.states : collection.countries;
+    const picked = factsPicks[pickerMode]
+      .map((id) => entries.find((entry) => entry.id === id))
+      .filter(Boolean);
+    const showDetail = factsMode === FACTS_DETAIL_MODES[pickerMode];
+
+    if (showDetail && picked.length === 2) {
+      viewRenderer.renderComparison(pickerMode, picked[0], picked[1], {
+        parentCountry: germanyFacts?.country,
+        onRemove: (id) => toggleFactsPick(pickerMode, id),
+      });
+    } else if (showDetail && picked.length === 1) {
+      if (pickerMode === "germany") {
+        viewRenderer.renderStateFacts(picked[0], collection.country);
+      } else if (pickerMode === "world") {
+        viewRenderer.renderWorldCountryFacts(picked[0]);
       } else {
-        viewRenderer.renderCountryFacts(germanyFacts.country);
+        viewRenderer.renderEuropeanCountryFacts(picked[0]);
       }
-    } else if (isWorldMode) {
-      if (!worldFacts) {
-        viewRenderer.renderFactsError();
-        return;
-      }
-
-      const activeCountry = worldFacts.countries.find((country) => country.id === selectedWorldCountryId) || null;
-      if (factsMode === "world-country" && activeCountry) {
-        viewRenderer.renderWorldCountryFacts(activeCountry);
-      } else {
-        viewRenderer.renderWorldOverview(worldFacts.union);
-      }
+    } else if (pickerMode === "germany") {
+      viewRenderer.renderCountryFacts(collection.country);
+    } else if (pickerMode === "world") {
+      viewRenderer.renderWorldOverview(collection.union);
     } else {
-      if (!europeFacts) {
-        viewRenderer.renderFactsError();
-        return;
-      }
-
-      const activeCountry = europeFacts.countries.find((country) => country.id === selectedEuropeCountryId) || null;
-      if (factsMode === "europe-country" && activeCountry) {
-        viewRenderer.renderEuropeanCountryFacts(activeCountry);
-      } else {
-        viewRenderer.renderEuropeOverview(europeFacts.union);
-      }
+      viewRenderer.renderEuropeOverview(collection.union);
     }
 
     updateFactsModeButtons();
@@ -484,7 +505,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     factsCountryBtn.addEventListener("click", async () => {
       await loadGermanyFacts();
       factsMode = "germany";
-      selectedStateId = null;
+      factsPicks.germany.length = 0;
       renderFactsSelection();
       scrollFactsPanelTopIntoView();
     });
@@ -497,7 +518,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       }
 
       factsMode = "europe";
-      selectedEuropeCountryId = null;
+      factsPicks.europe.length = 0;
       renderFactsSelection();
       scrollFactsPanelTopIntoView();
     });
@@ -510,7 +531,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       }
 
       factsMode = "world";
-      selectedWorldCountryId = null;
+      factsPicks.world.length = 0;
       renderFactsSelection();
       scrollFactsPanelTopIntoView();
     });

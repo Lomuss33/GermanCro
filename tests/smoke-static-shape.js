@@ -494,6 +494,20 @@ assert(
   "the settings panel button must say it starts a new game, not just START",
 );
 
+const factsCompareCss = await readText("src/styles/facts-compare.css");
+const factsControllerJs = await readText("src/facts/controller.js");
+assert(
+  (await readText("color-polish.css")).includes("facts-compare.css") && (await readText("src/styles/index.css")).includes("facts-compare.css")
+    && factsControllerJs.includes("toggleFactsPick") && factsControllerJs.includes("picks.shift()")
+    && (await readText("src/facts/view-renderer.js")).includes("renderComparison")
+    && factsCompareCss.includes(".facts-compare-bar") && factsCompareCss.includes("--pick-b-rgb"),
+  "facts: pick one or two entries; two are compared side by side (third replaces the older pick)",
+);
+assert(
+  !/state-picker-btn-flag:not\(#_\) \{[^}]*object-fit: cover/.test(factsPickerCss) && /\.facts-compare-flag \{[^}]*object-fit: contain/.test(factsCompareCss),
+  "flags must always be shown whole (contain), never cropped",
+);
+
 const installGuideCss = await readText("src/styles/install-guide.css");
 const installGuideJs = await readText("src/ui/install-guide.js");
 assert(

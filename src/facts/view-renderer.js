@@ -1,7 +1,7 @@
 import { COUNTRY_NOTABLE_PEOPLE } from "./notable-people.js";
 import { summarizeTimeZone } from "./time-zone.js";
 import { factFieldSearchQuery, factListSearchQuery } from "./search-query.js";
-import { createNumericalInsights, factsInsightCopy, getPlaceContext } from "./insights.js";
+import { createNumericalInsights, factsInsightCopy, getPlaceContext, parseFactNumber } from "./insights.js";
 import {
   FACTS_IMAGE_ROOT,
   FACTS_STATE_IMAGE_OVERRIDES,
@@ -724,6 +724,257 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
     );
   }
 
+  // ── Comparison of two picks from the same list ─────────────────────────
+  function getComparisonProfile(pickerMode, data, parentCountry = {}) {
+    const isState = pickerMode === "germany";
+    const name = isState
+      ? data.name || ""
+      : getLocalizedCountryNameById(data.id, data.name || "");
+    const neighbors = isState ? data.neighboring_states : data.neighboring_countries;
+    const textFields = isState
+      ? [
+          ["capital", t("facts.fields.capital"), data.capital],
+          ["largestCity", t("facts.fields.largestCity"), data.largest_city],
+          ["region", t("facts.fields.region"), translateFactScalar(data.region)],
+          ["stateType", t("facts.fields.stateType"), translateFactScalar(data.state_type)],
+          ["joined", t("facts.fields.joined"), data.joined_or_founded],
+        ]
+      : [
+          ["capital", t("facts.fields.capital"), data.capital],
+          ["region", t("facts.fields.region"), translateFactScalar(data.region)],
+          ["stateForm", t("facts.fields.stateForm"), pickerMode === "world"
+            ? getWorldStateForm(data.id, data.state_form)
+            : getEuropeanStateForm(data.id, data.state_form)],
+          ["currency", t("facts.fields.currency"), translateFactScalar(data.currency)],
+          ["language", t("facts.fields.language"), translateFactScalar(data.language)],
+          ["timeZone", t("facts.fields.timeZone"), summarizeTimeZone(data.time_zone)],
+          ["callingCode", t("facts.fields.callingCode"), data.calling_code],
+          ["internetTld", t("facts.fields.internetTld"), data.internet_tld],
+          ["landlocked", t("facts.fields.landlocked"), translateFactScalar(data.landlocked)],
+        ];
+    return {
+      id: data.id,
+      name,
+      rawName: data.name || "",
+      flag: isState ? getFactsImagePath("state", data.id) : data.flag_image || "",
+      population: data.population,
+      area: data.area_km2,
+      neighbors: Array.isArray(neighbors) ? neighbors.filter(isNonEmptyFactValue) : [],
+      textFields,
+      context: isState ? [] : getPlaceContext("country", data.id, getLocale()).map(({ label }) => label),
+      parentCountry,
+    };
+  }
+
+  function createComparisonSide(profile, side, onRemove) {
+    const sideEl = document.createElement("div");
+    sideEl.className = `facts-compare-side is-${side}`;
+
+    const flagWrap = document.createElement("div");
+    flagWrap.className = "facts-compare-flag-wrap";
+    if (isNonEmptyFactValue(profile.flag)) {
+      sideEl.style.setProperty("--flag-url", `url(${JSON.stringify(new URL(profile.flag, document.baseURI).href)})`);
+      const flag = document.createElement("img");
+      flag.className = "facts-compare-flag";
+      flag.src = profile.flag;
+      flag.alt = "";
+      flag.decoding = "async";
+      flagWrap.appendChild(flag);
+    }
+
+    const nameEl = document.createElement("div");
+    nameEl.className = "facts-compare-name";
+    nameEl.textContent = profile.name;
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "facts-compare-remove";
+    removeBtn.textContent = "×";
+    removeBtn.setAttribute("aria-label", t("facts.compare.remove", { name: profile.name }));
+    removeBtn.title = t("facts.compare.remove", { name: profile.name });
+    removeBtn.addEventListener("click", () => onRemove?.(profile.id));
+
+    sideEl.append(flagWrap, nameEl, removeBtn);
+    return sideEl;
+  }
+
+  function createComparisonRow(label, valueA, valueB, numbers = null) {
+    const row = document.createElement("div");
+    row.className = "facts-compare-row";
+    const equal = !numbers && String(valueA).trim().toLowerCase() === String(valueB).trim().toLowerCase();
+    if (equal) {
+      row.classList.add("is-equal");
+    }
+
+    const labelEl = document.createElement("div");
+    labelEl.className = "facts-compare-label";
+    labelEl.textContent = label;
+
+    const makeCell = (side, value) => {
+      const cell = document.createElement("div");
+      cell.className = `facts-compare-cell is-${side}`;
+      const valueEl = document.createElement("span");
+      valueEl.className = "facts-compare-value";
+      valueEl.textContent = isNonEmptyFactValue(value) ? String(value) : "—";
+      cell.appendChild(valueEl);
+      return cell;
+    };
+
+    const cellA = makeCell("a", valueA);
+    const cellB = makeCell("b", valueB);
+
+    if (numbers) {
+      row.classList.add("is-numeric");
+      const [a, b] = numbers;
+      const max = Math.max(a, b);
+      const ratio = Math.max(a, b) / Math.max(1e-9, Math.min(a, b));
+      const lead = ratio < 1.02 ? "tie" : a > b ? "a" : "b";
+      row.dataset.lead = lead;
+      [[cellA, a], [cellB, b]].forEach(([cell, value]) => {
+        const bar = document.createElement("span");
+        bar.className = "facts-compare-bar";
+        bar.style.setProperty("--share", String(max > 0 ? Math.max(0.02, value / max) : 0));
+        cell.appendChild(bar);
+      });
+      const ratioEl = document.createElement("span");
+      ratioEl.className = "facts-compare-ratio";
+      const languageTag = getLocale() === "hr" ? "hr-HR" : getLocale() === "en" ? "en-GB" : "de-DE";
+      ratioEl.textContent = lead === "tie"
+        ? "≈"
+        : `${new Intl.NumberFormat(languageTag, { maximumFractionDigits: ratio < 10 ? 1 : 0 }).format(ratio)}×`;
+      labelEl.appendChild(ratioEl);
+    }
+
+    if (equal) {
+      const sameEl = document.createElement("span");
+      sameEl.className = "facts-compare-same";
+      sameEl.textContent = t("facts.compare.equal");
+      labelEl.appendChild(sameEl);
+    }
+
+    row.append(cellA, labelEl, cellB);
+    return row;
+  }
+
+  function createComparisonChips(label, groups) {
+    const row = document.createElement("div");
+    row.className = "facts-compare-row is-chips";
+    const labelEl = document.createElement("div");
+    labelEl.className = "facts-compare-label";
+    labelEl.textContent = label;
+    const [chipsA, chipsB, shared] = groups;
+    const makeCell = (side, items) => {
+      const cell = document.createElement("div");
+      cell.className = `facts-compare-cell is-${side}`;
+      if (!items.length) {
+        cell.textContent = "—";
+      }
+      items.forEach((item) => {
+        const chip = document.createElement("span");
+        chip.className = "facts-compare-chip";
+        chip.classList.toggle("is-shared", shared.has(item));
+        chip.textContent = item;
+        cell.appendChild(chip);
+      });
+      return cell;
+    };
+    row.append(makeCell("a", chipsA), labelEl, makeCell("b", chipsB));
+    return row;
+  }
+
+  function renderComparison(pickerMode, dataA, dataB, { parentCountry = {}, onRemove } = {}) {
+    factsContentEl.innerHTML = "";
+    const a = getComparisonProfile(pickerMode, dataA, parentCountry);
+    const b = getComparisonProfile(pickerMode, dataB, parentCountry);
+    const locale = getLocale();
+    const insightCopy = factsInsightCopy(locale);
+    const languageTag = locale === "hr" ? "hr-HR" : locale === "en" ? "en-GB" : "de-DE";
+    const formatInt = (value) => new Intl.NumberFormat(languageTag, { maximumFractionDigits: 0 }).format(value);
+
+    const view = document.createElement("div");
+    view.className = "facts-view facts-compare";
+    view.setAttribute("aria-label", t("facts.compare.title", { a: a.name, b: b.name }));
+
+    const head = document.createElement("div");
+    head.className = "facts-compare-head";
+    const vs = document.createElement("div");
+    vs.className = "facts-compare-vs";
+    vs.textContent = t("facts.compare.vs");
+    head.append(createComparisonSide(a, "a", onRemove), vs, createComparisonSide(b, "b", onRemove));
+    view.appendChild(head);
+
+    // Relationship insights: a shared border, shared neighbours.
+    const insights = document.createElement("div");
+    insights.className = "facts-compare-insights";
+    const adjacent = a.neighbors.includes(b.rawName) || b.neighbors.includes(a.rawName);
+    if (adjacent) {
+      const chip = document.createElement("span");
+      chip.className = "facts-compare-insight is-adjacent";
+      chip.textContent = t("facts.compare.adjacent");
+      insights.appendChild(chip);
+    }
+    const sharedNeighbors = a.neighbors.filter((item) => b.neighbors.includes(item));
+    if (sharedNeighbors.length) {
+      const chip = document.createElement("span");
+      chip.className = "facts-compare-insight";
+      chip.textContent = `${t("facts.compare.sharedNeighbors")}: ${translateFactList(sharedNeighbors).join(", ")}`;
+      insights.appendChild(chip);
+    }
+    if (insights.children.length) {
+      view.appendChild(insights);
+    }
+
+    const rows = document.createElement("div");
+    rows.className = "facts-compare-rows";
+
+    const popA = parseFactNumber(a.population);
+    const popB = parseFactNumber(b.population);
+    const areaA = parseFactNumber(a.area);
+    const areaB = parseFactNumber(b.area);
+    if (popA && popB) {
+      rows.appendChild(createComparisonRow(t("facts.fields.population"), a.population, b.population, [popA, popB]));
+    }
+    if (areaA && areaB) {
+      rows.appendChild(createComparisonRow(t("facts.fields.area"), a.area, b.area, [areaA, areaB]));
+    }
+    if (popA && popB && areaA && areaB) {
+      const densityA = popA / areaA;
+      const densityB = popB / areaB;
+      rows.appendChild(createComparisonRow(
+        insightCopy.density,
+        `${formatInt(densityA)} ${insightCopy.people}`,
+        `${formatInt(densityB)} ${insightCopy.people}`,
+        [densityA, densityB],
+      ));
+    }
+    if (a.neighbors.length && b.neighbors.length) {
+      rows.appendChild(createComparisonRow(
+        pickerMode === "germany" ? t("facts.lists.neighborStates") : t("facts.fields.bordersCount"),
+        formatInt(a.neighbors.length),
+        formatInt(b.neighbors.length),
+        [a.neighbors.length, b.neighbors.length],
+      ));
+    }
+
+    a.textFields.forEach(([key, label, valueA], index) => {
+      const valueB = b.textFields[index]?.[2];
+      if (!isNonEmptyFactValue(valueA) && !isNonEmptyFactValue(valueB)) {
+        return;
+      }
+      const row = createComparisonRow(label, valueA, valueB);
+      row.dataset.field = key;
+      rows.appendChild(row);
+    });
+
+    if (a.context.length || b.context.length) {
+      const shared = new Set(a.context.filter((item) => b.context.includes(item)));
+      rows.appendChild(createComparisonChips(t("facts.compare.memberships"), [a.context, b.context, shared]));
+    }
+
+    view.appendChild(rows);
+    factsContentEl.appendChild(view);
+  }
+
   function renderFactsError() {
     factsContentEl.innerHTML = "";
     const error = document.createElement("div");
@@ -739,6 +990,7 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
     renderStateFacts,
     renderEuropeanCountryFacts,
     renderWorldCountryFacts,
+    renderComparison,
     renderFactsError,
   };
 }
