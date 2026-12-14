@@ -1413,6 +1413,9 @@ async function initApp() {
   initLanguageDockAutoHide(document.getElementById("languageDock"), {
     isEnabled: () => document.body.classList.contains("layout-phone-portrait"),
   });
+  // iOS Safari only applies :active (the shared button press styles in
+  // button-states.css) once the page listens for touches.
+  document.addEventListener("touchstart", () => {}, { passive: true });
   await recoverPlayableSession("init-app", SESSION_SIZE);
   if (onboardingPending) {
     firstRunTour?.open();

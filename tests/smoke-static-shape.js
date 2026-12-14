@@ -396,6 +396,15 @@ for (const [className, color] of [
   );
 }
 
+const buttonStatesCss = await readText("src/styles/button-states.css");
+assert(
+  (await readText("color-polish.css")).includes("button-states.css") && (await readText("src/styles/index.css")).includes("button-states.css"),
+  "button-states.css must load in both the dev and build stylesheet chains",
+);
+assert(buttonStatesCss.includes("@media (hover: hover)") && buttonStatesCss.includes(":active:not(:disabled)"), "buttons need pointer-only hover and a press state");
+assert(buttonStatesCss.includes("outline-color: var(--v-focus) !important"), "focus rings share one colour");
+assert(appSource.includes('document.addEventListener("touchstart", () => {}, { passive: true })'), "iOS needs a touch listener for :active press styles");
+
 const installGuideCss = await readText("src/styles/install-guide.css");
 const installGuideJs = await readText("src/ui/install-guide.js");
 assert(

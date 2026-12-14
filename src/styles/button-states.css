@@ -1,0 +1,145 @@
+/* One interaction language for every button on the page.
+   - Hover (pointer devices only, so taps never leave a "stuck" hover):
+     the language accent lights the edge.
+   - Press: the button sinks a little (`scale`, which composes with any
+     layout `transform` a button already uses) and eases back on release.
+   - Keyboard focus: one ring colour everywhere.
+   Loaded last, after vibrant.css and touch-targets.css. */
+
+body {
+  --v-focus: #7dd3fc;
+  --btn-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ------------------------------------------------------------ motion */
+/* `:not(#_)` lifts these rules above the older per-component transitions
+   without !important; the group only lists buttons that had no press state. */
+body :is(
+  #newGameBtn,
+  #tutorialReplayBtn,
+  #catCount,
+  #visualEffectsBtn,
+  #authorToggleBtn,
+  #skipCardBtn,
+  #hintBtn,
+  #enterKeyBtn,
+  .language-dock-btn,
+  .difficulty-panel button,
+  .grammar-reference-filter,
+  .facts-switch-btn,
+  .state-picker-btn,
+  .facts-title-link,
+  .facts-card-link,
+  .facts-chip-link,
+  .search-link,
+  #onboardingDialog:not(.is-welcome) :is(.onboarding-primary-btn, .onboarding-secondary-btn, .onboarding-back-btn, .onboarding-skip-btn, .onboarding-settings-btn)
+):not(#_) {
+  transition:
+    color .16s ease,
+    background-color .16s ease,
+    border-color .16s ease,
+    box-shadow .18s ease,
+    transform .18s var(--btn-ease),
+    filter .18s ease,
+    opacity .16s ease,
+    scale .16s var(--btn-ease),
+    translate .16s var(--btn-ease);
+}
+
+/* Press: quick in, eased out (the release uses the rule above). */
+body :is(
+  #newGameBtn,
+  #tutorialReplayBtn,
+  .difficulty-panel button,
+  .grammar-reference-filter,
+  .facts-switch-btn,
+  .state-picker-btn,
+  .facts-title-link,
+  .facts-card-link,
+  .facts-chip-link,
+  #onboardingDialog:not(.is-welcome) :is(.onboarding-primary-btn, .onboarding-secondary-btn, .onboarding-back-btn, .onboarding-skip-btn, .onboarding-settings-btn)
+):not(#_):active:not(:disabled) {
+  scale: .97;
+  translate: 0 1px;
+  transition-duration: .06s;
+}
+
+/* Wide bars would visibly shrink at .97 (extra :not(#_) outranks the
+   tour-dialog selector inside the general press list). */
+body :is(#newGameBtn, .facts-chip-link):not(#_):not(#_):active:not(:disabled) {
+  scale: .985;
+}
+
+body #newGameBtn:not(#_):active:not(:disabled) {
+  filter: saturate(1.06) brightness(.94);
+}
+
+body .language-dock-btn:not(#_):active {
+  scale: .88;
+  transition-duration: .06s;
+}
+
+body :is(#authorToggleBtn, #visualEffectsBtn):not(#_):active:not(:disabled) {
+  scale: .96;
+  transition-duration: .06s;
+}
+
+/* ------------------------------------------------ game actions in the guide */
+/* Skip and hint are tabs of the guide's white frame and stay transparent at
+   rest; they now answer the pointer with the accent and sink when held. The
+   corner tabs scale from their own corner (transform-origin in theme.css). */
+@media (hover: hover) {
+  body #mainCard #answerGuide :is(#skipCardBtn, #hintBtn, #enterKeyBtn):hover:not(:disabled) {
+    color: #fff;
+    border-color: rgba(var(--v-accent-rgb), .95);
+    background: rgba(var(--v-accent-rgb), .12);
+    box-shadow: 0 0 14px rgba(var(--v-accent-rgb), .22);
+  }
+}
+
+body #mainCard #answerGuide :is(#skipCardBtn, #hintBtn, #enterKeyBtn):active:not(:disabled) {
+  color: #fff;
+  border-color: var(--v-accent);
+  background: rgba(var(--v-accent-rgb), .24);
+  box-shadow: 0 0 18px rgba(var(--v-accent-rgb), .3);
+  scale: .95;
+  transition-duration: .06s;
+}
+
+/* The keycap sinks onto its bottom edge, like a real key. */
+body #mainCard #answerGuide #enterKeyBtn {
+  transform-origin: center bottom;
+}
+
+body #mainCard #answerGuide :is(#skipCardBtn, #hintBtn, #enterKeyBtn):disabled {
+  filter: grayscale(.6);
+}
+
+/* ------------------------------------- muted footer-row controls: hover */
+@media (hover: hover) {
+  body #catPanel :is(.visual-effects-btn, .author-toggle-btn):hover:not(:disabled),
+  body .site-footer a:hover {
+    border-color: rgba(var(--v-accent-rgb), .75) !important;
+    background: var(--v-surface-hover) !important;
+    color: var(--v-ink) !important;
+  }
+}
+
+body #catPanel .author-toggle-btn[aria-expanded="true"] {
+  border-color: rgba(var(--v-accent-rgb), .75) !important;
+  color: var(--v-ink) !important;
+}
+
+/* ------------------------------------------------------------ focus ring */
+/* Components used five different ring colours (yellow, lime, three cyans);
+   keep each ring's shape and offset, unify the colour. */
+body :is(button, a[href], input[type="range"], summary, [role="button"]):focus-visible {
+  outline-color: var(--v-focus) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body :is(button, a[href], [role="button"]):active {
+    scale: none !important;
+    translate: none !important;
+  }
+}
