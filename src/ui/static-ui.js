@@ -3,6 +3,7 @@ import { SUBCATEGORY_COLORS } from "../config/categories.js";
 import { SUBCATEGORY_OPTIONS } from "../../shared/card-schema.js";
 import { getTopicColor } from "../game/category-panel.js";
 import { searchSites } from "../search/sites.js";
+import { renderSiteTitleLineContent } from "./site-title.js";
 import {
   addCardDeEl,
   addCardEnEl,
@@ -63,6 +64,7 @@ import {
   siteFooterTopEl,
   siteFooterLinkLabelEl,
   siteFooterNavEl,
+  siteFooterTitleEl,
   siteTitleEl,
   skipCardBtnEl,
   skipCardBtnLabelEl,
@@ -158,6 +160,8 @@ export function renderSiteTitle(language, siteTitleController) {
 
   const title = LANGUAGE_TITLES[language] || LANGUAGE_TITLES.de;
   siteTitleEl.setAttribute("aria-label", title);
+  // The footer repeats the title with its own letter art (footer.css).
+  siteFooterTitleEl?.replaceChildren(renderSiteTitleLineContent({ line: { text: title } }));
   if (siteTitleController) {
     siteTitleController.setText(title, { animate: true });
     return;

@@ -248,6 +248,7 @@ export const finalStreakEl = document.getElementById("finalStreak");
 export const finalWpmEl = document.getElementById("finalWpm");
 
 export const siteFooterLinkEl = document.getElementById("siteFooterLink");
+export const siteFooterTitleEl = document.getElementById("siteFooterTitle");
 export const siteFooterNavEl = document.getElementById("siteFooterNav");
 export const siteFooterLinkLabelEl = document.getElementById("siteFooterLinkLabel");
 export const siteFooterContactLabelEl = document.getElementById("siteFooterContactLabel");

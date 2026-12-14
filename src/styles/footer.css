@@ -1,15 +1,19 @@
 /* Site footer: one quiet row of four controls (author site, contact,
    GitHub, back to top) in the same panel and control style as the rest of
-   the page. Nothing else. On phones the row spans the width and the bar
-   keeps a strip below it free for the floating language dock. */
+   the page, and the GerManCro title centred beneath it: the same letters
+   as the header title with their art shuffled. On phones the row spans
+   the width and the bar keeps a strip below free for the language dock. */
 body > .site-footer:not(#_) {
   position: relative;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
+  gap: 14px;
   box-sizing: border-box;
   margin-top: 12px;
   margin-bottom: max(10px, env(safe-area-inset-bottom));
-  padding: 12px;
+  padding: 14px 12px 16px;
   border: 1px solid rgba(var(--v-accent-rgb, 255, 206, 0), .3);
   border-radius: 14px;
   background: linear-gradient(180deg, rgba(12, 15, 22, .97), rgba(6, 8, 12, .97));
@@ -96,6 +100,109 @@ body > .site-footer .site-footer-btn:not(#_):focus-visible {
   outline-offset: 2px;
 }
 
+/* ------------------------------------------------------------- title */
+body > .site-footer .site-footer-title:not(#_) {
+  display: block;
+  font-family: "Segoe UI Black", "Arial Black", var(--font-display);
+  font-size: clamp(28px, 4.2vw, 40px);
+  font-weight: 900;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Same art as the header letters, dealt out differently: each third keeps
+   its language's palette but the letters swap styles. */
+body > .site-footer .site-footer-title:not(#_) .site-title-letter:nth-child(1) {
+  --title-solid: #ff174f;
+  --title-rim-glow: rgba(255, 40, 80, .34);
+  background-image: none;
+  -webkit-text-fill-color: var(--title-solid);
+  -webkit-text-stroke: 2.2px #05070d;
+  text-shadow: 0 .7px 0 rgba(0, 0, 0, .42), 0 0 3px rgba(255, 44, 82, .26);
+}
+
+body > .site-footer .site-footer-title:not(#_) .site-title-letter:nth-child(2) {
+  --title-solid: #05070d;
+  --title-rim-glow: rgba(255, 226, 0, .42);
+  background-image: none;
+  -webkit-text-fill-color: var(--title-solid);
+  -webkit-text-stroke: 2.4px #fff200;
+  text-shadow: 0 .7px 0 rgba(0, 0, 0, .34), 0 0 3px rgba(255, 226, 0, .32);
+}
+
+body > .site-footer .site-footer-title:not(#_) .site-title-letter:nth-child(3) {
+  --title-solid: #fff200;
+  --title-rim-glow: rgba(255, 28, 78, .36);
+  background-image: none;
+  -webkit-text-fill-color: var(--title-solid);
+  -webkit-text-stroke: 2.1px #ff174f;
+  text-shadow: 0 .7px 0 rgba(20, 0, 8, .28), 0 0 3px rgba(255, 28, 78, .3);
+}
+
+body > .site-footer .site-footer-title:not(#_) .site-title-letter:nth-child(4) {
+  --title-solid: #0087ff;
+  --title-rim-glow: rgba(0, 232, 255, .34);
+  background-image:
+    linear-gradient(28deg, transparent 0 42%, #ffffff 42% 52%, transparent 52%),
+    linear-gradient(152deg, #004cff 0 46%, #ff1b69 46% 60%, #00eaff 60% 100%);
+  background-size: 100% 100%;
+  background-position: center;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .5px #ffffff;
+}
+
+body > .site-footer .site-footer-title:not(#_) .site-title-letter:nth-child(5) {
+  --title-solid: #ff1b69;
+  --title-rim-glow: rgba(0, 142, 255, .36);
+  background-image: linear-gradient(90deg, #0076ff 0 38%, #ffffff 38% 50%, #ff1b69 50% 100%);
+  background-size: 100% 100%;
+  background-position: center;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .5px #ff1b69;
+}
+
+body > .site-footer .site-footer-title:not(#_) .site-title-letter:nth-child(6) {
+  --title-solid: #ffffff;
+  --title-rim-glow: rgba(255, 24, 104, .3);
+  background-image:
+    radial-gradient(circle at 50% 46%, #ffffff 0 30%, transparent 31%),
+    linear-gradient(135deg, #0076ff 0 25%, #ff1b69 25% 50%, #0076ff 50% 75%, #ff1b69 75% 100%);
+  background-size: 100% 100%;
+  background-position: center;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .5px #0076ff;
+  text-shadow: 0 .7px 0 rgba(0, 0, 0, .34), 0 0 3px rgba(0, 118, 255, .34);
+}
+
+body > .site-footer .site-footer-title:not(#_) .site-title-letter:nth-child(7) {
+  --title-solid: #ffffff;
+  --title-rim-glow: rgba(255, 255, 255, .28);
+  background-image: none;
+  -webkit-text-fill-color: var(--title-solid);
+  -webkit-text-stroke: .5px #ff315d;
+  text-shadow: 0 .7px 0 rgba(0, 0, 0, .34), 0 0 3px rgba(32, 148, 255, .28);
+}
+
+body > .site-footer .site-footer-title:not(#_) .site-title-letter:nth-child(8) {
+  --title-solid: #0087ff;
+  --title-rim-glow: rgba(32, 148, 255, .34);
+  background-image: none;
+  -webkit-text-fill-color: var(--title-solid);
+  -webkit-text-stroke: .5px #ffffff;
+}
+
+body > .site-footer .site-footer-title:not(#_) .site-title-letter:nth-child(9) {
+  --title-solid: #ff315d;
+  --title-rim-glow: rgba(255, 49, 93, .32);
+  background-image: none;
+  -webkit-text-fill-color: var(--title-solid);
+  -webkit-text-stroke: .5px #ffffff;
+}
+
 /* Phones: full-width bar, the four controls share the row, and a strip
    below stays free for the language dock. */
 @media (max-width: 700px) {
@@ -107,7 +214,8 @@ body > .site-footer .site-footer-btn:not(#_):focus-visible {
     /* Close the body's flex gap so no seam shows above the bar. */
     margin-top: calc(-6px * var(--type-height-scale, 1));
     margin-bottom: 0;
-    padding: 12px max(12px, env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    gap: 12px;
+    padding: 12px max(12px, env(safe-area-inset-right)) calc(52px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
     border-inline: 0;
     border-bottom: 0;
     border-radius: 0;
@@ -116,6 +224,10 @@ body > .site-footer .site-footer-btn:not(#_):focus-visible {
 
   body > .site-footer .site-footer-links:not(#_) {
     width: 100%;
+  }
+
+  body > .site-footer .site-footer-title:not(#_) {
+    font-size: 30px;
   }
 
   body > .site-footer .site-footer-btn:not(#_) {

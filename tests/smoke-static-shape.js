@@ -481,10 +481,10 @@ assert(
   (await readText("color-polish.css")).includes("footer.css") && (await readText("src/styles/index.css")).includes("footer.css")
     && footerCss.includes(".site-footer-btn") && !footerCss.includes("clip-path: polygon") && !footerCss.includes("conic-gradient")
     && /id="siteFooterLink"/.test(html) && /id="siteFooterContact"/.test(html) && /<a[^>]*href="https:\/\/github\.com\/[^"]*"[^>]*id="siteFooterGithub"/.test(html) && /id="siteFooterTop"/.test(html)
-    && !/site-footer-(wordmark|lang|legal|headline)/.test(html)
+    && !/site-footer-(wordmark|lang|legal|headline)/.test(html) && /id="siteFooterTitle"/.test(html) && footerCss.includes(".site-footer-title")
     && (await readText("src/bootstrap/init-app.js")).includes("initSiteFooter(")
     && ["de", "hr", "en"].every((lang) => typeof localesJson[lang].footer?.top === "string" && typeof localesJson[lang].footer?.contact === "string"),
-  "site footer: just four controls (site, contact, GitHub, back to top), localized, loaded in both chains",
+  "site footer: four controls (site, contact, GitHub, back to top) and the GerManCro title, localized, loaded in both chains",
 );
 const factsViewSource = await readText("src/facts/view-renderer.js");
 assert(
@@ -494,11 +494,12 @@ assert(
 );
 const factsCompareCss = await readText("src/styles/facts-compare.css");
 assert(
-  factsViewSource.includes("facts-compare-swap") && factsViewSource.includes("createComparisonStat(") && factsViewSource.includes("createComparisonSize(")
-    && (await readText("src/facts/controller.js")).includes("onSwap:")
+  (await readText("src/facts/compare-view.js")).includes("facts-compare-swap") && (await readText("src/facts/compare-view.js")).includes("createTravel(")
+    && (await readText("src/facts/compare-view.js")).includes("createWords(") && (await readText("src/facts/compare-view.js")).includes("QUIZ_STORAGE_KEY")
+    && (await readText("src/facts/controller.js")).includes("onSwap:") && (await readText("src/facts/controller.js")).includes("factsPicks.push({ list, id })")
     && factsCompareCss.includes(".facts-compare-split") && factsCompareCss.includes(".facts-compare-disc")
     && !/var\(--flag-url[^)]*\)[^;]*cover/.test(factsCompareCss) && !factsCompareCss.includes("blur(22px)"),
-  "facts comparison: swap control, ratio tiles with split bars, area to scale, no blurred flag wash",
+  "facts comparison: picks across lists, swap, ratio tiles (with quiz), area to scale, distance & time, names in three languages, no blurred flag wash",
 );
 
 const factsPickerCss = await readText("src/styles/facts-picker.css");
@@ -516,8 +517,8 @@ assert(
 const factsControllerJs = await readText("src/facts/controller.js");
 assert(
   (await readText("color-polish.css")).includes("facts-compare.css") && (await readText("src/styles/index.css")).includes("facts-compare.css")
-    && factsControllerJs.includes("toggleFactsPick") && factsControllerJs.includes("picks.shift()")
-    && (await readText("src/facts/view-renderer.js")).includes("renderComparison")
+    && factsControllerJs.includes("toggleFactsPick") && factsControllerJs.includes("factsPicks.shift()")
+    && (await readText("src/facts/compare-view.js")).includes("renderComparison")
     && factsCompareCss.includes(".facts-compare-stat") && factsCompareCss.includes("--pick-b-rgb"),
   "facts: pick one or two entries; two are compared side by side (third replaces the older pick)",
 );
