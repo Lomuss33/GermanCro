@@ -130,6 +130,31 @@ body #catPanel .author-toggle-btn[aria-expanded="true"] {
   color: var(--v-ink) !important;
 }
 
+/* ------------------------------------------------------ language dock */
+/* Unselected languages were tinted red and the current one green: the
+   game's "wrong"/"right" colours. Now unselected flags sit on a neutral
+   chip and the learning language is ringed in its own accent. */
+body .language-dock .language-dock-btn {
+  border-color: rgba(255, 255, 255, .18);
+  background: var(--v-surface-raised);
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  body .language-dock .language-dock-btn:not(.is-active):hover {
+    border-color: rgba(255, 255, 255, .55);
+    background: var(--v-surface-hover);
+  }
+}
+
+body .language-dock .language-dock-btn.is-active {
+  border-color: var(--v-accent);
+  background: rgba(var(--v-accent-rgb), .2);
+  box-shadow:
+    0 0 0 2px rgba(var(--v-accent-rgb), .3),
+    0 0 12px rgba(var(--v-accent-rgb), .4);
+}
+
 /* --------------------------------------------------------- selection */
 /* Selected topics and word types carry a check badge in their own colour,
    so "on" never relies on a slightly stronger tint alone. It pops in when
