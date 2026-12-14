@@ -430,6 +430,11 @@ assert(
   "compact.css must load in both stylesheet chains",
 );
 
+assert(
+  /--v-progress-spectrum:[^;]*#ffd400[^;]*#22d3ee[^;]*#ff7a1a/.test(await readText("src/styles/vibrant.css")),
+  "the round progress bar must reveal the multi-colour spectrum, not one language gradient",
+);
+
 const installGuideCss = await readText("src/styles/install-guide.css");
 const installGuideJs = await readText("src/ui/install-guide.js");
 assert(
