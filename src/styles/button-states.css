@@ -130,6 +130,49 @@ body #catPanel .author-toggle-btn[aria-expanded="true"] {
   color: var(--v-ink) !important;
 }
 
+/* --------------------------------------------------------- selection */
+/* Selected topics and word types carry a check badge in their own colour,
+   so "on" never relies on a slightly stronger tint alone. It pops in when
+   the option is switched on. */
+body #catPanel #catButtons .cat-btn.active,
+body #catPanel .subcategory-btn.active {
+  --check-color: var(--v-accent);
+}
+
+body #catPanel #catButtons .cat-btn.active:not(.mixed) {
+  --check-color: var(--cat-color, var(--v-accent));
+}
+
+body #catPanel .subcategory-btn.active:not(.subcategory-btn-all) {
+  --check-color: var(--subcategory-color, var(--v-accent));
+}
+
+body #catPanel :is(#catButtons .cat-btn, .subcategory-btn).active::before {
+  content: "\2713";
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--check-color);
+  color: #07101b;
+  font: 900 11px/1 system-ui, sans-serif;
+  text-shadow: none;
+  box-shadow: 0 0 0 2px var(--v-surface), 0 2px 6px rgba(0, 0, 0, .45);
+  pointer-events: none;
+  animation: selectionBadgeIn .3s var(--btn-ease) both;
+}
+
+@keyframes selectionBadgeIn {
+  0% { opacity: 0; transform: scale(.2) rotate(-30deg); }
+  70% { opacity: 1; transform: scale(1.18) rotate(6deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
 /* ------------------------------------------------------------ focus ring */
 /* Components used five different ring colours (yellow, lime, three cyans);
    keep each ring's shape and offset, unify the colour. */
@@ -138,6 +181,10 @@ body :is(button, a[href], input[type="range"], summary, [role="button"]):focus-v
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body #catPanel :is(#catButtons .cat-btn, .subcategory-btn).active::before {
+    animation: none;
+  }
+
   body :is(button, a[href], [role="button"]):active {
     scale: none !important;
     translate: none !important;

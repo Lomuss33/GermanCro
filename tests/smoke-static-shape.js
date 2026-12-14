@@ -403,6 +403,12 @@ assert(
 );
 assert(buttonStatesCss.includes("@media (hover: hover)") && buttonStatesCss.includes(":active:not(:disabled)"), "buttons need pointer-only hover and a press state");
 assert(buttonStatesCss.includes("outline-color: var(--v-focus) !important"), "focus rings share one colour");
+assert(buttonStatesCss.includes("selectionBadgeIn") && buttonStatesCss.includes(".active::before"), "selected topics and word types need a check badge");
+assert(
+  (await readText("src/styles/vibrant.css")).includes(".cat-btn.active:not(.mixed) :is(.cat-btn-icon, .cat-btn-label)"),
+  "selected topic labels must stay white on the dark tint",
+);
+
 assert(appSource.includes('document.addEventListener("touchstart", () => {}, { passive: true })'), "iOS needs a touch listener for :active press styles");
 
 const installGuideCss = await readText("src/styles/install-guide.css");

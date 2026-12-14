@@ -184,7 +184,9 @@ body #catPanel #catButtons .cat-btn.active:not(.mixed) {
     0 0 16px color-mix(in srgb, var(--cat-color) 32%, transparent) !important;
 }
 
-body #catPanel #catButtons .cat-btn.active:not(.mixed) .cat-btn-icon {
+body #catPanel #catButtons .cat-btn.active:not(.mixed) :is(.cat-btn-icon, .cat-btn-label) {
+  /* Older rules painted this label near-black for a bright fill; on the dark
+     tint it all but vanished. */
   color: #fff !important;
 }
 
