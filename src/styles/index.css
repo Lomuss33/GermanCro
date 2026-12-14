@@ -21,5 +21,6 @@
 @import "./game-fx.css";
 @import "./settings-panel.css";
 @import "./footer.css";
+@import "./facts-picker.css";
 @import "../../interaction-lock.css";
 @import "./10-mobile-keyboard.css";

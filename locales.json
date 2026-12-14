@@ -137,7 +137,7 @@
         "unit": "Karten",
         "roundsLabel": "Runden",
         "roundsUnit": { "one": "Runde", "few": "Runden", "other": "Runden" },
-        "newGame": "START"
+        "newGame": "Neues Spiel starten"
       },
       "search": {
         "title": "Deutschen Ausdruck nachschlagen",
@@ -784,7 +784,7 @@
         "unit": "kartica",
         "roundsLabel": "Krugovi",
         "roundsUnit": { "one": "krug", "few": "kruga", "other": "krugova" },
-        "newGame": "START"
+        "newGame": "Započni novu igru"
       },
       "search": {
         "title": "Potraži njemački izraz",
@@ -1423,7 +1423,7 @@
         "unit": "cards",
         "roundsLabel": "Rounds",
         "roundsUnit": { "one": "round", "few": "rounds", "other": "rounds" },
-        "newGame": "START"
+        "newGame": "Start new game"
       },
       "search": {
         "title": "Look up a German expression",

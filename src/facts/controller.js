@@ -18,6 +18,7 @@ import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js";
 // aria-label keeps the plain name.
 const PICKER_LABEL_BREAKS = new Map([
   ["Niedersachsen", "Nieder\u00ADsachsen"],
+  ["Nordmazedonien", "Nord\u00ADmazedonien"],
 ]);
 
 function addPickerLabelBreaks(label) {
@@ -287,12 +288,15 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     factsPickerButtons.clear();
     statePickerEl.innerHTML = "";
 
-    items.forEach((item) => {
+    items.forEach((item, index) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "state-picker-btn";
+      // --i staggers the entrance; --flag-url feeds the selected-state wash.
+      button.style.setProperty("--i", String(Math.min(index, 40)));
       if (item.flagSrc) {
         button.classList.add("has-flag");
+        button.style.setProperty("--flag-url", `url(${JSON.stringify(new URL(item.flagSrc, document.baseURI).href)})`);
 
         const copy = document.createElement("span");
         copy.className = "state-picker-btn-copy";
@@ -470,6 +474,13 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   }
 
   function initFactsPanel() {
+    // The mode buttons' artwork also tints the selected button's surface.
+    for (const button of [factsCountryBtn, factsStatesBtn, factsWorldBtn]) {
+      const emblem = button?.querySelector(".facts-switch-btn-emblem");
+      if (emblem?.src) {
+        button.style.setProperty("--flag-url", `url(${JSON.stringify(emblem.src)})`);
+      }
+    }
     factsCountryBtn.addEventListener("click", async () => {
       await loadGermanyFacts();
       factsMode = "germany";

@@ -482,6 +482,18 @@ assert(
   "site footer: quiet bar with wordmark, themed hairline and arrow-tile link, loaded in both chains",
 );
 
+const factsPickerCss = await readText("src/styles/facts-picker.css");
+assert(
+  (await readText("color-polish.css")).includes("facts-picker.css") && (await readText("src/styles/index.css")).includes("facts-picker.css")
+    && (await readText("src/facts/controller.js")).includes('"--flag-url"') && factsPickerCss.includes("var(--flag-url")
+    && factsPickerCss.includes("@keyframes factsPickIn"),
+  "facts picker: flags fade into the buttons, the chosen one fills with its flag wash, loaded in both chains",
+);
+assert(
+  !Object.values(JSON.parse(await readText("locales.json"))).some((bundle) => bundle.messages.categories.newGame === "START"),
+  "the settings panel button must say it starts a new game, not just START",
+);
+
 const installGuideCss = await readText("src/styles/install-guide.css");
 const installGuideJs = await readText("src/ui/install-guide.js");
 assert(
