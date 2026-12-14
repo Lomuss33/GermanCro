@@ -24,5 +24,6 @@
 @import "./facts-picker.css";
 @import "./facts-compare.css";
 @import "./reading.css";
+@import "./oled-polish.css";
 @import "../../interaction-lock.css";
 @import "./10-mobile-keyboard.css";
