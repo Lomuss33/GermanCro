@@ -3,6 +3,7 @@
 // it is built. Nothing loads until the learner searches or opens an
 // article, so the panel costs nothing on startup.
 import { readingPanelEl } from "../ui/dom.js";
+import { LANGUAGE_FLAG_SOURCES } from "../ui/language-flags.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js";
 import { analyzeSentence, describeWord, notesForRange, splitCompound } from "./grammar.js";
@@ -224,40 +225,56 @@ export function createReadingController({ getLocale, getCards }) {
 
     // Head: back, title, and one line of facts and links.
     const head = node("header", "reading-article-head");
-    const back = button("reading-back", "←", () => {
+    const back = button("reading-back", "", () => {
       view = "home";
       closeInspector();
       render();
     });
     back.setAttribute("aria-label", c.back);
     back.title = c.back;
+    back.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" /></svg>';
     head.append(back, node("h3", "reading-article-title", article.title));
     const totalWords = sentences.reduce((sum, sentence) => sum + sentence.words.length, 0);
-    const meta = node("p", "reading-article-meta");
-    meta.append(
-      node("span", "reading-meta-item", count(c.words, totalWords, language)),
-      node("span", "reading-meta-item", fill(c.minutes, { n: Math.max(1, Math.round(totalWords / WORDS_PER_MINUTE)) })),
-    );
-    const link = (className, text, href, code) => {
-      const anchor = node("a", className, text);
+    const link = (className, href) => {
+      const anchor = node("a", className);
       anchor.href = href;
       anchor.target = "_blank";
       anchor.rel = "noopener noreferrer";
-      if (code) {
-        anchor.lang = code;
-        anchor.dataset.lang = code;
-      }
       return anchor;
     };
-    meta.append(link("reading-article-source", "Wikipedia ↗", article.url));
-    Object.entries(article.links || {})
-      .filter(([code]) => code !== language)
-      .forEach(([code, other]) => {
-        const anchor = link("reading-article-also-link", other.title, other.url, code);
-        anchor.title = `${LANGUAGE_NAMES[code]}: ${other.title}`;
-        meta.append(anchor);
-      });
+
+    // Facts: length, reading time and the source.
+    const meta = node("p", "reading-article-meta");
+    const source = link("reading-article-source", article.url);
+    source.textContent = "Wikipedia ↗";
+    meta.append(
+      node("span", "reading-meta-item", count(c.words, totalWords, language)),
+      node("span", "reading-meta-item", fill(c.minutes, { n: Math.max(1, Math.round(totalWords / WORDS_PER_MINUTE)) })),
+      source,
+    );
+
+    // The title in all three languages, with the flags of the language
+    // dock: the one being read is marked, the others open that Wikipedia.
+    const langs = node("p", "reading-article-langs");
+    ["de", "en", "hr"].forEach((code) => {
+      const other = code === language ? { title: article.title } : article.links?.[code];
+      if (!other) return;
+      const tile = code === language ? node("span", "reading-article-lang") : link("reading-article-lang", other.url);
+      tile.dataset.lang = code;
+      tile.title = `${LANGUAGE_NAMES[code]}: ${other.title}`;
+      if (code === language) tile.setAttribute("aria-current", "true");
+      const flag = node("img", "reading-flag");
+      flag.src = LANGUAGE_FLAG_SOURCES[code];
+      flag.alt = "";
+      flag.decoding = "async";
+      flag.setAttribute("aria-hidden", "true");
+      const name = node("span", "reading-article-lang-title", other.title);
+      name.lang = code;
+      tile.append(flag, name);
+      langs.append(tile);
+    });
     head.append(meta);
+    if (langs.childElementCount > 1) head.append(langs);
     wrap.append(head);
 
     // Sections: the introduction, then one per Wikipedia heading.
