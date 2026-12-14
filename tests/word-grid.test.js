@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { describeWordGrid, createWordGridRenderer } from "../src/game/word-grid.js";
+import { describeWordGrid, createWordGridRenderer, MAX_OVERFLOW_CELLS } from "../src/game/word-grid.js";
 
 const options = {
   hints: new Set(), autofill: new Set(), difficulty: "hard",
@@ -37,6 +37,18 @@ test("easy, medium, autofill and overflow retain distinct states", () => {
   assert.equal(overflow[2].label, "extra  ");
   assert.equal(overflow[3].text, "x");
   assert.equal(describe("", "")[0].caret, true);
+});
+
+test("overtyping stays on a bounded number of cells", () => {
+  const few = flatten(describe("ja", "jaxy"));
+  assert.deepEqual(few.slice(2).map(item => item.text), ["x", "x"]);
+  const many = flatten(describe("ja", `ja${"x".repeat(60)}`));
+  const extra = many.slice(2);
+  assert.equal(extra.length, MAX_OVERFLOW_CELLS);
+  assert.equal(extra.at(-1).key, "overflow-more");
+  assert.equal(extra.at(-1).text, "\u2026");
+  assert.ok(extra.every(item => /state-bad is-overflow/.test(item.className)));
+  assert.equal(flatten(describe("ja", `ja${"x".repeat(61)}`)).length, many.length);
 });
 
 // Minimal tree fixture exercises identity and mutation behavior, without a browser dependency.

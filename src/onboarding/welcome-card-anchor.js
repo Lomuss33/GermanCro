@@ -20,7 +20,20 @@ export function createWelcomeCardAnchor({
     if (!cardHost || !isCardStart()) {
       return;
     }
-    const height = `${Math.ceil(cardHost.getBoundingClientRect().height)}px`;
+    // Measure the game card's natural height, not the height the welcome card
+    // pinned earlier: a measurement taken before the phone layout, type scale
+    // or fonts settled would otherwise stick and leave an empty bottom. The
+    // pin is restored in the same task, so nothing visibly moves.
+    const pinnedHeight = cardHost.style.getPropertyValue("--onboarding-card-height");
+    cardHost.style.removeProperty("--onboarding-card-height");
+    const naturalHeight = Math.ceil(cardHost.getBoundingClientRect().height);
+    if (naturalHeight <= 0) {
+      if (pinnedHeight) {
+        cardHost.style.setProperty("--onboarding-card-height", pinnedHeight);
+      }
+      return;
+    }
+    const height = `${naturalHeight}px`;
     dialog.style.setProperty("--onboarding-card-height", height);
     cardHost.style.setProperty("--onboarding-card-height", height);
     syncWelcomeAnchorMetrics();

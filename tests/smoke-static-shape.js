@@ -167,6 +167,15 @@ assert(
   /#onboardingDialog:not\(\.is-card-start\.is-welcome\) :is\([^)]*\.onboarding-primary-hint[^)]*\.onboarding-primary-strip[^)]*\.onboarding-primary-settings[^)]*\)\s*\{\s*display: none;/s.test(welcomeCss),
   "The shared primary button must not show the launch-card summary on tour steps (\"Next\" / \"Start\")",
 );
+const welcomeAnchorSource = await readText("src/onboarding/welcome-card-anchor.js");
+assert(
+  /removeProperty\("--onboarding-card-height"\);\s*const naturalHeight = Math\.ceil\(cardHost\.getBoundingClientRect\(\)\.height\)/.test(welcomeAnchorSource),
+  "The welcome card must re-measure the game card's natural height, so an early measurement cannot leave an empty bottom",
+);
+assert(
+  /#mainCard \.answer-guide \.answer-guide-note:empty \{\s*visibility: hidden;/.test(await readText("src/styles/10-mobile-keyboard.css")),
+  "The answer note keeps its line when empty, so typing a mistake does not change the card height",
+);
 assert(
   tourSource.includes("data-available") || tourSource.includes("dataset.available"),
   "The start-button round count must be capped by the cards the current filters offer",

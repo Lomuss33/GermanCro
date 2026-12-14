@@ -3,6 +3,8 @@ import {
   isGuideSeparatorChar, getGuideSeparatorSymbol,
 } from "./answer-analysis.js";
 
+export const MAX_OVERFLOW_CELLS = 3;
+
 // Describe feedback separately from DOM updates so unchanged letters stay untouched.
 export function describeWordGrid(target, typed, {
   hints, autofill, difficulty, separatorLabel,
@@ -56,8 +58,21 @@ export function describeWordGrid(target, typed, {
         const index = token.start + offset;
         return describe(index, target[index], false);
       }) });
-  for (let index = target.length; index < typed.length; index += 1) {
+  // Extra characters past the answer get a few "x" cells, then one "…" cell:
+  // one cell per keystroke would wrap into new rows and grow the card forever.
+  const extraCount = Math.max(0, typed.length - target.length);
+  const shownExtra = extraCount > MAX_OVERFLOW_CELLS ? MAX_OVERFLOW_CELLS - 1 : extraCount;
+  for (let index = target.length; index < target.length + shownExtra; index += 1) {
     items.push(describe(index, typed[index], isGuideSeparatorChar(typed[index]), true));
+  }
+  if (extraCount > shownExtra) {
+    items.push({
+      key: "overflow-more",
+      className: "wchar state-bad is-overflow is-overflow-more",
+      text: "\u2026",
+      kind: null,
+      label: null,
+    });
   }
   if (!terminal && (typed.length > target.length || !target.length)) {
     items.push({ key: "end-caret", className: "answer-guide-inline-caret", caret: true });

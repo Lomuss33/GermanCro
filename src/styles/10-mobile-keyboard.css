@@ -20,6 +20,27 @@ body.layout-phone-portrait #mainCard .stats-bar .stat-value {
   font-size: 0.85em;
 }
 
+/* The answer note ("Red marks the first mistake.") keeps one reserved
+   line whether it is empty or not, so typing a mistake never changes the card's
+   height and pushes the page down. The texts are short enough for one line; the
+   ellipsis only guards against very narrow screens. */
+#mainCard .answer-guide .answer-guide-note {
+  display: block;
+  box-sizing: content-box;
+  width: 100%;
+  max-width: 100%;
+  height: 1.2em;
+  min-height: 1.2em;
+  overflow: hidden;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#mainCard .answer-guide .answer-guide-note:empty {
+  visibility: hidden;
+}
+
 /* Short phones (about 640px tall, e.g. 360x640): the normal phone layout is
    taller than the space above an on-screen keyboard, which hid the skip and hint
    buttons while typing. Tighten the spacing above the answer guide's action row
@@ -66,5 +87,12 @@ body.layout-phone-portrait #mainCard .stats-bar .stat-value {
   body.layout-phone-portrait #mainCard .answer-guide-body {
     min-height: 0;
     padding-block: 0;
+  }
+
+  /* No spare line for the note here: the red cells already mark the mistake,
+     and screen readers still get the note through the answer field's
+     aria-describedby. */
+  body.layout-phone-portrait #mainCard .answer-guide .answer-guide-note {
+    display: none;
   }
 }
