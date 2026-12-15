@@ -44,12 +44,14 @@ export function createNumericalInsights(population, area, germanyArea, locale) {
   return insights;
 }
 
+const NON_UN_PLACES = new Set(["vatikanstadt", "taiwan", "palaestina", "kosovo", "westsahara"]);
+
 export function getPlaceContext(kind, id, locale) {
   const copy = factsInsightCopy(locale);
   if (kind === "state") return [{ label: copy.federal }];
-  if (kind === "eu" || kind === "world") return [];
+  if (kind === "eu" || kind === "world" || kind === "continent") return [];
   if (id === "england") return [{ label: copy.constituent }];
-  if (id === "vatikanstadt") return [];
+  if (NON_UN_PLACES.has(id)) return [];
   const german = kind === "germany";
   const member = (set) => german || set.has(id);
   const badges = [{ label: copy.un, url: "https://www.un.org/about-us/member-states" }];

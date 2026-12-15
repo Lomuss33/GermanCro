@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 42">
+  <rect width="60" height="42" fill="#eef8ff"/>
+  <g fill="none" stroke="#0877c8" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Simplified exterior contours of Africa. -->
+    <path d="M22.4 5.2 27.2 4.4 31.6 5.9 36.4 6.5 39.1 10.6 41.8 15.2 45.4 15.8 44.3 19.6 41.6 22.8 40.9 27.3 38.6 31.6 35.1 35.7 31.6 37.9 28.9 36.2 27.4 31.8 26.7 26.6 25.2 22.1 21.8 20.6 17.6 19.8 14.8 17.1 15.2 13.3 17.9 9.8 20.1 6.9 22.4 5.2Z"/>
+    <path d="M43.2 27.8 44.9 26.1 45.3 29.8 43.4 32.4 42.3 30.8Z"/>
+  </g>
+</svg>

@@ -1,4 +1,7 @@
 import {
+  factsAfricaBtn,
+  factsAmericasBtn,
+  factsAsiaBtn,
   factsBlindToggle,
   factsContentEl,
   factsCountryBtn,
@@ -104,15 +107,30 @@ function waitForIdleTurn() {
 export function createFactsController({ t, getLocale, getLocaleBundle, getTargetLanguage }) {
   let germanyFacts = null;
   let europeFacts = null;
+  let asiaFacts = null;
+  let africaFacts = null;
+  let americasFacts = null;
   let worldFacts = null;
 
   let germanyLoadPromise = null;
   let europeLoadPromise = null;
+  let asiaLoadPromise = null;
+  let africaLoadPromise = null;
+  let americasLoadPromise = null;
   let worldLoadPromise = null;
   let factsLoadPromise = null;
   let factsLoaded = false;
 
-  // The open list: "germany" (states), "europe" or "world".
+  const LIST_BUTTONS = {
+    germany: factsCountryBtn,
+    europe: factsStatesBtn,
+    asia: factsAsiaBtn,
+    africa: factsAfricaBtn,
+    americas: factsAmericasBtn,
+    world: factsWorldBtn,
+  };
+
+  // The open list: "germany" (states), "europe", "asia", "africa", "americas" or "world".
   let factsMode = "germany";
   // Up to two picks, oldest first, from any of the lists: a German state
   // can be compared with a country anywhere. One pick shows its facts (when
@@ -240,11 +258,58 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     return europeLoadPromise;
   }
 
+  function loadAsiaFacts() {
+    if (!asiaLoadPromise) {
+      asiaLoadPromise = fetchJson("asia-facts.json", null).then((raw) => {
+        asiaFacts = normalizeEuropeFacts(raw);
+        return asiaFacts;
+      });
+    }
+    return asiaLoadPromise;
+  }
+
+  function loadAfricaFacts() {
+    if (!africaLoadPromise) {
+      africaLoadPromise = fetchJson("africa-facts.json", null).then((raw) => {
+        africaFacts = normalizeEuropeFacts(raw);
+        return africaFacts;
+      });
+    }
+    return africaLoadPromise;
+  }
+
+  function loadAmericasFacts() {
+    if (!americasLoadPromise) {
+      americasLoadPromise = fetchJson("americas-facts.json", null).then((raw) => {
+        americasFacts = normalizeEuropeFacts(raw);
+        return americasFacts;
+      });
+    }
+    return americasLoadPromise;
+  }
+
   function loadWorldFacts() {
     if (!worldLoadPromise) {
-      worldLoadPromise = fetchJson("world-facts.json", null).then((raw) => {
+      worldLoadPromise = Promise.all([
+        fetchJson("world-facts.json", null),
+        loadEuropeFacts(),
+        loadAsiaFacts(),
+        loadAfricaFacts(),
+        loadAmericasFacts(),
+      ]).then(([raw, eu, as, af, am]) => {
         const normalized = normalizeEuropeFacts(raw);
         if (normalized) {
+          const seen = new Set();
+          const mergedCountries = [];
+          for (const collection of [eu, as, af, am, normalized]) {
+            for (const country of collection?.countries || []) {
+              if (country?.id && !seen.has(country.id)) {
+                seen.add(country.id);
+                mergedCountries.push(country);
+              }
+            }
+          }
+          normalized.countries = mergedCountries;
           normalized.union = {
             ...normalized.union,
             name: "UN",
@@ -262,52 +327,52 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     return worldLoadPromise;
   }
 
+  function getCollection(mode) {
+    return {
+      germany: germanyFacts,
+      europe: europeFacts,
+      asia: asiaFacts,
+      africa: africaFacts,
+      americas: americasFacts,
+      world: worldFacts,
+    }[mode] || null;
+  }
+
   function updateFactsModeButtons() {
-    factsCountryBtn.classList.toggle("active", factsMode === "germany");
-    factsStatesBtn.classList.toggle("active", factsMode === "europe");
-    factsWorldBtn.classList.toggle("active", factsMode === "world");
+    Object.entries(LIST_BUTTONS).forEach(([mode, button]) => {
+      button?.classList.toggle("active", factsMode === mode);
+    });
   }
 
   function updateStatePickerVisibility() {
-    const showGermanyPicker = factsMode === "germany" && Boolean(germanyFacts);
-    const showEuropePicker = factsMode === "europe" && Boolean(europeFacts);
-    const showWorldPicker = factsMode === "world" && Boolean(worldFacts);
-    statePickerWrap.classList.toggle("is-open", !factsQuizOn && (showGermanyPicker || showEuropePicker || showWorldPicker));
+    const pickerMode = getFactsPickerMode();
+    statePickerWrap.classList.toggle("is-open", !factsQuizOn && Boolean(getCollection(pickerMode)));
   }
 
   function getFactsPickerMode() {
-    return factsMode === "world" || factsMode === "europe" ? factsMode : "germany";
+    return Object.hasOwn(LIST_BUTTONS, factsMode) ? factsMode : "germany";
   }
 
   function getFactsPickerItems() {
     const pickerMode = getFactsPickerMode();
-    return pickerMode === "germany"
-      ? (germanyFacts?.states || []).map((state) => ({
-          id: state.id,
-          label: STATE_NAMES[state.id]?.[getLocale()] || state.name,
-          flagSrc: getStateFlagPath(state.id),
-          ariaLabel: t("facts.picker.stateButton", { name: STATE_NAMES[state.id]?.[getLocale()] || state.name }),
-          onClick: () => toggleFactsPick("germany", state.id),
-        }))
-      : pickerMode === "world"
-      ? (worldFacts?.countries || []).map((country) => ({
-          id: country.id,
-          label: getLocalizedCountryNameById(country.id, country.name),
-          flagSrc: country.flag_image || "",
-          ariaLabel: t("facts.picker.countryButton", {
-            name: getLocalizedCountryNameById(country.id, country.name),
-          }),
-          onClick: () => toggleFactsPick("world", country.id),
-        }))
-      : (europeFacts?.countries || []).map((country) => ({
-          id: country.id,
-          label: getLocalizedCountryNameById(country.id, country.name),
-          flagSrc: country.flag_image || "",
-          ariaLabel: t("facts.picker.countryButton", {
-            name: getLocalizedCountryNameById(country.id, country.name),
-          }),
-          onClick: () => toggleFactsPick("europe", country.id),
-        }));
+    if (pickerMode === "germany") {
+      return (germanyFacts?.states || []).map((state) => ({
+        id: state.id,
+        label: STATE_NAMES[state.id]?.[getLocale()] || state.name,
+        flagSrc: getStateFlagPath(state.id),
+        ariaLabel: t("facts.picker.stateButton", { name: STATE_NAMES[state.id]?.[getLocale()] || state.name }),
+        onClick: () => toggleFactsPick("germany", state.id),
+      }));
+    }
+    return (getCollection(pickerMode)?.countries || []).map((country) => ({
+      id: country.id,
+      label: getLocalizedCountryNameById(country.id, country.name),
+      flagSrc: country.flag_image || "",
+      ariaLabel: t("facts.picker.countryButton", {
+        name: getLocalizedCountryNameById(country.id, country.name),
+      }),
+      onClick: () => toggleFactsPick(pickerMode, country.id),
+    }));
   }
 
   function findPickIndex(list, id) {
@@ -345,7 +410,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     if (list === "germany") {
       return germanyFacts?.states || [];
     }
-    return (list === "world" ? worldFacts : europeFacts)?.countries || [];
+    return getCollection(list)?.countries || [];
   }
 
   function getPickEntry(pick) {
@@ -540,11 +605,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   function renderFactsSelectionNow() {
     syncFactsModeToggles();
     const pickerMode = getFactsPickerMode();
-    const collection = pickerMode === "germany"
-      ? germanyFacts
-      : pickerMode === "world"
-        ? worldFacts
-        : europeFacts;
+    const collection = getCollection(pickerMode);
 
     if (!collection) {
       viewRenderer.renderFactsError();
@@ -585,17 +646,17 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       const [{ list, data }] = picked;
       if (list === "germany") {
         viewRenderer.renderStateFacts(data, germanyFacts?.country);
-      } else if (list === "world") {
-        viewRenderer.renderWorldCountryFacts(data);
       } else {
-        viewRenderer.renderEuropeanCountryFacts(data);
+        viewRenderer.renderCountryDetailFacts(data);
       }
     } else if (pickerMode === "germany") {
       viewRenderer.renderCountryFacts(collection.country);
+    } else if (pickerMode === "europe") {
+      viewRenderer.renderEuropeOverview(collection.union);
     } else if (pickerMode === "world") {
       viewRenderer.renderWorldOverview(collection.union);
     } else {
-      viewRenderer.renderEuropeOverview(collection.union);
+      viewRenderer.renderContinentOverview(pickerMode, collection.union);
     }
 
     updateFactsModeButtons();
@@ -649,27 +710,31 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   }
 
   function refreshFactsPanelData() {
-    const hasGermanyFacts = Boolean(germanyFacts);
-    const hasEuropeFacts = Boolean(europeFacts?.countries?.length);
-    const hasWorldFacts = Boolean(worldFacts?.countries?.length);
+    const availability = {
+      germany: Boolean(germanyFacts),
+      europe: Boolean(europeFacts?.countries?.length),
+      asia: Boolean(asiaFacts?.countries?.length),
+      africa: Boolean(africaFacts?.countries?.length),
+      americas: Boolean(americasFacts?.countries?.length),
+      world: Boolean(worldFacts?.countries?.length),
+    };
 
-    factsCountryBtn.disabled = factsLoaded && !hasGermanyFacts;
-    factsStatesBtn.disabled = factsLoaded && !hasEuropeFacts;
-    factsWorldBtn.disabled = factsLoaded && !hasWorldFacts;
+    Object.entries(LIST_BUTTONS).forEach(([mode, button]) => {
+      if (button) {
+        button.disabled = factsLoaded && !availability[mode];
+      }
+    });
 
-    if (!hasGermanyFacts && !hasEuropeFacts && !hasWorldFacts) {
+    const firstAvailable = Object.keys(availability).find((mode) => availability[mode]);
+    if (!firstAvailable) {
       updateFactsModeButtons();
       updateStatePickerVisibility();
       viewRenderer.renderFactsError();
       return;
     }
 
-    if (factsMode === "germany" && !hasGermanyFacts) {
-      factsMode = hasEuropeFacts ? "europe" : "world";
-    } else if (factsMode === "europe" && !hasEuropeFacts) {
-      factsMode = hasGermanyFacts ? "germany" : "world";
-    } else if (factsMode === "world" && !hasWorldFacts) {
-      factsMode = hasGermanyFacts ? "germany" : "europe";
+    if (!availability[factsMode]) {
+      factsMode = firstAvailable;
     }
 
     renderFactsSelection();
@@ -692,6 +757,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
         }
 
         await waitForIdleTurn();
+        await Promise.all([loadAsiaFacts(), loadAfricaFacts(), loadAmericasFacts()]);
         await loadWorldFacts();
         factsLoaded = true;
         refreshFactsPanelData();
@@ -776,14 +842,14 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     blindDealing = true;
     blindRandomBtn?.setAttribute("aria-busy", "true");
     try {
-      await Promise.all([loadGermanyFacts(), loadEuropeFacts(), loadWorldFacts()]);
+      await Promise.all([loadGermanyFacts(), loadWorldFacts()]);
     } finally {
       blindDealing = false;
       blindRandomBtn?.removeAttribute("aria-busy");
     }
     const seen = new Set();
     const pool = [];
-    for (const list of ["germany", "europe", "world"]) {
+    for (const list of ["germany", "europe", "asia", "africa", "americas", "world"]) {
       for (const entry of getListEntries(list)) {
         if (entry?.id && !seen.has(entry.id)) {
           seen.add(entry.id);
@@ -861,41 +927,38 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   function initFactsPanel() {
     initFactsModeToggles();
     // The mode buttons' artwork also tints the selected button's surface.
-    for (const button of [factsCountryBtn, factsStatesBtn, factsWorldBtn]) {
+    for (const button of Object.values(LIST_BUTTONS)) {
       const emblem = button?.querySelector(".facts-switch-btn-emblem");
       if (emblem?.src) {
         button.style.setProperty("--flag-url", `url(${JSON.stringify(emblem.src)})`);
       }
     }
-    factsCountryBtn.addEventListener("click", async () => {
+    factsCountryBtn?.addEventListener("click", async () => {
       await loadGermanyFacts();
       factsMode = "germany";
       renderFactsSelection();
       scrollFactsPanelTopIntoView();
     });
 
-    factsStatesBtn.addEventListener("click", async () => {
-      await loadEuropeFacts();
-      if (!europeFacts || !europeFacts.countries.length) {
-        viewRenderer.renderFactsError();
-        return;
-      }
+    const countryListLoaders = {
+      europe: loadEuropeFacts,
+      asia: loadAsiaFacts,
+      africa: loadAfricaFacts,
+      americas: loadAmericasFacts,
+      world: loadWorldFacts,
+    };
 
-      factsMode = "europe";
-      renderFactsSelection();
-      scrollFactsPanelTopIntoView();
-    });
-
-    factsWorldBtn.addEventListener("click", async () => {
-      await loadWorldFacts();
-      if (!worldFacts || !worldFacts.countries.length) {
-        viewRenderer.renderFactsError();
-        return;
-      }
-
-      factsMode = "world";
-      renderFactsSelection();
-      scrollFactsPanelTopIntoView();
+    Object.entries(countryListLoaders).forEach(([mode, loader]) => {
+      LIST_BUTTONS[mode]?.addEventListener("click", async () => {
+        const data = await loader();
+        if (!data || !data.countries?.length) {
+          viewRenderer.renderFactsError();
+          return;
+        }
+        factsMode = mode;
+        renderFactsSelection();
+        scrollFactsPanelTopIntoView();
+      });
     });
 
     refreshFactsPanelData();

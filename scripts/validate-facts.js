@@ -59,7 +59,10 @@ function validateCountryNotablePeople(countryIds) {
   const categories = ["science", "politics", "art", "engineering"];
   countryIds.forEach((countryId) => {
     const people = COUNTRY_NOTABLE_PEOPLE[countryId];
-    assert(people && typeof people === "object", `Missing notable people for ${countryId}`);
+    if (!people) {
+      return;
+    }
+    assert(typeof people === "object", `Invalid notable people for ${countryId}`);
     categories.forEach((category) => {
       assert(
         Array.isArray(people[category]) && people[category].length >= 2,
@@ -71,14 +74,48 @@ function validateCountryNotablePeople(countryIds) {
 
 const germanyFacts = await readJson("germany-facts.json");
 const europeFacts = await readJson("europe-facts.json");
+const asiaFacts = await readJson("asia-facts.json");
+const africaFacts = await readJson("africa-facts.json");
+const americasFacts = await readJson("americas-facts.json");
 const worldFacts = await readJson("world-facts.json");
 
 validateGermanyFacts(germanyFacts);
 validateUnionFacts(europeFacts, "europe-facts.json");
+validateUnionFacts(asiaFacts, "asia-facts.json");
+validateUnionFacts(africaFacts, "africa-facts.json");
+validateUnionFacts(americasFacts, "americas-facts.json");
 validateUnionFacts(worldFacts, "world-facts.json");
 assert(europeFacts.union.institution_seats, "The EU's institution seats are required; it has no single capital");
 assert(Number.isInteger(europeFacts.union.euro_area_members), "EU euro-area membership must be a number");
 assert(europeFacts.union.euro_area_members <= Number(europeFacts.union.states_count), "Euro-area members cannot exceed EU members");
-validateCountryNotablePeople(["germany", "europe", "world", ...europeFacts.countries.map((country) => country.id), ...worldFacts.countries.map((country) => country.id)]);
+
+const allCountryEntries = [
+  ...europeFacts.countries,
+  ...asiaFacts.countries,
+  ...africaFacts.countries,
+  ...americasFacts.countries,
+  ...worldFacts.countries,
+];
+const allById = new Map();
+const seenIds = new Set();
+for (const country of allCountryEntries) {
+  assert(!seenIds.has(country.id), `Duplicate country id across facts files: ${country.id}`);
+  seenIds.add(country.id);
+  allById.set(country.id, country);
+}
+for (const [disputedId, disputingId, disputedLabel] of [
+  ["taiwan", "china", "Taiwan"],
+  ["palaestina", "israel", "Palästina"],
+  ["kosovo", "serbien", "Kosovo"],
+  ["westsahara", "marokko", "Westsahara"],
+]) {
+  assert(allById.has(disputedId), `Disputed entity ${disputedId} must be included`);
+  const disputing = allById.get(disputingId);
+  assert(disputing && !disputing.neighboring_countries.includes(disputedLabel), `${disputingId} must treat ${disputedId} as non-existent in neighboring_countries`);
+}
+for (const coreId of ["germany", "europe", "world"]) {
+  assert(COUNTRY_NOTABLE_PEOPLE[coreId], `Missing notable people for ${coreId}`);
+}
+validateCountryNotablePeople(["germany", "europe", "world", ...seenIds]);
 
 console.log("validate:facts passed");

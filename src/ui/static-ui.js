@@ -36,6 +36,9 @@ import {
   factsPanelSubtitleEl,
   factsPanelTitleEl,
   factsStatesBtn,
+  factsAsiaBtn,
+  factsAfricaBtn,
+  factsAmericasBtn,
   factsWorldBtn,
   finalCorrectLabelEl,
   finalSkippedLabelEl,
@@ -367,6 +370,9 @@ export function renderStaticLabels({
   setLocalizedText(factsBlindToggle?.querySelector(".facts-mode-toggle-hint"), "facts.modes.blindHint");
   setLocalizedText(factsCountryBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.germany");
   setLocalizedText(factsStatesBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.europe");
+  setLocalizedText(factsAsiaBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.asia");
+  setLocalizedText(factsAfricaBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.africa");
+  setLocalizedText(factsAmericasBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.americas");
   setLocalizedText(factsWorldBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.world");
   setLocalizedAriaLabel(siteFooterNavEl, "footer.nav");
   setLocalizedText(siteFooterLinkLabelEl, "footer.site");

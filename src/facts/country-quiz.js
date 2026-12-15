@@ -40,6 +40,7 @@ const OPTION_LETTERS = ["A", "B", "C"];
 // Auto-next: a right answer moves on sooner than one to read up on.
 const AUTO_NEXT_MS = { right: 1500, other: 2600 };
 
+const COUNTRY_LISTS = ["europe", "asia", "africa", "americas", "world"];
 const PEOPLE_GROUPS = [["science", "🔬"], ["engineering", "⚙️"], ["art", "🎨"], ["politics", "🗳️"]];
 const BURST_RIGHT = ["✨", "⭐", "💫", "🌟", "✨", "⭐", "💫", "✨"];
 const BURST_BIG = ["🎉", "✨", "⭐", "🎊", "🌟", "💫", "🎉", "✨", "🥳", "⭐"];
@@ -238,22 +239,22 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       value: (list, entry) => translateFactYear(entry.joined_or_founded),
     },
     currency: {
-      icon: "💶", ease: 2, lists: ["europe", "world"],
+      icon: "💶", ease: 2, lists: COUNTRY_LISTS,
       label: () => t("facts.fields.currency"),
       value: (list, entry) => translateFactScalar(entry.currency),
     },
     language: {
-      icon: "🗣️", ease: 2, lists: ["europe", "world"],
+      icon: "🗣️", ease: 2, lists: COUNTRY_LISTS,
       label: () => t("facts.fields.language"),
       value: (list, entry) => translateFactScalar(entry.language),
     },
     callingCode: {
-      icon: "📞", ease: 1, lists: ["europe", "world"],
+      icon: "📞", ease: 1, lists: COUNTRY_LISTS,
       label: () => t("facts.fields.callingCode"),
       value: (list, entry) => entry.calling_code || "",
     },
     internetTld: {
-      icon: "🌐", ease: 2, lists: ["europe", "world"],
+      icon: "🌐", ease: 2, lists: COUNTRY_LISTS,
       label: () => t("facts.fields.internetTld"),
       value: (list, entry) => entry.internet_tld || "",
     },

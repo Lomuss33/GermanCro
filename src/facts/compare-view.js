@@ -58,8 +58,7 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     translateFactQuantity,
     translateFactYear,
     translateFactTimeZone,
-    getEuropeanStateForm,
-    getWorldStateForm,
+    getCountryStateForm,
     buildStateOverview,
     buildCountryOverview,
   } = translator;
@@ -116,9 +115,7 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
           : translateFactScalar(data.region),
         status: isState
           ? translateFactScalar(data.state_type)
-          : list === "world"
-            ? getWorldStateForm(data.id, data.state_form)
-            : getEuropeanStateForm(data.id, data.state_form),
+          : getCountryStateForm(data.id, data.state_form),
         currency: translateFactScalar(source?.currency),
         language: translateFactScalar(source?.language),
         // Germany's data says "MEZ / MESZ"; written as an offset it lines up

@@ -54,7 +54,7 @@ if (!browser) {
     assert.ok(count && Number(count.replace(/\D/g, "")) > 0,
       "Production startup must load a nonempty card deck");
     assert.match(stdout, /data-topic="basics"/, "Category controls must render");
-    assert.match(stdout, /data-picker-mode="(?:germany|europe|world)"/,
+    assert.match(stdout, /data-picker-mode="(?:germany|europe|asia|africa|americas|world)"/,
       "Facts controls must render");
     const factQueries = [...stdout.matchAll(/<a\b[^>]*class="[^"]*\bfacts-card-link\b[^"]*"[^>]*>/g)]
       .map(([tag]) => tag.match(/\bhref="([^"]+)"/)?.[1])

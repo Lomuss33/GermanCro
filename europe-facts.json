@@ -23,9 +23,9 @@
     "time_zone": "UTC+00:00 bis UTC+02:00",
     "internet_tld": ".eu",
     "gdp_nominal": "ca. 17 Billionen EUR",
-      "overview": "Die Europäische Union vereint 27 Mitgliedstaaten in einem gemeinsamen politischen und wirtschaftlichen Raum. Binnenmarkt, Freizügigkeit und gemeinsame Regeln prägen ihren Alltag; ihre Institutionen arbeiten vor allem in Brüssel, Straßburg und Luxemburg. Zwischen Atlantik, Ostsee, Alpen und Mittelmeer trifft dabei eine außergewöhnliche sprachliche, kulturelle und landschaftliche Vielfalt zusammen.",
-      "overview_hr": "Europska unija okuplja 27 država članica u zajedničkom političkom i gospodarskom prostoru. Jedinstveno tržište, slobodno kretanje i zajednička pravila oblikuju njezin svakodnevni rad, a institucije djeluju ponajprije u Bruxellesu, Strasbourgu i Luxembourgu. Između Atlantika, Baltičkog mora, Alpa i Sredozemlja susreću se iznimna jezična, kulturna i krajobrazna raznolikost.",
-      "overview_en": "The European Union brings 27 member states together in a shared political and economic area. Its single market, freedom of movement and common rules shape everyday cooperation, while its institutions work chiefly in Brussels, Strasbourg and Luxembourg. From the Atlantic and Baltic to the Alps and Mediterranean, it brings together exceptional linguistic, cultural and geographic diversity.",
+    "overview": "Die Europäische Union vereint 27 Mitgliedstaaten in einem gemeinsamen politischen und wirtschaftlichen Raum. Binnenmarkt, Freizügigkeit und gemeinsame Regeln prägen ihren Alltag; ihre Institutionen arbeiten vor allem in Brüssel, Straßburg und Luxemburg. Zwischen Atlantik, Ostsee, Alpen und Mittelmeer trifft dabei eine außergewöhnliche sprachliche, kulturelle und landschaftliche Vielfalt zusammen.",
+    "overview_hr": "Europska unija okuplja 27 država članica u zajedničkom političkom i gospodarskom prostoru. Jedinstveno tržište, slobodno kretanje i zajednička pravila oblikuju njezin svakodnevni rad, a institucije djeluju ponajprije u Bruxellesu, Strasbourgu i Luxembourgu. Između Atlantika, Baltičkog mora, Alpa i Sredozemlja susreću se iznimna jezična, kulturna i krajobrazna raznolikost.",
+    "overview_en": "The European Union brings 27 member states together in a shared political and economic area. Its single market, freedom of movement and common rules shape everyday cooperation, while its institutions work chiefly in Brussels, Strasbourg and Luxembourg. From the Atlantic and Baltic to the Alps and Mediterranean, it brings together exceptional linguistic, cultural and geographic diversity.",
     "neighboring_countries": [
       "Atlantik",
       "Mittelmeer",
@@ -382,8 +382,8 @@
       "capital": "Belgrad",
       "region": "Südosteuropa",
       "state_form": "Souveraener Staat",
-      "population": "6.567.783",
-      "area_km2": "77.589 km2",
+      "population": "8.220.000",
+      "area_km2": "88.499 km2",
       "currency": "Serbian dinar (RSD)",
       "language": "Serbisch",
       "time_zone": "UTC+01:00",
@@ -394,14 +394,14 @@
       "overview_hr": "Srednjovjekovna srpska carstva ostavila su važne samostane prije nego što su veliki dijelovi zemlje došli pod osmansku vlast. Srbija je međunarodno priznata kao neovisna 1878., kasnije je pripala Jugoslaviji i postoji kao neovisna republika od 2006. Informacijska tehnologija, opskrba automobilima, poljoprivreda, prerada hrane, rudarstvo i energetika važne su industrije. Beogradska tvrđava, manastiri Studenica, Đerdapska klisura i Nacionalni park Tara spajaju povijest i prirodu.",
       "overview_en": "Medieval Serbian empires left important monasteries before large parts of the country came under Ottoman rule. Serbia was internationally recognized as independent in 1878, later belonged to Yugoslavia and has existed as an independent republic since 2006. Information technology, automotive supply, agriculture, food processing, mining and energy are important industries. The Belgrade Fortress, the monasteries of Studenica, the Djerdap Gorge and the Tara National Park combine history and nature.",
       "neighboring_countries": [
+        "Albanien",
         "Bosnien und Herzegowina",
         "Bulgarien",
         "Kroatien",
-        "Ungarn",
-        "Kosovo",
-        "Nordmazedonien",
         "Montenegro",
-        "Rumänien"
+        "Nordmazedonien",
+        "Rumänien",
+        "Ungarn"
       ],
       "languages_list": [
         "Serbisch"
@@ -1283,6 +1283,246 @@
         "UTC+01:00"
       ],
       "flag_image": "https://flagcdn.com/ad.svg"
+    },
+    {
+      "id": "estland",
+      "name": "Estland",
+      "official_name": "Republik Estland",
+      "capital": "Tallinn",
+      "region": "Nordeuropa",
+      "state_form": "Parlamentarische Republik",
+      "population": "1.374.687",
+      "area_km2": "45.339 km2",
+      "currency": "Euro (EUR)",
+      "language": "Estnisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+372",
+      "internet_tld": ".ee",
+      "landlocked": "Nein",
+      "overview": "Estland gehörte historisch zum Einflussbereich des Deutschen Ordens, Schwedens und Russlands, bevor 1918 die erste Republik ausgerufen wurde. Nach dem Zweiten Weltkrieg folgte die sowjetische Besetzung, bis das Land 1991 friedlich seine Unabhängigkeit wiedererlangte und 2004 der EU beitrat. Heute gilt Estland als Vorreiter bei digitaler Verwaltung, Softwareentwicklung, Start-ups, Holzverarbeitung und sauberer Energie. Die mittelalterliche Altstadt von Tallinn, über zweitausend Ostseeinseln und weite Moor- und Waldlandschaften prägen das Land.",
+      "overview_hr": "Estonija je povijesno bila pod utjecajem Teutonskog reda, Švedske i Rusije prije nego što je 1918. proglašena prva republika. Nakon Drugog svjetskog rata uslijedila je sovjetska okupacija sve do mirne obnove neovisnosti 1991. i ulaska u EU 2004. Danas je Estonija predvodnik u digitalnoj upravi, razvoju softvera, start-upovima, drvnoj industriji i čistoj energiji. Srednjovjekovna jezgra Tallinna, više od dvije tisuće baltičkih otoka te prostrane šume i močvare obilježavaju zemlju.",
+      "overview_en": "Estonia was historically shaped by the Teutonic Order, Sweden and Russia before its first republic was proclaimed in 1918. Soviet occupation after the Second World War lasted until peaceful independence was restored in 1991, followed by EU membership in 2004. Today Estonia is a pioneer in digital government, software, start-ups, timber and clean energy. Tallinn's medieval Old Town, over two thousand Baltic islands and vast forests and bogs define the country.",
+      "neighboring_countries": [
+        "Lettland",
+        "Russland"
+      ],
+      "languages_list": [
+        "Estnisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/ee.svg"
+    },
+    {
+      "id": "lettland",
+      "name": "Lettland",
+      "official_name": "Republik Lettland",
+      "capital": "Riga",
+      "region": "Nordeuropa",
+      "state_form": "Parlamentarische Republik",
+      "population": "1.871.882",
+      "area_km2": "64.589 km2",
+      "currency": "Euro (EUR)",
+      "language": "Lettisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+371",
+      "internet_tld": ".lv",
+      "landlocked": "Nein",
+      "overview": "Lettland lag jahrhundertelang an den Handelswegen der Hanse an der Düna und stand unter schwedischer, polnischer und russischer Herrschaft. Die 1918 gegründete Republik erlangte 1991 nach Jahrzehnten sowjetischer Herrschaft wieder ihre Souveränität und trat 2004 der EU und NATO bei. Holz- und Forstwirtschaft, Lebensmittelindustrie, Logistik über die eisfreien Ostseehäfen und Informationstechnologie tragen die Wirtschaft. Rigas Jugendstilviertel, die weiten Sandstrände von Jūrmala und der Nationalpark Gauja sind prägende Wahrzeichen.",
+      "overview_hr": "Latvija je stoljećima ležala na hanzeatskim trgovačkim putovima uz Zapadnu Dvinu pod švedskom, poljskom i ruskom vlašću. Republika osnovana 1918. obnovila je suverenitet 1991. nakon desetljeća sovjetske vlasti te se 2004. pridružila EU-u i NATO-u. Drvna industrija, prehrambeni sektor, logistika preko baltičkih luka i informacijska tehnologija nose gospodarstvo. Rigijska secesijska četvrt, duge pješčane plaže Jūrmale i Nacionalni park Gauja glavne su znamenitosti.",
+      "overview_en": "Latvia lay for centuries along Hanseatic trade routes on the Daugava under Swedish, Polish and Russian rule. Founded in 1918, the republic regained sovereignty in 1991 after decades of Soviet rule and joined the EU and NATO in 2004. Forestry and wood processing, food manufacturing, Baltic port logistics and information technology drive the economy. Riga's Art Nouveau district, Jūrmala's long sandy beaches and Gauja National Park are defining landmarks.",
+      "neighboring_countries": [
+        "Weißrussland",
+        "Estland",
+        "Litauen",
+        "Russland"
+      ],
+      "languages_list": [
+        "Lettisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/lv.svg"
+    },
+    {
+      "id": "litauen",
+      "name": "Litauen",
+      "official_name": "Republik Litauen",
+      "capital": "Vilnius",
+      "region": "Nordeuropa",
+      "state_form": "Semipräsidentielle Republik",
+      "population": "2.885.891",
+      "area_km2": "65.300 km2",
+      "currency": "Euro (EUR)",
+      "language": "Litauisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+370",
+      "internet_tld": ".lt",
+      "landlocked": "Nein",
+      "overview": "Das Großfürstentum Litauen reichte im Spätmittelalter von der Ostsee bis zum Schwarzen Meer und bildete lange eine Union mit Polen. Nach der Unabhängigkeit 1918 und der sowjetischen Besetzung erklärte Litauen 1990 als erste Sowjetrepublik seinen Austritt und trat 2004 der EU bei. Lasertechnik, Biotechnologie, Finanztechnologie, Logistik und Maschinenbau bilden starke Wirtschaftssektoren. Die barocke Altstadt von Vilnius, die Wasserburg Trakai und die Wanderdünen der Kurischen Nehrung ziehen Besucher an.",
+      "overview_hr": "Veliko Kneževstvo Litva protezalo se u kasnom srednjem vijeku od Baltičkog do Crnog mora i dugo je tvorilo uniju s Poljskom. Nakon neovisnosti 1918. i sovjetske okupacije, Litva je 1990. prva proglasila odcjepljenje od SSSR-a i ušla u EU 2004. Laserska tehnologija, biotehnologija, fintech, logistika i strojarstvo snažni su gospodarski sektori. Barokna jezgra Vilniusa, vodeni dvorac Trakai i dine Kuronske prevlake privlače posjetitelje.",
+      "overview_en": "The Grand Duchy of Lithuania stretched from the Baltic to the Black Sea in the late Middle Ages and long formed a union with Poland. Following independence in 1918 and Soviet occupation, Lithuania became the first republic to declare separation in 1990 and joined the EU in 2004. Laser technology, biotechnology, fintech, logistics and engineering are strong economic pillars. Vilnius's Baroque Old Town, Trakai Island Castle and the Curonian Spit dunes attract visitors.",
+      "neighboring_countries": [
+        "Weißrussland",
+        "Lettland",
+        "Polen",
+        "Russland"
+      ],
+      "languages_list": [
+        "Litauisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/lt.svg"
+    },
+    {
+      "id": "moldawien",
+      "name": "Moldawien",
+      "official_name": "Republik Moldau",
+      "capital": "Chișinău",
+      "region": "Osteuropa",
+      "state_form": "Parlamentarische Republik",
+      "population": "2.423.300",
+      "area_km2": "33.846 km2",
+      "currency": "Moldauischer Leu (MDL)",
+      "language": "Rumänisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+373",
+      "internet_tld": ".md",
+      "landlocked": "Ja",
+      "overview": "Das Gebiet zwischen Pruth und Dnister gehörte historisch zum Fürstentum Moldau, später zum Russischen Reich und in der Zwischenkriegszeit zu Rumänien. Seit 1991 ist die Republik Moldau ein unabhängiger Staat in Osteuropa, der eine enge Anbindung an die Europäische Union anstrebt. Fruchtbare Schwarzerdeböden tragen Weinbau, Obst- und Landwirtschaft, ergänzt durch Textilindustrie und IT-Dienstleistungen. Berühmte unterirdische Weinkeller wie Cricova und Mileștii Mici sowie das Höhlenkloster Orheiul Vechi prägen das Land.",
+      "overview_hr": "Područje između Pruta i Dnjestra povijesno je pripadalo Kneževini Moldaviji, zatim Ruskom Carstvu te u međuratnom razdoblju Rumunjskoj. Od 1991. Republika Moldova je neovisna država u istočnoj Europi koja teži bliskom povezivanju s Europskom unijom. Plodna crnica nosi vinogradarstvo, voćarstvo i poljoprivredu uz tekstilnu industriju i IT usluge. Poznati podzemni vinski podrumi Cricova i Mileștii Mici te špiljski samostan Orheiul Vechi obilježavaju zemlju.",
+      "overview_en": "The region between the Prut and Dniester rivers belonged historically to the Principality of Moldavia, later the Russian Empire and interwar Romania. Since 1991, the Republic of Moldova has been an independent Eastern European state pursuing closer ties with the European Union. Rich black soils support winemaking, fruit growing and agriculture alongside textiles and IT services. Famous underground wine cellars such as Cricova and Mileștii Mici and the cave monastery at Orheiul Vechi define the country.",
+      "neighboring_countries": [
+        "Rumänien",
+        "Ukraine"
+      ],
+      "languages_list": [
+        "Rumänisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/md.svg"
+    },
+    {
+      "id": "island",
+      "name": "Island",
+      "official_name": "Island",
+      "capital": "Reykjavík",
+      "region": "Nordeuropa",
+      "state_form": "Parlamentarische Republik",
+      "population": "383.726",
+      "area_km2": "103.000 km2",
+      "currency": "Isländische Krone (ISK)",
+      "language": "Isländisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+354",
+      "internet_tld": ".is",
+      "landlocked": "Nein",
+      "overview": "Wikinger siedelten ab dem 9. Jahrhundert auf der vulkanischen Nordatlantikinsel und gründeten 930 mit dem Althing eines der ältesten Parlamente der Welt. Nach Jahrhunderten unter norwegischer und dänischer Krone wurde Island 1944 eine unabhängige Republik. Fast der gesamte Strom stammt aus Geothermie und Wasserkraft, was Fischerei, Aluminiumverhüttung, Tourismus und Datenzentren antreibt. Geysire, mächtige Wasserfälle wie der Gullfoss, der Gletscher Vatnajökull und schwarze Lavastrände schaffen eine einmalige Landschaft.",
+      "overview_hr": "Vikinzi su naselili ovaj vulkanski sjevernoatlantski otok u 9. stoljeću i 930. osnovali Althing, jedan od najstarijih parlamenata na svijetu. Nakon stoljeća pod norveškom i danskom krunom, Island je 1944. postao neovisna republika. Gotovo sva električna energija dolazi iz geotermalnih izvora i hidroenergije, što pokreće ribarstvo, proizvodnju aluminija, turizam i podatkovne centre. Gejziri, moćni slapovi poput Gullfossa, ledenjak Vatnajökull i crne plaže od lave stvaraju jedinstven krajolik.",
+      "overview_en": "Norse settlers reached the volcanic North Atlantic island in the 9th century and founded the Althing in 930, one of the world's oldest parliaments. After centuries under the Norwegian and Danish crowns, Iceland became an independent republic in 1944. Nearly all electricity comes from geothermal and hydropower, supporting fisheries, aluminium smelting, tourism and data centres. Geysers, powerful waterfalls like Gullfoss, the Vatnajökull ice cap and black lava beaches shape a dramatic landscape.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Isländisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/is.svg"
+    },
+    {
+      "id": "malta",
+      "name": "Malta",
+      "official_name": "Republik Malta",
+      "capital": "Valletta",
+      "region": "Südeuropa",
+      "state_form": "Parlamentarische Republik",
+      "population": "563.443",
+      "area_km2": "316 km2",
+      "currency": "Euro (EUR)",
+      "language": "Maltesisch, Englisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+356",
+      "internet_tld": ".mt",
+      "landlocked": "Nein",
+      "overview": "Auf der Inselgruppe im zentralen Mittelmeer entstanden schon vor über fünftausend Jahren monumentale Megalith-Tempel, bevor Phönizier, Römer, der Johanniterorden und Großbritannien das Land prägten. Malta wurde 1964 unabhängig, 1974 Republik und trat 2004 der Europäischen Union bei. Seeverkehr, Tourismus, Finanz- und Digitaldienste sowie spezialisierte Elektronikfertigung prägen die Wirtschaft. Die Festungsstadt Valletta, die Blaue Lagune von Comino und prähistorische Tempelanlagen ziehen Reisende aus aller Welt an.",
+      "overview_hr": "Na otočju u središnjem Sredozemlju monumentalni megalitski hramovi nastali su prije više od pet tisuća godina, prije dolaska Feničana, Rimljana, Ivanovaca i Britanije. Malta je postala neovisna 1964., republika 1974., a članica Europske unije 2004. godine. Pomorstvo, turizam, financijske i digitalne usluge te specijalizirana elektronika nose gospodarstvo. Utvrđeni grad Valletta, Plava laguna na Cominu i prapovijesni hramovi privlače putnike iz cijeloga svijeta.",
+      "overview_en": "Monumental megalithic temples rose on this central Mediterranean archipelago over five thousand years ago before Phoenicians, Romans, the Knights Hospitaller and Britain left their mark. Malta gained independence in 1964, became a republic in 1974 and joined the European Union in 2004. Maritime shipping, tourism, financial and digital services and specialised electronics anchor the economy. Fortified Valletta, Comino's Blue Lagoon and prehistoric temple complexes draw visitors from around the world.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Maltesisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/mt.svg"
+    },
+    {
+      "id": "zypern",
+      "name": "Zypern",
+      "official_name": "Republik Zypern",
+      "capital": "Nikosia",
+      "region": "Südeuropa",
+      "state_form": "Präsidentielle Republik",
+      "population": "1.344.976",
+      "area_km2": "9.251 km2",
+      "currency": "Euro (EUR)",
+      "language": "Griechisch, Türkisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+357",
+      "internet_tld": ".cy",
+      "landlocked": "Nein",
+      "overview": "Die drittgrößte Insel des Mittelmeers lag über Jahrtausende an der Schnittstelle antiker, byzantinischer, venezianischer und osmanischer Kulturen. Nach der Unabhängigkeit von Großbritannien 1960 folgte 1974 die Teilung der Insel, während die Republik Zypern 2004 der EU beitrat. Schifffahrt, Tourismus, Finanzdienstleistungen und Agrarexporte wie Zitrusfrüchte und Halloumi sind wichtige Wirtschaftszweige. Die geteilte Hauptstadt Nikosia, das Troodos-Gebirge und die archäologischen Stätten von Paphos verbinden Antike und Mittelmeer.",
+      "overview_hr": "Treći najveći sredozemni otok tisućljećima je ležao na sjecištu antičkih, bizantskih, mletačkih i osmanskih kultura. Nakon neovisnosti od Britanije 1960. otok je podijeljen 1974., a Republika Cipar pridružila se EU-u 2004. Pomorstvo, turizam, financijske usluge te poljoprivredni izvoz poput citrusa i halloumija važne su gospodarske grane. Podijeljeni glavni grad Nikozija, planine Troodos i arheološka nalazišta u Paphosu spajaju antiku i Mediteran.",
+      "overview_en": "The Mediterranean's third-largest island stood for millennia at the crossroads of ancient, Byzantine, Venetian and Ottoman cultures. After independence from Britain in 1960, the island was divided in 1974, while the Republic of Cyprus joined the EU in 2004. Shipping, tourism, financial services and agricultural exports such as citrus and halloumi are key industries. Divided Nicosia, the Troodos Mountains and the archaeological sites of Paphos unite antiquity and the Mediterranean.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Griechisch",
+        "Türkisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/cy.svg"
+    },
+    {
+      "id": "kosovo",
+      "name": "Kosovo",
+      "official_name": "Republik Kosovo",
+      "capital": "Pristina",
+      "region": "Südosteuropa",
+      "state_form": "Parlamentarische Republik",
+      "population": "1.602.515",
+      "area_km2": "10.887 km2",
+      "currency": "Euro (EUR)",
+      "language": "Albanisch, Serbisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+383",
+      "internet_tld": ".xk",
+      "landlocked": "Ja",
+      "overview": "Das Binnenland auf dem westlichen Balkan besitzt eine vielfältige Geschichte von illyrisch-römischen und mittelalterlichen Spuren bis zur osmanischen Zeit und dem ehemaligen Jugoslawien. Im Februar 2008 erklärte das Parlament in Pristina die Unabhängigkeit der Republik Kosovo, die von über hundert Staaten anerkannt wird. Eine sehr junge Bevölkerung treibt den Dienstleistungssektor, IT-Outsourcing, Bauwirtschaft, Landwirtschaft und Bergbau voran. Die Altstadt von Prizren, das Šar-Gebirge und die Rugova-Schlucht gehören zu den bekanntesten Zielen.",
+      "overview_hr": "Kontinentalna zemlja na zapadnom Balkanu ima raznoliku povijest od ilirsko-rimskih i srednjovjekovnih tragova do osmanskog doba i bivše Jugoslavije. U veljači 2008. parlament u Prištini proglasio je neovisnost Republike Kosovo, koju priznaje više od stotinu država. Vrlo mlado stanovništvo pokreće uslužni sektor, IT usluge, građevinarstvo, poljoprivredu i rudarstvo. Stara jezgra Prizrena, Šar-planina i kanjon Rugova među najpoznatijim su odredištima.",
+      "overview_en": "This landlocked Western Balkan country carries a layered history from Illyrian-Roman and medieval heritage to the Ottoman era and former Yugoslavia. In February 2008, the parliament in Pristina declared the independence of the Republic of Kosovo, recognised by over a hundred states. A very young population drives services, IT outsourcing, construction, agriculture and mining. Prizren's historic centre, the Šar Mountains and the Rugova Gorge rank among its best-known landmarks.",
+      "neighboring_countries": [
+        "Albanien",
+        "Montenegro",
+        "Nordmazedonien",
+        "Serbien"
+      ],
+      "languages_list": [
+        "Albanisch",
+        "Serbisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/xk.svg"
     }
   ]
 }

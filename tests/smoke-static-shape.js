@@ -552,6 +552,19 @@ assert(
   !/state-picker-btn-flag:not\(#_\) \{[^}]*object-fit: cover/.test(factsPickerCss) && /\.facts-compare-flag \{[^}]*object-fit: contain/.test(factsCompareCss),
   "flags must always be shown whole (contain), never cropped",
 );
+for (const tab of ["germany", "europe", "asia", "africa", "americas", "world"]) {
+  assert(
+    html.includes(`data-facts-tab="${tab}"`) && ["de", "en", "hr"].every((lang) => typeof localesJson[lang].facts?.tabs?.[tab] === "string"),
+    `facts mode switch must include localized ${tab} tab`,
+  );
+}
+assert(
+  factsControllerJs.includes("asia-facts.json")
+    && factsControllerJs.includes("africa-facts.json")
+    && factsControllerJs.includes("americas-facts.json")
+    && factsControllerJs.includes("mergedCountries"),
+  "facts controller must load continent datasets and merge them into Welt",
+);
 
 const installGuideCss = await readText("src/styles/install-guide.css");
 const installGuideJs = await readText("src/ui/install-guide.js");

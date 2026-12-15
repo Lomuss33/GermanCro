@@ -1,0 +1,916 @@
+{
+  "union": {
+    "name": "Amerika",
+    "official_name": "Nord-, Mittel- und Südamerika",
+    "largest_city": "São Paulo",
+    "population": "ca. 1,04 Mrd.",
+    "area_km2": "ca. 42.549.000 km2",
+    "states_count": "28",
+    "language": "Spanisch, Englisch, Portugiesisch, Französisch",
+    "time_zone": "UTC-10:00 bis UTC-02:00",
+    "state_form": "Kontinentales Doppelkontinent-Gebiet",
+    "overview": "Der Doppelkontinent Amerika reicht von der Arktis bis Kap Hoorn und vereint Nord-, Mittel- und Südamerika sowie die Karibik. Indigene Hochkulturen wie Maya, Azteken und Inka prägten den Kontinent Jahrtausende vor der europäischen Kolonialisierung. Heute zählen die rohstoff- und industriereichen Staaten zwischen Kanada und Argentinien zu den wichtigsten Agrar-, Technologie- und Dienstleistungsräumen der Erde. Anden, Rocky Mountains, Amazonas-Regenwald, Große Seen und karibische Inselwelten bilden eine außergewöhnliche Naturvielfalt.",
+    "overview_hr": "Dvojni kontinent Amerika proteže se od Arktika do rta Horn te obuhvaća Sjevernu, Srednju i Južnu Ameriku te Karibe. Autohtone visoke kulture poput Maja, Asteka i Inka oblikovale su kontinent tisućljećima prije europske kolonizacije. Danas države bogate sirovinama i industrijom od Kanade do Argentine čine jedan od najvažnijih svjetskih prostora za poljoprivredu, tehnologiju i usluge. Ande, Stjenjak, Amazonska prašuma, Velika jezera i karipsko otočje stvaraju iznimnu prirodnu raznolikost.",
+    "overview_en": "The Americas stretch from the Arctic to Cape Horn, uniting North, Central and South America with the Caribbean. Indigenous civilizations such as the Maya, Aztecs and Inca shaped the continent millennia before European colonization. Today, resource- and industry-rich nations from Canada to Argentina form major global hubs for agriculture, technology and services. The Andes, Rocky Mountains, Amazon rainforest, Great Lakes and Caribbean islands create extraordinary natural diversity.",
+    "highlights": [
+      "New York City",
+      "Mexiko-Stadt",
+      "São Paulo",
+      "Buenos Aires"
+    ],
+    "nature": [
+      "Amazonas",
+      "Anden",
+      "Rocky Mountains",
+      "Große Seen"
+    ],
+    "neighboring_countries": [
+      "Pazifik",
+      "Atlantik",
+      "Arktischer Ozean",
+      "Karibisches Meer"
+    ],
+    "flag_image": "assets/flags/americas-mode.svg"
+  },
+  "countries": [
+    {
+      "id": "kanada",
+      "name": "Kanada",
+      "official_name": "Kanada",
+      "capital": "Ottawa",
+      "region": "Nordamerika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 41.0 Mio.",
+      "area_km2": "9.984.670 km2",
+      "currency": "Kanadischer Dollar (CAD)",
+      "language": "Englisch, Französisch",
+      "time_zone": "UTC-08:00 bis UTC-03:30",
+      "calling_code": "+1",
+      "internet_tld": ".ca",
+      "landlocked": "Nein",
+      "overview": "Indigene Nationen besiedeln das Gebiet Kanadas seit Jahrtausenden; ab dem 16. Jahrhundert folgten französische und britische Kolonien. Die Konföderation von 1867 legte den Grundstein des heutigen Bundesstaats, der seine staatliche Eigenständigkeit schrittweise ausbaute. Energie und Bergbau, Automobil- und Luftfahrtindustrie, Forstwirtschaft, Landwirtschaft, Technologie und Finanzdienste tragen die Wirtschaft. Die Rocky Mountains, der arktische Norden, die Großen Seen und die historischen Zentren von Québec verbinden monumentale Natur mit vielschichtigem Kulturerbe.",
+      "overview_hr": "Autohtoni narodi nastanjuju područje Kanade tisućama godina; Francuske i britanske kolonije uslijedile su od 16. stoljeća. Konfederacija iz 1867. postavila je temelje današnjoj saveznoj državi, koja je postupno širila svoju državnu neovisnost. Energija i rudarstvo, automobilska industrija i zrakoplovstvo, šumarstvo, poljoprivreda, tehnologija i financijske usluge održavaju gospodarstvo. Stjenovite planine, arktički sjever, Velika jezera i povijesna središta Quebeca spajaju monumentalnu prirodu s raznolikom kulturnom baštinom.",
+      "overview_en": "Indigenous nations have inhabited the territory of Canada for thousands of years; French and British colonies followed from the 16th century. The Confederacy of 1867 laid the foundation for today's federal state, which gradually expanded its state independence. Energy and mining, automotive and aviation, forestry, agriculture, technology and financial services sustain the economy. The Rocky Mountains, the Arctic North, the Great Lakes and the historic centers of Quebec combine monumental nature with a diverse cultural heritage.",
+      "neighboring_countries": [
+        "USA"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC-08:00",
+        "UTC-07:00",
+        "UTC-06:00",
+        "UTC-05:00",
+        "UTC-04:00",
+        "UTC-03:30"
+      ],
+      "flag_image": "https://flagcdn.com/ca.svg"
+    },
+    {
+      "id": "usa",
+      "name": "USA",
+      "official_name": "Vereinigte Staaten von Amerika",
+      "capital": "Washington, D.C.",
+      "region": "Nordamerika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 341 Mio.",
+      "area_km2": "9.833.520 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Englisch",
+      "time_zone": "UTC-10:00 bis UTC-05:00",
+      "calling_code": "+1",
+      "internet_tld": ".us",
+      "landlocked": "Nein",
+      "overview": "Indigene Kulturen prägten Nordamerika lange vor der Entstehung europäischer Kolonien an der Atlantikküste. Dreizehn Kolonien erklärten 1776 ihre Unabhängigkeit; die Verfassung von 1787 und der Bürgerkrieg von 1861 bis 1865 formten den modernen Bundesstaat. Technologie, Finanzwesen, Luft- und Raumfahrt, Pharma, Energie, Landwirtschaft und hochentwickelte Fertigung prägen die weltweit vernetzte Wirtschaft. Yellowstone, Grand Canyon, indigene Kulturlandschaften und die Architektur- und Musikmetropolen des Landes stehen für außergewöhnliche natürliche und kulturelle Vielfalt.",
+      "overview_hr": "Autohtone kulture oblikovale su Sjevernu Ameriku davno prije pojave europskih kolonija na obali Atlantika. Trinaest kolonija proglasilo je neovisnost 1776.; Ustav iz 1787. i građanski rat od 1861. do 1865. formirali su modernu saveznu državu. Tehnologija, financije, zrakoplovstvo, farmaceutski proizvodi, energija, poljoprivreda i napredna proizvodnja oblikuju globalno povezano gospodarstvo. Yellowstone, Grand Canyon, autohtoni kulturni krajolici te arhitektonske i glazbene metropole zemlje predstavljaju iznimnu prirodnu i kulturnu raznolikost.",
+      "overview_en": "Indigenous cultures shaped North America long before the emergence of European colonies on the Atlantic coast. Thirteen colonies declared independence in 1776; the Constitution of 1787 and the Civil War of 1861 to 1865 formed the modern federal state. Technology, finance, aerospace, pharmaceuticals, energy, agriculture and advanced manufacturing shape the globally connected economy. Yellowstone, the Grand Canyon, indigenous cultural landscapes and the country's architectural and music metropolises represent extraordinary natural and cultural diversity.",
+      "neighboring_countries": [
+        "Kanada",
+        "Mexiko"
+      ],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-10:00",
+        "UTC-09:00",
+        "UTC-08:00",
+        "UTC-07:00",
+        "UTC-06:00",
+        "UTC-05:00"
+      ],
+      "flag_image": "https://flagcdn.com/us.svg"
+    },
+    {
+      "id": "mexiko",
+      "name": "Mexiko",
+      "official_name": "Vereinigte Mexikanische Staaten",
+      "capital": "Mexiko-Stadt",
+      "region": "Nordamerika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 130 Mio.",
+      "area_km2": "1.964.375 km2",
+      "currency": "Mexikanischer Peso (MXN)",
+      "language": "Spanisch",
+      "time_zone": "UTC-08:00 bis UTC-05:00",
+      "calling_code": "+52",
+      "internet_tld": ".mx",
+      "landlocked": "Nein",
+      "overview": "Olmeken, Maya, Zapoteken und Mexica schufen bedeutende Zivilisationen, bevor Spanien das Gebiet im 16. Jahrhundert eroberte. Mexiko erlangte 1821 die Unabhängigkeit, und die Revolution von 1910 bis 1920 formte den modernen Staat. Automobil- und Luftfahrtindustrie, Elektronik, Erdöl, Lebensmittelproduktion, Bergbau und Tourismus sind zentrale Wirtschaftsbereiche. Teotihuacán, Chichén Itzá, koloniale Altstädte, Cenoten und der Kupfercanyon verbinden herausragende Kulturstätten mit vielfältiger Natur.",
+      "overview_hr": "Olmec, Maya, Zapotec i Mexica stvorili su značajne civilizacije prije nego što je Španjolska osvojila ovo područje u 16. stoljeću. Meksiko je stekao neovisnost 1821., a revolucija od 1910. do 1920. formirala je modernu državu. Automobilska i zrakoplovna industrija, elektronika, nafta, proizvodnja hrane, rudarstvo i turizam ključni su gospodarski sektori. Teotihuacán, Chichén Itzá, kolonijalni stari gradovi, cenote i Copper Canyon spajaju izvanredna kulturna mjesta s raznolikom prirodom.",
+      "overview_en": "Olmec, Maya, Zapotec and Mexica created significant civilizations before Spain conquered the area in the 16th century. Mexico gained independence in 1821, and the revolution of 1910 to 1920 formed the modern state. Automotive and aviation industries, electronics, petroleum, food production, mining and tourism are key economic sectors. Teotihuacán, Chichén Itzá, colonial old towns, cenotes and the Copper Canyon combine outstanding cultural sites with diverse nature.",
+      "neighboring_countries": [
+        "Belize",
+        "Guatemala",
+        "USA"
+      ],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-08:00",
+        "UTC-07:00",
+        "UTC-06:00",
+        "UTC-05:00"
+      ],
+      "flag_image": "https://flagcdn.com/mx.svg"
+    },
+    {
+      "id": "brasilien",
+      "name": "Brasilien",
+      "official_name": "Föderative Republik Brasilien",
+      "capital": "Brasilia",
+      "region": "Südamerika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 203 Mio.",
+      "area_km2": "8.515.767 km2",
+      "currency": "Real (BRL)",
+      "language": "Portugiesisch",
+      "time_zone": "UTC-05:00 bis UTC-02:00",
+      "calling_code": "+55",
+      "internet_tld": ".br",
+      "landlocked": "Nein",
+      "overview": "Zahlreiche indigene Gesellschaften lebten im heutigen Brasilien, bevor Portugal das Gebiet ab 1500 kolonialisierte. Die Unabhängigkeit folgte 1822, die Republik 1889 und die Rückkehr zur Demokratie 1985. Agrarwirtschaft, Bergbau, Erdöl, Luftfahrt- und Automobilindustrie, Lebensmittelproduktion und Dienstleistungen tragen die größte Volkswirtschaft Südamerikas. Amazonas, Pantanal, Iguaçu-Wasserfälle sowie die historischen Zentren von Salvador und Brasília verbinden globale Naturwerte mit vielfältigem Kulturerbe.",
+      "overview_hr": "Brojna autohtona društva živjela su na području današnjeg Brazila prije nego što je Portugal kolonizirao to područje u 16. stoljeću. Neovisnost je uslijedila 1822., republika 1889. i povratak demokraciji 1985. Poljoprivreda, rudarstvo, naftna, zrakoplovna i automobilska industrija, proizvodnja hrane i usluge podupiru najveće gospodarstvo Južne Amerike. Amazona, Pantanal, slapovi Iguaçu i povijesni centri Salvadora i Brasílije spajaju globalne prirodne vrijednosti s raznolikom kulturnom baštinom.",
+      "overview_en": "Numerous indigenous societies lived in what is now Brazil before Portugal colonized the area in the 1500s. Independence followed in 1822, the republic in 1889 and the return to democracy in 1985. Agriculture, mining, petroleum, aviation and automobile industries, food production and services support South America's largest economy. The Amazon, Pantanal, Iguaçu Falls and the historic centers of Salvador and Brasília combine global natural values ​​with diverse cultural heritage.",
+      "neighboring_countries": [
+        "Argentinien",
+        "Bolivien",
+        "Französisch-Guayana",
+        "Guyana",
+        "Kolumbien",
+        "Paraguay",
+        "Peru",
+        "Suriname",
+        "Uruguay",
+        "Venezuela"
+      ],
+      "languages_list": [
+        "Portugiesisch"
+      ],
+      "timezones_list": [
+        "UTC-05:00",
+        "UTC-04:00",
+        "UTC-03:00",
+        "UTC-02:00"
+      ],
+      "flag_image": "https://flagcdn.com/br.svg"
+    },
+    {
+      "id": "argentinien",
+      "name": "Argentinien",
+      "official_name": "Argentinische Republik",
+      "capital": "Buenos Aires",
+      "region": "Südamerika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 46 Mio.",
+      "area_km2": "2.780.400 km2",
+      "currency": "Argentinischer Peso (ARS)",
+      "language": "Spanisch",
+      "time_zone": "UTC-03:00",
+      "calling_code": "+54",
+      "internet_tld": ".ar",
+      "landlocked": "Nein",
+      "overview": "Indigene Gesellschaften und die spanische Kolonialherrschaft prägten das Gebiet des späteren Vizekönigreichs Río de la Plata. Argentinien erklärte 1816 seine Unabhängigkeit, konsolidierte sich im 19. Jahrhundert als Nationalstaat und kehrte 1983 zur Demokratie zurück. Landwirtschaft und Lebensmittel, Energie, Bergbau, Automobilbau, Biotechnologie und wissensintensive Dienstleistungen sind zentrale Wirtschaftsbereiche. Die Anden mit dem Aconcagua, Patagonien, die Iguaçu-Wasserfälle und Buenos Aires verbinden große Naturkontraste mit markanter Kultur.",
+      "overview_hr": "Domorodačka društva i španjolska kolonijalna vladavina oblikovali su područje onoga što je kasnije postalo vicekraljevstvo Río de la Plata. Argentina je proglasila neovisnost 1816., konsolidirala se kao nacionalna država u 19. stoljeću i vratila se demokraciji 1983. Poljoprivreda i hrana, energija, rudarstvo, proizvodnja automobila, biotehnologija i usluge koje temelje na znanju ključni su gospodarski sektori. Ande s Aconcaguom, Patagonijom, slapovima Iguaçu i Buenos Airesom spajaju velike prirodne kontraste s osebujnom kulturom.",
+      "overview_en": "Indigenous societies and Spanish colonial rule shaped the area of ​​what later became the Viceroyalty of Río de la Plata. Argentina declared independence in 1816, consolidated itself as a nation-state in the 19th century, and returned to democracy in 1983. Agriculture and food, energy, mining, automobile manufacturing, biotechnology and knowledge-intensive services are key economic sectors. The Andes with the Aconcagua, Patagonia, the Iguaçu Waterfalls and Buenos Aires combine great natural contrasts with distinctive culture.",
+      "neighboring_countries": [
+        "Bolivien",
+        "Brasilien",
+        "Chile",
+        "Paraguay",
+        "Uruguay"
+      ],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-03:00"
+      ],
+      "flag_image": "https://flagcdn.com/ar.svg"
+    },
+    {
+      "id": "kolumbien",
+      "name": "Kolumbien",
+      "official_name": "Republik Kolumbien",
+      "capital": "Bogotá",
+      "region": "Südamerika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 53 Mio.",
+      "area_km2": "1.141.748 km2",
+      "currency": "Kolumbianischer Peso (COP)",
+      "language": "Spanisch",
+      "time_zone": "UTC-05:00",
+      "calling_code": "+57",
+      "internet_tld": ".co",
+      "landlocked": "Nein",
+      "overview": "Indigene Kulturen wie Muisca und Tairona prägten das Gebiet vor der spanischen Kolonisierung. Die Unabhängigkeitsbewegung führte 1819 zu Großkolumbien, aus dessen Entwicklung die heutige Republik hervorging. Erdöl und Kohle, Kaffee und Schnittblumen, Lebensmittel, Textilien, moderne Dienstleistungen und Kreativwirtschaft tragen die Wirtschaft. Cartagenas Altstadt, die Kaffee-Kulturlandschaft, die Anden, Amazonien sowie Karibik- und Pazifikküste bilden eine außergewöhnliche Vielfalt.",
+      "overview_hr": "Autohtone kulture kao što su Muisca i Tairona oblikovale su to područje prije španjolske kolonizacije. Pokret za neovisnost doveo je do Velike Kolumbije 1819., iz koje je proizašla današnja republika. Nafta i ugljen, kava i rezano cvijeće, hrana, tekstil, moderne usluge i kreativne industrije podržavaju gospodarstvo. Stari grad Cartagene, kulturni krajolik kave, Ande, Amazonija te karipska i pacifička obala čine nevjerojatnu raznolikost.",
+      "overview_en": "Indigenous cultures such as Muisca and Tairona shaped the area before Spanish colonization. The independence movement led to Greater Colombia in 1819, from which the current republic emerged. Petroleum and coal, coffee and cut flowers, food, textiles, modern services and the creative industries support the economy. Cartagena's old town, the coffee cultural landscape, the Andes, Amazonia and the Caribbean and Pacific coasts form an extraordinary diversity.",
+      "neighboring_countries": [
+        "Brasilien",
+        "Ecuador",
+        "Panama",
+        "Peru",
+        "Venezuela"
+      ],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-05:00"
+      ],
+      "flag_image": "https://flagcdn.com/co.svg"
+    },
+    {
+      "id": "peru",
+      "name": "Peru",
+      "official_name": "Republik Peru",
+      "capital": "Lima",
+      "region": "Südamerika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 34 Mio.",
+      "area_km2": "1.285.216 km2",
+      "currency": "Sol (PEN)",
+      "language": "Spanisch",
+      "time_zone": "UTC-05:00",
+      "calling_code": "+51",
+      "internet_tld": ".pe",
+      "landlocked": "Nein",
+      "overview": "Frühe Kulturen wie Caral, Nazca, Moche und Chimú gingen dem Inka-Reich voraus, das große Teile der Anden verband. Nach der spanischen Eroberung im 16. Jahrhundert errang Peru 1821 bis 1824 seine Unabhängigkeit. Kupfer- und Goldbergbau, Landwirtschaft und Lebensmittel, Fischerei, Textilien, Energie und Tourismus tragen die Wirtschaft. Machu Picchu, Cusco, die Nazca-Linien, Anden und Amazonasregenwald bilden ein Kultur- und Naturerbe von Weltrang.",
+      "overview_hr": "Rane kulture kao što su Caral, Nazca, Moche i Chimú prethodile su Carstvu Inka, koje je povezivalo velike dijelove Anda. Nakon španjolskog osvajanja u 16. stoljeću, Peru je stekao neovisnost od 1821. do 1824. Rudari bakra i zlata, poljoprivreda i hrana, ribarstvo, tekstil, energija i turizam podržavaju gospodarstvo. Machu Picchu, Cusco, linije Nazca, Ande i amazonska prašuma čine mjesto kulturne i prirodne baštine svjetske klase.",
+      "overview_en": "Early cultures such as Caral, Nazca, Moche and Chimú preceded the Inca Empire, which connected large parts of the Andes. After the Spanish conquest in the 16th century, Peru gained its independence from 1821 to 1824. Copper and gold mining, agriculture and food, fishing, textiles, energy and tourism support the economy. Machu Picchu, Cusco, the Nazca Lines, Andes and Amazon rainforest form a world-class cultural and natural heritage site.",
+      "neighboring_countries": [
+        "Bolivien",
+        "Brasilien",
+        "Chile",
+        "Ecuador",
+        "Kolumbien"
+      ],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-05:00"
+      ],
+      "flag_image": "https://flagcdn.com/pe.svg"
+    },
+    {
+      "id": "chile",
+      "name": "Chile",
+      "official_name": "Republik Chile",
+      "capital": "Santiago de Chile",
+      "region": "Südamerika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 20 Mio.",
+      "area_km2": "756.102 km2",
+      "currency": "Chilenischer Peso (CLP)",
+      "language": "Spanisch",
+      "time_zone": "UTC-04:00 bis UTC-03:00",
+      "calling_code": "+56",
+      "internet_tld": ".cl",
+      "landlocked": "Nein",
+      "overview": "Indigene Völker, besonders die Mapuche, prägten das Gebiet lange vor der spanischen Kolonisierung. Chile errang 1818 die Unabhängigkeit und kehrte 1990 nach der Militärdiktatur von 1973 zur Demokratie zurück. Kupfer- und Lithiumabbau, Wein- und Lebensmittelwirtschaft, Forstwirtschaft, Lachszucht, Dienstleistungen und erneuerbare Energien prägen die Wirtschaft. Atacama, Rapa Nui, Valparaíso, die Anden und Patagoniens Nationalparks verbinden extreme Naturräume mit unverwechselbarem Kulturerbe.",
+      "overview_hr": "Autohtoni narodi, posebno Mapuche, oblikovali su ovo područje mnogo prije španjolske kolonizacije. Čile je stekao neovisnost 1818. i vratio se demokraciji 1990. nakon vojne diktature 1973. godine. Rudarstvo bakra i litija, vinska i prehrambena industrija, šumarstvo, uzgoj lososa, usluge i obnovljivi izvori energije oblikuju gospodarstvo. Nacionalni parkovi Atacama, Rapa Nui, Valparaíso, Ande i Patagonija spajaju ekstremna prirodna okruženja s prepoznatljivom kulturnom baštinom.",
+      "overview_en": "Indigenous peoples, especially the Mapuche, shaped the area long before Spanish colonization. Chile gained independence in 1818 and returned to democracy in 1990 after the 1973 military dictatorship. Copper and lithium mining, wine and food industries, forestry, salmon farming, services and renewable energies shape the economy. Atacama, Rapa Nui, Valparaíso, the Andes and Patagonia national parks combine extreme natural environments with distinctive cultural heritage.",
+      "neighboring_countries": [
+        "Argentinien",
+        "Bolivien",
+        "Peru"
+      ],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-04:00",
+        "UTC-03:00"
+      ],
+      "flag_image": "https://flagcdn.com/cl.svg"
+    },
+    {
+      "id": "venezuela",
+      "name": "Venezuela",
+      "official_name": "Bolivarische Republik Venezuela",
+      "capital": "Caracas",
+      "region": "Südamerika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 29 Mio.",
+      "area_km2": "916.445 km2",
+      "currency": "Bolivar (VES)",
+      "language": "Spanisch",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+58",
+      "internet_tld": ".ve",
+      "landlocked": "Nein",
+      "overview": "Indigene Gesellschaften lebten im Gebiet des heutigen Venezuela, bevor es Teil des spanischen Kolonialreichs wurde. Die von Simón Bolívar geprägte Unabhängigkeitsbewegung siegte 1821; seit dem frühen 20. Jahrhundert bestimmte Erdöl die staatliche und wirtschaftliche Entwicklung. Erdöl und Petrochemie, Bergbau, Landwirtschaft, Lebensmittelproduktion und Dienstleistungen bilden die wichtigsten Wirtschaftsbereiche. Salto Ángel und Canaima, die Tafelberge, der Orinoco, die Llanos und die Karibikküste prägen das außergewöhnliche Naturerbe.",
+      "overview_hr": "Domorodačka društva živjela su na području današnje Venezuele prije nego što je postala dio španjolskog kolonijalnog carstva. Pokret za neovisnost pod vodstvom Simóna Bolívara pobijedio je 1821.; Od početka 20. stoljeća nafta je određivala vladu i gospodarski razvoj. Nafta i petrokemija, rudarstvo, poljoprivreda, proizvodnja hrane i usluge čine glavne gospodarske sektore. Salto Ángel i Canaima, Stolne planine, Orinoco, Llanos i karipska obala karakteriziraju iznimnu prirodnu baštinu.",
+      "overview_en": "Indigenous societies lived in what is now Venezuela before it became part of the Spanish colonial empire. The independence movement led by Simón Bolívar won in 1821; Since the early 20th century, oil has determined government and economic development. Petroleum and petrochemicals, mining, agriculture, food production and services form the main economic sectors. Salto Ángel and Canaima, the table mountains, the Orinoco, the Llanos and the Caribbean coast characterize the exceptional natural heritage.",
+      "neighboring_countries": [
+        "Brasilien",
+        "Guyana",
+        "Kolumbien"
+      ],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/ve.svg"
+    },
+    {
+      "id": "guatemala",
+      "name": "Guatemala",
+      "official_name": "Republik Guatemala",
+      "capital": "Guatemala-Stadt",
+      "region": "Mittelamerika",
+      "state_form": "Präsidentielle Republik",
+      "population": "18.120.000",
+      "area_km2": "108.889 km2",
+      "currency": "Quetzal (GTQ)",
+      "language": "Spanisch",
+      "time_zone": "UTC-06:00",
+      "calling_code": "+502",
+      "internet_tld": ".gt",
+      "landlocked": "Nein",
+      "overview": "Das Herzland der klassischen Maya-Kultur in Mittelamerika wurde ab 1524 von Spanien kolonisiert und erklärte 1821 seine Unabhängigkeit. Nach Jahrzehnten des Bürgerkriegs schuf das Friedensabkommen von 1996 den Rahmen für eine demokratische Republik mit starker indigener Prägung. Kaffee, Bananen, Kardamom, Textilien und Überweisungen tragen neben dem Tourismus die Wirtschaft. Tikal im Regenwald des Petén, der Atitlán-See und die Kolonialstadt Antigua gehören zu den eindrucksvollsten Zielen Amerikas.",
+      "overview_hr": "Središte klasične civilizacije Maja u Srednjoj Americi kolonizirala je Španjolska od 1524., a neovisnost je proglašena 1821. Nakon desetljeća građanskog rata, mirovni sporazum iz 1996. postavio je okvir demokratske republike sa snažnim autohtonim identitetom. Kava, banane, kardamom, tekstil i turizam nose gospodarstvo. Tikal u prašumi Peténa, jezero Atitlán i kolonijalni grad Antigua među najimpresivnijim su odredištima Amerike.",
+      "overview_en": "The heartland of Classic Maya civilization in Central America was colonized by Spain from 1524 and declared independence in 1821. After decades of civil war, the 1996 peace accords established the framework for a democratic republic with deep Indigenous heritage. Coffee, bananas, cardamom, textiles and tourism anchor the economy. Tikal in the Petén jungle, Lake Atitlán and colonial Antigua rank among the most striking destinations in the Americas.",
+      "neighboring_countries": [
+        "Belize",
+        "El Salvador",
+        "Honduras",
+        "Mexiko"
+      ],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-06:00"
+      ],
+      "flag_image": "https://flagcdn.com/gt.svg"
+    },
+    {
+      "id": "honduras",
+      "name": "Honduras",
+      "official_name": "Republik Honduras",
+      "capital": "Tegucigalpa",
+      "region": "Mittelamerika",
+      "state_form": "Präsidentielle Republik",
+      "population": "10.640.000",
+      "area_km2": "112.492 km2",
+      "currency": "Lempira (HNL)",
+      "language": "Spanisch",
+      "time_zone": "UTC-06:00",
+      "calling_code": "+504",
+      "internet_tld": ".hn",
+      "landlocked": "Nein",
+      "overview": "Im Westen des heutigen Honduras lag mit Copán ein bedeutendes Zentrum der Maya-Welt, bevor im 16. Jahrhundert die spanische Kolonialzeit begann. Seit 1821 unabhängig, bildet das Land zwischen Karibik und Pazifik eine gebirgige Brücke in Mittelamerika. Textilmontage, Kaffee, Bananen, Palmöl und der Hafen Puerto Cortés prägen die Wirtschaft. Die Maya-Stätte Copán, das Mesoamerikanische Riff vor Roatán und der Regenwald der Mosquitia verbinden Geschichte und Natur.",
+      "overview_hr": "Na zapadu današnjeg Hondurasa nalazio se Copán, važno središte svijeta Maja, prije španjolske kolonizacije u 16. stoljeću. Neovisan od 1821., Honduras čini planinski most između Karipskog mora i Tihog oceana. Tekstilna proizvodnja, kava, banane, palmino ulje i luka Puerto Cortés obilježavaju gospodarstvo. Nalazište Copán, Mezoamerički greben kod Roatána i prašuma Mosquitije spajaju povijest i prirodu.",
+      "overview_en": "Western Honduras was home to Copán, a major Maya centre, before Spanish colonization in the 16th century. Independent since 1821, the mountainous country links the Caribbean Sea and Pacific Ocean in Central America. Apparel assembly, coffee, bananas, palm oil and the port of Puerto Cortés shape its economy. Copán's ruins, the Mesoamerican Reef off Roatán and the Mosquitia rainforest unite heritage and wildlife.",
+      "neighboring_countries": [
+        "El Salvador",
+        "Guatemala",
+        "Nicaragua"
+      ],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-06:00"
+      ],
+      "flag_image": "https://flagcdn.com/hn.svg"
+    },
+    {
+      "id": "nicaragua",
+      "name": "Nicaragua",
+      "official_name": "Republik Nicaragua",
+      "capital": "Managua",
+      "region": "Mittelamerika",
+      "state_form": "Präsidentielle Republik",
+      "population": "6.850.000",
+      "area_km2": "130.373 km2",
+      "currency": "Córdoba (NIO)",
+      "language": "Spanisch",
+      "time_zone": "UTC-06:00",
+      "calling_code": "+505",
+      "internet_tld": ".ni",
+      "landlocked": "Nein",
+      "overview": "Das größte Land Mittelamerikas wurde 1821 von Spanien unabhängig und erlebte im 20. Jahrhundert Revolutionen und politische Umbrüche. Eine Kette aktiver Vulkane und die großen Seen von Managua und Nicaragua durchziehen den Westen, während im Osten weite Regenwälder an die Karibik grenzen. Landwirtschaft mit Kaffee, Rindfleisch und Zucker sowie Textilproduktion und Goldabbau bestimmen die Wirtschaft. Die Kolonialstadt Granada, die Vulkaninsel Ometepe und der Masaya-Krater sind bekannte Wahrzeichen.",
+      "overview_hr": "Najveća država Srednje Amerike stekla je neovisnost od Španjolske 1821., a u 20. stoljeću prošla je kroz revolucije i političke preokrete. Niz aktivnih vulkana te jezera Managua i Nikaragva obilježavaju zapad, dok se na istoku uz Karibe prostiru prašume. Poljoprivreda s kavom, govedinom i šećerom, uz tekstil i rudarstvo zlata, nosi gospodarstvo. Kolonijalni grad Granada, vulkanski otok Ometepe i krater Masaya poznate su znamenitosti.",
+      "overview_en": "Central America's largest country gained independence from Spain in 1821 and underwent revolutions and political upheaval in the 20th century. A chain of active volcanoes and Lakes Managua and Nicaragua run along the west, while wide rainforests border the Caribbean in the east. Agriculture—coffee, beef and sugar—alongside textiles and gold mining anchors the economy. Colonial Granada, volcanic Ometepe Island and Masaya Crater are iconic sights.",
+      "neighboring_countries": [
+        "Costa Rica",
+        "Honduras"
+      ],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-06:00"
+      ],
+      "flag_image": "https://flagcdn.com/ni.svg"
+    },
+    {
+      "id": "el-salvador",
+      "name": "El Salvador",
+      "official_name": "Republik El Salvador",
+      "capital": "San Salvador",
+      "region": "Mittelamerika",
+      "state_form": "Präsidentielle Republik",
+      "population": "6.365.000",
+      "area_km2": "21.041 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Spanisch",
+      "time_zone": "UTC-06:00",
+      "calling_code": "+503",
+      "internet_tld": ".sv",
+      "landlocked": "Nein",
+      "overview": "Der flächenkleinste, zugleich aber am dichtesten besiedelte Staat Mittelamerikas liegt vollständig an der Pazifikküste. Nach der Unabhängigkeit 1821 und einem langen Bürgerkrieg bis 1992 öffnete sich das Land wirtschaftlich und führte den US-Dollar als gesetzliches Zahlungsmittel ein. Verarbeitendes Gewerbe, Logistik, Kaffee und eine wachsende Tourismusbranche an der Pazifikküste prägen die Wirtschaft. Vulkane wie der Santa Ana, der Coatepeque-Kratersee und Surfstrände bei El Tunco prägen das Landschaftsbild.",
+      "overview_hr": "Površinom najmanja, ali najgušće naseljena država Srednje Amerike leži u cijelosti na tihooceanskoj obali. Nakon neovisnosti 1821. i dugotrajnog građanskog rata do 1992., zemlja se gospodarski otvorila i uvela američki dolar kao valutu. Prerađivačka industrija, logistika, kava i rastući obalni turizam nose gospodarstvo. Vulkani poput Santa Ane, kratersko jezero Coatepeque i surferske plaže kod El Tunca oblikuju krajolik.",
+      "overview_en": "Central America's smallest yet most densely populated nation sits entirely along the Pacific coast. After independence in 1821 and a civil war ending in 1992, the country opened its economy and adopted the US dollar. Manufacturing, logistics, coffee and growing Pacific coastal tourism shape the economy. Volcanoes such as Santa Ana, Lake Coatepeque crater and surf beaches around El Tunco define the landscape.",
+      "neighboring_countries": [
+        "Guatemala",
+        "Honduras"
+      ],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-06:00"
+      ],
+      "flag_image": "https://flagcdn.com/sv.svg"
+    },
+    {
+      "id": "costa-rica",
+      "name": "Costa Rica",
+      "official_name": "Republik Costa Rica",
+      "capital": "San José",
+      "region": "Mittelamerika",
+      "state_form": "Präsidentielle Republik",
+      "population": "5.212.000",
+      "area_km2": "51.100 km2",
+      "currency": "Costa-Rica-Colón (CRC)",
+      "language": "Spanisch",
+      "time_zone": "UTC-06:00",
+      "calling_code": "+506",
+      "internet_tld": ".cr",
+      "landlocked": "Nein",
+      "overview": "Costa Rica erlangte 1821 die Unabhängigkeit und schaffte 1948 als eines der ersten Länder der Welt dauerhaft seine Streitkräfte ab. Seitdem gilt das Land als stabile Demokratie mit starkem Fokus auf Bildung, Naturschutz und erneuerbare Energien. Medizintechnik, Software, Ökotourismus sowie Kaffee, Bananen und Ananas tragen die moderne Wirtschaft. Nebelwälder in Monteverde, der Vulkan Arenal und Nationalparks an Pazifik und Karibik beherbergen eine enorme Artenvielfalt.",
+      "overview_hr": "Kostarika je stekla neovisnost 1821., a 1948. postala jedna od prvih država na svijetu koja je trajno ukinula vojsku. Otad slovi za stabilnu demokraciju usmjerenu na obrazovanje, zaštitu prirode i obnovljive izvore energije. Medicinska oprema, softver, ekoturizam te kava, banane i ananas nose moderno gospodarstvo. Oblačne šume Monteverdea, vulkan Arenal i nacionalni parkovi uz oba oceana čuvaju iznimnu bioraznolikost.",
+      "overview_en": "Costa Rica gained independence in 1821 and in 1948 became one of the first nations in the world to permanently abolish its military. It has since stood out as a stable democracy focused on education, conservation and renewable electricity. Medical devices, software, ecotourism, coffee, bananas and pineapples drive the modern economy. Monteverde's cloud forests, Arenal Volcano and national parks on both coasts harbour immense biodiversity.",
+      "neighboring_countries": [
+        "Nicaragua",
+        "Panama"
+      ],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-06:00"
+      ],
+      "flag_image": "https://flagcdn.com/cr.svg"
+    },
+    {
+      "id": "panama",
+      "name": "Panama",
+      "official_name": "Republik Panama",
+      "capital": "Panama-Stadt",
+      "region": "Mittelamerika",
+      "state_form": "Präsidentielle Republik",
+      "population": "4.468.000",
+      "area_km2": "75.417 km2",
+      "currency": "Balboa / US-Dollar (PAB)",
+      "language": "Spanisch",
+      "time_zone": "UTC-05:00",
+      "calling_code": "+507",
+      "internet_tld": ".pa",
+      "landlocked": "Nein",
+      "overview": "Auf der schmalen Landenge zwischen Nord- und Südamerika trennte sich Panama 1903 von Kolumbien, kurz vor dem Bau des Panamakanals. Seit der vollständigen Übernahme des Kanals im Jahr 1999 bildet diese Wasserstraße das Rückgrat von Welthandel und Staatshaushalt. Seeverkehrslogistik, die Freihandelszone Colón, Finanzwesen, Luftverkehr und Tourismus treiben das Wachstum an. Die Schleusen des Kanals, das koloniale Casco Viejo und die Inselwelt von San Blas prägen das Land.",
+      "overview_hr": "Na uskoj prevlaci između Sjeverne i Južne Amerike, Panama se 1903. odvojila od Kolumbije netom prije izgradnje Panamskog kanala. Od potpunog preuzimanja kanala 1999. taj plovni put čini okosnicu svjetske trgovine i gospodarstva zemlje. Pomorska logistika, slobodna zona Colón, bankarstvo, zračni promet i turizam potiču snažan rast. Brane kanala, povijesna četvrt Casco Viejo i otočje San Blas najpoznatija su obilježja.",
+      "overview_en": "On the narrow isthmus linking North and South America, Panama separated from Colombia in 1903 just before the Panama Canal was built. Since assuming full control of the canal in 1999, the waterway has anchored both global shipping and the national economy. Maritime logistics, the Colón Free Trade Zone, banking, aviation and tourism propel growth. The canal locks, colonial Casco Viejo and the San Blas archipelago define the country.",
+      "neighboring_countries": [
+        "Costa Rica",
+        "Kolumbien"
+      ],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-05:00"
+      ],
+      "flag_image": "https://flagcdn.com/pa.svg"
+    },
+    {
+      "id": "belize",
+      "name": "Belize",
+      "official_name": "Belize",
+      "capital": "Belmopan",
+      "region": "Mittelamerika",
+      "state_form": "Parlamentarische konstitutionelle Monarchie",
+      "population": "410.825",
+      "area_km2": "22.966 km2",
+      "currency": "Belize-Dollar (BZD)",
+      "language": "Englisch",
+      "time_zone": "UTC-06:00",
+      "calling_code": "+501",
+      "internet_tld": ".bz",
+      "landlocked": "Nein",
+      "overview": "Als einziges englischsprachiges Land Mittelamerikas ging Belize aus der früheren Kolonie Britisch-Honduras hervor und wurde 1981 unabhängig. Maya-Traditionen, kreolische Kultur, Garifuna und spanischsprachige Gemeinschaften prägen die vielfältige Gesellschaft. Tourismus, Zucker, Zitrusfrüchte, Meeresfrüchte und Finanzdienstleistungen bilden die wichtigsten Einnahmequellen. Das Great Blue Hole im zweitlängsten Korallenriff der Erde sowie die Maya-Ruinen von Caracol und Xunantunich ziehen Taucher und Naturreisende an.",
+      "overview_hr": "Kao jedina zemlja Srednje Amerike sa službenim engleskim jezikom, Belize je nastao iz nekadašnjeg Britanskog Hondurasa i stekao neovisnost 1981. Tradicije Maja, kreolska kultura, Garifuna i španjolski govornici oblikuju raznoliko društvo. Turizam, šećer, citrusi, ribarstvo i financijske usluge glavni su izvori prihoda. Velika Plava rupa na drugom najvećem koraljnom grebenu svijeta te ruševine Maja u Caracolu privlače ronioce i istraživače.",
+      "overview_en": "As Central America's only country with English as its official language, Belize emerged from British Honduras and gained independence in 1981. Maya, Creole, Garifuna and Spanish-speaking communities shape a diverse society. Tourism, sugar, citrus, seafood and services form the main economic pillars. The Great Blue Hole along the world's second-longest barrier reef and the Maya sites of Caracol and Xunantunich draw divers and travellers.",
+      "neighboring_countries": [
+        "Guatemala",
+        "Mexiko"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-06:00"
+      ],
+      "flag_image": "https://flagcdn.com/bz.svg"
+    },
+    {
+      "id": "kuba",
+      "name": "Kuba",
+      "official_name": "Republik Kuba",
+      "capital": "Havanna",
+      "region": "Karibik",
+      "state_form": "Einparteienstaat",
+      "population": "10.985.000",
+      "area_km2": "109.884 km2",
+      "currency": "Kubanischer Peso (CUP)",
+      "language": "Spanisch",
+      "time_zone": "UTC-05:00",
+      "calling_code": "+53",
+      "internet_tld": ".cu",
+      "landlocked": "Nein",
+      "overview": "Die größte Insel der Karibik stand über vierhundert Jahre unter spanischer Herrschaft, erreichte um 1900 die Unabhängigkeit und wurde 1959 durch die Revolution grundlegend umgestaltet. Seit den 1960er-Jahren prägt eine sozialistische Staats- und Planwirtschaft das Land. Tourismus, Nickelabbau, Pharmazie und Biotechnologie, Tabak und Zucker sind zentrale Wirtschaftszweige. Die Altstadt von Havanna, das Tabaktal von Viñales und klassische Musiktraditionen prägen Kubas weltweite Bekanntheit.",
+      "overview_hr": "Najveći karipski otok bio je više od četiri stoljeća pod španjolskom vlašću, neovisnost je ostvario oko 1900., a revolucija 1959. temeljito je preobrazila društvo. Od šezdesetih godina zemlju obilježava socijalistički sustav i plansko gospodarstvo. Turizam, vađenje nikla, farmacija i biotehnologija, duhan i šećer ključne su grane. Stara jezgra Havane, dolina Viñales i bogata glazbena tradicija čine Kubu svjetski prepoznatljivom.",
+      "overview_en": "The Caribbean's largest island remained under Spanish rule for over four centuries, gained independence around 1900 and was reshaped by the 1959 revolution. Since the 1960s, a socialist one-party system has defined its governance and economy. Tourism, nickel mining, pharmaceuticals and biotechnology, tobacco and sugar remain key sectors. Old Havana, the Viñales Valley and rich musical traditions define Cuba's global cultural profile.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-05:00"
+      ],
+      "flag_image": "https://flagcdn.com/cu.svg"
+    },
+    {
+      "id": "dominikanische-republik",
+      "name": "Dominikanische Republik",
+      "official_name": "Dominikanische Republik",
+      "capital": "Santo Domingo",
+      "region": "Karibik",
+      "state_form": "Präsidentielle Republik",
+      "population": "11.330.000",
+      "area_km2": "48.671 km2",
+      "currency": "Dominikanischer Peso (DOP)",
+      "language": "Spanisch",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+1-809",
+      "internet_tld": ".do",
+      "landlocked": "Nein",
+      "overview": "Die Dominikanische Republik teilt sich die Karibikinsel Hispaniola mit Haiti und beherbergt mit Santo Domingo die älteste dauerhaft bewohnte europäische Siedlung Amerikas. Seit 1844 unabhängig, verzeichnet das Land eines der dynamischsten Wirtschaftswachstums der Karibik. Badetourismus, Freihandelszonen für Medizintechnik und Elektronik, Goldabbau sowie Kakao, Tabak und Zucker tragen den Aufschwung. Die koloniale Zona Colonial, die Strände von Punta Cana und der Pico Duarte als höchster Gipfel der Karibik prägen das Land.",
+      "overview_hr": "Dominikanska Republika dijeli karipski otok Hispaniolu s Haitijem, a njezin glavni grad Santo Domingo najstarije je trajno naseljeno europsko naselje u Amerikama. Neovisna od 1844., zemlja bilježi jedno od najbrže rastućih gospodarstava na Karibima. Obalni turizam, slobodne zone za medicinsku opremu i elektroniku, rudarstvo zlata te kakao i duhan pokreću rast. Kolonijalna jezgra Santo Dominga, plaže Punta Cane i vrh Pico Duarte glavne su znamenitosti.",
+      "overview_en": "The Dominican Republic shares the Caribbean island of Hispaniola with Haiti and is home to Santo Domingo, the oldest continuously inhabited European settlement in the Americas. Independent since 1844, it has achieved one of the Caribbean's strongest growth records. Beach tourism, free-trade-zone manufacturing of medical devices and electronics, gold mining, cocoa and tobacco drive the economy. Santo Domingo's Zona Colonial, Punta Cana's beaches and Pico Duarte stand out.",
+      "neighboring_countries": [
+        "Haiti"
+      ],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/do.svg"
+    },
+    {
+      "id": "haiti",
+      "name": "Haiti",
+      "official_name": "Republik Haiti",
+      "capital": "Port-au-Prince",
+      "region": "Karibik",
+      "state_form": "Semipräsidentielle Republik",
+      "population": "11.720.000",
+      "area_km2": "27.750 km2",
+      "currency": "Gourde (HTG)",
+      "language": "Französisch, Haitianisch-Kreolisch",
+      "time_zone": "UTC-05:00",
+      "calling_code": "+509",
+      "internet_tld": ".ht",
+      "landlocked": "Nein",
+      "overview": "Als erste freie schwarze Republik der Welt erkämpfte Haiti 1804 nach der erfolgreichen Sklavenrevolution gegen Frankreich seine Unabhängigkeit. Politische Krisen und Naturkatastrophen wie das schwere Erdbeben von 2010 stellten die gebirgige westliche Hälfte Hispaniolas vor große Herausforderungen. Landwirtschaft, Textilfertigung, Kleingewerbe und Geldüberweisungen der Diaspora bilden die wirtschaftliche Basis. Die Festung Citadelle Laferrière, die historische Stadt Jacmel und lebendige Malerei und Musik prägen das kulturelle Erbe.",
+      "overview_hr": "Kao prva slobodna crnačka republika na svijetu, Haiti je 1804. izborio neovisnost nakon uspješnog ustanka robova protiv Francuske. Političke krize i prirodne katastrofe poput razornog potresa 2010. postavile su teške izazove pred zapadni dio otoka Hispaniola. Poljoprivreda, tekstilna proizvodnja, sitno poduzetništvo i doznake dijaspore čine gospodarsku osnovu. Utvrda Citadelle Laferrière, grad Jacmel te bogata slikarska i glazbena tradicija čuvaju kulturnu baštinu.",
+      "overview_en": "As the world's first free Black republic, Haiti won independence in 1804 following a successful revolution against French colonial slavery. Political crises and disasters such as the 2010 earthquake have posed steep challenges for the mountainous western third of Hispaniola. Agriculture, apparel assembly, small trade and diaspora remittances underpin the economy. The mountain fortress Citadelle Laferrière, historic Jacmel and vibrant painting and music anchor its heritage.",
+      "neighboring_countries": [
+        "Dominikanische Republik"
+      ],
+      "languages_list": [
+        "Französisch",
+        "Haitianisch-Kreolisch"
+      ],
+      "timezones_list": [
+        "UTC-05:00"
+      ],
+      "flag_image": "https://flagcdn.com/ht.svg"
+    },
+    {
+      "id": "jamaika",
+      "name": "Jamaika",
+      "official_name": "Jamaika",
+      "capital": "Kingston",
+      "region": "Karibik",
+      "state_form": "Parlamentarische konstitutionelle Monarchie",
+      "population": "2.825.000",
+      "area_km2": "10.991 km2",
+      "currency": "Jamaika-Dollar (JMD)",
+      "language": "Englisch",
+      "time_zone": "UTC-05:00",
+      "calling_code": "+1-876",
+      "internet_tld": ".jm",
+      "landlocked": "Nein",
+      "overview": "Die drittgrößte Insel der Großen Antillen stand ab 1655 unter britischer Herrschaft und wurde 1962 eine unabhängige parlamentarische Demokratie. Mit Reggae, Ska, Dub und herausragenden Leichtathleten strahlt Jamaikas Kultur weit über die Karibik hinaus. Tourismus, Bauxit- und Aluminiumoxid-Gewinnung, Rum, Blue-Mountain-Kaffee und Dienstleistungen tragen die Wirtschaft. Die Blue Mountains, die Wasserfälle bei Ocho Rios und Port Antonio spiegeln die grüne Vielfalt der Insel.",
+      "overview_hr": "Treći najveći otok Velikih Antila bio je pod britanskom vlašću od 1655., a 1962. postao je neovisna parlamentarna demokracija. Kroz reggae, ska i vrhunsku atletiku kultura Jamajke odjekuje daleko izvan Kariba. Turizam, vađenje boksita i glinice, rum, kava Blue Mountain i usluge nose gospodarstvo. Planine Blue Mountains, slapovi kod Ocho Riosa i Port Antonio odražavaju zelenu raznolikost otoka.",
+      "overview_en": "The third-largest island of the Greater Antilles came under British rule in 1655 and became an independent parliamentary democracy in 1962. Through reggae, ska, dub and world-class sprinting, Jamaica's cultural reach extends far beyond the Caribbean. Tourism, bauxite and alumina mining, rum, Blue Mountain coffee and services power the economy. The Blue Mountains, Dunn's River Falls and Port Antonio reflect the island's lush landscape.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-05:00"
+      ],
+      "flag_image": "https://flagcdn.com/jm.svg"
+    },
+    {
+      "id": "trinidad-und-tobago",
+      "name": "Trinidad und Tobago",
+      "official_name": "Republik Trinidad und Tobago",
+      "capital": "Port of Spain",
+      "region": "Karibik",
+      "state_form": "Parlamentarische Republik",
+      "population": "1.535.000",
+      "area_km2": "5.131 km2",
+      "currency": "Trinidad-und-Tobago-Dollar (TTD)",
+      "language": "Englisch",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+1-868",
+      "internet_tld": ".tt",
+      "landlocked": "Nein",
+      "overview": "Der südlichste Inselstaat der Karibik liegt vor der Küste Venezuelas und erreichte 1962 die Unabhängigkeit von Großbritannien. Die multikulturelle Bevölkerung vereint afrikanische, indische und karibische Einflüsse und brachte Calypso, Soca sowie die Steelpan hervor. Anders als die meisten Nachbarinseln basiert der Wohlstand stark auf Erdgas, Petrochemie, Ammoniak, Methanol und Erdöl neben Tourismus auf Tobago. Der berühmte Karneval von Port of Spain, der Asphaltsee Pitch Lake und das Main Ridge Reservat zeichnen die Inseln aus.",
+      "overview_hr": "Najjužnija karipska otočna država leži uz obalu Venezuele i stekla je neovisnost od Britanije 1962. Multikulturalno društvo spaja afričke, indijske i karipske utjecaje te je iznjedrilo calypso, soca glazbu i čelični bubanj (steelpan). Za razliku od većine susjednih otoka, gospodarstvo se snažno oslanja na prirodni plin, petrokemiju i naftu uz turizam na Tobagu. Karneval u Port of Spainu, asfaltsko jezero Pitch Lake i rezervat Main Ridge izdvajaju otoke.",
+      "overview_en": "The southernmost Caribbean island nation lies just off Venezuela and gained independence from Britain in 1962. Its multicultural society blends African, Indian and Caribbean heritage, giving rise to calypso, soca and the steelpan. Unlike most neighbours, the economy is anchored in natural gas, petrochemicals, ammonia and oil alongside tourism on Tobago. Port of Spain's Carnival, the Pitch Lake and Tobago's Main Ridge rainforest reserve define the twin islands.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/tt.svg"
+    },
+    {
+      "id": "bahamas",
+      "name": "Bahamas",
+      "official_name": "Commonwealth der Bahamas",
+      "capital": "Nassau",
+      "region": "Karibik",
+      "state_form": "Parlamentarische konstitutionelle Monarchie",
+      "population": "412.623",
+      "area_km2": "13.943 km2",
+      "currency": "Bahama-Dollar (BSD)",
+      "language": "Englisch",
+      "time_zone": "UTC-05:00",
+      "calling_code": "+1-242",
+      "internet_tld": ".bs",
+      "landlocked": "Nein",
+      "overview": "Mehr als siebenhundert Koralleninseln und über zweitausend Cays bilden den atlantischen Archipel südöstlich von Florida. Nach Jahrhunderten britischer Kolonialzeit wurden die Bahamas 1973 ein unabhängiger Staat im Commonwealth. Hochwertiger Tourismus und Kreuzfahrten stellen über die Hälfte der Wirtschaftsleistung, ergänzt durch ein großes internationales Finanz- und Schiffsregisterzentrum. Die Exuma-Inseln, rosa Sandstrände auf Harbour Island und das Andros Barrier Reef ziehen Reisende an.",
+      "overview_hr": "Više od sedamsto koraljnih otoka i preko dvije tisuće grebena tvori atlantsko otočje jugoistočno od Floride. Nakon stoljeća britanske kolonijalne vlasti, Bahami su 1973. postali neovisna država u Commonwealthu. Turizam i kruzeri ostvaruju više od polovice gospodarskog učinka, uz snažan financijski sektor i pomorski registar. Otočje Exuma, ružičaste plaže na Harbour Islandu i koraljni greben Androsa privlače putnike.",
+      "overview_en": "More than seven hundred coral islands and over two thousand cays form this Atlantic archipelago southeast of Florida. Following centuries of British rule, the Bahamas became an independent Commonwealth realm in 1973. Tourism and cruise travel generate over half of GDP, complemented by international banking and ship registration. The Exuma cays, Harbour Island's pink sands and the Andros Barrier Reef draw visitors year-round.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-05:00"
+      ],
+      "flag_image": "https://flagcdn.com/bs.svg"
+    },
+    {
+      "id": "ecuador",
+      "name": "Ecuador",
+      "official_name": "Republik Ecuador",
+      "capital": "Quito",
+      "region": "Südamerika",
+      "state_form": "Präsidentielle Republik",
+      "population": "18.190.000",
+      "area_km2": "256.370 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Spanisch",
+      "time_zone": "UTC-06:00 bis UTC-05:00",
+      "calling_code": "+593",
+      "internet_tld": ".ec",
+      "landlocked": "Nein",
+      "overview": "Der nach dem Äquator benannte Andenstaat gehörte zum Reich der Inka und später zum spanischen Vizekönigreich, bevor 1830 die eigenständige Republik entstand. Auf engem Raum verbindet das Land Pazifikküste, schneebedeckte Andenvulkane, Amazonas-Tiefland und die entlegenen Galápagos-Inseln. Erdöl, Bananen, Garnelen, Kakao und Rosen bilden die wichtigsten Exportgüter. Die koloniale Altstadt von Quito, der Vulkan Cotopaxi und die einzigartige Tierwelt der Galápagos-Inseln sind weltberühmt.",
+      "overview_hr": "Andska država nazvana po ekvatoru bila je dio Carstva Inka i španjolskog potkraljevstva prije nego što je 1830. nastala samostalna republika. Na malom prostoru spaja tihooceansku obalu, snježne andske vulkane, amazonsku nizinu i otočje Galápagos. Nafta, banane, kozice, kakao i rezano cvijeće glavni su izvozni proizvodi. Kolonijalna jezgra Quita, vulkan Cotopaxi i jedinstven životinjski svijet Galápagosa svjetski su poznati.",
+      "overview_en": "Named after the equator, this Andean nation formed part of the Inca Empire and Spanish rule before becoming an independent republic in 1830. Within a compact territory it spans the Pacific coast, snow-capped Andean volcanoes, the Amazon basin and the Galápagos Islands. Crude oil, bananas, shrimp, cocoa and roses lead exports. Quito's historic centre, Cotopaxi volcano and the wildlife of the Galápagos are renowned worldwide.",
+      "neighboring_countries": [
+        "Kolumbien",
+        "Peru"
+      ],
+      "languages_list": [
+        "Spanisch",
+        "Kichwa"
+      ],
+      "timezones_list": [
+        "UTC-06:00",
+        "UTC-05:00"
+      ],
+      "flag_image": "https://flagcdn.com/ec.svg"
+    },
+    {
+      "id": "bolivien",
+      "name": "Bolivien",
+      "official_name": "Plurinationaler Staat Bolivien",
+      "capital": "Sucre",
+      "region": "Südamerika",
+      "state_form": "Präsidentielle Republik",
+      "population": "12.390.000",
+      "area_km2": "1.098.581 km2",
+      "currency": "Boliviano (BOB)",
+      "language": "Spanisch, Quechua, Aymara",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+591",
+      "internet_tld": ".bo",
+      "landlocked": "Ja",
+      "overview": "Das Herzland präkolumbischer Kulturen wie Tiwanaku wurde 1825 unter Führung von Simón Bolívar und Antonio José de Sucre unabhängig. Heute ist Bolivien ein plurinationaler Binnenstaat mit Regierungssitz in La Paz und Verfassungshauptstadt Sucre sowie sechsunddreißig anerkannten indigenen Sprachen. Erdgas, Zink, Silber, Zinn, die größten Lithiumvorkommen der Erde im Salar de Uyuni und Soja prägen die Wirtschaft. Der Titicacasee, die Salzpfanne von Uyuni und der Hochland-Altiplano bilden spektakuläre Landschaften.",
+      "overview_hr": "Središte pretkolumbovskih kultura poput Tiwanakua steklo je neovisnost 1825. pod vodstvom Simóna Bolívara i Antonija Joséa de Sucrea. Danas je Bolivija višenacionalna kontinentalna država sa sjedištem vlade u La Pazu, ustavnim glavnim gradom Sucreom i velikim udjelom autohtonog stanovništva. Prirodni plin, cink, srebro, kositar, golema nalazišta litija i soja nose gospodarstvo. Jezero Titicaca, slana pustinja Uyuni i visoravan Altiplano stvaraju spektakularne krajolike.",
+      "overview_en": "Heartland of pre-Columbian cultures such as Tiwanaku, Bolivia gained independence in 1825 under Simón Bolívar and Antonio José de Sucre. Today it is a landlocked plurinational state with its seat of government in La Paz, constitutional capital in Sucre and dozens of recognized Indigenous languages. Natural gas, zinc, silver, tin, vast lithium reserves and soybeans drive the economy. Lake Titicaca, the Uyuni salt flats and the Altiplano create dramatic scenery.",
+      "neighboring_countries": [
+        "Argentinien",
+        "Brasilien",
+        "Chile",
+        "Paraguay",
+        "Peru"
+      ],
+      "languages_list": [
+        "Spanisch",
+        "Quechua",
+        "Aymara"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/bo.svg"
+    },
+    {
+      "id": "paraguay",
+      "name": "Paraguay",
+      "official_name": "Republik Paraguay",
+      "capital": "Asunción",
+      "region": "Südamerika",
+      "state_form": "Präsidentielle Republik",
+      "population": "6.862.000",
+      "area_km2": "406.752 km2",
+      "currency": "Guaraní (PYG)",
+      "language": "Spanisch, Guaraní",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+595",
+      "internet_tld": ".py",
+      "landlocked": "Ja",
+      "overview": "Paraguay liegt im Zentrum Südamerikas beiderseits des Río Paraguay und wurde 1811 unabhängig. Eine besondere kulturelle Eigenheit ist die gleichberechtigte Verbreitung von Spanisch und der indigenen Sprache Guaraní im Alltag des ganzen Landes. Riesige Wasserkraftwerke wie Itaipú und Yacyretá machen das Land zu einem der größten Stromexporteure der Welt, neben Soja, Rindfleisch und Mais. Die Jesuitenmissionen von Trinidad und Jesús sowie die weite Savanne des Gran Chaco prägen das Binnenland.",
+      "overview_hr": "Paragvaj leži u središtu Južne Amerike s obje strane rijeke Paraguay i neovisan je od 1811. Posebnost zemlje je ravnopravna svakodnevna upotreba španjolskog i autohtonog jezika guaraní diljem društva. Divovske hidroelektrane Itaipú i Yacyretá čine zemlju jednim od najvećih izvoznika električne energije na svijetu, uz soju, govedinu i kukuruz. Isusovačke misije i prostrana savana Gran Chaco obilježavaju ovu kontinentalnu državu.",
+      "overview_en": "Paraguay lies in central South America astride the Paraguay River and gained independence in 1811. Uniquely, both Spanish and the Indigenous Guaraní language are spoken across everyday life throughout the country. Giant hydroelectric dams such as Itaipú and Yacyretá make it one of the world's largest electricity exporters, alongside soybeans, beef and maize. Historic Jesuit mission ruins and the vast Gran Chaco plains define the landlocked nation.",
+      "neighboring_countries": [
+        "Argentinien",
+        "Bolivien",
+        "Brasilien"
+      ],
+      "languages_list": [
+        "Spanisch",
+        "Guaraní"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/py.svg"
+    },
+    {
+      "id": "uruguay",
+      "name": "Uruguay",
+      "official_name": "Republik Östlich des Uruguay",
+      "capital": "Montevideo",
+      "region": "Südamerika",
+      "state_form": "Präsidentielle Republik",
+      "population": "3.423.000",
+      "area_km2": "176.215 km2",
+      "currency": "Uruguayischer Peso (UYU)",
+      "language": "Spanisch",
+      "time_zone": "UTC-03:00",
+      "calling_code": "+598",
+      "internet_tld": ".uy",
+      "landlocked": "Nein",
+      "overview": "Eingebettet zwischen Brasilien, Argentinien und dem Südatlantik wurde Uruguay nach wechselnden Kämpfen 1828 als unabhängige Republik gegründet. Heute zählt das Land zu den stabilsten Demokratien Lateinamerikas mit fast vollständig erneuerbarer Stromerzeugung aus Wind, Wasser und Biomasse. Rinder- und Schafzucht, Zellulose, Softwareexporte, Logistik über Montevideo und Küstentourismus tragen die Wirtschaft. Die historische Altstadt von Colonia del Sacramento, die Rambla in Montevideo und Punta del Este sind prägende Orte.",
+      "overview_hr": "Smješten između Brazila, Argentine i južnog Atlantika, Urugvaj je 1828. utemeljen kao neovisna republika. Danas se ubraja među najstabilnije demokracije Latinske Amerike i proizvodi gotovo svu električnu energiju iz obnovljivih izvora vjetra, vode i biomase. Stočarstvo, celuloza, izvoz softvera, luka u Montevideu i obalni turizam nose gospodarstvo. Povijesni grad Colonia del Sacramento, šetnica Rambla u Montevideu i Punta del Este glavna su središta.",
+      "overview_en": "Nestled between Brazil, Argentina and the South Atlantic, Uruguay emerged as an independent republic in 1828. Today it ranks among Latin America's most stable democracies and generates nearly all of its electricity from wind, hydro and biomass. Beef and wool, pulp, software exports, Montevideo's port logistics and coastal tourism drive the economy. Historic Colonia del Sacramento, Montevideo's waterfront Rambla and Punta del Este are signature landmarks.",
+      "neighboring_countries": [
+        "Argentinien",
+        "Brasilien"
+      ],
+      "languages_list": [
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-03:00"
+      ],
+      "flag_image": "https://flagcdn.com/uy.svg"
+    },
+    {
+      "id": "guyana",
+      "name": "Guyana",
+      "official_name": "Kooperative Republik Guyana",
+      "capital": "Georgetown",
+      "region": "Südamerika",
+      "state_form": "Präsidentielle Republik",
+      "population": "813.834",
+      "area_km2": "214.969 km2",
+      "currency": "Guyana-Dollar (GYD)",
+      "language": "Englisch",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+592",
+      "internet_tld": ".gy",
+      "landlocked": "Nein",
+      "overview": "An der Nordostküste Südamerikas gelegen, gehörte Guyana nacheinander zur niederländischen und britischen Kolonialsphäre und wurde 1966 unabhängig. Als einziger Staat Südamerikas mit Englisch als Amtssprache ist es kulturell eng mit der Karibik und dem Commonwealth verbunden. Seit großen Offshore-Ölfunden vor der Küste zählt die Wirtschaft zu den am schnellsten wachsenden weltweit, neben Gold, Bauxit, Reis und Holz. Über achtzig Prozent des Landes bedeckt dichter Regenwald mit dem gewaltigen Kaieteur-Wasserfall.",
+      "overview_hr": "Smještena na sjeveroistočnoj obali Južne Amerike, Gvajana je bila pod nizozemskom pa britanskom vlašću prije stjecanja neovisnosti 1966. Kao jedina južnoamerička država sa službenim engleskim jezikom, kulturno je snažno povezana s Karibima. Velika podmorska nalazišta nafte svrstala su njezino gospodarstvo među najbrže rastuća na svijetu, uz zlato, boksit, rižu i drvo. Više od osamdeset posto zemlje prekriva gusta prašuma sa spektakularnim slapovima Kaieteur.",
+      "overview_en": "Located on South America's northeastern coast, Guyana passed from Dutch to British rule before gaining independence in 1966. As the only South American nation with English as its official language, it shares deep cultural ties with the Caribbean. Major offshore oil discoveries have made its economy one of the world's fastest-growing, alongside gold, bauxite, rice and timber. Dense rainforest covers over eighty percent of the country, crowned by the mighty Kaieteur Falls.",
+      "neighboring_countries": [
+        "Brasilien",
+        "Suriname",
+        "Venezuela"
+      ],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/gy.svg"
+    },
+    {
+      "id": "suriname",
+      "name": "Suriname",
+      "official_name": "Republik Suriname",
+      "capital": "Paramaribo",
+      "region": "Südamerika",
+      "state_form": "Präsidentielle Republik",
+      "population": "623.236",
+      "area_km2": "163.820 km2",
+      "currency": "Suriname-Dollar (SRD)",
+      "language": "Niederländisch",
+      "time_zone": "UTC-03:00",
+      "calling_code": "+597",
+      "internet_tld": ".sr",
+      "landlocked": "Nein",
+      "overview": "Der flächenkleinste souveräne Staat Südamerikas stand lange als Niederländisch-Guayana unter niederländischer Herrschaft und erlangte 1975 die Unabhängigkeit. Die Gesellschaft vereint kreolische, indische, javanische, indigene, maroon- und europäische Traditionen auf engem Raum. Goldabbau, Erdöl, Aluminiumoxid, Holz und Landwirtschaft tragen die Wirtschaft, während weite Teile des tropischen Regenwalds unter strengem Schutz stehen. Die historische Holzarchitektur von Paramaribo und das Zentral-Suriname-Naturreservat gehören zum UNESCO-Welterbe.",
+      "overview_hr": "Površinom najmanja suverena država Južne Amerike dugo je bila nizozemska kolonija prije stjecanja neovisnosti 1975. Društvo spaja kreolsku, indijsku, javansku, marunsku, autohtonu i europsku baštinu. Rudarstvo zlata, nafta, drvna industrija i poljoprivreda nose gospodarstvo, dok je većina zemlje prekrivena zaštićenom tropskom prašumom. Drvena povijesna arhitektura Paramariba i Prirodni rezervat središnjeg Surinama nalaze se na popisu UNESCO-ove svjetske baštine.",
+      "overview_en": "South America's smallest sovereign state remained under Dutch rule until gaining independence in 1975. Its diverse society brings together Creole, Indo-Surinamese, Javanese, Maroon, Indigenous and Dutch-influenced traditions. Gold mining, crude oil, timber and agriculture underpin the economy while more than ninety percent of the territory remains tropical rainforest. Paramaribo's historic wooden inner city and the Central Suriname Nature Reserve are UNESCO World Heritage sites.",
+      "neighboring_countries": [
+        "Brasilien",
+        "Guyana",
+        "Französisch-Guayana"
+      ],
+      "languages_list": [
+        "Niederländisch"
+      ],
+      "timezones_list": [
+        "UTC-03:00"
+      ],
+      "flag_image": "https://flagcdn.com/sr.svg"
+    }
+  ]
+}

@@ -1110,8 +1110,14 @@
 
 .facts-mode-switch {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 6px;
+}
+
+@media (max-width: 760px) {
+  .facts-mode-switch {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .facts-switch-btn,

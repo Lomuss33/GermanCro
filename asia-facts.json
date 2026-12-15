@@ -1,0 +1,1531 @@
+{
+  "union": {
+    "name": "Asien",
+    "official_name": "Kontinent Asien",
+    "largest_city": "Tokio",
+    "population": "ca. 4,78 Mrd.",
+    "area_km2": "ca. 44.579.000 km2",
+    "states_count": "47",
+    "language": "Chinesisch, Hindi, Arabisch, Japanisch, Indonesisch u. a.",
+    "time_zone": "UTC+02:00 bis UTC+09:00",
+    "state_form": "Kontinentales Staatengebiet",
+    "overview": "Asien ist der bevölkerungsreichste und flächengrößte Erdteil und reicht vom östlichen Mittelmeer bis zum Pazifik sowie von der Arktis bis zu den Tropen des Indischen Ozeans. Frühe Hochkulturen in Mesopotamien, dem Industal, China und Japan prägten die Menschheitsgeschichte über Jahrtausende. Heute verbindet Asien globale Zentren der Elektronik-, Automobil- und Softwareproduktion mit bedeutenden Energie-, Agrar- und Handelsrouten. Der Himalaya, die Wüste Gobi, die Sibirische Steppe, die Mekong-Deltas und tropische Inselwelten zeigen einzigartige Gegensätze.",
+    "overview_hr": "Azija je najnapučeniji i površinom najveći kontinent te se proteže od istočnog Sredozemlja do Tihog oceana i od Arktika do tropskog Indijskog oceana. Rane civilizacije Mezopotamije, doline Inda, Kine i Japana tisućljećima su oblikovale svjetsku povijest. Danas Azija povezuje vodeća središta elektronike, automobilske industrije i softvera s ključnim energetskim i trgovačkim putovima. Himalaja, pustinja Gobi, stepe, delta Mekonga i tropska otočja pokazuju iznimnu raznolikost.",
+    "overview_en": "Asia is Earth's largest and most populous continent, stretching from the eastern Mediterranean to the Pacific and from the Arctic to the Indian Ocean tropics. Early civilizations in Mesopotamia, the Indus Valley, China and Japan shaped human history for millennia. Today Asia combines global hubs for electronics, automotive manufacturing and software with major energy and maritime trade routes. The Himalayas, Gobi Desert, steppes, Mekong delta and tropical archipelagos showcase vast contrasts.",
+    "highlights": [
+      "Tokio",
+      "Peking",
+      "Singapur",
+      "Dubai"
+    ],
+    "nature": [
+      "Himalaya",
+      "Gobi",
+      "Mekong",
+      "Tibetisches Hochland"
+    ],
+    "neighboring_countries": [
+      "Pazifik",
+      "Indischer Ozean",
+      "Arktischer Ozean",
+      "Mittelmeer"
+    ],
+    "flag_image": "assets/flags/asia-mode.svg"
+  },
+  "countries": [
+    {
+      "id": "china",
+      "name": "China",
+      "official_name": "Volksrepublik China",
+      "capital": "Peking",
+      "region": "Ostasien",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 1,41 Mrd.",
+      "area_km2": "9.596.961 km2",
+      "currency": "Renminbi Yuan (CNY)",
+      "language": "Chinesisch",
+      "time_zone": "UTC+08:00",
+      "calling_code": "+86",
+      "internet_tld": ".cn",
+      "landlocked": "Nein",
+      "overview": "Chinas dynastische Zivilisation reicht mehrere Jahrtausende zurück, wobei die politische Reichseinigung 221 vor unserer Zeitrechnung einen entscheidenden Wendepunkt bildete. Auf die Republikgründung von 1912 folgte 1949 die Volksrepublik, die seit den Reformen ab 1978 einen tiefgreifenden wirtschaftlichen Wandel erlebte. Elektronik, Maschinenbau, Stahl, Chemie, Elektrofahrzeuge, Solartechnik und digitale Dienstleistungen prägen die Industrie. Große Mauer, Verbotene Stadt, Karstlandschaften, Himalaya und die Flusssysteme von Jangtse und Huang He bilden ein monumentales Kultur- und Naturerbe.",
+      "overview_hr": "Kineska dinastička civilizacija seže nekoliko tisućljeća unatrag, a političko ujedinjenje carstva 221. godine prije Krista bilo je ključna prekretnica. Nakon osnivanja republike 1912. uslijedila je Narodna Republika 1949., koja je doživjela duboke gospodarske promjene od reformi 1978. Elektronika, strojarstvo, čelik, kemikalije, električna vozila, solarna tehnologija i digitalne usluge karakteriziraju industriju. Veliki zid, Zabranjeni grad, krški krajolici, Himalaja i riječni sustavi Yangtze i Huang He čine monumentalnu kulturnu i prirodnu baštinu.",
+      "overview_en": "China's dynastic civilization dates back several millennia, with the political unification of the empire in 221 BCE being a crucial turning point. The founding of the republic in 1912 was followed by the People's Republic in 1949, which has experienced profound economic change since the reforms in 1978. Electronics, mechanical engineering, steel, chemicals, electric vehicles, solar technology and digital services characterize the industry. The Great Wall, Forbidden City, karst landscapes, Himalayas and the Yangtze and Huang He river systems form a monumental cultural and natural heritage.",
+      "neighboring_countries": [
+        "Afghanistan",
+        "Bhutan",
+        "Indien",
+        "Kasachstan",
+        "Kirgisistan",
+        "Laos",
+        "Mongolei",
+        "Myanmar",
+        "Nepal",
+        "Nordkorea",
+        "Pakistan",
+        "Russland",
+        "Tadschikistan",
+        "Vietnam"
+      ],
+      "languages_list": [
+        "Chinesisch"
+      ],
+      "timezones_list": [
+        "UTC+08:00"
+      ],
+      "flag_image": "https://flagcdn.com/cn.svg"
+    },
+    {
+      "id": "indien",
+      "name": "Indien",
+      "official_name": "Republik Indien",
+      "capital": "Neu-Delhi",
+      "region": "Südasien",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 1,43 Mrd.",
+      "area_km2": "3.287.263 km2",
+      "currency": "Indische Rupie (INR)",
+      "language": "Hindi, Englisch",
+      "time_zone": "UTC+05:30",
+      "calling_code": "+91",
+      "internet_tld": ".in",
+      "landlocked": "Nein",
+      "overview": "Von der Indus-Kultur über große hinduistische, buddhistische und islamische Reiche entwickelte sich auf dem Subkontinent eine außergewöhnlich vielfältige Zivilisation. Nach britischer Kolonialherrschaft wurde Indien 1947 unabhängig und 1950 eine demokratische Republik. Informationstechnologie und Unternehmensdienste, Pharma, Automobilbau, Textilien, Stahl, Landwirtschaft und Raumfahrt prägen die Wirtschaft. Taj Mahal, Varanasi, die Tempelstätten des Südens, Himalaya und Westghats verbinden tiefes Kulturerbe mit großer biologischer Vielfalt.",
+      "overview_hr": "Na potkontinentu se razvila iznimno raznolika civilizacija, od civilizacije Inda do velikih hinduističkih, budističkih i islamskih carstava. Nakon britanske kolonijalne vladavine, Indija je postala neovisna 1947., a demokratska republika 1950. Informacijska tehnologija i poslovne usluge, farmaceutski proizvodi, proizvodnja automobila, tekstil, čelik, poljoprivreda i svemirska putovanja oblikuju gospodarstvo. Taj Mahal, Varanasi, hramovi na jugu, Himalaja i zapadni Gati spajaju duboku kulturnu baštinu s velikom biološkom raznolikošću.",
+      "overview_en": "An extraordinarily diverse civilization developed on the subcontinent, from the Indus Civilization to large Hindu, Buddhist and Islamic empires. After British colonial rule, India became independent in 1947 and a democratic republic in 1950. Information technology and business services, pharmaceuticals, automobile manufacturing, textiles, steel, agriculture and space travel shape the economy. Taj Mahal, Varanasi, the temple sites of the South, Himalayas and Western Ghats combine deep cultural heritage with great biological diversity.",
+      "neighboring_countries": [
+        "Bangladesch",
+        "Bhutan",
+        "China",
+        "Myanmar",
+        "Nepal",
+        "Pakistan"
+      ],
+      "languages_list": [
+        "Hindi",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+05:30"
+      ],
+      "flag_image": "https://flagcdn.com/in.svg"
+    },
+    {
+      "id": "indonesien",
+      "name": "Indonesien",
+      "official_name": "Republik Indonesien",
+      "capital": "Jakarta",
+      "region": "Südostasien",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 282 Mio.",
+      "area_km2": "1.904.569 km2",
+      "currency": "Indonesische Rupiah (IDR)",
+      "language": "Indonesisch",
+      "time_zone": "UTC+07:00 bis UTC+09:00",
+      "calling_code": "+62",
+      "internet_tld": ".id",
+      "landlocked": "Nein",
+      "overview": "Maritime Reiche wie Srivijaya und Majapahit verbanden den indonesischen Archipel lange vor der niederländischen Kolonialherrschaft. Indonesien erklärte 1945 seine Unabhängigkeit, die 1949 international anerkannt wurde. Elektronik, Fahrzeugbau, Textilien, Lebensmittel, Palmöl, Bergbau, digitale Dienste und Tourismus tragen die Wirtschaft. Borobudur, Prambanan, Komodo, tropische Regenwälder und eine Kette aktiver Vulkane bilden ein außergewöhnliches Kultur- und Naturerbe.",
+      "overview_hr": "Pomorska carstva kao što su Srivijaya i Majapahit povezivala su indonezijski arhipelag davno prije nizozemske kolonijalne vladavine. Indonezija je 1945. proglasila svoju neovisnost, koja je međunarodno priznata 1949. Elektronika, proizvodnja vozila, tekstil, hrana, palmino ulje, rudarstvo, digitalne usluge i turizam podržavaju gospodarstvo. Borobudur, Prambanan, Komodo, tropske prašume i lanac aktivnih vulkana čine iznimnu kulturnu i prirodnu baštinu.",
+      "overview_en": "Maritime empires such as Srivijaya and Majapahit connected the Indonesian archipelago long before Dutch colonial rule. Indonesia declared its independence in 1945, which was internationally recognized in 1949. Electronics, vehicle manufacturing, textiles, food, palm oil, mining, digital services and tourism support the economy. Borobudur, Prambanan, Komodo, tropical rainforests and a chain of active volcanoes form an exceptional cultural and natural heritage.",
+      "neighboring_countries": [
+        "Malaysia",
+        "Papua-Neuguinea",
+        "Timor-Leste"
+      ],
+      "languages_list": [
+        "Indonesisch"
+      ],
+      "timezones_list": [
+        "UTC+07:00",
+        "UTC+08:00",
+        "UTC+09:00"
+      ],
+      "flag_image": "https://flagcdn.com/id.svg"
+    },
+    {
+      "id": "iran",
+      "name": "Iran",
+      "official_name": "Islamische Republik Iran",
+      "capital": "Teheran",
+      "region": "Westasien",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 90 Mio.",
+      "area_km2": "1.648.195 km2",
+      "currency": "Iranischer Rial (IRR)",
+      "language": "Persisch",
+      "time_zone": "UTC+03:30",
+      "calling_code": "+98",
+      "internet_tld": ".ir",
+      "landlocked": "Nein",
+      "overview": "Seit den achämenidischen und sassanidischen Reichen steht Iran im Zentrum einer jahrtausendealten persischen Staatstradition. Die Safawiden begründeten ab 1501 einen schiitisch geprägten Staat, auf den die Pahlavi-Monarchie und 1979 die Islamische Republik folgten. Erdöl und Erdgas, Petrochemie, Automobilbau, Stahl, Bergbau, Landwirtschaft und Teppichproduktion prägen die Wirtschaft. Persepolis, Isfahan, persische Gärten, das Zagrosgebirge und die Wüste Lut verbinden monumentales Kulturerbe mit extremer Natur.",
+      "overview_hr": "Od Ahemenidskog i Sasanidskog carstva, Iran je bio središte tisućljetne perzijske državne tradicije. Safavidi su od 1501. nadalje utemeljili državu kojom su dominirali šijiti, nakon čega su 1979. uslijedili Pahlavi monarhija i Islamska Republika. Nafta i plin, petrokemija, proizvodnja automobila, čelik, rudarstvo, poljoprivreda i proizvodnja tepiha oblikuju gospodarstvo. Perzepolis, Isfahan, Perzijski vrtovi, planine Zagros i pustinja Lut spajaju monumentalnu kulturnu baštinu s ekstremnom prirodom.",
+      "overview_en": "Since the Achaemenid and Sassanid empires, Iran has been at the center of a millennia-old Persian state tradition. The Safavids founded a Shiite-dominated state from 1501 onwards, which was followed by the Pahlavi monarchy and the Islamic Republic in 1979. Oil and gas, petrochemicals, automobile manufacturing, steel, mining, agriculture and carpet production shape the economy. Persepolis, Isfahan, Persian Gardens, the Zagros Mountains and the Lut Desert combine monumental cultural heritage with extreme nature.",
+      "neighboring_countries": [
+        "Afghanistan",
+        "Armenien",
+        "Aserbaidschan",
+        "Irak",
+        "Pakistan",
+        "Türkei",
+        "Turkmenistan"
+      ],
+      "languages_list": [
+        "Persisch"
+      ],
+      "timezones_list": [
+        "UTC+03:30"
+      ],
+      "flag_image": "https://flagcdn.com/ir.svg"
+    },
+    {
+      "id": "japan",
+      "name": "Japan",
+      "official_name": "Japan",
+      "capital": "Tokio",
+      "region": "Ostasien",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 123 Mio.",
+      "area_km2": "377.975 km2",
+      "currency": "Yen (JPY)",
+      "language": "Japanisch",
+      "time_zone": "UTC+09:00",
+      "calling_code": "+81",
+      "internet_tld": ".jp",
+      "landlocked": "Nein",
+      "overview": "Aus einem frühen Kaiserreich entwickelte sich Japan über Jahrhunderte unter der Herrschaft regionaler Kriegereliten und Shogunate. Die Meiji-Restauration von 1868 leitete die rasche Modernisierung ein, während die Verfassung von 1947 den demokratischen Nachkriegsstaat begründete. Automobilbau, Elektronik, Maschinenbau, Robotik, Chemie, Pharma und Präzisionstechnik prägen die Wirtschaft. Kyoto und Nara, der Fuji, historische Pilgerwege und die vielfältigen Insel- und Küstenlandschaften verbinden Kultur und Natur.",
+      "overview_hr": "Od ranog carstva, Japan se stoljećima razvijao pod vlašću regionalnih ratničkih elita i šogunata. Meiji restauracija iz 1868. pokrenula je brzu modernizaciju, dok je Ustavom iz 1947. uspostavljena poslijeratna demokratska država. Automobilska industrija, elektronika, strojarstvo, robotika, kemija, farmacija i precizno inženjerstvo oblikuju gospodarstvo. Kyoto i Nara, planina Fuji, povijesne hodočasničke rute i raznoliki otočni i obalni krajolici spajaju kulturu i prirodu.",
+      "overview_en": "From an early empire, Japan developed over centuries under the rule of regional warrior elites and shogunates. The Meiji Restoration of 1868 initiated rapid modernization, while the Constitution of 1947 established the postwar democratic state. Automotive engineering, electronics, mechanical engineering, robotics, chemistry, pharmaceuticals and precision engineering shape the economy. Kyoto and Nara, Mount Fuji, historical pilgrimage routes and the diverse island and coastal landscapes combine culture and nature.",
+      "neighboring_countries": [
+        "Russland",
+        "Südkorea",
+        "China"
+      ],
+      "languages_list": [
+        "Japanisch"
+      ],
+      "timezones_list": [
+        "UTC+09:00"
+      ],
+      "flag_image": "https://flagcdn.com/jp.svg"
+    },
+    {
+      "id": "kasachstan",
+      "name": "Kasachstan",
+      "official_name": "Republik Kasachstan",
+      "capital": "Astana",
+      "region": "Zentralasien",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 20 Mio.",
+      "area_km2": "2.724.900 km2",
+      "currency": "Tenge (KZT)",
+      "language": "Kasachisch, Russisch",
+      "time_zone": "UTC+05:00 bis UTC+06:00",
+      "calling_code": "+7",
+      "internet_tld": ".kz",
+      "landlocked": "Ja",
+      "overview": "Nomadische Steppenkulturen und das Kasachische Khanat prägten Zentralasien über Jahrhunderte. Nach der Eingliederung in das Russische Reich und sieben Jahrzehnten als Sowjetrepublik wurde Kasachstan 1991 unabhängig. Erdöl und Erdgas, Uran, Bergbau und Metallurgie, Landwirtschaft, Logistik und Raumfahrtdienstleistungen tragen die Wirtschaft. Charyn-Canyon, Tian-Shan-Gebirge, Tamgaly und die weiten Steppen entlang historischer Seidenstraßen verbinden Natur und Kultur.",
+      "overview_hr": "Nomadske stepske kulture i Kazahstanski kanat stoljećima su oblikovali središnju Aziju. Nakon što je uključen u Rusko Carstvo i sedam desetljeća kao sovjetska republika, Kazahstan je postao neovisan 1991. Nafta i prirodni plin, uran, rudarstvo i metalurgija, poljoprivreda, logistika i svemirske usluge održavaju gospodarstvo. Kanjon Charyn, planine Tian Shan, Tamgaly i nepregledne stepe duž povijesnih Puteva svile spajaju prirodu i kulturu.",
+      "overview_en": "Nomadic steppe cultures and the Kazakh Khanate shaped Central Asia for centuries. After being incorporated into the Russian Empire and seven decades as a Soviet republic, Kazakhstan became independent in 1991. Petroleum and natural gas, uranium, mining and metallurgy, agriculture, logistics and space services sustain the economy. Charyn Canyon, Tian Shan Mountains, Tamgaly and the vast steppes along the historic Silk Roads combine nature and culture.",
+      "neighboring_countries": [
+        "China",
+        "Kirgisistan",
+        "Russland",
+        "Turkmenistan",
+        "Usbekistan"
+      ],
+      "languages_list": [
+        "Kasachisch",
+        "Russisch"
+      ],
+      "timezones_list": [
+        "UTC+05:00",
+        "UTC+06:00"
+      ],
+      "flag_image": "https://flagcdn.com/kz.svg"
+    },
+    {
+      "id": "mongolei",
+      "name": "Mongolei",
+      "official_name": "Mongolei",
+      "capital": "Ulaanbaatar",
+      "region": "Ostasien",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 3,5 Mio.",
+      "area_km2": "1.564.116 km2",
+      "currency": "Tögrög (MNT)",
+      "language": "Mongolisch",
+      "time_zone": "UTC+07:00 bis UTC+08:00",
+      "calling_code": "+976",
+      "internet_tld": ".mn",
+      "landlocked": "Ja",
+      "overview": "Nomadische Reiche prägten die Steppe, bevor Dschingis Khan 1206 das Mongolische Reich begründete. Nach der Herrschaft der Qing-Dynastie erklärte die Mongolei 1911 ihre Unabhängigkeit und vollzog 1990 den Übergang zur Demokratie. Kupfer-, Kohle- und Goldbergbau, Viehzucht, Kaschmirproduktion, Transport und erneuerbare Energien tragen die Wirtschaft. Die Wüste Gobi, das Orchon-Tal, der Altai und die weiten Steppen bewahren nomadische Kultur und eindrucksvolle Natur.",
+      "overview_hr": "Nomadska carstva oblikovala su stepu prije nego što je Genghis Khan osnovao Mongolsko Carstvo 1206. Nakon vladavine dinastije Qing, Mongolija je proglasila svoju neovisnost 1911. i izvršila prijelaz na demokraciju 1990. Rudnici bakra, ugljena i zlata, uzgoj stoke, proizvodnja kašmira, transport i obnovljiva energija održavaju gospodarstvo. Pustinja Gobi, dolina Orkhon, Altaj i nepregledne stepe čuvaju nomadsku kulturu i impresivnu prirodu.",
+      "overview_en": "Nomadic empires shaped the steppe before Genghis Khan founded the Mongol Empire in 1206. After the rule of the Qing Dynasty, Mongolia declared its independence in 1911 and made the transition to democracy in 1990. Copper, coal and gold mining, livestock farming, cashmere production, transportation and renewable energy sustain the economy. The Gobi Desert, the Orkhon Valley, the Altai and the vast steppes preserve nomadic culture and impressive nature.",
+      "neighboring_countries": [
+        "China",
+        "Russland"
+      ],
+      "languages_list": [
+        "Mongolisch"
+      ],
+      "timezones_list": [
+        "UTC+07:00",
+        "UTC+08:00"
+      ],
+      "flag_image": "https://flagcdn.com/mn.svg"
+    },
+    {
+      "id": "pakistan",
+      "name": "Pakistan",
+      "official_name": "Islamische Republik Pakistan",
+      "capital": "Islamabad",
+      "region": "Südasien",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 241 Mio.",
+      "area_km2": "881.913 km2",
+      "currency": "Pakistanische Rupie (PKR)",
+      "language": "Urdu, Englisch",
+      "time_zone": "UTC+05:00",
+      "calling_code": "+92",
+      "internet_tld": ".pk",
+      "landlocked": "Nein",
+      "overview": "Die Indus-Zivilisation, buddhistische Zentren und islamische Reiche hinterließen im Gebiet Pakistans bedeutende Spuren. Der Staat entstand 1947 aus Britisch-Indien; seit der Unabhängigkeit Bangladeschs 1971 besitzt er seine heutige territoriale Gestalt. Textilien, Landwirtschaft und Lebensmittel, Informationstechnologie, Zement, Düngemittel und chirurgische Instrumente sind wichtige Wirtschaftsbereiche. Mohenjo-Daro, Taxila, Lahores Baukunst sowie Karakorum und K2 verbinden frühe Hochkultur mit extremer Hochgebirgsnatur.",
+      "overview_hr": "Indska civilizacija, budistički centri i islamska carstva ostavili su značajne tragove na području Pakistana. Država je nastala iz Britanske Indije 1947.; Svoj sadašnji teritorijalni oblik ima od neovisnosti Bangladeša 1971. Tekstil, poljoprivreda i hrana, informacijska tehnologija, cement, gnojiva i kirurški instrumenti važni su gospodarski sektori. Mohenjo-Daro, Taxila, arhitektura Lahorea, kao i Karakoram i K2 spajaju ranu naprednu kulturu s prirodom ekstremnih visokih planina.",
+      "overview_en": "The Indus Civilization, Buddhist centers and Islamic empires left significant traces in the territory of Pakistan. The state emerged from British India in 1947; It has had its current territorial shape since Bangladesh's independence in 1971. Textiles, agriculture and food, information technology, cement, fertilizers and surgical instruments are important economic sectors. Mohenjo-Daro, Taxila, Lahore's architecture as well as Karakoram and K2 combine early advanced culture with extreme high mountain nature.",
+      "neighboring_countries": [
+        "Afghanistan",
+        "China",
+        "Indien",
+        "Iran"
+      ],
+      "languages_list": [
+        "Urdu",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+05:00"
+      ],
+      "flag_image": "https://flagcdn.com/pk.svg"
+    },
+    {
+      "id": "bangladesch",
+      "name": "Bangladesch",
+      "official_name": "Volksrepublik Bangladesch",
+      "capital": "Dhaka",
+      "region": "Südasien",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 171 Mio.",
+      "area_km2": "148.460 km2",
+      "currency": "Taka (BDT)",
+      "language": "Bengalisch",
+      "time_zone": "UTC+06:00",
+      "calling_code": "+880",
+      "internet_tld": ".bd",
+      "landlocked": "Nein",
+      "overview": "Bengalen war über Jahrhunderte ein Zentrum regionaler Königreiche, des Mogulreichs und später der britischen Kolonialwirtschaft. Als Ostpakistan 1947 entstanden, erlangte Bangladesch nach einem Befreiungskrieg 1971 die Unabhängigkeit. Bekleidungs- und Textilindustrie, Landwirtschaft, Pharma, Schiffbau, Lederwaren und Informationstechnologie tragen die Wirtschaft. Die Sundarbans, das Ganges-Brahmaputra-Delta, historische Moscheen und die Teelandschaften von Sylhet prägen Natur und Kultur.",
+      "overview_hr": "Stoljećima je Bengal bio središte regionalnih kraljevstava, Mogulskog carstva i kasnije britanske kolonijalne ekonomije. Osnovan kao Istočni Pakistan 1947., Bangladeš je stekao neovisnost 1971. nakon oslobodilačkog rata. Odjevna i tekstilna industrija, poljoprivreda, farmaceutika, brodogradnja, kožna galanterija i informacijska tehnologija podržavaju gospodarstvo. Sundarbans, delta Ganges-Brahmaputra, povijesne džamije i krajolici čaja Sylheta oblikuju prirodu i kulturu.",
+      "overview_en": "For centuries, Bengal was a center of regional kingdoms, the Mughal Empire and later the British colonial economy. Formed as East Pakistan in 1947, Bangladesh gained independence in 1971 after a war of liberation. Clothing and textile industries, agriculture, pharmaceuticals, shipbuilding, leather goods and information technology support the economy. The Sundarbans, the Ganges-Brahmaputra Delta, historic mosques and the tea landscapes of Sylhet shape nature and culture.",
+      "neighboring_countries": [
+        "Indien",
+        "Myanmar"
+      ],
+      "languages_list": [
+        "Bengalisch"
+      ],
+      "timezones_list": [
+        "UTC+06:00"
+      ],
+      "flag_image": "https://flagcdn.com/bd.svg"
+    },
+    {
+      "id": "saudi-arabien",
+      "name": "Saudi-Arabien",
+      "official_name": "Königreich Saudi-Arabien",
+      "capital": "Riad",
+      "region": "Westasien",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 34 Mio.",
+      "area_km2": "2.149.690 km2",
+      "currency": "Saudi-Riyal (SAR)",
+      "language": "Arabisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+966",
+      "internet_tld": ".sa",
+      "landlocked": "Nein",
+      "overview": "Die Arabische Halbinsel war Schauplatz alter Handelsrouten und im 7. Jahrhundert Ursprung des Islam. Abdulaziz Ibn Saud vereinigte große Teile der Halbinsel und gründete 1932 das Königreich Saudi-Arabien. Erdöl und Petrochemie, Bergbau, Bauwirtschaft, Logistik, Finanzdienste und wachsender Tourismus prägen die Wirtschaft. Die heiligen Städte Mekka und Medina, Hegra bei AlUla, das Rote Meer und die Wüste Rub al-Chali verbinden religiöses, archäologisches und natürliches Erbe.",
+      "overview_hr": "Arapski poluotok bio je mjesto drevnih trgovačkih puteva i porijeklo islama u 7. stoljeću. Abdulaziz Ibn Saud ujedinio je velike dijelove poluotoka i osnovao Kraljevinu Saudijsku Arabiju 1932. Nafta i petrokemija, rudarstvo, građevinarstvo, logistika, financijske usluge i rastući turizam oblikuju gospodarstvo. Sveti gradovi Meka i Medina, Hegra u blizini AlUle, Crveno more i pustinja Rub al-Khali spajaju vjersku, arheološku i prirodnu baštinu.",
+      "overview_en": "The Arabian Peninsula was the site of ancient trade routes and the origin of Islam in the 7th century. Abdulaziz Ibn Saud united large parts of the peninsula and founded the Kingdom of Saudi Arabia in 1932. Petroleum and petrochemicals, mining, construction, logistics, financial services and growing tourism shape the economy. The holy cities of Mecca and Medina, Hegra near AlUla, the Red Sea and the Rub al-Khali desert combine religious, archaeological and natural heritage.",
+      "neighboring_countries": [
+        "Irak",
+        "Jemen",
+        "Jordanien",
+        "Katar",
+        "Kuwait",
+        "Oman",
+        "Vereinigte Arabische Emirate"
+      ],
+      "languages_list": [
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/sa.svg"
+    },
+    {
+      "id": "suedkorea",
+      "name": "Südkorea",
+      "official_name": "Republik Korea",
+      "capital": "Seoul",
+      "region": "Ostasien",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 52 Mio.",
+      "area_km2": "100.210 km2",
+      "currency": "Won (KRW)",
+      "language": "Koreanisch",
+      "time_zone": "UTC+09:00",
+      "calling_code": "+82",
+      "internet_tld": ".kr",
+      "landlocked": "Nein",
+      "overview": "Alte koreanische Königreiche und die Joseon-Dynastie prägten Sprache, Verwaltung und Kultur über viele Jahrhunderte. Nach japanischer Kolonialherrschaft entstand 1948 die Republik Korea, die nach Krieg und autoritärer Entwicklung 1987 den demokratischen Übergang vollzog. Halbleiter, Elektronik, Automobilbau, Schiffbau, Batterien, Chemie und Kulturwirtschaft treiben die exportorientierte Wirtschaft. Seouls Paläste, buddhistische Bergklöster, die Vulkaninsel Jeju und der Seoraksan-Nationalpark verbinden lebendiges Erbe mit markanter Natur.",
+      "overview_hr": "Drevna korejska kraljevstva i dinastija Joseon stoljećima su oblikovali jezik, administraciju i kulturu. Nakon japanske kolonijalne vladavine, 1948. nastala je Republika Koreja, koja je nakon rata i autoritarnog razvoja završila demokratsku tranziciju 1987. Poluvodiči, elektronika, proizvodnja automobila, brodogradnja, baterije, kemikalije i kulturna industrija pokreću izvozno orijentirano gospodarstvo. Seulske palače, budistički planinski samostani, vulkanski otok Jeju i nacionalni park Seoraksan spajaju živopisnu baštinu s dojmljivom prirodom.",
+      "overview_en": "Ancient Korean kingdoms and the Joseon Dynasty shaped language, administration and culture for many centuries. After Japanese colonial rule, the Republic of Korea came into being in 1948, which, after war and authoritarian development, completed the democratic transition in 1987. Semiconductors, electronics, automobile manufacturing, shipbuilding, batteries, chemicals and cultural industries drive the export-oriented economy. Seoul's palaces, Buddhist mountain monasteries, the volcanic island of Jeju and Seoraksan National Park combine vibrant heritage with striking nature.",
+      "neighboring_countries": [
+        "Nordkorea"
+      ],
+      "languages_list": [
+        "Koreanisch"
+      ],
+      "timezones_list": [
+        "UTC+09:00"
+      ],
+      "flag_image": "https://flagcdn.com/kr.svg"
+    },
+    {
+      "id": "thailand",
+      "name": "Thailand",
+      "official_name": "Königreich Thailand",
+      "capital": "Bangkok",
+      "region": "Südostasien",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 66 Mio.",
+      "area_km2": "513.120 km2",
+      "currency": "Baht (THB)",
+      "language": "Thai",
+      "time_zone": "UTC+07:00",
+      "calling_code": "+66",
+      "internet_tld": ".th",
+      "landlocked": "Nein",
+      "overview": "Die Königreiche Sukhothai und Ayutthaya legten Grundlagen des thailändischen Staates, der später als Siam bekannt wurde. Thailand entging formaler europäischer Kolonisierung und wandelte sich 1932 zur konstitutionellen Monarchie. Automobil- und Elektronikindustrie, Lebensmittel und Landwirtschaft, Petrochemie, Tourismus und digitale Dienstleistungen prägen die Wirtschaft. Sukhothai, Ayutthaya, Bangkoks Tempel, die nördlichen Berglandschaften und tropischen Inseln verbinden reiches Kulturerbe mit vielfältiger Natur.",
+      "overview_hr": "Kraljevstva Sukhothai i Ayutthaya postavila su temelje tajlandske države, koja je kasnije postala poznata kao Siam. Tajland je izbjegao formalnu europsku kolonizaciju i postao ustavna monarhija 1932. Automobilska i elektronička industrija, hrana i poljoprivreda, petrokemija, turizam i digitalne usluge oblikuju gospodarstvo. Sukhothai, Ayutthaya, hramovi Bangkoka, sjeverni planinski krajolici i tropski otoci spajaju bogatu kulturnu baštinu s raznolikom prirodom.",
+      "overview_en": "The kingdoms of Sukhothai and Ayutthaya laid the foundations of the Thai state, which later became known as Siam. Thailand escaped formal European colonization and became a constitutional monarchy in 1932. The automotive and electronics industries, food and agriculture, petrochemicals, tourism and digital services shape the economy. Sukhothai, Ayutthaya, Bangkok's temples, the northern mountain landscapes and tropical islands combine rich cultural heritage with diverse nature.",
+      "neighboring_countries": [
+        "Kambodscha",
+        "Laos",
+        "Malaysia",
+        "Myanmar"
+      ],
+      "languages_list": [
+        "Thai"
+      ],
+      "timezones_list": [
+        "UTC+07:00"
+      ],
+      "flag_image": "https://flagcdn.com/th.svg"
+    },
+    {
+      "id": "vietnam",
+      "name": "Vietnam",
+      "official_name": "Sozialistische Republik Vietnam",
+      "capital": "Hanoi",
+      "region": "Südostasien",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 101 Mio.",
+      "area_km2": "331.699 km2",
+      "currency": "Dong (VND)",
+      "language": "Vietnamesisch",
+      "time_zone": "UTC+07:00",
+      "calling_code": "+84",
+      "internet_tld": ".vn",
+      "landlocked": "Nein",
+      "overview": "Frühe vietnamesische Reiche entwickelten sich unter starkem chinesischem Einfluss und behaupteten über lange Dynastien eine eigene Staatstradition. Nach französischer Kolonialherrschaft, Teilung und Krieg wurde das Land 1976 wiedervereinigt. Elektronik, Textilien und Schuhe, Maschinenbau, Landwirtschaft und Lebensmittel, Möbelproduktion und digitale Dienstleistungen tragen die exportorientierte Wirtschaft. Hạ-Long-Bucht, Hội An, Huế, die Höhlen von Phong Nha und das Mekongdelta verbinden historisches Erbe mit eindrucksvoller Natur.",
+      "overview_hr": "Rana vijetnamska carstva razvila su se pod jakim kineskim utjecajem i zadržala su vlastitu državnu tradiciju tijekom dugih dinastija. Nakon francuske kolonijalne vladavine, podjela i rata, zemlja se ponovno ujedinila 1976. Elektronika, tekstil i obuća, strojarstvo, poljoprivreda i hrana, proizvodnja namještaja i digitalne usluge podržavaju izvozno orijentirano gospodarstvo. Hạ Long Bay, Hội An, Huế, špilje Phong Nha i delta Mekonga spajaju povijesno naslijeđe s impresivnom prirodom.",
+      "overview_en": "Early Vietnamese empires developed under strong Chinese influence and maintained their own state tradition over long dynasties. After French colonial rule, division and war, the country was reunified in 1976. Electronics, textiles and shoes, mechanical engineering, agriculture and food, furniture production and digital services support the export-oriented economy. Hạ Long Bay, Hội An, Huế, the caves of Phong Nha and the Mekong Delta combine historical heritage with impressive nature.",
+      "neighboring_countries": [
+        "China",
+        "Kambodscha",
+        "Laos"
+      ],
+      "languages_list": [
+        "Vietnamesisch"
+      ],
+      "timezones_list": [
+        "UTC+07:00"
+      ],
+      "flag_image": "https://flagcdn.com/vn.svg"
+    },
+    {
+      "id": "nordkorea",
+      "name": "Nordkorea",
+      "official_name": "Demokratische Volksrepublik Korea",
+      "capital": "Pjöngjang",
+      "region": "Ostasien",
+      "state_form": "Einparteienstaat",
+      "population": "26.160.000",
+      "area_km2": "120.538 km2",
+      "currency": "Nordkoreanischer Won (KPW)",
+      "language": "Koreanisch",
+      "time_zone": "UTC+09:00",
+      "calling_code": "+850",
+      "internet_tld": ".kp",
+      "landlocked": "Nein",
+      "overview": "Auf der nördlichen Hälfte der Koreanischen Halbinsel gelegen, teilt das Land seine frühe Kulturgeschichte mit dem Süden vor der Teilung 1945 und dem Koreakrieg. Seit 1948 wird der Staat von einer zentralistischen Einparteienführung regiert und verfolgt eine stark abgeschottete Wirtschaftspolitik. Schwerindustrie, Bergbau nach Kohle und Eisenerz, Textilfertigung und staatliche Landwirtschaft bilden den Kern der Wirtschaft. Das Paektu-Gebirge, das Kumgangsan-Massiv und monumentale Plätze in Pjöngjang prägen das gebirgige Land.",
+      "overview_hr": "Smještena na sjevernoj polovici Korejskog poluotoka, zemlja dijeli ranu kulturnu povijest s jugom prije podjele 1945. i Korejskog rata. Od 1948. državom upravlja centralizirani jednostranački sustav uz izrazito zatvoreno gospodarstvo. Teška industrija, rudarstvo ugljena i željeza, tekstil i državna poljoprivreda čine okosnicu gospodarstva. Planina Paektu, masiv Kumgangsan i monumentalni trgovi u Pjongjangu obilježavaju planinsku zemlju.",
+      "overview_en": "Occupying the northern half of the Korean Peninsula, the country shares ancient cultural roots with the south before the 1945 division and Korean War. Since 1948 it has been governed as a centralized one-party state with a tightly controlled economy. Heavy industry, coal and iron mining, textiles and state-run agriculture form the economic base. Mount Paektu, the Kumgangsan peaks and monumental squares in Pyongyang shape the mountainous terrain.",
+      "neighboring_countries": [
+        "China",
+        "Russland",
+        "Südkorea"
+      ],
+      "languages_list": [
+        "Koreanisch"
+      ],
+      "timezones_list": [
+        "UTC+09:00"
+      ],
+      "flag_image": "https://flagcdn.com/kp.svg"
+    },
+    {
+      "id": "taiwan",
+      "name": "Taiwan",
+      "official_name": "Republik China (Taiwan)",
+      "capital": "Taipeh",
+      "region": "Ostasien",
+      "state_form": "Semipräsidentielle Republik",
+      "population": "23.420.000",
+      "area_km2": "36.197 km2",
+      "currency": "Neuer Taiwan-Dollar (TWD)",
+      "language": "Chinesisch",
+      "time_zone": "UTC+08:00",
+      "calling_code": "+886",
+      "internet_tld": ".tw",
+      "landlocked": "Nein",
+      "overview": "Die gebirgige Insel vor der ostasiatischen Küste wurde über Jahrhunderte von austronesischen Indigenen und chinesischen Siedlern geprägt und wandelte sich ab den späten 1980er-Jahren zu einer lebendigen Demokratie. Heute zählt Taiwan zu den wichtigsten Technologiezentren der Welt und führt bei der Produktion moderner Halbleiterchips. Mikroelektronik, Informationstechnik, Präzisionsmaschinenbau und internationaler Seehandel tragen den hohen Wohlstand. Die Taroko-Schlucht, der Sonne-Mond-See, der Hochgebirgszug des Yushan und lebhafte Nachtmärkte in Taipeh prägen die Insel.",
+      "overview_hr": "Planinski otok uz istočnoazijsku obalu stoljećima su oblikovali austronezijski starosjedioci i kineski doseljenici, a od kasnih 1980-ih preobrazio se u živu demokraciju. Danas je Tajvan jedno od ključnih tehnoloških središta svijeta i predvodi u proizvodnji naprednih poluvodiča. Mikroelektronika, informatika, precizno strojarstvo i pomorska trgovina nose visoko razvijeno gospodarstvo. Kanjon Taroko, jezero Sunce i Mjesec, planina Yushan i noćne tržnice u Taipeiju obilježavaju otok.",
+      "overview_en": "Shaped over centuries by Indigenous Austronesian peoples and Chinese settlers, the mountainous East Asian island transitioned into a vibrant democracy from the late 1980s. Today Taiwan stands as a premier global technology hub, leading the world in advanced semiconductor fabrication. Microelectronics, IT hardware, precision machinery and maritime trade power its economy. Taroko Gorge, Sun Moon Lake, Mount Yushan and Taipei's night markets define the island.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Chinesisch"
+      ],
+      "timezones_list": [
+        "UTC+08:00"
+      ],
+      "flag_image": "https://flagcdn.com/tw.svg"
+    },
+    {
+      "id": "afghanistan",
+      "name": "Afghanistan",
+      "official_name": "Afghanistan",
+      "capital": "Kabul",
+      "region": "Südasien",
+      "state_form": "Theokratisches Emirat",
+      "population": "42.240.000",
+      "area_km2": "652.864 km2",
+      "currency": "Afghani (AFN)",
+      "language": "Paschtu, Dari",
+      "time_zone": "UTC+04:30",
+      "calling_code": "+93",
+      "internet_tld": ".af",
+      "landlocked": "Ja",
+      "overview": "Am Schnittpunkt zwischen Zentral-, Süd- und Westasien lag Afghanistan über Jahrtausende an den Routen der Seidenstraße zwischen Persien, Indien und China. Moderne Geschichte und Gesellschaft des gebirgigen Binnenstaates wurden durch jahrzehntelange Konflikte seit 1979 stark geprägt. Landwirtschaft mit Trockenfrüchten, Safran und Getreide sowie Teppichknüpferei und Rohstoffvorkommen bilden die wirtschaftliche Basis. Die Gipfel des Hindukusch, das Band-e-Amir-Seengebiet und historische Stätten in Herat und Balkh prägen das Land.",
+      "overview_hr": "Na raskrižju Srednje, Južne i Zapadne Azije, Afganistan je tisućljećima ležao na putovima Puta svile između Perzije, Indije i Kine. Suvremenu povijest planinske kontinentalne zemlje snažno su obilježili višedesetljetni sukobi od 1979. Poljoprivreda sa sušenim voćem, šafranom i žitaricama, tkanje tepiha te mineralna bogatstva čine gospodarsku osnovu. Vrhovi Hindukuša, jezera Band-e-Amir i povijesni gradovi Herat i Balkh obilježavaju zemlju.",
+      "overview_en": "At the crossroads of Central, South and West Asia, Afghanistan lay along Silk Road corridors linking Persia, India and China for millennia. Modern life in the mountainous landlocked country has been deeply shaped by decades of conflict since 1979. Agriculture—dried fruit, saffron and grain—alongside carpet weaving and mineral deposits underpins the economy. The Hindu Kush range, the Band-e-Amir lakes and historic cities such as Herat define its landscape.",
+      "neighboring_countries": [
+        "China",
+        "Iran",
+        "Pakistan",
+        "Tadschikistan",
+        "Turkmenistan",
+        "Usbekistan"
+      ],
+      "languages_list": [
+        "Paschtu",
+        "Dari"
+      ],
+      "timezones_list": [
+        "UTC+04:30"
+      ],
+      "flag_image": "https://flagcdn.com/af.svg"
+    },
+    {
+      "id": "nepal",
+      "name": "Nepal",
+      "official_name": "Demokratische Bundesrepublik Nepal",
+      "capital": "Kathmandu",
+      "region": "Südasien",
+      "state_form": "Föderale parlamentarische Republik",
+      "population": "30.900.000",
+      "area_km2": "147.516 km2",
+      "currency": "Nepalesische Rupie (NPR)",
+      "language": "Nepali",
+      "time_zone": "UTC+05:45",
+      "calling_code": "+977",
+      "internet_tld": ".np",
+      "landlocked": "Ja",
+      "overview": "Zwischen der Ganges-Ebene und dem Hochland von Tibet gelegen, beherbergt Nepal acht der zehn höchsten Berge der Erde einschließlich des Mount Everest. Nach der Vereinigung des Königreichs im 18. Jahrhundert wandelte sich das Land 2008 zu einer föderalen parlamentarischen Republik. Landwirtschaft, Wasserkraftpotenzial, Trekking- und Bergtourismus sowie Überweisungen aus dem Ausland tragen die Wirtschaft. Das Kathmandutal mit seinen Pagoden und Stupas, der Chitwan-Nationalpark und die Annapurna-Region prägen das Land.",
+      "overview_hr": "Smješten između doline Gangesa i Tibeta, Nepal obuhvaća osam od deset najviših planina svijeta, uključujući Mount Everest. Nakon ujedinjenja kraljevstva u 18. stoljeću, zemlja je 2008. postala savezna parlamentarna republika. Poljoprivreda, hidroenergija, planinarski turizam i doznake iz inozemstva nose gospodarstvo. Dolina Katmandua s hramovima i stupama, Nacionalni park Chitwan i masiv Annapurna obilježavaju zemlju.",
+      "overview_en": "Set between the Ganges plain and the Tibetan plateau, Nepal contains eight of the world's ten highest peaks, including Mount Everest. Unified as a kingdom in the 18th century, it became a federal parliamentary republic in 2008. Agriculture, hydropower potential, trekking and mountaineering tourism and remittances support the economy. The Kathmandu Valley's temples and stupas, Chitwan National Park and the Annapurna massif define Nepal.",
+      "neighboring_countries": [
+        "China",
+        "Indien"
+      ],
+      "languages_list": [
+        "Nepali"
+      ],
+      "timezones_list": [
+        "UTC+05:45"
+      ],
+      "flag_image": "https://flagcdn.com/np.svg"
+    },
+    {
+      "id": "sri-lanka",
+      "name": "Sri Lanka",
+      "official_name": "Demokratische Sozialistische Republik Sri Lanka",
+      "capital": "Sri Jayawardenepura Kotte",
+      "region": "Südasien",
+      "state_form": "Semipräsidentielle Republik",
+      "population": "22.040.000",
+      "area_km2": "65.610 km2",
+      "currency": "Sri-Lanka-Rupie (LKR)",
+      "language": "Singhalesisch, Tamil",
+      "time_zone": "UTC+05:30",
+      "calling_code": "+94",
+      "internet_tld": ".lk",
+      "landlocked": "Nein",
+      "overview": "Die tropische Insel südöstlich von Indien blickt auf über zweitausend Jahre buddhistische und hinduistische Königreiche sowie portugiesische, niederländische und britische Kolonialzeit zurück. Seit der Unabhängigkeit 1948 bildet der Inselstaat einen wichtigen Knotenpunkt der Schifffahrtswege im Indischen Ozean. Ceylon-Tee, Bekleidungsexporte, Gewürze, Hafenlogistik in Colombo, IT-Dienste und Tourismus prägen die Wirtschaft. Die Felsenfestung Sigiriya, das Hochland um Kandy und Küstennationalparks verbinden Kultur und Natur.",
+      "overview_hr": "Tropski otok jugoistočno od Indije ima više od dvije tisuće godina budističke i hinduističke povijesti te portugalske, nizozemske i britanske kolonijalne vladavine. Neovisan od 1948., otočna država važna je točka pomorskih putova Indijskim oceanom. Cejlonski čaj, izvoz odjeće, začini, luka Colombo, IT usluge i turizam obilježavaju gospodarstvo. Stjenovita tvrđava Sigiriya, visoravan oko Kandyja i nacionalni parkovi spajaju baštinu i prirodu.",
+      "overview_en": "The tropical island southeast of India holds over two millennia of Buddhist and Hindu kingdoms followed by Portuguese, Dutch and British rule. Independent since 1948, it sits at a strategic crossroads of Indian Ocean shipping lanes. Ceylon tea, apparel exports, spices, Colombo port logistics, IT services and tourism drive the economy. The rock fortress of Sigiriya, the Kandy highlands and coastal wildlife parks unite culture and nature.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Singhalesisch",
+        "Tamil"
+      ],
+      "timezones_list": [
+        "UTC+05:30"
+      ],
+      "flag_image": "https://flagcdn.com/lk.svg"
+    },
+    {
+      "id": "bhutan",
+      "name": "Bhutan",
+      "official_name": "Königreich Bhutan",
+      "capital": "Thimphu",
+      "region": "Südasien",
+      "state_form": "Konstitutionelle Monarchie",
+      "population": "787.424",
+      "area_km2": "38.394 km2",
+      "currency": "Ngultrum (BTN)",
+      "language": "Dzongkha",
+      "time_zone": "UTC+06:00",
+      "calling_code": "+975",
+      "internet_tld": ".bt",
+      "landlocked": "Ja",
+      "overview": "Das kleine Königreich im östlichen Himalaya bewahrte über Jahrhunderte seine Unabhängigkeit und wandelte sich 2008 zu einer konstitutionellen Monarchie. Weltweit bekannt wurde Bhutan durch das Konzept des Bruttonationalglücks und einen strikten Waldschutz, durch den das Land CO₂-negativ bleibt. Wasserkraftexporte nach Indien, nachhaltiger Hochgebirgstourismus und Landwirtschaft bilden die Hauptpfeiler der Wirtschaft. Klosterburgen (Dzongs), das am Steilhang gelegene Tigernest-Kloster und unberührte Gebirgstäler prägen das Bild.",
+      "overview_hr": "Maleno kraljevstvo u istočnoj Himalaji stoljećima je sačuvalo neovisnost i 2008. prešlo na ustavnu monarhiju. Svjetski je poznato po indeksu bruto nacionalne sreće i strogoj zaštiti šuma zahvaljujući kojoj ima negativan ugljični otisak. Izvoz hidroelektrične energije u Indiju, održivi turizam i poljoprivreda glavni su stupovi gospodarstva. Samostanske utvrde (dzongovi), samostan Tigrovo gnijezdo na litici i netaknute planinske doline obilježavaju zemlju.",
+      "overview_en": "Tucked in the eastern Himalayas, Bhutan maintained its independence for centuries and transitioned to a constitutional monarchy in 2008. It is internationally known for its Gross National Happiness index and strict forest conservation that keeps the nation carbon-negative. Hydropower exports to India, low-impact tourism and agriculture anchor the economy. Fortress-monasteries called dzongs, the cliffside Tiger's Nest Monastery and pristine alpine valleys define the country.",
+      "neighboring_countries": [
+        "China",
+        "Indien"
+      ],
+      "languages_list": [
+        "Dzongkha"
+      ],
+      "timezones_list": [
+        "UTC+06:00"
+      ],
+      "flag_image": "https://flagcdn.com/bt.svg"
+    },
+    {
+      "id": "malediven",
+      "name": "Malediven",
+      "official_name": "Republik Malediven",
+      "capital": "Malé",
+      "region": "Südasien",
+      "state_form": "Präsidentielle Republik",
+      "population": "521.021",
+      "area_km2": "298 km2",
+      "currency": "Rufiyaa (MVR)",
+      "language": "Dhivehi",
+      "time_zone": "UTC+05:00",
+      "calling_code": "+960",
+      "internet_tld": ".mv",
+      "landlocked": "Nein",
+      "overview": "Aus fast zwölfhundert niedrigen Koralleninseln in sechsundzwanzig Atollen im Indischen Ozean bestehend, ist der Staat das flachste Land der Erde. Nach Jahrhunderten als Sultanat und britischem Protektorat wurden die Malediven 1965 unabhängig. Hochwertiger Inseltourismus und nachhaltiger Thunfischfang bilden fast die gesamte wirtschaftliche Basis, während Küstenschutz gegen den Meeresspiegelanstieg zentrale Bedeutung hat. Türkisfarbene Lagunen, artenreiche Korallenriffe und die dicht besiedelte Inselhauptstadt Malé prägen den Archipel.",
+      "overview_hr": "Sastavljeni od gotovo tisuću dvjesto niskih koraljnih otoka u dvadeset šest atola u Indijskom oceanu, Maldivi su najniže položena država na svijetu. Nakon stoljeća sultanata i britanskog protektorata stekli su neovisnost 1965. Luksuzni otočni turizam i ribolov tune čine gotovo cijelu gospodarsku osnovu, dok zaštita od porasta razine mora ostaje ključan izazov. Tirkizne lagune, koraljni grebeni i gusto naseljeni glavni grad Malé obilježavaju otočje.",
+      "overview_en": "Comprising nearly twelve hundred low-lying coral islands across twenty-six atolls in the Indian Ocean, the Maldives is the flattest country on Earth. Following centuries as a sultanate and British protectorate, it gained independence in 1965. High-end resort tourism and sustainable tuna fishing form almost the entire economy while sea-level resilience remains vital. Turquoise lagoons, vibrant reefs and compact island capital Malé define the archipelago.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Dhivehi"
+      ],
+      "timezones_list": [
+        "UTC+05:00"
+      ],
+      "flag_image": "https://flagcdn.com/mv.svg"
+    },
+    {
+      "id": "usbekistan",
+      "name": "Usbekistan",
+      "official_name": "Republik Usbekistan",
+      "capital": "Taschkent",
+      "region": "Zentralasien",
+      "state_form": "Präsidentielle Republik",
+      "population": "36.800.000",
+      "area_km2": "448.978 km2",
+      "currency": "Sum (UZS)",
+      "language": "Usbekisch",
+      "time_zone": "UTC+05:00",
+      "calling_code": "+998",
+      "internet_tld": ".uz",
+      "landlocked": "Ja",
+      "overview": "Im Herzen der historischen Seidenstraße gelegen, beherbergt Usbekistan jahrtausendealte Oasenstädte der Gelehrsamkeit und Baukunst. Seit der Unabhängigkeit von der Sowjetunion 1991 ist das bevölkerungsreichste Land Zentralasiens einer von nur zwei doppelt von Binnenstaaten umgebenen Staaten der Erde. Gold- und Uranbergbau, Erdgas, Baumwoll- und Textilverarbeitung sowie Automobilbau und Tourismus prägen die Wirtschaft. Die türkisfarbenen Kuppeln von Samarkand, Buchara und Chiwa gehören zu den bedeutendsten Baudenkmälern Asiens.",
+      "overview_hr": "U središtu drevnog Puta svile, Uzbekistan čuva tisućljetne oazne gradove znanosti i arhitekture. Od stjecanja neovisnosti 1991., najnapučenija država Srednje Azije jedna je od samo dviju dvostruko kontinentalnih zemalja na svijetu. Rudarstvo zlata i urana, prirodni plin, tekstilna industrija, proizvodnja automobila i turizam pokreću gospodarstvo. Tirkizne kupole Samarkanda, Buhare i Hive među najvažnijim su spomenicima Azije.",
+      "overview_en": "At the heart of the ancient Silk Road, Uzbekistan preserves millennia-old oasis cities of scholarship and architecture. Independent since 1991, Central Asia's most populous nation is one of only two doubly landlocked countries on Earth. Gold and uranium mining, natural gas, textiles, automotive assembly and heritage tourism drive the economy. The turquoise domes of Samarkand, Bukhara and Khiva rank among Asia's finest architectural treasures.",
+      "neighboring_countries": [
+        "Afghanistan",
+        "Kasachstan",
+        "Kirgisistan",
+        "Tadschikistan",
+        "Turkmenistan"
+      ],
+      "languages_list": [
+        "Usbekisch"
+      ],
+      "timezones_list": [
+        "UTC+05:00"
+      ],
+      "flag_image": "https://flagcdn.com/uz.svg"
+    },
+    {
+      "id": "turkmenistan",
+      "name": "Turkmenistan",
+      "official_name": "Turkmenistan",
+      "capital": "Aşgabat",
+      "region": "Zentralasien",
+      "state_form": "Präsidentielle Republik",
+      "population": "7.058.000",
+      "area_km2": "491.210 km2",
+      "currency": "Turkmenistan-Manat (TMT)",
+      "language": "Turkmenisch",
+      "time_zone": "UTC+05:00",
+      "calling_code": "+993",
+      "internet_tld": ".tm",
+      "landlocked": "Ja",
+      "overview": "Über achtzig Prozent des Landes zwischen dem Kaspischen Meer und den zentralasiatischen Steppen nimmt die Wüste Karakum ein. Nach der Unabhängigkeit von der Sowjetunion 1991 wählte Turkmenistan den Status dauerhafter Neutralität. Riesige Erdgasvorkommen, Erdöl, Petrochemie, Baumwolle und Teppichkunst bilden die Grundlage von Wirtschaft und Exporten. Die in weißem Marmor errichtete Hauptstadt Aşgabat, die Ruinen von Merw und die weltberühmten Achal-Tekkiner-Pferde kennzeichnen das Land.",
+      "overview_hr": "Više od osamdeset posto zemlje između Kaspijskog mora i srednjoazijskih stepa zauzima pustinja Karakum. Nakon neovisnosti od Sovjetskog Saveza 1991., Turkmenistan je usvojio status trajne neutralnosti. Goleme zalihe prirodnog plina, nafta, petrokemija, pamuk i tradicionalni tepisi čine osnovu gospodarstva. Glavni grad Ašgabat od bijelog mramora, drevne ruševine Merva i slavni konji ahal-tekenci obilježavaju zemlju.",
+      "overview_en": "More than eighty percent of the territory between the Caspian Sea and the Central Asian steppes lies in the Karakum Desert. After independence from the Soviet Union in 1991, Turkmenistan adopted permanent neutrality. Vast natural gas reserves, oil, petrochemicals, cotton and carpet weaving form the economic foundation. White-marble capital Ashgabat, ancient Merv and prized Akhal-Teke horses distinguish the country.",
+      "neighboring_countries": [
+        "Afghanistan",
+        "Iran",
+        "Kasachstan",
+        "Usbekistan"
+      ],
+      "languages_list": [
+        "Turkmenisch"
+      ],
+      "timezones_list": [
+        "UTC+05:00"
+      ],
+      "flag_image": "https://flagcdn.com/tm.svg"
+    },
+    {
+      "id": "kirgisistan",
+      "name": "Kirgisistan",
+      "official_name": "Kirgisische Republik",
+      "capital": "Bischkek",
+      "region": "Zentralasien",
+      "state_form": "Präsidentielle Republik",
+      "population": "7.100.000",
+      "area_km2": "199.951 km2",
+      "currency": "Som (KGS)",
+      "language": "Kirgisisch, Russisch",
+      "time_zone": "UTC+06:00",
+      "calling_code": "+996",
+      "internet_tld": ".kg",
+      "landlocked": "Ja",
+      "overview": "Das Hochgebirgsland liegt weitgehend im Tian-Shan- und Pamir-Gebirge und blickt auf jahrhundertealte nomadische Traditionen zurück. Seit 1991 unabhängig, pflegt Kirgisistan das mündlich überlieferte Manas-Epos und seine Jurtenkultur auf den Sommerweiden. Goldabbau, Wasserkraft, Viehzucht, Textilhandel und wachsender Bergtourismus bestimmen die Wirtschaft. Der gewaltige Gebirgssee Yssykköl, schneebedeckte Siebentausender und weite Hochtäler ziehen Reisende aus aller Welt an.",
+      "overview_hr": "Visokogorska zemlja leži većinom u planinskim lancima Tian Shan i Pamir te čuva drevne nomadske tradicije. Neovisan od 1991., Kirgistan njeguje usmeni ep o Manasu i kulturu jurti na ljetnim pašnjacima. Rudarstvo zlata, hidroenergija, stočarstvo, trgovina i planinski turizam određuju gospodarstvo. Veliko planinsko jezero Issyk-Kul, snježni vrhovi iznad sedam tisuća metara i široke doline privlače putnike.",
+      "overview_en": "This high-mountain nation sits largely within the Tian Shan and Pamir ranges and preserves centuries-old nomadic traditions. Independent since 1991, Kyrgyzstan celebrates the oral Epic of Manas and yurt life on summer pastures. Gold mining, hydropower, livestock farming, trade and mountain tourism shape the economy. Vast alpine Lake Issyk-Kul, seven-thousand-metre peaks and sweeping highland valleys draw travellers from abroad.",
+      "neighboring_countries": [
+        "China",
+        "Kasachstan",
+        "Tadschikistan",
+        "Usbekistan"
+      ],
+      "languages_list": [
+        "Kirgisisch",
+        "Russisch"
+      ],
+      "timezones_list": [
+        "UTC+06:00"
+      ],
+      "flag_image": "https://flagcdn.com/kg.svg"
+    },
+    {
+      "id": "tadschikistan",
+      "name": "Tadschikistan",
+      "official_name": "Republik Tadschikistan",
+      "capital": "Duschanbe",
+      "region": "Zentralasien",
+      "state_form": "Präsidentielle Republik",
+      "population": "10.140.000",
+      "area_km2": "143.100 km2",
+      "currency": "Somoni (TJS)",
+      "language": "Tadschikisch",
+      "time_zone": "UTC+05:00",
+      "calling_code": "+992",
+      "internet_tld": ".tj",
+      "landlocked": "Ja",
+      "overview": "Über neunzig Prozent Tadschikistans bestehen aus den Hochgebirgen von Pamir und Alai, historisch verbunden mit der persischsprachigen Kultur der Seidenstraße. Seit der Unabhängigkeit 1991 nutzt der zentralasiatische Binnenstaat seine Gletscherflüsse für gewaltige Staudämme wie Nurek und Rogun. Wasserkraft, Aluminiumverhüttung, Baumwolle, Obstbau und Überweisungen prägen die Wirtschaft. Der legendäre Pamir Highway, das Fan-Gebirge und türkisfarbene Bergseen bilden eindrucksvolle Landschaften.",
+      "overview_hr": "Više od devedeset posto Tadžikistana čine visoke planine Pamira i Alaja, povijesno povezane s perzijskom kulturom Puta svile. Od neovisnosti 1991., zemlja koristi ledenjačke rijeke za velike hidroelektrane poput Nureka i Roguna. Hidroenergija, proizvodnja aluminija, pamuk, voćarstvo i doznake nose gospodarstvo. Čuvena Pamirska magistrala, planine Fan i tirkizna planinska jezera tvore impresivan krajolik.",
+      "overview_en": "Over ninety percent of Tajikistan lies in the Pamir and Alay mountains, historically linked to Persian-speaking Silk Road culture. Independent since 1991, the landlocked state harnesses glacial rivers at massive dams such as Nurek and Rogun. Hydropower, aluminium smelting, cotton, horticulture and remittances anchor the economy. The Pamir Highway, the Fann Mountains and turquoise alpine lakes create dramatic terrain.",
+      "neighboring_countries": [
+        "Afghanistan",
+        "China",
+        "Kirgisistan",
+        "Usbekistan"
+      ],
+      "languages_list": [
+        "Tadschikisch",
+        "Russisch"
+      ],
+      "timezones_list": [
+        "UTC+05:00"
+      ],
+      "flag_image": "https://flagcdn.com/tj.svg"
+    },
+    {
+      "id": "philippinen",
+      "name": "Philippinen",
+      "official_name": "Republik der Philippinen",
+      "capital": "Manila",
+      "region": "Südostasien",
+      "state_form": "Präsidentielle Republik",
+      "population": "117.340.000",
+      "area_km2": "300.000 km2",
+      "currency": "Philippinischer Peso (PHP)",
+      "language": "Filipino, Englisch",
+      "time_zone": "UTC+08:00",
+      "calling_code": "+63",
+      "internet_tld": ".ph",
+      "landlocked": "Nein",
+      "overview": "Der Inselstaat aus über siebentausend Inseln im westlichen Pazifik wurde über dreihundert Jahre von Spanien und anschließend von den USA geprägt, bevor 1946 die volle Unabhängigkeit folgte. Heute bildet die junge, mehrsprachige Bevölkerung eine der dynamischsten Volkswirtschaften Südostasiens. Elektronikfertigung, globale Dienstleistungszentren (BPO), Überweisungen und Tourismus treiben das Wachstum. Die Reisterrassen der Kordilleren, die Kalksteinbuchten von Palawan und historische Viertel in Manila prägen das Land.",
+      "overview_hr": "Otočna država s više od sedam tisuća otoka u zapadnom Pacifiku bila je više od tri stoljeća pod španjolskom, a zatim američkom upravom prije pune neovisnosti 1946. Mlado, višejezično stanovništvo čini jedno od najdinamičnijih gospodarstava jugoistočne Azije. Proizvodnja elektronike, globalni uslužni centri, doznake iz inozemstva i turizam potiču rast. Rižine terase Kordiljera, vapnenački zaljevi Palawana i povijesne četvrti Manile obilježavaju zemlju.",
+      "overview_en": "Spanning more than seven thousand islands in the western Pacific, the Philippines was shaped by over three centuries of Spanish rule and later US administration before full independence in 1946. Its young multilingual workforce powers one of Southeast Asia's fastest-growing economies. Electronics manufacturing, global business-process services, remittances and tourism drive growth. The Cordillera rice terraces, Palawan's limestone lagoons and historic Manila stand out.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Filipino",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+08:00"
+      ],
+      "flag_image": "https://flagcdn.com/ph.svg"
+    },
+    {
+      "id": "myanmar",
+      "name": "Myanmar",
+      "official_name": "Republik der Union Myanmar",
+      "capital": "Naypyidaw",
+      "region": "Südostasien",
+      "state_form": "Militärregierung",
+      "population": "54.580.000",
+      "area_km2": "676.578 km2",
+      "currency": "Kyat (MMK)",
+      "language": "Birmanisch",
+      "time_zone": "UTC+06:30",
+      "calling_code": "+95",
+      "internet_tld": ".mm",
+      "landlocked": "Nein",
+      "overview": "Zwischen dem Indischen Subkontinent und Südostasien gelegen, blickt das Land entlang des Irrawaddy auf bedeutende Königreiche wie Bagan zurück. Nach britischer Kolonialzeit wurde das frühere Birma 1948 unabhängig, blieb jedoch seit 1962 wiederholt von Militärherrschaft und inneren Konflikten geprägt. Landwirtschaft mit Reis und Hülsenfrüchten, Erdgas, Jade, Teakholz und Textilfertigung bilden die wichtigsten Wirtschaftszweige. Tausende Backsteinpagoden in Bagan, der Inle-See und die goldene Shwedagon-Pagode in Yangon sind weltbekannt.",
+      "overview_hr": "Smješten između Indijskog potkontinenta i jugoistočne Azije, Mjanmar uz rijeku Irrawaddy čuva baštinu velikih kraljevstava poput Bagana. Nakon britanske vladavine nekadašnja Burma postala je neovisna 1948., no od 1962. obilježavaju je razdoblja vojne vlasti i unutarnji sukobi. Poljoprivreda s rižom, prirodni plin, žad, tikovina i tekstilna proizvodnja glavne su gospodarske grane. Tisuće pagoda u Baganu, jezero Inle i zlatna pagoda Shwedagon u Yangonu svjetski su poznate.",
+      "overview_en": "Bridging the Indian subcontinent and Southeast Asia along the Irrawaddy River, Myanmar inherits the legacy of kingdoms such as Bagan. Independent from Britain since 1948, the country has faced recurring military rule and internal conflict since 1962. Rice and pulse farming, natural gas, jade, timber and garment manufacturing form the main economic pillars. Bagan's brick temples, Inle Lake and Yangon's golden Shwedagon Pagoda are iconic.",
+      "neighboring_countries": [
+        "Bangladesch",
+        "China",
+        "Indien",
+        "Laos",
+        "Thailand"
+      ],
+      "languages_list": [
+        "Birmanisch"
+      ],
+      "timezones_list": [
+        "UTC+06:30"
+      ],
+      "flag_image": "https://flagcdn.com/mm.svg"
+    },
+    {
+      "id": "malaysia",
+      "name": "Malaysia",
+      "official_name": "Malaysia",
+      "capital": "Kuala Lumpur",
+      "region": "Südostasien",
+      "state_form": "Föderale Wahlmonarchie",
+      "population": "34.310.000",
+      "area_km2": "330.803 km2",
+      "currency": "Ringgit (MYR)",
+      "language": "Malaiisch",
+      "time_zone": "UTC+08:00",
+      "calling_code": "+60",
+      "internet_tld": ".my",
+      "landlocked": "Nein",
+      "overview": "Auf der Malaiischen Halbinsel und dem Nordteil Borneos gelegen, verbindet das Land seit Jahrhunderten malaiische, chinesische, indische und indigene Kulturen an der Straße von Malakka. Aus britischen Kolonien entstand 1963 die Föderation Malaysia als einzigartige Wahlmonarchie unter neun Sultanen. Halbleiter- und Elektronikmontage, Erdöl und Erdgas, Palmöl, Finanzen und Tourismus tragen die industrialisierte Wirtschaft. Die Petronas-Zwillingstürme in Kuala Lumpur, historische Hafenstädte wie Penang und der Regenwald Borneos prägen das Land.",
+      "overview_hr": "Smještena na Malajskom poluotoku i sjevernom Borneu, zemlja stoljećima spaja malajsku, kinesku, indijsku i autohtonu kulturu uz Malajski prolaz. Od bivših britanskih kolonija 1963. nastala je federacija Malezija s jedinstvenim sustavom izborne monarhije. Proizvodnja poluvodiča i elektronike, nafta i plin, palmino ulje, financije i turizam nose razvijeno gospodarstvo. Tornjevi Petronas u Kuala Lumpuru, povijesni Penang i prašume Bornea glavna su obilježja.",
+      "overview_en": "Spanning the Malay Peninsula and northern Borneo along the Strait of Malacca, Malaysia blends Malay, Chinese, Indian and Indigenous cultures. Formed in 1963 from former British territories, it operates as a unique federal elective monarchy. Semiconductor packaging, electronics, oil and gas, palm oil, services and tourism power its industrialized economy. Kuala Lumpur's Petronas Towers, historic George Town in Penang and Borneo's rainforests define the nation.",
+      "neighboring_countries": [
+        "Brunei",
+        "Indonesien",
+        "Singapur",
+        "Thailand"
+      ],
+      "languages_list": [
+        "Malaiisch",
+        "Englisch",
+        "Chinesisch",
+        "Tamil"
+      ],
+      "timezones_list": [
+        "UTC+08:00"
+      ],
+      "flag_image": "https://flagcdn.com/my.svg"
+    },
+    {
+      "id": "kambodscha",
+      "name": "Kambodscha",
+      "official_name": "Königreich Kambodscha",
+      "capital": "Phnom Penh",
+      "region": "Südostasien",
+      "state_form": "Konstitutionelle Monarchie",
+      "population": "16.940.000",
+      "area_km2": "181.035 km2",
+      "currency": "Riel (KHR)",
+      "language": "Khmer",
+      "time_zone": "UTC+07:00",
+      "calling_code": "+855",
+      "internet_tld": ".kh",
+      "landlocked": "Nein",
+      "overview": "Am Unterlauf des Mekong entstand im Mittelalter das große Khmer-Reich mit Zentrum um Angkor. Nach dem französischen Protektorat erlangte Kambodscha 1953 die Unabhängigkeit, erlebte in den 1970er-Jahren jedoch eine tragische Diktatur und kehrte 1993 zur konstitutionellen Monarchie zurück. Textil- und Schuhindustrie, Reis- und Kautschukexporte, Bauwirtschaft sowie der Kulturtourismus prägen die wachsende Wirtschaft. Die Tempelanlage Angkor Wat, der See Tonle Sap und Phnom Penh am Zusammenfluss von Mekong und Bassac sind prägende Wahrzeichen.",
+      "overview_hr": "U donjem toku Mekonga u srednjem se vijeku uzdiglo veliko Kmersko Carstvo sa središtem u Angkoru. Nakon francuskog protektorata Kambodža je stekla neovisnost 1953., prošla kroz tešku diktaturu 1970-ih te se 1993. vratila ustavnoj monarhiji. Tekstilna i obućarska industrija, izvoz riže i kaučuka, građevinarstvo i kulturni turizam nose gospodarstvo. Hramski kompleks Angkor Wat, jezero Tonlé Sap i Phnom Penh na ušću rijeka obilježavaju zemlju.",
+      "overview_en": "Along the lower Mekong, the medieval Khmer Empire built a vast civilization centred on Angkor. Independent from France in 1953, Cambodia endured devastating dictatorship in the 1970s before restoring its constitutional monarchy in 1993. Garment and footwear exports, rice, rubber, construction and cultural tourism drive steady growth. The Angkor Wat temple complex, Tonlé Sap lake and riverfront Phnom Penh define its heritage.",
+      "neighboring_countries": [
+        "Laos",
+        "Thailand",
+        "Vietnam"
+      ],
+      "languages_list": [
+        "Khmer"
+      ],
+      "timezones_list": [
+        "UTC+07:00"
+      ],
+      "flag_image": "https://flagcdn.com/kh.svg"
+    },
+    {
+      "id": "laos",
+      "name": "Laos",
+      "official_name": "Demokratische Volksrepublik Laos",
+      "capital": "Vientiane",
+      "region": "Südostasien",
+      "state_form": "Einparteienstaat",
+      "population": "7.634.000",
+      "area_km2": "236.800 km2",
+      "currency": "Kip (LAK)",
+      "language": "Laotisch",
+      "time_zone": "UTC+07:00",
+      "calling_code": "+856",
+      "internet_tld": ".la",
+      "landlocked": "Ja",
+      "overview": "Als einziger Binnenstaat Südostasiens geht Laos historisch auf das Königreich Lan Xang im 14. Jahrhundert zurück. Nach französischer Kolonialzeit wurde 1975 die Demokratische Volksrepublik ausgerufen, die heute durch neue Bahn- und Straßenverbindungen enger an Nachbarländer angebunden ist. Wasserkraftexporte entlang des Mekong, Kupfer- und Goldbergbau, Landwirtschaft und Ökotourismus stützen die Wirtschaft. Die alte Königsstadt Luang Prabang, die Ebene der Steinkrüge und die Karstberge von Vang Vieng prägen das ruhige Land.",
+      "overview_hr": "Kao jedina kontinentalna država jugoistočne Azije, Laos povijesno baštini kraljevstvo Lan Xang iz 14. stoljeća. Nakon francuske kolonijalne uprave, 1975. proglašena je narodna demokratska republika koja se novim željezničkim koridorima sve snažnije povezuje sa susjedima. Izvoz hidroelektrične energije uz Mekong, rudarstvo bakra i zlata, poljoprivreda i ekoturizam nose gospodarstvo. Stari kraljevski grad Luang Prabang, Polje vrčeva i krš kod Vang Vienga obilježavaju zemlju.",
+      "overview_en": "Southeast Asia's only landlocked nation traces its heritage to the 14th-century Kingdom of Lan Xang. Following French colonial rule, the Lao People's Democratic Republic was established in 1975 and is increasingly linked by new rail corridors. Hydropower exports along the Mekong, copper and gold mining, agriculture and ecotourism sustain the economy. Royal Luang Prabang, the Plain of Jars and Vang Vieng's karst peaks shape the tranquil country.",
+      "neighboring_countries": [
+        "China",
+        "Kambodscha",
+        "Myanmar",
+        "Thailand",
+        "Vietnam"
+      ],
+      "languages_list": [
+        "Laotisch"
+      ],
+      "timezones_list": [
+        "UTC+07:00"
+      ],
+      "flag_image": "https://flagcdn.com/la.svg"
+    },
+    {
+      "id": "singapur",
+      "name": "Singapur",
+      "official_name": "Republik Singapur",
+      "capital": "Singapur",
+      "region": "Südostasien",
+      "state_form": "Parlamentarische Republik",
+      "population": "5.918.000",
+      "area_km2": "734 km2",
+      "currency": "Singapur-Dollar (SGD)",
+      "language": "Englisch, Malaiisch, Chinesisch, Tamil",
+      "time_zone": "UTC+08:00",
+      "calling_code": "+65",
+      "internet_tld": ".sg",
+      "landlocked": "Nein",
+      "overview": "An der Südspitze der Malaiischen Halbinsel gelegen, stieg der frühere britische Handelshafen nach seiner Unabhängigkeit 1965 in wenigen Jahrzehnten zu einem der wohlhabendsten Stadtstaaten der Welt auf. Vier Amtssprachen verbinden malaiische, chinesische, indische und westliche Einflüsse auf kleinem Raum. Globaler See- und Luftverkehr, Finanzwesen, Halbleiter- und Pharmaproduktion sowie Forschung bilden die Säulen der Wirtschaft. Begrünte Hochhäuser, die Gardens by the Bay und lebendige Hawker-Märkte prägen die Metropole.",
+      "overview_hr": "Smješten na južnom vrhu Malajskog poluotoka, bivša britanska trgovačka luka nakon neovisnosti 1965. u nekoliko se desetljeća razvila u jednu od najbogatijih država-gradova na svijetu. Četiri službena jezika povezuju malajsku, kinesku, indijsku i zapadnu baštinu na malom prostoru. Pomorska i zračna logistika, financije, elektronika, farmacija i istraživanje nose gospodarstvo. Zeleni neboderi, vrtovi Gardens by the Bay i ulične tržnice obilježavaju metropolu.",
+      "overview_en": "At the southern tip of the Malay Peninsula, the former British trading port transformed after independence in 1965 into one of the world's wealthiest city-states. Four official languages weave together Malay, Chinese, Indian and Western influences within a compact island. Global shipping and aviation, banking, semiconductors, pharmaceuticals and research anchor the economy. Biophilic skyscrapers, Gardens by the Bay and UNESCO-listed hawker centres define the city.",
+      "neighboring_countries": [
+        "Malaysia"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Malaiisch",
+        "Chinesisch",
+        "Tamil"
+      ],
+      "timezones_list": [
+        "UTC+08:00"
+      ],
+      "flag_image": "https://flagcdn.com/sg.svg"
+    },
+    {
+      "id": "timor-leste",
+      "name": "Timor-Leste",
+      "official_name": "Demokratische Republik Timor-Leste",
+      "capital": "Dili",
+      "region": "Südostasien",
+      "state_form": "Semipräsidentielle Republik",
+      "population": "1.361.000",
+      "area_km2": "14.874 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Tetum, Portugiesisch",
+      "time_zone": "UTC+09:00",
+      "calling_code": "+670",
+      "internet_tld": ".tl",
+      "landlocked": "Nein",
+      "overview": "Auf der östlichen Hälfte der Insel Timor im Malaiischen Archipel gelegen, war das Gebiet über vierhundert Jahre portugiesische Kolonie und stand ab 1975 unter indonesischer Herrschaft. Nach einem Referendum und UN-Übergangsverwaltung wurde Timor-Leste 2002 der erste neue souveräne Staat des 21. Jahrhunderts. Erdöl- und Erdgasvorkommen in der Timorsee sowie hochwertiger Bergkaffee tragen heute Staatshaushalt und Beschäftigung. Zerklüftete Bergketten bis zum Tatamailau, Korallenriffe vor Atauro und koloniale Spuren in Dili prägen die junge Republik.",
+      "overview_hr": "Smješten na istočnoj polovici otoka Timora u Malajskom otočju, ovaj je kraj više od četiri stoljeća bio portugalska kolonija, a od 1975. pod indonezijskom vlašću. Nakon referenduma i prijelazne uprave UN-a, Istočni Timor postao je 2002. prva nova suverena država 21. stoljeća. Nalazišta nafte i plina u Timorskom moru te planinska kava nose proračun i zapošljavanje. Planinski vrh Tatamailau, grebeni otoka Atauro i tragovi povijesti u Diliju obilježavaju mladu republiku.",
+      "overview_en": "Occupying the eastern half of Timor island in the Malay Archipelago, the territory spent over four centuries under Portuguese rule before Indonesian occupation from 1975. After a referendum and UN administration, Timor-Leste became the first new sovereign nation of the 21st century in 2002. Offshore oil and gas in the Timor Sea alongside highland organic coffee sustain the budget and livelihoods. Rugged mountains led by Mount Ramelau and Atauro's coral reefs stand out.",
+      "neighboring_countries": [
+        "Indonesien"
+      ],
+      "languages_list": [
+        "Tetum",
+        "Portugiesisch"
+      ],
+      "timezones_list": [
+        "UTC+09:00"
+      ],
+      "flag_image": "https://flagcdn.com/tl.svg"
+    },
+    {
+      "id": "brunei",
+      "name": "Brunei",
+      "official_name": "Brunei Darussalam",
+      "capital": "Bandar Seri Begawan",
+      "region": "Südostasien",
+      "state_form": "Absolute Monarchie",
+      "population": "452.524",
+      "area_km2": "5.765 km2",
+      "currency": "Brunei-Dollar (BND)",
+      "language": "Malaiisch",
+      "time_zone": "UTC+08:00",
+      "calling_code": "+673",
+      "internet_tld": ".bn",
+      "landlocked": "Nein",
+      "overview": "Das kleine Sultanat an der Nordküste Borneos blickt auf ein im 15. Jahrhundert weit über den Archipel reichendes Handelsreich zurück. Nach britischem Protektorat erlangte Brunei 1984 seine volle Unabhängigkeit als islamisches Sultanat. Erdöl- und Flüssiggasexporte ermöglichen einen hohen Lebensstandard ohne Einkommensteuer sowie umfassenden Schutz der tropischen Regenwälder. Die goldene Omar-Ali-Saifuddien-Moschee, das Pfahlbautenviertel Kampong Ayer und der Nationalpark Ulu Temburong sind markante Wahrzeichen.",
+      "overview_hr": "Mali sultanat na sjevernoj obali Bornea baštini povijest pomorskog carstva iz 15. stoljeća. Nakon britanskog protektorata, Brunej je 1984. stekao punu neovisnost kao islamski sultanat. Izvoz nafte i ukapljenog plina omogućuje visok životni standard bez poreza na dohodak i očuvanje većine tropskih prašuma. Zlatna džamija Omara Alija Saifuddiena, naselje na stupovima Kampong Ayer i Nacionalni park Ulu Temburong glavne su znamenitosti.",
+      "overview_en": "Situated on Borneo's northern coast, the small sultanate inherits the legacy of a 15th-century maritime empire. Following a British protectorate, Brunei achieved full independence in 1984. Oil and liquefied natural gas exports fund high living standards with zero personal income tax while keeping most of its rainforest intact. The golden Omar Ali Saifuddien Mosque, water village Kampong Ayer and Ulu Temburong National Park define the nation.",
+      "neighboring_countries": [
+        "Malaysia"
+      ],
+      "languages_list": [
+        "Malaiisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+08:00"
+      ],
+      "flag_image": "https://flagcdn.com/bn.svg"
+    },
+    {
+      "id": "irak",
+      "name": "Irak",
+      "official_name": "Republik Irak",
+      "capital": "Bagdad",
+      "region": "Westasien",
+      "state_form": "Parlamentarische Republik",
+      "population": "45.500.000",
+      "area_km2": "438.317 km2",
+      "currency": "Irakischer Dinar (IQD)",
+      "language": "Arabisch, Kurdisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+964",
+      "internet_tld": ".iq",
+      "landlocked": "Nein",
+      "overview": "Zwischen Euphrat und Tigris entstand in Mesopotamien eine der frühesten Stadtkulturen der Menschheit mit Sumer, Babylon und Assyrien, später gefolgt von der Blütezeit Bagdads. Nach dem Ersten Weltkrieg entstanden, wurde der Irak 1932 unabhängig und durchlebte ab 1958 wechselvolle Jahrzehnte als Republik bis zur Verfassung von 2005. Riesige Erdöl- und Erdgasreserven um Basra und Kirkuk dominieren Exporte und Staatshaushalt neben Landwirtschaft entlang der Flüsse. Die Ziggurat von Ur, die Ruinen Babylons, die Zitadelle von Erbil und die Sumpfgebiete im Süden bewahren ein einzigartiges Erbe.",
+      "overview_hr": "Između Eufrata i Tigrisa u Mezopotamiji su nastale prve urbane civilizacije Sumera, Babilona i Asirije, a kasnije i zlatno doba Bagdada. Neovisan od 1932., Irak je od 1958. prošao kroz burna desetljeća do ustava iz 2005. Goleme zalihe nafte i plina oko Basre i Kirkuka dominiraju izvozom uz poljoprivredu u riječnim dolinama. Zigurat u Uru, ruševine Babilona, citadela u Erbilu i južne močvare čuvaju iznimnu svjetsku baštinu.",
+      "overview_en": "Between the Tigris and Euphrates, ancient Mesopotamia gave rise to Sumer, Babylon and Assyria, later followed by Baghdad's Golden Age. Independent since 1932, Iraq passed through turbulent decades from 1958 to its 2005 federal constitution. Massive oil and gas reserves around Basra and Kirkuk dominate exports alongside river-valley agriculture. The Ziggurat of Ur, ancient Babylon, the Citadel of Erbil and the southern marshes preserve extraordinary heritage.",
+      "neighboring_countries": [
+        "Iran",
+        "Jordanien",
+        "Kuwait",
+        "Saudi-Arabien",
+        "Syrien",
+        "Türkei"
+      ],
+      "languages_list": [
+        "Arabisch",
+        "Kurdisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/iq.svg"
+    },
+    {
+      "id": "jemen",
+      "name": "Jemen",
+      "official_name": "Republik Jemen",
+      "capital": "Sanaa",
+      "region": "Westasien",
+      "state_form": "Übergangsregierung",
+      "population": "34.450.000",
+      "area_km2": "527.968 km2",
+      "currency": "Jemen-Rial (YER)",
+      "language": "Arabisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+967",
+      "internet_tld": ".ye",
+      "landlocked": "Nein",
+      "overview": "An der Südwestspitze der Arabischen Halbinsel und der Meerenge Bab al-Mandab blickt Jemen auf antike Weihrauchreiche wie Saba zurück. Der Norden und der Süden vereinigten sich 1990 zur heutigen Republik, die seit 2014 von einem schweren Bürgerkrieg geprägt ist. Landwirtschaft mit Mokka-Kaffee, Terrassenanbau und Fischerei sowie Hafenhandel bei Aden und frühere Öl- und Gasexporte stützen die Versorgung. Die Lehm- und Natursteintürme der Altstadt von Sanaa, die Wüstenstadt Schibam und die Insel Sokotra sind einzigartige Kultur- und Naturjuwelen.",
+      "overview_hr": "Na jugozapadnom vrhu Arapskog poluotoka uz tjesnac Bab-el-Mandeb, Jemen baštini drevna kraljevstva poput Sabe. Sjever i jug ujedinili su se 1990. u današnju republiku koju od 2014. pogađa teški građanski rat. Poljoprivreda s poznatom kavom mokka, terasasta polja, ribarstvo te luka Aden i raniji izvoz nafte čine gospodarsku osnovu. Tornjevi od blata i kamena u staroj Sani, pustinjski grad Shibam i jedinstveni otok Sokotra neprocjenjiva su baština.",
+      "overview_en": "At the southwestern corner of the Arabian Peninsula along the Bab al-Mandab strait, Yemen inherits ancient incense kingdoms such as Sheba. North and South united in 1990 into a republic severely impacted by civil war since 2014. Terraced farming, mocha coffee, fisheries and the port of Aden remain vital to livelihoods. The mud-brick and stone towers of Old Sanaa, desert high-rises in Shibam and the island of Socotra are extraordinary treasures.",
+      "neighboring_countries": [
+        "Oman",
+        "Saudi-Arabien"
+      ],
+      "languages_list": [
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/ye.svg"
+    },
+    {
+      "id": "syrien",
+      "name": "Syrien",
+      "official_name": "Arabische Republik Syrien",
+      "capital": "Damaskus",
+      "region": "Westasien",
+      "state_form": "Übergangsregierung",
+      "population": "23.230.000",
+      "area_km2": "185.180 km2",
+      "currency": "Syrisches Pfund (SYP)",
+      "language": "Arabisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+963",
+      "internet_tld": ".sy",
+      "landlocked": "Nein",
+      "overview": "Im fruchtbaren Halbmond gelegen, zählt Syrien mit Städten wie Damaskus und Aleppo zu den ältesten dauerhaft besiedelten Kulturlandschaften der Erde. Nach dem französischen Mandat wurde das Land 1946 unabhängig und erlebte seit 2011 einen tiefgreifenden Bürgerkrieg sowie den politischen Umbruch Ende 2024. Landwirtschaft im Euphrat- und Orontes-Becken, Textilhandwerk, Handel und Phosphatvorkommen bilden traditionelle Stützen für den Wiederaufbau. Die Umayyaden-Moschee in Damaskus, die Zitadelle von Aleppo und die Oasenruinen von Palmyra zeugen von Jahrtausenden Geschichte.",
+      "overview_hr": "Smještena u Plodnom polumjesecu, Sirija s gradovima poput Damaska i Alepa spada među najstarije stalno naseljene prostore na svijetu. Nakon francuskog mandata postala je neovisna 1946., a od 2011. prošla kroz razorni rat i politički preokret krajem 2024. Poljoprivreda uz Eufrat i Oront, obrti, trgovina i fosfati tradicionalni su stupovi za obnovu. Umajadska džamija u Damasku, citadela u Alepu i drevna Palmira svjedoče o tisućljetnoj povijesti.",
+      "overview_en": "Set in the Fertile Crescent, Syria is home to Damascus and Aleppo, among the oldest continuously inhabited cities on Earth. Independent from French mandate rule in 1946, it endured a devastating war from 2011 before a major political transition in late 2024. Agriculture along the Euphrates and Orontes, textiles, trade and phosphates provide foundations for recovery. The Umayyad Mosque, Aleppo Citadel and ancient Palmyra stand as monuments of world heritage.",
+      "neighboring_countries": [
+        "Irak",
+        "Israel",
+        "Jordanien",
+        "Libanon",
+        "Türkei"
+      ],
+      "languages_list": [
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/sy.svg"
+    },
+    {
+      "id": "jordanien",
+      "name": "Jordanien",
+      "official_name": "Haschemitisches Königreich Jordanien",
+      "capital": "Amman",
+      "region": "Westasien",
+      "state_form": "Konstitutionelle Monarchie",
+      "population": "11.340.000",
+      "area_km2": "89.342 km2",
+      "currency": "Jordanischer Dinar (JOD)",
+      "language": "Arabisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+962",
+      "internet_tld": ".jo",
+      "landlocked": "Nein",
+      "overview": "Das Königreich östlich des Jordan beherbergt Zeugnisse nabatäischer, römischer und frühislamischer Baukunst. Seit der Unabhängigkeit 1946 gilt die haschemitische Monarchie als wichtiger Stabilitätsanker und Drehkreuz zwischen Levante und Arabischer Halbinsel. Dienstleistungen, Informationstechnologie, Kali- und Phosphatgewinnung, Pharmazie, Textilien und Kulturtourismus tragen die Wirtschaft. Die in rosaroten Fels geschlagene Stadt Petra, die Wüste Wadi Rum und das Tote Meer ziehen Besucher aus aller Welt an.",
+      "overview_hr": "Kraljevstvo istočno od rijeke Jordan čuva remek-djela nabatejske, rimske i ranoislamske gradnje. Od stjecanja neovisnosti 1946. hašemitska monarhija predstavlja važno raskrižje između Levanta i Arapskog poluotoka. Usluge, informacijska tehnologija, vađenje kalija i fosfata, farmacija i kulturni turizam nose gospodarstvo. U ružičastu stijenu uklesani grad Petra, pustinja Wadi Rum i Mrtvo more privlače posjetitelje iz cijeloga svijeta.",
+      "overview_en": "Located east of the Jordan River, the kingdom preserves Nabataean, Roman and early Islamic architectural wonders. Independent since 1946, the Hashemite monarchy serves as a stable crossroads between the Levant and the Arabian Peninsula. Services, IT, potash and phosphate mining, pharmaceuticals, textiles and heritage tourism drive the economy. Rose-red rock city Petra, Wadi Rum desert and the Dead Sea draw visitors worldwide.",
+      "neighboring_countries": [
+        "Irak",
+        "Israel",
+        "Palästina",
+        "Saudi-Arabien",
+        "Syrien"
+      ],
+      "languages_list": [
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/jo.svg"
+    },
+    {
+      "id": "israel",
+      "name": "Israel",
+      "official_name": "Staat Israel",
+      "capital": "Jerusalem",
+      "region": "Westasien",
+      "state_form": "Parlamentarische Republik",
+      "population": "9.900.000",
+      "area_km2": "22.072 km2",
+      "currency": "Neuer Schekel (ILS)",
+      "language": "Hebräisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+972",
+      "internet_tld": ".il",
+      "landlocked": "Nein",
+      "overview": "An der östlichen Mittelmeerküste gelegen, verbindet das Land eine über dreitausendjährige Geschichte, die für Judentum, Christentum und Islam zentrale Bedeutung besitzt. Seit der Staatsgründung 1948 entwickelte sich die parlamentarische Republik trotz anhaltender regionaler Konflikte zu einer hochtechnisierten Volkswirtschaft. Softwareentwicklung, Cybersicherheit, Halbleiter, Medizintechnik, Meerwasserentsalzung und Präzisionslandwirtschaft prägen den Export. Die Altstadt von Jerusalem, das Bauhaus-Viertel Tel Avivs, Masada und die Negev-Wüste vereinen antike Stätten und moderne Metropolen.",
+      "overview_hr": "Smješten na istočnoj obali Sredozemlja, Izrael povezuje više od tri tisuće godina povijesti ključne za judaizam, kršćanstvo i islam. Od osnutka države 1948. parlamentarna republika razvila se unatoč regionalnim sukobima u visokotehnološko gospodarstvo. Razvoj softvera, kibernetička sigurnost, poluvodiči, medicinska tehnologija i navodnjavanje nose izvoz. Stari grad Jeruzalema, Bauhaus četvrt Tel Aviva, Masada i pustinja Negev spajaju antiku i suvremene gradove.",
+      "overview_en": "Along the eastern Mediterranean coast, Israel spans over three millennia of history central to Judaism, Christianity and Islam. Since its founding in 1948, the parliamentary republic has built an innovation-driven high-tech economy amid persistent regional conflict. Software, cybersecurity, semiconductors, medical devices, desalination and precision agriculture lead exports. Jerusalem's Old City, Tel Aviv's White City, Masada and the Negev Desert unite ancient sites and modern cities.",
+      "neighboring_countries": [
+        "Ägypten",
+        "Jordanien",
+        "Libanon",
+        "Syrien"
+      ],
+      "languages_list": [
+        "Hebräisch",
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/il.svg"
+    },
+    {
+      "id": "palaestina",
+      "name": "Palästina",
+      "official_name": "Staat Palästina",
+      "capital": "Ostjerusalem / Ramallah",
+      "region": "Westasien",
+      "state_form": "Semipräsidentielle Republik",
+      "population": "5.483.000",
+      "area_km2": "6.020 km2",
+      "currency": "Neuer Schekel (ILS)",
+      "language": "Arabisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+970",
+      "internet_tld": ".ps",
+      "landlocked": "Nein",
+      "overview": "In der historischen Levante gelegen, umfasst der Staat Palästina das Westjordanland, Ostjerusalem und den Gazastreifen mit Jahrtausende alten Städten wie Jericho, Bethlehem und Hebron. Seit der Unabhängigkeitserklärung von 1988 wird der Staat von über hundertzweiundvierzig UN-Mitgliedern anerkannt und besitzt Beobachterstatus bei den Vereinten Nationen. Dienstleistungen, Oliven- und Agrarwirtschaft, Steinverarbeitung, Handwerk, IT und Überweisungen bilden trotz anhaltender Konflikte und Einschränkungen die wirtschaftliche Grundlage. Heilige Stätten in Jerusalem und Bethlehem, die Altstadt von Nablus und Terrassenlandschaften in Battir prägen das kulturelle Erbe.",
+      "overview_hr": "Smješten na povijesnom Levantu, Država Palestina obuhvaća Zapadnu obalu, Istočni Jeruzalem i Pojas Gaze s tisućljetnim gradovima poput Jerihona, Betlehema i Hebrona. Od deklaracije neovisnosti 1988. priznaje je većina država članica UN-a uz status promatrača u Ujedinjenim narodima. Usluge, maslinarstvo i poljoprivreda, obrada kamena, obrti i IT čine gospodarsku osnovu unatoč dugotrajnim sukobima. Sveta mjesta u Jeruzalemu i Betlehemu, stari grad Nablus i terase Battira čuvaju bogatu baštinu.",
+      "overview_en": "Situated in the historic Levant, the State of Palestine encompasses the West Bank, East Jerusalem and the Gaza Strip, including ancient cities such as Jericho, Bethlehem and Hebron. Since its 1988 declaration of independence, it has been recognized by a large majority of UN members and holds UN observer state status. Services, olive cultivation, stone quarrying, handicrafts, IT and remittances sustain livelihoods amid enduring conflict. Sacred sites in Jerusalem and Bethlehem, Nablus and the terraces of Battir define its heritage.",
+      "neighboring_countries": [
+        "Ägypten",
+        "Israel",
+        "Jordanien"
+      ],
+      "languages_list": [
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/ps.svg"
+    },
+    {
+      "id": "vereinigte-arabische-emirate",
+      "name": "Vereinigte Arabische Emirate",
+      "official_name": "Vereinigte Arabische Emirate",
+      "capital": "Abu Dhabi",
+      "region": "Westasien",
+      "state_form": "Föderale Wahlmonarchie",
+      "population": "10.290.000",
+      "area_km2": "83.600 km2",
+      "currency": "VAE-Dirham (AED)",
+      "language": "Arabisch",
+      "time_zone": "UTC+04:00",
+      "calling_code": "+971",
+      "internet_tld": ".ae",
+      "landlocked": "Nein",
+      "overview": "Sieben Emirate am Persischen Golf schlossen sich 1971 nach dem Ende der britischen Schutzverträge zu einer Föderation zusammen. Aus einstigen Perlenfischer- und Handelshäfen entwickelte das Land in wenigen Jahrzehnten ein globales Drehkreuz zwischen Europa, Asien und Afrika. Neben großen Erdöl- und Erdgasreserven in Abu Dhabi prägen Luftfahrt, Hafenlogistik, Finanzen, erneuerbare Energien und Tourismus die Wirtschaft. Der Burj Khalifa in Dubai, die Scheich-Zayid-Moschee in Abu Dhabi und die Dünen von Liwa setzen spektakuläre Akzente.",
+      "overview_hr": "Sedam emirata uz Perzijski zaljev ujedinilo se 1971. u federaciju nakon završetka britanskih protektorata. Od nekadašnjih ribarskih i trgovačkih luka zemlja je u nekoliko desetljeća postala globalno čvorište između Europe, Azije i Afrike. Uz velike zalihe nafte i plina u Abu Dhabiju, zrakoplovstvo, pomorske luke, financije, obnovljiva energija i turizam nose gospodarstvo. Burj Khalifa u Dubaiju, džamija šeika Zayeda i dine pustinje Liwa prepoznatljive su znamenitosti.",
+      "overview_en": "Seven emirates on the Persian Gulf united in 1971 into a federation following the end of British protectorate treaties. From historic pearling and trading ports, the nation rapidly evolved into a premier hub linking Europe, Asia and Africa. Alongside vast oil and gas reserves in Abu Dhabi, aviation, port logistics, finance, clean energy and tourism drive diversification. Dubai's Burj Khalifa, Abu Dhabi's Sheikh Zayed Grand Mosque and Liwa's dunes stand out.",
+      "neighboring_countries": [
+        "Oman",
+        "Saudi-Arabien"
+      ],
+      "languages_list": [
+        "Arabisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+04:00"
+      ],
+      "flag_image": "https://flagcdn.com/ae.svg"
+    },
+    {
+      "id": "oman",
+      "name": "Oman",
+      "official_name": "Sultanat Oman",
+      "capital": "Maskat",
+      "region": "Westasien",
+      "state_form": "Absolute Monarchie",
+      "population": "5.113.000",
+      "area_km2": "309.500 km2",
+      "currency": "Omanischer Rial (OMR)",
+      "language": "Arabisch",
+      "time_zone": "UTC+04:00",
+      "calling_code": "+968",
+      "internet_tld": ".om",
+      "landlocked": "Nein",
+      "overview": "Am Ausgang des Persischen Golfs am Arabischen Meer blickt Oman auf eine jahrhundertealte Tradition als Seefahrer- und Weihrauchnation bis nach Ostafrika zurück. Seit 1970 modernisierte sich das Sultanat rasch und wahrt dabei eine außenpolitisch vermittelnde Rolle in der Region. Erdöl und Flüssigerdgas bleiben zentral, ergänzt durch die Tiefseehäfen Duqm und Salalah, Aluminium, Fischerei und Naturtourismus. Das Hadschar-Gebirge mit dem Jebel Shams, grüne Wadis, historische Lehmfestungen und die Küste von Dhofar prägen das Land.",
+      "overview_hr": "Na izlazu iz Perzijskog zaljeva uz Arapsko more, Oman baštini stoljetnu pomorsku tradiciju i trgovinu tamjanom sve do istočne Afrike. Od 1970. sultanat se snažno modernizirao zadržavši uravnoteženu posredničku diplomaciju u regiji. Nafta i ukapljeni plin ostaju ključni, uz dubokomorske luke Duqm i Salalah, ribarstvo i turizam. Planine Hajar s vrhom Jebel Shams, zeleni wadiji, povijesne utvrde i obala Dhofara obilježavaju zemlju.",
+      "overview_en": "Guarding the entrance to the Persian Gulf along the Arabian Sea, Oman carries centuries of seafaring and frankincense trade heritage reaching East Africa. Since 1970 the sultanate has modernized steadily while maintaining a quiet diplomatic role in regional affairs. Oil and LNG remain central alongside the deep-water ports of Duqm and Salalah, fisheries and sustainable tourism. The Hajar Mountains, emerald wadis, mud-brick forts and Dhofar's monsoon coast define Oman.",
+      "neighboring_countries": [
+        "Jemen",
+        "Saudi-Arabien",
+        "Vereinigte Arabische Emirate"
+      ],
+      "languages_list": [
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+04:00"
+      ],
+      "flag_image": "https://flagcdn.com/om.svg"
+    },
+    {
+      "id": "kuwait",
+      "name": "Kuwait",
+      "official_name": "Staat Kuwait",
+      "capital": "Kuwait-Stadt",
+      "region": "Westasien",
+      "state_form": "Konstitutionelle Monarchie",
+      "population": "4.824.000",
+      "area_km2": "17.818 km2",
+      "currency": "Kuwait-Dinar (KWD)",
+      "language": "Arabisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+965",
+      "internet_tld": ".kw",
+      "landlocked": "Nein",
+      "overview": "An der Nordwestspitze des Persischen Golfs entstand Kuwait im 18. Jahrhundert als wichtiger Hafen für Perlenfischerei und Schiffbau. Nach britischem Schutzstatus wurde das Emirat 1961 unabhängig und verfügt seit 1962 über ein gewähltes Parlament. Riesige Erdölvorkommen und einer der ältesten Staatsfonds der Welt tragen die Wirtschaft sowie Petrochemie und Finanzwesen. Die markanten Kuwait Towers, das Kulturzentrum Sheikh Jaber Al-Ahmad und die Uferpromenade am Golf prägen das Stadtbild.",
+      "overview_hr": "Na sjeverozapadnom vrhu Perzijskog zaljeva Kuvajt se u 18. stoljeću razvio kao važna luka za vađenje bisera i brodogradnju. Nakon britanskog protektorata emirat je stekao neovisnost 1961. i već 1962. uspostavio izabrani parlament. Goleme zalihe nafte i jedan od najstarijih državnih investicijskih fondova na svijetu nose gospodarstvo uz petrokemiju i financije. Prepoznatljivi Kuvajtski tornjevi i kulturni kompleks uz zaljev obilježavaju glavni grad.",
+      "overview_en": "At the northwestern head of the Persian Gulf, Kuwait grew in the 18th century as a pearling and dhow-building port. Independent from British protection in 1961, the emirate adopted an elected parliament in 1962. Vast oil reserves and one of the world's oldest sovereign wealth funds anchor its economy alongside petrochemicals and banking. The iconic Kuwait Towers and waterfront cultural landmarks shape the skyline.",
+      "neighboring_countries": [
+        "Irak",
+        "Saudi-Arabien"
+      ],
+      "languages_list": [
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/kw.svg"
+    },
+    {
+      "id": "katar",
+      "name": "Katar",
+      "official_name": "Staat Katar",
+      "capital": "Doha",
+      "region": "Westasien",
+      "state_form": "Absolute Monarchie",
+      "population": "3.050.000",
+      "area_km2": "11.581 km2",
+      "currency": "Katar-Riyal (QAR)",
+      "language": "Arabisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+974",
+      "internet_tld": ".qa",
+      "landlocked": "Nein",
+      "overview": "Auf einer Halbinsel am Persischen Golf gelegen, wurde Katar nach dem Ende der britischen Schutzherrschaft 1971 ein unabhängiges Emirat. Durch riesige Erdgasfelder vor der Küste entwickelte sich das Land zum weltweit führenden Exporteur von Flüssigerdgas und zum Gastgeber globaler Sportereignisse wie der Fußball-WM 2022. Gasexporte, Petrochemie, internationale Luftfahrt, Finanzen und Hochschulen prägen den außergewöhnlich hohen Wohlstand. Die Skyline von West Bay in Doha, das Museum für Islamische Kunst und der traditionelle Souq Waqif verbinden Moderne und Tradition.",
+      "overview_hr": "Smješten na poluotoku u Perzijskom zaljevu, Katar je postao neovisan emirat 1971. nakon završetka britanskog protektorata. Zahvaljujući golemim podmorskim poljima prirodnog plina postao je vodeći svjetski izvoznik ukapljenog plina te domaćin Svjetskog nogometnog prvenstva 2022. Izvoz plina, petrokemija, zrakoplovstvo, financije i sveučilišta nose visoko razvijeno gospodarstvo. Neboderi West Baya u Dohi, Muzej islamske umjetnosti i tržnica Souq Waqif spajaju suvremenost i tradiciju.",
+      "overview_en": "Jutting into the Persian Gulf, Qatar became an independent emirate in 1971 upon the end of British protection. Vast offshore natural gas fields propelled it into a leading liquefied natural gas exporter and host of major international events such as the 2022 FIFA World Cup. Gas exports, petrochemicals, global aviation, finance and higher education underpin its wealth. Doha's West Bay skyline, Museum of Islamic Art and Souq Waqif blend modernity with heritage.",
+      "neighboring_countries": [
+        "Saudi-Arabien"
+      ],
+      "languages_list": [
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/qa.svg"
+    },
+    {
+      "id": "bahrain",
+      "name": "Bahrain",
+      "official_name": "Königreich Bahrain",
+      "capital": "Manama",
+      "region": "Westasien",
+      "state_form": "Konstitutionelle Monarchie",
+      "population": "1.577.000",
+      "area_km2": "786 km2",
+      "currency": "Bahrain-Dinar (BHD)",
+      "language": "Arabisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+973",
+      "internet_tld": ".bh",
+      "landlocked": "Nein",
+      "overview": "Der aus über dreißig Inseln bestehende Archipel im Persischen Golf war in der Antike Zentrum der Dilmun-Kultur und über Jahrhunderte berühmt für Naturperlen. Seit 1971 unabhängig und durch den King-Fahd-Damm mit Saudi-Arabien verbunden, diversifizierte Bahrain seine Wirtschaft früher als viele Nachbarn. Bank- und Finanzwesen, Aluminiumverhüttung, Erdölraffinerien, Tourismus und Informationstechnologie tragen die Wirtschaft. Die antike Festung Qal'at al-Bahrain, das Nationalmuseum und die moderne Architektur von Manama prägen den Inselstaat.",
+      "overview_hr": "Otočje od više od trideset otoka u Perzijskom zaljevu u antici je bilo središte kulture Dilmun i stoljećima čuveno po prirodnim biserima. Neovisan od 1971. i povezan nasipom sa Saudijskom Arabijom, Bahrein je rano diverzificirao gospodarstvo. Bankarstvo i financijske usluge, proizvodnja aluminija, rafinerije, turizam i informatika nose gospodarstvo. Drevna utvrda Qal'at al-Bahrain, Nacionalni muzej i moderna Manama obilježavaju otočnu državu.",
+      "overview_en": "An archipelago of over thirty islands in the Persian Gulf, Bahrain was the ancient centre of Dilmun civilization and famed for natural pearl diving. Independent since 1971 and linked to Saudi Arabia by the King Fahd Causeway, it diversified earlier than many Gulf peers. Islamic banking, finance, aluminium smelting, refining and tourism drive the economy. UNESCO-listed Qal'at al-Bahrain fort and Manama's skyline define the kingdom.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/bh.svg"
+    },
+    {
+      "id": "libanon",
+      "name": "Libanon",
+      "official_name": "Libanesische Republik",
+      "capital": "Beirut",
+      "region": "Westasien",
+      "state_form": "Parlamentarische Republik",
+      "population": "5.354.000",
+      "area_km2": "10.452 km2",
+      "currency": "Libanesisches Pfund (LBP)",
+      "language": "Arabisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+961",
+      "internet_tld": ".lb",
+      "landlocked": "Nein",
+      "overview": "Zwischen Mittelmeer und Libanongebirge gelegen, bildete die Küste in der Antike die Heimat der seefahrenden Phönizier in Städten wie Byblos, Tyros und Sidon. Seit 1943 unabhängig, vereint der Staat achtzehn anerkannte Religionsgemeinschaften in einem konfessionellen parlamentarischen System, geprägt auch von Bürgerkrieg und jüngeren Wirtschaftskrisen. Dienstleistungen, Handel, Gastronomie, Bildung, Landwirtschaft im Bekaa-Tal und eine weltweite Diaspora tragen das Land. Die römischen Tempel von Baalbek, uralte Zedernwälder, Byblos und Beirut ziehen kulturinteressierte Besucher an.",
+      "overview_hr": "Smješten između Sredozemnog mora i planina Libanona, ovaj je obalni pojas u antici bio dom pomorskih Feničana u gradovima Biblosu, Tiru i Sidonu. Neovisan od 1943., povezuje različite vjerske zajednice u složenom parlamentarnom sustavu unatoč ratovima i nedavnoj gospodarskoj krizi. Usluge, trgovina, gastronomija, obrazovanje, poljoprivreda u dolini Bekaa i brojna dijaspora održavaju zemlju. Rimski hramovi u Baalbeku, drevne šume cedra i Bejrut ističu se bogatom baštinom.",
+      "overview_en": "Between the Mediterranean and Mount Lebanon, the coast was the homeland of the ancient Phoenician navigators at Byblos, Tyre and Sidon. Independent since 1943, the republic balances diverse religious communities under a confessional system amid past conflict and recent economic crisis. Services, trade, cuisine, higher education, Bekaa Valley agriculture and a global diaspora sustain livelihoods. Roman temples at Baalbek, ancient cedar groves and historic Byblos define its heritage.",
+      "neighboring_countries": [
+        "Israel",
+        "Syrien"
+      ],
+      "languages_list": [
+        "Arabisch",
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/lb.svg"
+    },
+    {
+      "id": "georgien",
+      "name": "Georgien",
+      "official_name": "Georgien",
+      "capital": "Tiflis",
+      "region": "Westasien",
+      "state_form": "Parlamentarische Republik",
+      "population": "3.713.000",
+      "area_km2": "69.700 km2",
+      "currency": "Lari (GEL)",
+      "language": "Georgisch",
+      "time_zone": "UTC+04:00",
+      "calling_code": "+995",
+      "internet_tld": ".ge",
+      "landlocked": "Nein",
+      "overview": "Am Südhang des Großen Kaukasus und am Schwarzen Meer besitzt Georgien eine eigene Schrift, eine achtjahrtausendalte Weinbautradition und frühe christliche Reiche. Nach der Unabhängigkeit von der Sowjetunion 1991 wurde das Land 2023 EU-Beitrittskandidat. Transit- und Hafenlogistik zwischen Schwarzem und Kaspischem Meer, Tourismus, Wasserkraft, Ferrolegierungen und Weinbau tragen die Wirtschaft. Die Altstadt von Tiflis, die Wehrtürme von Swanetien, das Bergdorf Kasbegi und die Höhlenstadt Wardsia prägen das Gebirgsland.",
+      "overview_hr": "Na južnim padinama Velikog Kavkaza i uz Crno more, Gruzija posjeduje vlastito pismo, osam tisuća godina staru tradiciju vinarstva i drevna kršćanska kraljevstva. Nakon neovisnosti od Sovjetskog Saveza 1991., zemlja je 2023. dobila status kandidata za EU. Tranzitna logistika između Crnog i Kaspijskog mora, turizam, hidroenergija, metalurgija i vinarstvo nose gospodarstvo. Stari grad u Tbilisiju, kule Svanetije, Kazbegi i špiljski grad Vardzia obilježavaju zemlju.",
+      "overview_en": "Along the southern slopes of the Greater Caucasus and the Black Sea, Georgia boasts its own alphabet, an eight-thousand-year winemaking tradition and ancient Christian kingdoms. Independent from the Soviet Union since 1991, it became an EU candidate country in 2023. Black-to-Caspian transit corridors, tourism, hydropower, metals and wine anchor the economy. Old Tbilisi, Svaneti's stone towers, Kazbegi and the Vardzia cave monastery define the mountain nation.",
+      "neighboring_countries": [
+        "Armenien",
+        "Aserbaidschan",
+        "Russland",
+        "Türkei"
+      ],
+      "languages_list": [
+        "Georgisch"
+      ],
+      "timezones_list": [
+        "UTC+04:00"
+      ],
+      "flag_image": "https://flagcdn.com/ge.svg"
+    },
+    {
+      "id": "armenien",
+      "name": "Armenien",
+      "official_name": "Republik Armenien",
+      "capital": "Jerewan",
+      "region": "Westasien",
+      "state_form": "Parlamentarische Republik",
+      "population": "2.991.000",
+      "area_km2": "29.743 km2",
+      "currency": "Dram (AMD)",
+      "language": "Armenisch",
+      "time_zone": "UTC+04:00",
+      "calling_code": "+374",
+      "internet_tld": ".am",
+      "landlocked": "Ja",
+      "overview": "Das gebirgige Binnenland im Südkaukasus nahm im Jahr 301 als erster Staat der Welt das Christentum als Staatsreligion an und besitzt seit 405 ein eigenes Alphabet. Seit der Unabhängigkeit 1991 entwickelt sich die parlamentarische Republik trotz geschlossener Grenzen im Westen und Osten zunehmend zu einem Technologie- und Dienstleistungsstandort. Informationstechnologie, Kupfer- und Molybdänbergbau, Weinbau, Brandyproduktion und Tourismus tragen die Wirtschaft. Die rosa Tuffbauten von Jerewan, der hochgelegene Sewansee und mittelalterliche Klöster wie Tatew und Geghard sind weltberühmt.",
+      "overview_hr": "Planinska kontinentalna zemlja na južnom Kavkazu prihvatila je kršćanstvo kao državnu religiju 301. godine te od 405. ima vlastito pismo. Od stjecanja neovisnosti 1991. parlamentarna republika sve se više razvija u središte informacijskih tehnologija i usluga. IT sektor, rudarstvo bakra i molibdena, vinogradarstvo, proizvodnja vinjaka i turizam nose gospodarstvo. Ružičasta arhitektura Erevana, visokoplaninsko jezero Sevan i samostani Tatev i Geghard svjetski su poznati.",
+      "overview_en": "A mountainous landlocked country in the South Caucasus, Armenia adopted Christianity as a state religion in 301 CE and created its own alphabet in 405. Independent since 1991, the parliamentary republic has grown into a rising hub for software and engineering services. Information technology, copper and molybdenum mining, brandy, wine and tourism anchor the economy. Yerevan's pink tuff buildings, high-altitude Lake Sevan and medieval monasteries such as Tatev and Geghard stand out.",
+      "neighboring_countries": [
+        "Aserbaidschan",
+        "Georgien",
+        "Iran",
+        "Türkei"
+      ],
+      "languages_list": [
+        "Armenisch"
+      ],
+      "timezones_list": [
+        "UTC+04:00"
+      ],
+      "flag_image": "https://flagcdn.com/am.svg"
+    },
+    {
+      "id": "aserbaidschan",
+      "name": "Aserbaidschan",
+      "official_name": "Republik Aserbaidschan",
+      "capital": "Baku",
+      "region": "Westasien",
+      "state_form": "Präsidentielle Republik",
+      "population": "10.180.000",
+      "area_km2": "86.600 km2",
+      "currency": "Aserbaidschan-Manat (AZN)",
+      "language": "Aserbaidschanisch",
+      "time_zone": "UTC+04:00",
+      "calling_code": "+994",
+      "internet_tld": ".az",
+      "landlocked": "Nein",
+      "overview": "Zwischen Großem Kaukasus und Kaspischem Meer gelegen, rief Aserbaidschan 1918 eine der ersten demokratischen Republiken der islamischen Welt aus und wurde 1991 erneut unabhängig. Die Hauptstadt Baku verbindet historische Seidenstraßenarchitektur mit futuristischen Hochhäusern am tiefsten Binnenmeer der Erde. Erdöl- und Erdgasexporte über Pipelines nach Europa bilden das wirtschaftliche Rückgrat neben Landwirtschaft, Petrochemie und Transitlogistik. Die Altstadt Icherisheher in Baku, die Felszeichnungen von Gobustan und die Bergdörfer von Quba prägen das Land.",
+      "overview_hr": "Smješten između Velikog Kavkaza i Kaspijskog mora, Azerbajdžan je 1918. proglasio jednu od prvih demokratskih republika u islamskom svijetu, a 1991. ponovno stekao neovisnost. Glavni grad Baku spaja povijesnu arhitekturu Puta svile sa suvremenim neboderima uz obalu najvećeg jezera na svijetu. Izvoz nafte i plina cjevovodima prema Europi čini gospodarsku okosnicu uz poljoprivredu, petrokemiju i promet. Stara jezgra Bakua, petroglifi Gobustana i kavkaska sela obilježavaju zemlju.",
+      "overview_en": "Set between the Greater Caucasus and the Caspian Sea, Azerbaijan proclaimed one of the Muslim world's earliest democratic republics in 1918 and regained independence in 1991. Capital Baku blends Silk Road heritage with futuristic towers beside Earth's largest inland sea. Oil and natural gas exports via pipelines to Europe anchor the economy alongside agriculture, petrochemicals and transit corridors. Baku's Walled City, Gobustan rock art and Caucasus villages define the country.",
+      "neighboring_countries": [
+        "Armenien",
+        "Georgien",
+        "Iran",
+        "Russland",
+        "Türkei"
+      ],
+      "languages_list": [
+        "Aserbaidschanisch"
+      ],
+      "timezones_list": [
+        "UTC+04:00"
+      ],
+      "flag_image": "https://flagcdn.com/az.svg"
+    }
+  ]
+}

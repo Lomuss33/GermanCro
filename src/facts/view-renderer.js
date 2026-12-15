@@ -46,8 +46,7 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
     translateFactDate,
     translateFactYear,
     translateFactTimeZone,
-    getEuropeanStateForm,
-    getWorldStateForm,
+    getCountryStateForm,
     buildGermanyOverview,
     buildEuropeOverview,
     buildWorldOverview,
@@ -709,7 +708,38 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
     );
   }
 
-  function renderEuropeanCountryFacts(countryData) {
+  function renderContinentOverview(mode, unionData) {
+    renderFactsView(
+      t(`facts.names.${mode}`),
+      "",
+      unionData.flag_image || `assets/flags/${mode}-mode.svg`,
+      [
+        [t("facts.fields.largestCity"), translateFactScalar(unionData.largest_city)],
+        [t("facts.fields.population"), translateFactQuantity(unionData.population)],
+        [t("facts.fields.area"), translateFactQuantity(unionData.area_km2)],
+        [t("facts.fields.countriesCount"), unionData.states_count],
+        [t("facts.fields.language"), translateFactScalar(unionData.language)],
+        [t("facts.fields.timeZone"), translateFactTimeZone(summarizeTimeZone(unionData.time_zone))],
+        {
+          label: t(`facts.featured.${mode}Overview`),
+          value: buildWorldOverview(unionData),
+          featured: true,
+        },
+      ],
+      [
+        [t("facts.lists.highlights"), translateFactList(unionData.highlights)],
+        [t("facts.lists.nature"), translateFactList(unionData.nature)],
+        [t("facts.lists.seas"), translateFactList(unionData.neighboring_countries)],
+      ],
+      "",
+      "",
+      [],
+      { kind: "continent" }
+    );
+  }
+
+  function renderCountryDetailFacts(countryData) {
+    const isEngland = countryData.id === "england";
     renderFactsView(
       getLocalizedCountryNameById(countryData.id, countryData.name || "Land"),
       "",
@@ -717,7 +747,7 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
       [
         [t("facts.fields.capital"), translateFactScalar(countryData.capital)],
         [t("facts.fields.region"), translateFactScalar(countryData.region)],
-        [t("facts.fields.stateForm"), getEuropeanStateForm(countryData.id, countryData.state_form)],
+        [t("facts.fields.stateForm"), getCountryStateForm(countryData.id, countryData.state_form)],
         [t("facts.fields.population"), translateFactQuantity(countryData.population)],
         [t("facts.fields.area"), translateFactQuantity(countryData.area_km2)],
         [t("facts.fields.currency"), translateFactScalar(countryData.currency)],
@@ -725,7 +755,7 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
         [t("facts.fields.timeZone"), translateFactTimeZone(summarizeTimeZone(countryData.time_zone))],
         [t("facts.fields.callingCode"), countryData.calling_code],
         [t("facts.fields.internetTld"), countryData.internet_tld],
-        [countryData.id === "england" ? t("facts.fields.neighboringPartsCount") : t("facts.fields.bordersCount"), Array.isArray(countryData.neighboring_countries) ? countryData.neighboring_countries.length : undefined],
+        [isEngland ? t("facts.fields.neighboringPartsCount") : t("facts.fields.bordersCount"), Array.isArray(countryData.neighboring_countries) ? countryData.neighboring_countries.length : undefined],
         [t("facts.fields.landlocked"), translateFactScalar(countryData.landlocked)],
         {
           label: t("facts.featured.overview"),
@@ -734,7 +764,7 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
         },
       ],
       [
-        [countryData.id === "england" ? t("facts.lists.neighboringParts") : t("facts.lists.neighbors"), translateFactList(countryData.neighboring_countries), "neighbors"],
+        [isEngland ? t("facts.lists.neighboringParts") : t("facts.lists.neighbors"), translateFactList(countryData.neighboring_countries), "neighbors"],
         [t("facts.lists.languages"), translateFactList(countryData.languages_list)],
         [t("facts.lists.timezones"), countryData.timezones_list],
       ],
@@ -745,40 +775,12 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
     );
   }
 
+  function renderEuropeanCountryFacts(countryData) {
+    renderCountryDetailFacts(countryData);
+  }
+
   function renderWorldCountryFacts(countryData) {
-    renderFactsView(
-      getLocalizedCountryNameById(countryData.id, countryData.name || "Land"),
-      "",
-      countryData.flag_image || "",
-      [
-        [t("facts.fields.capital"), translateFactScalar(countryData.capital)],
-        [t("facts.fields.region"), translateFactScalar(countryData.region)],
-        [t("facts.fields.stateForm"), getWorldStateForm(countryData.id, countryData.state_form)],
-        [t("facts.fields.population"), translateFactQuantity(countryData.population)],
-        [t("facts.fields.area"), translateFactQuantity(countryData.area_km2)],
-        [t("facts.fields.currency"), translateFactScalar(countryData.currency)],
-        [t("facts.fields.language"), translateFactScalar(countryData.language)],
-        [t("facts.fields.timeZone"), translateFactTimeZone(summarizeTimeZone(countryData.time_zone))],
-        [t("facts.fields.callingCode"), countryData.calling_code],
-        [t("facts.fields.internetTld"), countryData.internet_tld],
-        [t("facts.fields.bordersCount"), Array.isArray(countryData.neighboring_countries) ? countryData.neighboring_countries.length : undefined],
-        [t("facts.fields.landlocked"), translateFactScalar(countryData.landlocked)],
-        {
-          label: t("facts.featured.overview"),
-          value: buildCountryOverview(countryData),
-          featured: true,
-        },
-      ],
-      [
-        [t("facts.lists.neighbors"), translateFactList(countryData.neighboring_countries), "neighbors"],
-        [t("facts.lists.languages"), translateFactList(countryData.languages_list)],
-        [t("facts.lists.timezones"), countryData.timezones_list],
-      ],
-      TOURISM_LINKS.countries[countryData.id] || "",
-      OFFICIAL_LINKS.countries[countryData.id] || "",
-      getCountryPeopleLists(countryData.id),
-      { kind: "country", id: countryData.id, population: countryData.population, area: countryData.area_km2 }
-    );
+    renderCountryDetailFacts(countryData);
   }
 
   function renderFactsError() {
@@ -792,8 +794,10 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
   return {
     renderCountryFacts,
     renderEuropeOverview,
+    renderContinentOverview,
     renderWorldOverview,
     renderStateFacts,
+    renderCountryDetailFacts,
     renderEuropeanCountryFacts,
     renderWorldCountryFacts,
     renderFactsError,

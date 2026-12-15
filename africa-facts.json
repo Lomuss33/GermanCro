@@ -1,0 +1,1792 @@
+{
+  "union": {
+    "name": "Afrika",
+    "official_name": "Kontinent Afrika",
+    "largest_city": "Kairo",
+    "population": "ca. 1,49 Mrd.",
+    "area_km2": "ca. 30.370.000 km2",
+    "states_count": "53",
+    "language": "Arabisch, Swahili, Französisch, Englisch, Portugiesisch u. a.",
+    "time_zone": "UTC-01:00 bis UTC+04:00",
+    "state_form": "Kontinentales Staatengebiet",
+    "overview": "Afrika ist der zweitgrößte und nach Asien bevölkerungsreichste Kontinent sowie die Wiege der Menschheit. Große Königreiche wie das Alte Ägypten, Mali, Songhai, Aksum und Groß-Simbabwe prägten die Geschichte lange vor der Kolonialzeit. Heute treibt eine sehr junge Bevölkerung Wachstum in Landwirtschaft, Rohstoffen, Mobilfunk, Handel und erneuerbaren Energien voran. Die Sahara, das Kongobecken, die Serengeti, der Viktoriasee und das Nilbecken zählen zu den bedeutendsten Naturräumen der Erde.",
+    "overview_hr": "Afrika je drugi najveći i drugi najnapučeniji kontinent te kolijevka čovječanstva. Velika kraljevstva poput Starog Egipta, Malija, Songhaja, Aksuma i Velikog Zimbabvea oblikovala su povijest mnogo prije kolonijalnog doba. Danas vrlo mlado stanovništvo pokreće rast u poljoprivredi, sirovinama, mobilnim uslugama, trgovini i obnovljivoj energiji. Sahara, porječje Konga, Serengeti, Viktorijino jezero i dolina Nila među najvažnijim su prirodnim područjima na Zemlji.",
+    "overview_en": "Africa is Earth's second-largest and second-most-populous continent as well as the cradle of humankind. Great civilizations including Ancient Egypt, Mali, Songhai, Aksum and Great Zimbabwe flourished long before colonial rule. Today a rapidly growing young population drives expansion across agriculture, minerals, mobile technology, trade and renewables. The Sahara, Congo Basin, Serengeti, Lake Victoria and the Nile River stand among the planet's defining landscapes.",
+    "highlights": [
+      "Kairo",
+      "Lagos",
+      "Nairobi",
+      "Kapstadt"
+    ],
+    "nature": [
+      "Sahara",
+      "Nil",
+      "Serengeti",
+      "Kongobecken"
+    ],
+    "neighboring_countries": [
+      "Atlantik",
+      "Indischer Ozean",
+      "Mittelmeer",
+      "Rotes Meer"
+    ],
+    "flag_image": "assets/flags/africa-mode.svg"
+  },
+  "countries": [
+    {
+      "id": "aegypten",
+      "name": "Ägypten",
+      "official_name": "Arabische Republik Ägypten",
+      "capital": "Kairo",
+      "region": "Nordafrika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 116 Mio.",
+      "area_km2": "1.001.450 km2",
+      "currency": "Ägyptisches Pfund (EGP)",
+      "language": "Arabisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+20",
+      "internet_tld": ".eg",
+      "landlocked": "Nein",
+      "overview": "Die pharaonische Zivilisation am Nil schuf über drei Jahrtausende einen der einflussreichsten Staaten der Antike. Griechisch-römische, christliche, islamische und osmanische Epochen folgten, bevor 1953 die moderne Republik entstand. Erdöl und Erdgas, Bauwirtschaft, Textilien, Lebensmittel, Tourismus und die Logistik am Suezkanal tragen die Wirtschaft. Pyramiden von Gizeh, Tempel von Luxor, das Niltal, die Wüsten und die Korallenriffe des Roten Meeres verbinden Weltkultur und Natur.",
+      "overview_hr": "Faraonska civilizacija na Nilu je kroz tri tisućljeća stvorila jednu od najutjecajnijih država antike. Uslijedila su grčko-rimska, kršćanska, islamska i osmanska era prije nego što se 1953. pojavila moderna republika. Nafta i plin, građevinarstvo, tekstil, hrana, turizam i logistika u Sueskom kanalu podržavaju gospodarstvo. Piramide u Gizi, hramovi u Luksoru, dolina Nila, pustinje i koraljni grebeni Crvenog mora spajaju svjetsku kulturu i prirodu.",
+      "overview_en": "The pharaonic civilization on the Nile created one of the most influential states of antiquity over three millennia. Greco-Roman, Christian, Islamic and Ottoman eras followed before the modern republic emerged in 1953. Oil and gas, construction, textiles, food, tourism and logistics at the Suez Canal support the economy. Pyramids of Giza, Temples of Luxor, the Nile Valley, the deserts and coral reefs of the Red Sea combine world culture and nature.",
+      "neighboring_countries": [
+        "Israel",
+        "Libyen",
+        "Palästina",
+        "Sudan"
+      ],
+      "languages_list": [
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/eg.svg"
+    },
+    {
+      "id": "algerien",
+      "name": "Algerien",
+      "official_name": "Demokratische Volksrepublik Algerien",
+      "capital": "Algier",
+      "region": "Nordafrika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 46 Mio.",
+      "area_km2": "2.381.741 km2",
+      "currency": "Algerischer Dinar (DZD)",
+      "language": "Arabisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+213",
+      "internet_tld": ".dz",
+      "landlocked": "Nein",
+      "overview": "Numidische, römische, arabisch-islamische und osmanische Herrschaftsperioden hinterließen in Algerien vielfältige Spuren. Frankreich begann 1830 die Kolonisierung, die nach einem langen Unabhängigkeitskrieg 1962 endete. Erdöl und Erdgas, Petrochemie, Bergbau, Bauwirtschaft, Landwirtschaft und Lebensmittelproduktion tragen die Wirtschaft. Die Kasbah von Algier, die römischen Ruinen von Timgad, Tassili n'Ajjer und die Sahara bilden ein außergewöhnliches Kultur- und Naturerbe.",
+      "overview_hr": "Numidsko, rimsko, arapsko-islamsko i osmansko razdoblje vladavine ostavilo je različite tragove u Alžiru. Francuska je započela kolonizaciju 1830., koja je završila 1962. nakon dugog rata za neovisnost. Nafta i plin, petrokemija, rudarstvo, građevinarstvo, poljoprivreda i proizvodnja hrane podržavaju gospodarstvo. Kasba u Alžiru, rimske ruševine Timgada, Tassili n'Ajjer i Sahara čine iznimnu kulturnu i prirodnu baštinu.",
+      "overview_en": "Numidian, Roman, Arab-Islamic and Ottoman periods of rule left a variety of traces in Algeria. France began colonization in 1830, which ended in 1962 after a long war of independence. Oil and gas, petrochemicals, mining, construction, agriculture and food production support the economy. The Kasbah of Algiers, the Roman ruins of Timgad, Tassili n'Ajjer and the Sahara form an exceptional cultural and natural heritage.",
+      "neighboring_countries": [
+        "Libyen",
+        "Mali",
+        "Marokko",
+        "Mauretanien",
+        "Niger",
+        "Tunesien",
+        "Westsahara"
+      ],
+      "languages_list": [
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/dz.svg"
+    },
+    {
+      "id": "aethiopien",
+      "name": "Äthiopien",
+      "official_name": "Föderale Demokratische Republik Äthiopien",
+      "capital": "Addis Abeba",
+      "region": "Ostafrika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 128 Mio.",
+      "area_km2": "1.104.300 km2",
+      "currency": "Birr (ETB)",
+      "language": "Amharisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+251",
+      "internet_tld": ".et",
+      "landlocked": "Ja",
+      "overview": "Das Reich von Aksum und eine lange christliche Kaisertradition machten Äthiopien zu einem der ältesten Staaten Afrikas. Der Sieg von Adwa 1896 bewahrte die Unabhängigkeit weitgehend; nach dem Ende der Monarchie 1974 entstand 1995 die heutige föderale Ordnung. Landwirtschaft und Kaffee, Textilien und Leder, Bauwirtschaft, Luftverkehr, Wasserkraft und Dienstleistungen prägen die Wirtschaft. Lalibela, Aksum, die Simien-Berge, die Danakil-Senke und das Omo-Tal bilden ein außergewöhnliches Kultur- und Naturerbe.",
+      "overview_hr": "Aksumsko carstvo i duga kršćanska imperijalna tradicija učinili su Etiopiju jednom od najstarijih država u Africi. Pobjeda kod Adwe 1896. uvelike je očuvala neovisnost; Nakon raspada monarhije 1974., sadašnji federalni sustav uspostavljen je 1995. Poljoprivreda i kava, tekstil i koža, građevinarstvo, zračni promet, hidroenergija i usluge oblikuju gospodarstvo. Lalibela, Aksum, planine Simien, depresija Danakil i dolina Omo čine iznimnu kulturnu i prirodnu baštinu.",
+      "overview_en": "The Empire of Aksum and a long Christian imperial tradition made Ethiopia one of the oldest states in Africa. The victory at Adwa in 1896 largely preserved independence; After the end of the monarchy in 1974, the current federal system was established in 1995. Agriculture and coffee, textiles and leather, construction, air transport, hydropower and services shape the economy. Lalibela, Aksum, the Simien Mountains, the Danakil Depression and the Omo Valley form an exceptional cultural and natural heritage.",
+      "neighboring_countries": [
+        "Dschibuti",
+        "Eritrea",
+        "Kenia",
+        "Somalia",
+        "Sudan",
+        "Südsudan"
+      ],
+      "languages_list": [
+        "Amharisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/et.svg"
+    },
+    {
+      "id": "dr-kongo",
+      "name": "DR Kongo",
+      "official_name": "Demokratische Republik Kongo",
+      "capital": "Kinshasa",
+      "region": "Zentralafrika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 112 Mio.",
+      "area_km2": "2.344.858 km2",
+      "currency": "Kongolesischer Franc (CDF)",
+      "language": "Französisch",
+      "time_zone": "UTC+01:00 bis UTC+02:00",
+      "calling_code": "+243",
+      "internet_tld": ".cd",
+      "landlocked": "Nein",
+      "overview": "Vorkoloniale Reiche wie Kongo, Luba und Lunda prägten Zentralafrika, bevor der Kongo-Freistaat ab 1885 und die belgische Kolonie ab 1908 eine Epoche brutaler Ausbeutung einleiteten. Das Land wurde 1960 unabhängig und trägt seit 1997 wieder den Namen Demokratische Republik Kongo. Kupfer- und Kobaltbergbau, Landwirtschaft, Wasserkraft, Telekommunikation und Handel bestimmen große Teile der Wirtschaft. Kongobecken, Virunga-Nationalpark, Kongostrom und die vielfältigen Musik- und Kunsttraditionen bilden ein Erbe von globaler Bedeutung.",
+      "overview_hr": "Pretkolonijalna carstva kao što su Kongo, Luba i Lunda oblikovala su Središnju Afriku prije nego što su Slobodna Država Kongo iz 1885. i belgijska kolonija iz 1908. uveli eru brutalne eksploatacije. Država je postala neovisna 1960. i ponovno se zove Demokratska Republika Kongo od 1997. Rudarstvo bakra i kobalta, poljoprivreda, hidroenergija, telekomunikacije i trgovina određuju velike dijelove gospodarstva. Bazen Konga, Nacionalni park Virunga, Kongoanska struja i raznolike glazbene i umjetničke tradicije čine baštinu od globalne važnosti.",
+      "overview_en": "Pre-colonial empires such as Congo, Luba and Lunda shaped Central Africa before the Congo Free State from 1885 and the Belgian colony from 1908 ushered in an era of brutal exploitation. The country became independent in 1960 and has been called the Democratic Republic of Congo again since 1997. Copper and cobalt mining, agriculture, hydropower, telecommunications and trade determine large parts of the economy. Congo Basin, Virunga National Park, Congo Current and the diverse musical and artistic traditions form a heritage of global importance.",
+      "neighboring_countries": [
+        "Angola",
+        "Burundi",
+        "Republik Kongo",
+        "Ruanda",
+        "Sambia",
+        "Südsudan",
+        "Tansania",
+        "Uganda",
+        "Zentralafrikanische Republik"
+      ],
+      "languages_list": [
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00",
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/cd.svg"
+    },
+    {
+      "id": "libyen",
+      "name": "Libyen",
+      "official_name": "Staat Libyen",
+      "capital": "Tripolis",
+      "region": "Nordafrika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 7 Mio.",
+      "area_km2": "1.759.541 km2",
+      "currency": "Libyscher Dinar (LYD)",
+      "language": "Arabisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+218",
+      "internet_tld": ".ly",
+      "landlocked": "Nein",
+      "overview": "Phönizische, griechische, römische, arabische und osmanische Herrschaftsperioden prägten die libysche Küste und ihre Oasen. Nach italienischer Kolonialherrschaft wurde Libyen 1951 unabhängig; der Sturz des langjährigen Regimes 2011 leitete eine anhaltende politische Fragmentierung ein. Erdöl und Erdgas, Petrochemie, Bauwirtschaft, Handel und Dienstleistungen dominieren die Wirtschaft. Leptis Magna, Kyrene, die Felskunst des Akakus und die Landschaften von Mittelmeer und Sahara bilden ein außergewöhnliches Kultur- und Naturerbe.",
+      "overview_hr": "Feničko, grčko, rimsko, arapsko i osmansko razdoblje vladavine oblikovalo je libijsku obalu i njezine oaze. Nakon talijanske kolonijalne vladavine, Libija je 1951. postala neovisna; Pad dugogodišnjeg režima 2011. doveo je do kontinuirane političke fragmentacije. Nafta i plin, petrokemija, građevinarstvo, trgovina i usluge dominiraju gospodarstvom. Leptis Magna, Cyrene, umjetnost na stijenama Akakusa i krajolici Mediterana i Sahare čine iznimnu kulturnu i prirodnu baštinu.",
+      "overview_en": "Phoenician, Greek, Roman, Arab and Ottoman periods of rule shaped the Libyan coast and its oases. After Italian colonial rule, Libya became independent in 1951; The fall of the long-standing regime in 2011 ushered in ongoing political fragmentation. Oil and gas, petrochemicals, construction, trade and services dominate the economy. Leptis Magna, Cyrene, the rock art of Akakus and the landscapes of the Mediterranean and Sahara form an exceptional cultural and natural heritage.",
+      "neighboring_countries": [
+        "Ägypten",
+        "Algerien",
+        "Niger",
+        "Sudan",
+        "Tschad",
+        "Tunesien"
+      ],
+      "languages_list": [
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/ly.svg"
+    },
+    {
+      "id": "nigeria",
+      "name": "Nigeria",
+      "official_name": "Bundesrepublik Nigeria",
+      "capital": "Abuja",
+      "region": "Westafrika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 229 Mio.",
+      "area_km2": "923.768 km2",
+      "currency": "Naira (NGN)",
+      "language": "Englisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+234",
+      "internet_tld": ".ng",
+      "landlocked": "Nein",
+      "overview": "Nok-Kultur sowie Reiche wie Benin, Oyo, Kanem-Bornu und das Sokoto-Kalifat prägten das Gebiet des heutigen Nigeria. Nach britischer Kolonialherrschaft wurde der Bundesstaat 1960 unabhängig und kehrte 1999 dauerhaft zur Zivilregierung zurück. Erdöl und Erdgas, Landwirtschaft, Telekommunikation, Finanztechnologie, Lebensmittelproduktion sowie Film- und Musikwirtschaft tragen die Wirtschaft. Osun-Osogbo, Sukur, der Niger-Benue-Raum und die Landschaften von Savanne bis Regenwald zeigen die kulturelle und natürliche Vielfalt.",
+      "overview_hr": "Nok kultura i carstva kao što su Benin, Oyo, Kanem-Bornu i Sokoto kalifat oblikovali su područje današnje Nigerije. Nakon britanske kolonijalne vladavine, država je postala neovisna 1960. i trajno se vratila pod civilnu vlast 1999. Nafta i plin, poljoprivreda, telekomunikacije, financijska tehnologija, proizvodnja hrane te film i glazba održavaju gospodarstvo. Osun-Osogbo, Sukur, regija Niger-Benue i krajolici od savane do prašume pokazuju kulturnu i prirodnu raznolikost.",
+      "overview_en": "Nok culture and empires such as Benin, Oyo, Kanem-Bornu and the Sokoto Caliphate shaped the area of ​​today's Nigeria. After British colonial rule, the state became independent in 1960 and returned permanently to civilian rule in 1999. Oil and gas, agriculture, telecommunications, financial technology, food production, and film and music sustain the economy. Osun-Osogbo, Sukur, the Niger-Benue region and the landscapes from savannah to rainforest show the cultural and natural diversity.",
+      "neighboring_countries": [
+        "Benin",
+        "Kamerun",
+        "Niger",
+        "Tschad"
+      ],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/ng.svg"
+    },
+    {
+      "id": "sudan",
+      "name": "Sudan",
+      "official_name": "Republik Sudan",
+      "capital": "Khartum",
+      "region": "Nordafrika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 50 Mio.",
+      "area_km2": "1.886.068 km2",
+      "currency": "Sudanesisches Pfund (SDG)",
+      "language": "Arabisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+249",
+      "internet_tld": ".sd",
+      "landlocked": "Nein",
+      "overview": "Die nubischen Königreiche von Kerma, Napata und Meroë machten den Sudan zu einem frühen Zentrum am Nil. Nach osmanisch-ägyptischer und britisch-ägyptischer Herrschaft wurde das Land 1956 unabhängig; 2011 spaltete sich Südsudan ab. Landwirtschaft und Viehzucht, Goldbergbau, Erdölverarbeitung, Gummi arabicum und Handel bilden wichtige Wirtschaftszweige. Die Pyramiden von Meroë, die Kulturlandschaften am Nil, das Rote Meer und die Wüstengebiete bewahren ein wenig bekanntes, bedeutendes Erbe.",
+      "overview_hr": "Nubijska kraljevstva Kerma, Napata i Meroë učinila su Sudan ranim središtem na Nilu. Nakon osmanske egipatske i britanske egipatske vladavine, zemlja je postala neovisna 1956.; Južni Sudan se odcijepio 2011. Poljoprivreda i stočarstvo, rudarstvo zlata, prerada nafte, arapska guma i trgovina važni su gospodarski sektori. Piramide Meroë, kulturni krajolici Nila, Crvenog mora i pustinjska područja čuvaju malo poznatu, a važnu baštinu.",
+      "overview_en": "The Nubian kingdoms of Kerma, Napata and Meroë made Sudan an early center on the Nile. After Ottoman Egyptian and British Egyptian rule, the country became independent in 1956; South Sudan seceded in 2011. Agriculture and livestock breeding, gold mining, petroleum processing, gum arabic and trade form important economic sectors. The pyramids of Meroë, the cultural landscapes of the Nile, the Red Sea and the desert areas preserve a little-known, important heritage.",
+      "neighboring_countries": [
+        "Ägypten",
+        "Äthiopien",
+        "Eritrea",
+        "Libyen",
+        "Südsudan",
+        "Tschad",
+        "Zentralafrikanische Republik"
+      ],
+      "languages_list": [
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/sd.svg"
+    },
+    {
+      "id": "suedafrika",
+      "name": "Südafrika",
+      "official_name": "Republik Südafrika",
+      "capital": "Pretoria, Kapstadt, Bloemfontein",
+      "region": "Südafrika",
+      "state_form": "Souveraener Staat",
+      "population": "ca. 63 Mio.",
+      "area_km2": "1.221.037 km2",
+      "currency": "Rand (ZAR)",
+      "language": "Englisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+27",
+      "internet_tld": ".za",
+      "landlocked": "Nein",
+      "overview": "Indigene Khoisan-Gesellschaften und afrikanische Königreiche bestanden lange vor der niederländischen und britischen Kolonisierung. Die Union Südafrika entstand 1910, das Apartheidsystem wurde ab 1948 institutionalisiert und 1994 durch eine demokratische Ordnung überwunden. Bergbau, Finanzdienste, Automobilbau, Landwirtschaft, Tourismus, Energie und moderne Dienstleistungen prägen die vielfältige Wirtschaft. Robben Island, die Wiege der Menschheit, die Kapflora, der Kruger-Nationalpark und die Drakensberge verbinden Geschichte und globale Biodiversität.",
+      "overview_hr": "Domorodačka kojsanska društva i afrička kraljevstva postojala su davno prije nizozemske i britanske kolonizacije. Južnoafrička unija osnovana je 1910., sustav apartheida institucionaliziran je od 1948. i prevladan je demokratskim poretkom 1994. Rudarstvo, financijske usluge, proizvodnja automobila, poljoprivreda, turizam, energija i moderne usluge oblikuju raznoliko gospodarstvo. Otok Robben, kolijevka čovječanstva, flora Capea, Nacionalni park Kruger i Drakensberg spajaju povijest i globalnu biološku raznolikost.",
+      "overview_en": "Indigenous Khoisan societies and African kingdoms existed long before Dutch and British colonization. The Union of South Africa was founded in 1910, the apartheid system was institutionalized from 1948 and was overcome by a democratic order in 1994. Mining, financial services, automobile manufacturing, agriculture, tourism, energy and modern services shape the diverse economy. Robben Island, the cradle of humanity, the Cape flora, the Kruger National Park and the Drakensberg combine history and global biodiversity.",
+      "neighboring_countries": [
+        "Botswana",
+        "Eswatini",
+        "Lesotho",
+        "Mosambik",
+        "Namibia",
+        "Simbabwe"
+      ],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/za.svg"
+    },
+    {
+      "id": "marokko",
+      "name": "Marokko",
+      "official_name": "Königreich Marokko",
+      "capital": "Rabat",
+      "region": "Nordafrika",
+      "state_form": "Konstitutionelle Monarchie",
+      "population": "37.840.000",
+      "area_km2": "710.850 km2",
+      "currency": "Marokkanischer Dirham (MAD)",
+      "language": "Arabisch, Tamazight",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+212",
+      "internet_tld": ".ma",
+      "landlocked": "Nein",
+      "overview": "An Atlantik und Mittelmeer gelegen, bildete Marokko über Jahrhunderte eine Brücke zwischen Nordafrika, Andalusien und der Sahara unter berberischen und arabischen Dynastien. Nach französischem und spanischem Protektorat wurde das Königreich 1956 wieder unabhängig. Automobil- und Luftfahrtindustrie, Phosphatgewinnung, erneuerbare Energien, Landwirtschaft sowie der Hafen Tanger-Med und Tourismus tragen die Wirtschaft. Die Königsstädte Marrakesch und Fès, die blaue Stadt Chefchaouen und das Atlasgebirge ziehen Reisende aus aller Welt an.",
+      "overview_hr": "Smješten uz Atlantik i Sredozemlje, Maroko je stoljećima bio most između sjeverne Afrike, Andaluzije i Sahare pod berberskim i arapskim dinastijama. Nakon francuskog i španjolskog protektorata kraljevstvo je 1956. obnovilo neovisnost. Automobilska i zrakoplovna industrija, fosfati, obnovljiva energija, poljoprivreda, luka Tanger-Med i turizam nose gospodarstvo. Kraljevski gradovi Marakeš i Fès, plavi Chefchaouen i gorje Atlas privlače putnike iz cijeloga svijeta.",
+      "overview_en": "Bordering both the Atlantic and the Mediterranean, Morocco bridged North Africa, Andalusia and the Sahara under Berber and Arab dynasties for centuries. Following French and Spanish protectorates, the kingdom regained independence in 1956. Automotive and aerospace manufacturing, phosphates, renewables, agriculture, Tanger-Med port and tourism power the economy. Imperial cities Marrakesh and Fez, blue-washed Chefchaouen and the Atlas Mountains draw global visitors.",
+      "neighboring_countries": [
+        "Algerien",
+        "Mauretanien",
+        "Spanien"
+      ],
+      "languages_list": [
+        "Arabisch",
+        "Tamazight"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/ma.svg"
+    },
+    {
+      "id": "tunesien",
+      "name": "Tunesien",
+      "official_name": "Tunesische Republik",
+      "capital": "Tunis",
+      "region": "Nordafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "12.460.000",
+      "area_km2": "163.610 km2",
+      "currency": "Tunesischer Dinar (TND)",
+      "language": "Arabisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+216",
+      "internet_tld": ".tn",
+      "landlocked": "Nein",
+      "overview": "Das nördlichste Land Afrikas war in der Antike Zentrum des phönizisch-punischen Karthago und später der römischen Provinz Africa. Nach dem Ende des französischen Protektorats 1956 wurde die Republik ein Vorreiter bei Bildung und Frauenrechten in der Region. Textil- und Elektroindustrie, Olivenöl- und Dattelexporte, Phosphate, IT-Dienstleistungen und Mittelmeertourismus tragen die Wirtschaft. Die Ruinen von Karthago, das römische Amphitheater von El Jem, die Medina von Tunis und die Oasen am Rande der Sahara prägen das Land.",
+      "overview_hr": "Najsjevernija afrička država u antici je bila središte feničke Kartage i rimske provincije Afrike. Nakon završetka francuskog protektorata 1956. republika je postala predvodnik u obrazovanju i pravima žena u regiji. Tekstilna i elektroindustrija, izvoz maslinova ulja i datulja, fosfati, IT usluge i mediteranski turizam nose gospodarstvo. Ruševine Kartage, rimski amfiteatar u El Jemu, medina Tunisa i oaze na rubu Sahare obilježavaju zemlju.",
+      "overview_en": "Africa's northernmost country was the ancient heart of Phoenician Carthage and later the Roman province of Africa. Following French protectorate rule in 1956, the republic championed public education and women's rights in the region. Textiles, electrical components, olive oil, dates, phosphates, IT services and Mediterranean tourism sustain the economy. Carthage's ruins, El Jem's amphitheatre, the Tunis Medina and Saharan oases define the country.",
+      "neighboring_countries": [
+        "Algerien",
+        "Libyen"
+      ],
+      "languages_list": [
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/tn.svg"
+    },
+    {
+      "id": "westsahara",
+      "name": "Westsahara",
+      "official_name": "Demokratische Arabische Republik Sahara",
+      "capital": "El Aaiún",
+      "region": "Nordafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "600.000",
+      "area_km2": "266.000 km2",
+      "currency": "Marokkanischer Dirham (MAD)",
+      "language": "Arabisch, Spanisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+212",
+      "internet_tld": ".eh",
+      "landlocked": "Nein",
+      "overview": "Das dünn besiedelte Wüstengebiet an der afrikanischen Atlantikküste stand bis 1975 unter spanischer Kolonialverwaltung und gehört zu den politisch umstrittensten Territorien der Erde. Die Sahrauis bewahren eine lange nomadische Tradition zwischen den Küstenstädten, den Phosphatvorkommen von Bou Craa und den Flüchtlingslagern im Westen Algeriens. Phosphatabbau, reiche Fischereigründe vor der Atlantikküste, erneuerbare Energien und traditionelle Kamelzucht bestimmen die Wirtschaft. Weite Kies- und Sandwüsten, Steilküsten bei Dakhla und Oasen prägen die Landschaft.",
+      "overview_hr": "Rijetko naseljeno pustinjsko područje na atlantskoj obali Afrike bilo je pod španjolskom upravom do 1975. i jedno je od najspornijih područja na svijetu. Sahrawi narod čuva dugu nomadsku tradiciju između obalnih gradova, ležišta fosfata u Bou Craau i izbjegličkih naselja na zapadu Alžira. Vađenje fosfata, bogata ribolovna područja uz Atlantik, obnovljiva energija i tradicionalno stočarstvo deva obilježavaju gospodarstvo. Prostrane kamene i pješčane pustinje te laguna kod Dakhle oblikuju krajolik.",
+      "overview_en": "A sparsely populated desert territory on Africa's Atlantic coast, Western Sahara remained under Spanish colonial rule until 1975 and remains disputed in status. Sahrawi communities maintain nomadic traditions across coastal towns, the Bou Craa phosphate belt and settlements in western Algeria. Phosphate mining, rich Atlantic fisheries, renewable energy and camel herding shape local livelihoods. Vast gravel plains, sweeping dunes and the lagoon of Dakhla define the landscape.",
+      "neighboring_countries": [
+        "Algerien",
+        "Marokko",
+        "Mauretanien"
+      ],
+      "languages_list": [
+        "Arabisch",
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/eh.svg"
+    },
+    {
+      "id": "ghana",
+      "name": "Ghana",
+      "official_name": "Republik Ghana",
+      "capital": "Accra",
+      "region": "Westafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "34.120.000",
+      "area_km2": "238.533 km2",
+      "currency": "Ghana Cedi (GHS)",
+      "language": "Englisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+233",
+      "internet_tld": ".gh",
+      "landlocked": "Nein",
+      "overview": "Das Königreich der Aschanti und frühe Handelsstädte an der Goldküste prägten die Region vor der britischen Kolonialzeit. Als erstes Land Subsahara-Afrikas erlangte Ghana 1957 unter Kwame Nkrumah die Unabhängigkeit und gilt heute als stabile Demokratie. Gold, Kakao, Erdöl, Bauxit, Digitalwirtschaft und Hafenlogistik tragen die Wirtschaft. Historische Küstenfestungen in Cape Coast und Elmina, der Volta-Stausee und der Mole-Nationalpark sind prägende Wahrzeichen.",
+      "overview_hr": "Kraljevstvo Ašanti i drevni trgovački gradovi Zlatne obale obilježili su ovo područje prije britanske vladavine. Kao prva zemlja supsaharske Afrike, Gana je stekla neovisnost 1957. pod Kwameom Nkrumahom i danas je stabilna demokracija. Zlato, kakao, nafta, boksit, digitalne usluge i luke nose gospodarstvo. Povijesne obalne utvrde u Cape Coastu i Elmini, jezero Volta i Nacionalni park Mole glavne su znamenitosti.",
+      "overview_en": "The Ashanti Kingdom and coastal trading hubs shaped the Gold Coast long before British rule. In 1957 Ghana became the first sub-Saharan African nation to gain independence under Kwame Nkrumah and stands today as a stable democracy. Gold, cocoa, crude oil, bauxite, digital startups and port logistics drive growth. Historic coastal forts at Cape Coast and Elmina, Lake Volta and Mole National Park define the country.",
+      "neighboring_countries": [
+        "Burkina Faso",
+        "Elfenbeinküste",
+        "Togo"
+      ],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/gh.svg"
+    },
+    {
+      "id": "elfenbeinkueste",
+      "name": "Elfenbeinküste",
+      "official_name": "Republik Côte d’Ivoire",
+      "capital": "Yamoussoukro",
+      "region": "Westafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "28.870.000",
+      "area_km2": "322.463 km2",
+      "currency": "CFA-Franc BCEAO (XOF)",
+      "language": "Französisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+225",
+      "internet_tld": ".ci",
+      "landlocked": "Nein",
+      "overview": "An der Küste des Golfs von Guinea gelegen, erlangte das Land 1960 die Unabhängigkeit von Frankreich und stieg zu einem wirtschaftlichen Motor Westafrikas auf. Während Yamoussoukro als politische Hauptstadt dient, schlägt das wirtschaftliche Herz in der Hafenmetropole Abidjan. Als weltgrößter Produzent von Kakao sowie bedeutender Exporteur von Cashewnüssen, Kautschuk, Erdöl und Gold verzeichnet das Land starkes Wachstum. Die riesige Basilika von Yamoussoukro, historische Bauten in Grand-Bassam und der Taï-Nationalpark prägen das Land.",
+      "overview_hr": "Smještena uz Gvinejski zaljev, zemlja je stekla neovisnost od Francuske 1960. i postala jedno od vodećih gospodarstava zapadne Afrike. Dok je Yamoussoukro službeni glavni grad, gospodarsko središte nalazi se u lučkom Abidjanu. Kao najveći svjetski proizvođač kakaa te važan izvoznik indijskih oraščića, kaučuka, nafte i zlata bilježi snažan rast. Golema bazilika u Yamoussoukrou, Grand-Bassam i Nacionalni park Taï obilježavaju zemlju.",
+      "overview_en": "Along the Gulf of Guinea, Côte d'Ivoire gained independence from France in 1960 and became an economic powerhouse of West Africa. While Yamoussoukro serves as political capital, commercial life centres on the port metropolis of Abidjan. As the world's top cocoa producer alongside major exports of cashews, rubber, oil and gold, it achieves strong growth. Yamoussoukro's grand basilica, Grand-Bassam and Taï National Park stand out.",
+      "neighboring_countries": [
+        "Burkina Faso",
+        "Ghana",
+        "Guinea",
+        "Liberia",
+        "Mali"
+      ],
+      "languages_list": [
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/ci.svg"
+    },
+    {
+      "id": "senegal",
+      "name": "Senegal",
+      "official_name": "Republik Senegal",
+      "capital": "Dakar",
+      "region": "Westafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "17.760.000",
+      "area_km2": "196.722 km2",
+      "currency": "CFA-Franc BCEAO (XOF)",
+      "language": "Französisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+221",
+      "internet_tld": ".sn",
+      "landlocked": "Nein",
+      "overview": "Am westlichsten Punkt des afrikanischen Festlands blickt Senegal auf das mittelalterliche Jolof-Reich und spätere französische Kolonialzeit bis zur Unabhängigkeit 1960 zurück. Seitdem zählt das Land zu den demokratischsten und politisch stabilsten Staaten Westafrikas. Fischerei, Erdnuss- und Gartenbau, Gold, Phosphate, neue Offshore-Öl- und Gasfelder sowie Hafenlogistik in Dakar tragen die Wirtschaft. Die Insel Gorée, der rosa Retba-See, die Kolonialstadt Saint-Louis und lebendige Mbalax-Musik prägen Senegal.",
+      "overview_hr": "Na najzapadnijoj točki afričkog kopna, Senegal baštini srednjovjekovno Carstvo Jolof i francusko kolonijalno razdoblje do neovisnosti 1960. Otad se ubraja među najstabilnije demokracije zapadne Afrike. Ribarstvo, poljoprivreda, zlato, fosfati, nova podmorska nalazišta nafte i plina te luka Dakar nose gospodarstvo. Otok Gorée, ružičasto jezero Retba, kolonijalni Saint-Louis i bogata glazbena scena obilježavaju zemlju.",
+      "overview_en": "At mainland Africa's westernmost tip, Senegal inherits the medieval Jolof Empire and French colonial history up to independence in 1960. Since then it has stood out as one of West Africa's most stable electoral democracies. Fisheries, groundnuts, gold, phosphates, newly developed offshore oil and gas and Dakar's port drive the economy. Gorée Island, pink Lake Retba, Saint-Louis and vibrant mbalax music define Senegal.",
+      "neighboring_countries": [
+        "Gambia",
+        "Guinea",
+        "Guinea-Bissau",
+        "Mali",
+        "Mauretanien"
+      ],
+      "languages_list": [
+        "Französisch",
+        "Wolof"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/sn.svg"
+    },
+    {
+      "id": "mali",
+      "name": "Mali",
+      "official_name": "Republik Mali",
+      "capital": "Bamako",
+      "region": "Westafrika",
+      "state_form": "Übergangsregierung",
+      "population": "23.290.000",
+      "area_km2": "1.240.192 km2",
+      "currency": "CFA-Franc BCEAO (XOF)",
+      "language": "Französisch, Bambara",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+223",
+      "internet_tld": ".ml",
+      "landlocked": "Ja",
+      "overview": "Das riesige Binnenland in der Sahelzone bildete im Mittelalter den Kern der mächtigen Reiche Ghana, Mali und Songhai mit berühmten Handels- und Gelehrtenstädten. Seit der Unabhängigkeit von Frankreich 1960 ringt das Land zwischen dem fruchtbaren Niger-Becken im Süden und der Wüste Sahara im Norden um Stabilität und Entwicklung. Goldabbau macht einen Großteil der Exporte aus, ergänzt durch Baumwolle, Viehzucht und Hirseanbau. Die Lehmmoschee von Djenné, die alten Handschriften von Timbuktu und die Felsen von Bandiagara zählen zum Weltkulturerbe.",
+      "overview_hr": "Prostrana kontinentalna država u pojasu Sahela u srednjem je vijeku bila središte moćnih carstava Gane, Malija i Songhaja s glasovitim trgovačkim i učenim gradovima. Od neovisnosti od Francuske 1960. zemlja balansira između plodnog porječja Nigera na jugu i Sahare na sjeveru. Vađenje zlata čini velik dio izvoza uz pamuk, stočarstvo i uzgoj prosa. Džamija od blata u Djennéu, drevni rukopisi Timbuktua i litice Bandiagare dio su svjetske baštine.",
+      "overview_en": "This vast landlocked Sahelian nation formed the heart of the medieval Ghana, Mali and Songhai empires with renowned centres of trade and scholarship. Independent from France since 1960, it spans the fertile Niger River basin in the south and the Sahara in the north. Gold mining accounts for most exports alongside cotton, livestock and millet farming. The Great Mosque of Djenné, Timbuktu's manuscripts and the Bandiagara Escarpment are World Heritage icons.",
+      "neighboring_countries": [
+        "Algerien",
+        "Burkina Faso",
+        "Elfenbeinküste",
+        "Guinea",
+        "Mauretanien",
+        "Niger",
+        "Senegal"
+      ],
+      "languages_list": [
+        "Französisch",
+        "Bambara"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/ml.svg"
+    },
+    {
+      "id": "burkina-faso",
+      "name": "Burkina Faso",
+      "official_name": "Burkina Faso",
+      "capital": "Ouagadougou",
+      "region": "Westafrika",
+      "state_form": "Übergangsregierung",
+      "population": "23.250.000",
+      "area_km2": "274.200 km2",
+      "currency": "CFA-Franc BCEAO (XOF)",
+      "language": "Mooré, Dioula, Französisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+226",
+      "internet_tld": ".bf",
+      "landlocked": "Ja",
+      "overview": "In den Savannen Westafrikas gelegen, war das Gebiet jahrhundertelang von den Königreichen der Mossi geprägt, bevor es unter französische Kolonialherrschaft kam. Das 1960 als Obervolta unabhängig gewordene Land nahm 1984 den Namen Burkina Faso („Land der aufrechten Menschen“) an. Goldabbau, Baumwolle, Sesam, Cashewnüsse und Viehzucht bilden die wichtigsten Wirtschaftszweige. Das große panafrikanische Filmfestival FESPACO in Ouagadougou, die bemalten Lehmbauten von Tiébélé und die Sandsteinformationen von Sindou prägen die Kultur.",
+      "overview_hr": "U zapadnoafričkim savanama ovim su prostorom stoljećima vladala kraljevstva naroda Mossi prije francuske kolonizacije. Zemlja koja je 1960. stekla neovisnost kao Gornja Volta, 1984. je dobila ime Burkina Faso („Zemlja časnih ljudi“). Rudarstvo zlata, pamuk, sezam, indijski oraščići i stočarstvo čine okosnicu gospodarstva. Panafrički filmski festival FESPACO u Ouagadougouu, oslikana glinena sela Tiébélé i stijene Sindoua ističu se u regiji.",
+      "overview_en": "In the West African savanna, Mossi kingdoms flourished for centuries prior to French colonization. Gaining independence in 1960 as Upper Volta, the nation adopted the name Burkina Faso ('Land of Upright People') in 1984. Gold mining, cotton, sesame, cashews and livestock anchor the economy. Ouagadougou's biennial pan-African film festival FESPACO, the painted earthen compounds of Tiébélé and the Sindou Peaks showcase rich heritage.",
+      "neighboring_countries": [
+        "Benin",
+        "Elfenbeinküste",
+        "Ghana",
+        "Mali",
+        "Niger",
+        "Togo"
+      ],
+      "languages_list": [
+        "Mooré",
+        "Dioula",
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/bf.svg"
+    },
+    {
+      "id": "niger",
+      "name": "Niger",
+      "official_name": "Republik Niger",
+      "capital": "Niamey",
+      "region": "Westafrika",
+      "state_form": "Militärregierung",
+      "population": "27.200.000",
+      "area_km2": "1.267.000 km2",
+      "currency": "CFA-Franc BCEAO (XOF)",
+      "language": "Hausa, Französisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+227",
+      "internet_tld": ".ne",
+      "landlocked": "Ja",
+      "overview": "Der flächengrößte Staat Westafrikas erstreckt sich vom fruchtbaren Tal des Niger im Südwesten bis weit in die zentrale Sahara und das Aïr-Gebirge. Seit 1960 unabhängig, zählt das Land mit seiner extrem jungen Bevölkerung zu den am schnellsten wachsenden Gesellschaften der Welt. Uran, neu erschlossene Erdölfelder, Gold sowie Viehzucht, Hirse und Zwiebeln bilden die wirtschaftliche Basis. Die Lehmmoschee von Agadez, die Ténéré-Wüste und die letzten westafrikanischen Giraffen bei Kouré sind einzigartige Wahrzeichen.",
+      "overview_hr": "Površinom najveća država zapadne Afrike proteže se od plodne doline rijeke Niger na jugozapadu duboko u središnju Saharu i planine Aïr. Neovisan od 1960., Niger ima izrazito mlado i najbrže rastuće stanovništvo na svijetu. Uran, nova naftna polja, zlato te stočarstvo, proso i luk čine gospodarsku osnovu. Glina džamija u Agadezu, pustinja Ténéré i posljednje zapadnoafričke žirafe kod Kouréa jedinstvene su znamenitosti.",
+      "overview_en": "West Africa's largest country by area stretches from the Niger River valley in the southwest deep into the central Sahara and Aïr Mountains. Independent since 1960, it has one of the world's youngest and fastest-growing populations. Uranium, newly developed crude oil exports, gold, livestock, millet and onions underpin the economy. The mud-brick Grand Mosque of Agadez, the Ténéré Desert and West Africa's last giraffes at Kouré stand out.",
+      "neighboring_countries": [
+        "Algerien",
+        "Benin",
+        "Burkina Faso",
+        "Libyen",
+        "Mali",
+        "Nigeria",
+        "Tschad"
+      ],
+      "languages_list": [
+        "Hausa",
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/ne.svg"
+    },
+    {
+      "id": "guinea",
+      "name": "Guinea",
+      "official_name": "Republik Guinea",
+      "capital": "Conakry",
+      "region": "Westafrika",
+      "state_form": "Militärregierung",
+      "population": "14.190.000",
+      "area_km2": "245.857 km2",
+      "currency": "Guinea-Franc (GNF)",
+      "language": "Französisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+224",
+      "internet_tld": ".gn",
+      "landlocked": "Nein",
+      "overview": "Im Bergland von Fouta Djallon entspringen mit Niger, Senegal und Gambia einige der wichtigsten Ströme Westafrikas. Guinea entschied sich 1958 als erste französische Kolonie Westafrikas für die sofortige Unabhängigkeit. Das Land besitzt die weltweit größten bekannten Bauxitvorkommen für Aluminium sowie enorme Eisenerzreserven in Simandou neben Gold und Landwirtschaft. Nebelverhangene Hochplateaus, Wasserfälle im Fouta Djallon und der Nimba-Bergwald prägen das vielfältige Relief.",
+      "overview_hr": "U gorju Fouta Djallon u Gvineji izviru neke od najvažnijih zapadnoafričkih rijeka, uključujući Niger, Senegal i Gambiju. Gvineja je 1958. prva među francuskim kolonijama u zapadnoj Africi izabrala trenutnu neovisnost. Zemlja posjeduje najveće svjetske rezerve boksita i golema ležišta željezne rude u Simandouu uz zlato i poljoprivredu. Visoravni Fouta Djallona, slapovi i planinski lanac Nimba oblikuju raznolik krajolik.",
+      "overview_en": "In Guinea's Fouta Djallon highlands rise several of West Africa's great rivers, including the Niger, Senegal and Gambia. In 1958 Guinea became the first French West African territory to choose immediate independence. It holds the world's largest known bauxite reserves alongside massive Simandou iron ore deposits, gold and farming. Misty highland plateaus, waterfalls and the Mount Nimba strict nature reserve define its scenery.",
+      "neighboring_countries": [
+        "Elfenbeinküste",
+        "Guinea-Bissau",
+        "Liberia",
+        "Mali",
+        "Senegal",
+        "Sierra Leone"
+      ],
+      "languages_list": [
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/gn.svg"
+    },
+    {
+      "id": "benin",
+      "name": "Benin",
+      "official_name": "Republik Benin",
+      "capital": "Porto-Novo",
+      "region": "Westafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "13.710.000",
+      "area_km2": "114.763 km2",
+      "currency": "CFA-Franc BCEAO (XOF)",
+      "language": "Französisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+229",
+      "internet_tld": ".bj",
+      "landlocked": "Nein",
+      "overview": "Am Golf von Benin gelegen, beherbergte das Land historische Königreiche wie Dahomey, deren Königspaläste in Abomey bis heute erhalten sind. Nach der Unabhängigkeit von Frankreich 1960 vollzog Benin 1990 einen friedlichen Übergang zur Mehrparteiendemokratie. Baumwolle, Cashewnüsse, Mais, regionale Transitlogistik über den Hafen von Cotonou und Industriezonen tragen die Wirtschaft. Die auf Stelzen errichtete Lagunenstadt Ganvié, der Pendjari-Nationalpark und Ouidah ziehen Kultur- und Naturreisende an.",
+      "overview_hr": "Uz Beninski zaljev ovo je područje bilo dom moćnih kraljevstava poput Dahomeya, čije su kraljevske palače u Abomeyu sačuvane do danas. Nakon neovisnosti od Francuske 1960., Benin je 1990. mirno prešao u višestranačku demokraciju. Pamuk, indijski oraščići, kukuruz, luka Cotonou i nove industrijske zone nose gospodarstvo. Naselje na stupovima Ganvié, Nacionalni park Pendjari i Ouidah privlače kulturne i prirodne putnike.",
+      "overview_en": "Fronting the Bight of Benin, the country was home to historic kingdoms such as Dahomey, whose royal palaces survive in Abomey. Independent from France since 1960, Benin pioneered a peaceful transition to multiparty democracy in 1990. Cotton, cashews, maize, regional port transit via Cotonou and new industrial parks sustain steady growth. The stilt village of Ganvié, Pendjari National Park and historic Ouidah draw visitors.",
+      "neighboring_countries": [
+        "Burkina Faso",
+        "Niger",
+        "Nigeria",
+        "Togo"
+      ],
+      "languages_list": [
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/bj.svg"
+    },
+    {
+      "id": "togo",
+      "name": "Togo",
+      "official_name": "Republik Togo",
+      "capital": "Lomé",
+      "region": "Westafrika",
+      "state_form": "Parlamentarische Republik",
+      "population": "9.054.000",
+      "area_km2": "56.785 km2",
+      "currency": "CFA-Franc BCEAO (XOF)",
+      "language": "Französisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+228",
+      "internet_tld": ".tg",
+      "landlocked": "Nein",
+      "overview": "Der schmale Küstenstaat zwischen Ghana und Benin war einst deutsches Schutzgebiet und später französisches Treuhandgebiet bis zur Unabhängigkeit 1960. Durch seinen tiefen Überseehafen in Lomé fungiert Togo als wichtiges Tor für die Binnenländer der Sahelzone. Hafenlogistik, Phosphatabbau, Zementherstellung, Landwirtschaft mit Baumwolle, Kaffee und Kakao sowie ein wachsender Finanzsektor stützen die Wirtschaft. Die Lehmturm-Siedlungen von Koutammakou, der Togo-See und palmengesäumte Atlantikstrände prägen das Land.",
+      "overview_hr": "Uska obalna država između Gane i Benina bila je njemački protektorat i francusko skrbničko područje do neovisnosti 1960. Zahvaljujući dubokomorskoj luci u Loméu, Togo služi kao važna pomorska vrata za kontinentalne zemlje Sahela. Lučka logistika, fosfati, proizvodnja cementa, poljoprivreda i financijske usluge nose gospodarstvo. Glinena sela Koutammakou, jezero Togo i atlantske plaže oblikuju krajolik.",
+      "overview_en": "A slender West African coastal nation between Ghana and Benin, Togo passed from German protectorate to French trusteeship before independence in 1960. Anchored by Lomé's deep-water port, it serves as a vital maritime gateway for landlocked Sahelian states. Port logistics, phosphates, clinker and cement, agriculture and banking sustain the economy. The clay tower-houses of Koutammakou, Lake Togo and palm-lined beaches mark the country.",
+      "neighboring_countries": [
+        "Benin",
+        "Burkina Faso",
+        "Ghana"
+      ],
+      "languages_list": [
+        "Französisch",
+        "Ewe",
+        "Kabiyé"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/tg.svg"
+    },
+    {
+      "id": "sierra-leone",
+      "name": "Sierra Leone",
+      "official_name": "Republik Sierra Leone",
+      "capital": "Freetown",
+      "region": "Westafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "8.791.000",
+      "area_km2": "71.740 km2",
+      "currency": "Leone (SLE)",
+      "language": "Englisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+232",
+      "internet_tld": ".sl",
+      "landlocked": "Nein",
+      "overview": "Die Hauptstadt Freetown an einem der größten Naturhäfen der Welt wurde Ende des 18. Jahrhunderts als Zufluchtsort für befreite Sklaven gegründet. Nach britischer Kolonialzeit wurde Sierra Leone 1961 unabhängig und baute das Land nach dem Ende des Bürgerkriegs 2002 schrittweise wieder auf. Bergbau nach Diamanten, Eisenerz, Rutil und Bauxit sowie Reis, Kakao und Fischerei bilden die Hauptstützen der Wirtschaft. Die grünen Halbinselberge hinter Freetown, die Banana Islands und das Tiwai-Schutzgebiet beeindrucken durch üppige Natur.",
+      "overview_hr": "Glavni grad Freetown uz jednu od najvećih prirodnih luka na svijetu osnovan je krajem 18. stoljeća kao utočište za oslobođene robove. Nakon britanske uprave, Sijera Leone je stekao neovisnost 1961. i postupno se oporavio nakon građanskog rata 2002. Rudarstvo dijamanata, željezne rude, rutila i boksita uz uzgoj riže, kakaa i ribarstvo čini okosnicu gospodarstva. Zeleni poluotok iza Freetowna, otoci Banana i utočište Tiwai obiluju prirodom.",
+      "overview_en": "Capital Freetown, set beside one of the world's largest natural harbours, was founded in the late 18th century as a settlement for freed enslaved people. Independent from Britain since 1961, Sierra Leone has steadily rebuilt since its civil war ended in 2002. Mining of diamonds, iron ore, rutile and bauxite alongside rice, cocoa and fisheries underpins the economy. The lush peninsula mountains, Banana Islands and Tiwai Sanctuary stand out.",
+      "neighboring_countries": [
+        "Guinea",
+        "Liberia"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Krio"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/sl.svg"
+    },
+    {
+      "id": "liberia",
+      "name": "Liberia",
+      "official_name": "Republik Liberia",
+      "capital": "Monrovia",
+      "region": "Westafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "5.418.000",
+      "area_km2": "111.369 km2",
+      "currency": "Liberianischer Dollar (LRD)",
+      "language": "Englisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+231",
+      "internet_tld": ".lr",
+      "landlocked": "Nein",
+      "overview": "Als älteste Republik Afrikas erklärte Liberia bereits 1847 seine Unabhängigkeit, geprägt von freigelassenen Afroamerikanern und einheimischen westafrikanischen Völkern. Nach schweren Bürgerkriegen bis 2003 hält das Land seit über zwei Jahrzehnten friedliche demokratische Wahlen ab. Kautschukplantagen, Eisenerz, Gold, Holz sowie eines der größten internationalen Schiffsregister der Welt bilden zentrale Einnahmequellen. Der Sapo-Nationalpark als Teil des Oberguinea-Regenwalds, Flüsse und weite Surfstrände bei Robertsport prägen die Küste.",
+      "overview_hr": "Kao najstarija afrička republika, Liberija je proglasila neovisnost još 1847., spajajući naslijeđe oslobođenih Afroamerikanaca i autohtonih zapadnoafričkih naroda. Nakon teških građanskih ratova do 2003., zemlja već više od dva desetljeća održava mirne demokratske izbore. Plantaže kaučuka, željezna ruda, zlato, drvo i jedan od najvećih svjetskih brodskih registara ključni su izvori prihoda. Prašuma Nacionalnog parka Sapo i surferske plaže Robertsporta krase obalu.",
+      "overview_en": "Africa's oldest republic declared independence in 1847, shaped by freed African Americans and Indigenous West African peoples. Following civil wars that ended in 2003, Liberia has maintained more than two decades of peaceful democratic transfers. Natural rubber, iron ore, gold, timber and one of the world's largest ship registries anchor the economy. Sapo National Park's rainforest and the Atlantic surf breaks of Robertsport define its coast.",
+      "neighboring_countries": [
+        "Elfenbeinküste",
+        "Guinea",
+        "Sierra Leone"
+      ],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/lr.svg"
+    },
+    {
+      "id": "mauretanien",
+      "name": "Mauretanien",
+      "official_name": "Islamische Republik Mauretanien",
+      "capital": "Nouakchott",
+      "region": "Westafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "4.863.000",
+      "area_km2": "1.030.700 km2",
+      "currency": "Ouguiya (MRU)",
+      "language": "Arabisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+222",
+      "internet_tld": ".mr",
+      "landlocked": "Nein",
+      "overview": "Zwischen Maghreb und Westafrika bildet das weitgehend von der Sahara bedeckte Land seit Jahrhunderten eine kulturelle Brücke der Oasenstädte und Karawanen. Seit der Unabhängigkeit von Frankreich 1960 wuchs Nouakchott von einer kleinen Siedlung zur modernen Küstenmetropole. Eisenerz aus Zouérat – transportiert durch einen der längsten Güterzüge der Welt –, Fischerei vor der Atlantikküste, Gold und neue Erdgasfelder tragen die Wirtschaft. Die alte Bibliotheksstadt Chinguetti, das Auge der Sahara (Richat-Struktur) und der Vogelpark Banc d'Arguin sind faszinierende Wahrzeichen.",
+      "overview_hr": "Između Magreba i zapadne Afrike, ova pretežno saharska zemlja stoljećima je bila kulturni most karavana i oaznih gradova. Od neovisnosti od Francuske 1960., Nouakchott je iz malog naselja izrastao u suvremeni obalni glavni grad. Željezna ruda iz Zouérata, bogato ribarstvo uz Atlantik, zlato i nova plinska polja nose gospodarstvo. Drevna knjižnična oaza Chinguetti, geološko „Oko Sahare“ i Nacionalni park Banc d'Arguin jedinstvene su znamenitosti.",
+      "overview_en": "Bridging the Maghreb and West Africa across the western Sahara, Mauritania carries centuries of caravan and oasis scholarship heritage. Since independence from France in 1960, Nouakchott has grown from a small post into a coastal capital. Iron ore from Zouérat—hauled by one of the world's longest trains—Atlantic fisheries, gold and offshore gas anchor the economy. Ancient library town Chinguetti, the Richat Structure and Banc d'Arguin stand out.",
+      "neighboring_countries": [
+        "Algerien",
+        "Mali",
+        "Marokko",
+        "Senegal",
+        "Westsahara"
+      ],
+      "languages_list": [
+        "Arabisch",
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/mr.svg"
+    },
+    {
+      "id": "gambia",
+      "name": "Gambia",
+      "official_name": "Republik Gambia",
+      "capital": "Banjul",
+      "region": "Westafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "2.773.000",
+      "area_km2": "11.295 km2",
+      "currency": "Dalasi (GMD)",
+      "language": "Englisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+220",
+      "internet_tld": ".gm",
+      "landlocked": "Nein",
+      "overview": "Als kleinster Flächenstaat auf dem afrikanischen Festland folgt Gambia dem gewundenen Lauf des Gambia-Flusses und ist auf drei Seiten von Senegal umschlossen. Nach britischer Kolonialzeit wurde das Land 1965 unabhängig und kehrte 2017 zu einer demokratischen Regierung zurück. Erdnussanbau, Fischerei, Küstentourismus, Hafenhandel und Überweisungen bilden die wichtigsten Wirtschaftszweige. Kunta Kinteh Island, Mangrovenlandschaften und eine außergewöhnliche Vogelvielfalt entlang des Flusses prägen das kleine Land.",
+      "overview_hr": "Kao površinom najmanja država na afričkom kopnu, Gambija prati vijugavi tok rijeke Gambije i s tri je strane okružena Senegalom. Nakon britanske kolonijalne vlasti stekla je neovisnost 1965., a 2017. obnovila demokratsku vlast. Uzgoj kikirikija, ribarstvo, obalni turizam, lučka trgovina i doznake čine gospodarsku osnovu. Otok Kunta Kinteh, šume mangrova i bogati ptičji svijet uz rijeku obilježavaju zemlju.",
+      "overview_en": "Mainland Africa's smallest country follows the winding Gambia River and is surrounded on three sides by Senegal. Independent from Britain since 1965, the nation returned to democratic governance in 2017. Groundnut farming, fisheries, coastal tourism, port trade and diaspora remittances drive the economy. Kunta Kinteh Island, mangrove creeks and rich birdlife along the river define The Gambia.",
+      "neighboring_countries": [
+        "Senegal"
+      ],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/gm.svg"
+    },
+    {
+      "id": "guinea-bissau",
+      "name": "Guinea-Bissau",
+      "official_name": "Republik Guinea-Bissau",
+      "capital": "Bissau",
+      "region": "Westafrika",
+      "state_form": "Semipräsidentielle Republik",
+      "population": "2.151.000",
+      "area_km2": "36.125 km2",
+      "currency": "CFA-Franc BCEAO (XOF)",
+      "language": "Portugiesisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+245",
+      "internet_tld": ".gw",
+      "landlocked": "Nein",
+      "overview": "An der von Flussmündungen zerklüfteten Atlantikküste gelegen, erkämpfte Guinea-Bissau nach langem Befreiungskampf 1973/74 die Unabhängigkeit von Portugal. Die Amtssprache Portugiesisch verbindet sich im Alltag mit der gemeinsamen Kreolsprache Kriolu. Cashewnüsse stellen den bei Weitem größten Exportartikel dar, ergänzt durch Fischerei, Reis und Holz. Der unberührte Bijagós-Archipel mit seinen rund achtzig Inseln und seltenen Salzwasserflusspferden bildet ein herausragendes Biosphärenreservat.",
+      "overview_hr": "Smještena na razvedenoj atlantskoj obali punoj riječnih estuarija, Gvineja Bisau izborila je neovisnost od Portugala 1973./74. Službeni portugalski jezik u svakodnevici prati široko rasprostranjeni kreolski jezik kriolu. Indijski oraščići čine uvjerljivo najveći izvozni proizvod uz ribarstvo, rižu i drvo. Netaknuto otočje Bijagós s osamdesetak otoka i rijetkim slanovodnim vodenkonjima zaštićeni je rezervat biosfere.",
+      "overview_en": "Set along a creek-laced West African Atlantic coast, Guinea-Bissau won independence from Portugal in 1973–74. Portuguese serves as the official language alongside widely spoken Kriolu across its diverse communities. Cashew nuts account for the vast majority of exports alongside fisheries, rice and timber. The unspoiled Bijagós Archipelago of eighty-some islands and saltwater hippopotamuses forms a remarkable biosphere reserve.",
+      "neighboring_countries": [
+        "Guinea",
+        "Senegal"
+      ],
+      "languages_list": [
+        "Portugiesisch",
+        "Kriolu"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/gw.svg"
+    },
+    {
+      "id": "kap-verde",
+      "name": "Kap Verde",
+      "official_name": "Republik Cabo Verde",
+      "capital": "Praia",
+      "region": "Westafrika",
+      "state_form": "Parlamentarische Republik",
+      "population": "598.682",
+      "area_km2": "4.033 km2",
+      "currency": "Kap-Verde-Escudo (CVE)",
+      "language": "Portugiesisch",
+      "time_zone": "UTC-01:00",
+      "calling_code": "+238",
+      "internet_tld": ".cv",
+      "landlocked": "Nein",
+      "overview": "Rund fünfhundert Kilometer vor der Küste Senegals gelegen, bildete der zuvor unbewohnte vulkanische Archipel ab dem 15. Jahrhundert ein Knotenpunkt zwischen Europa, Afrika und Amerika. Seit der Unabhängigkeit von Portugal 1975 zählt Kap Verde zu den stabilsten parlamentarischen Demokratien Afrikas. Tourismus auf Inseln wie Sal und Boa Vista, Fischerei, Schiffsservices, Überweisungen und wachsende Wind- und Solarenergie prägen die Wirtschaft. Der Vulkan Pico do Fogo, dramatische Täler auf Santo Antão und die Morna-Musik von Cesária Évora machen den Reiz der Inseln aus.",
+      "overview_hr": "Smješten oko petsto kilometara od obale Senegala, ovaj nekada nenaseljeni vulkanski arhipelag od 15. stoljeća povezivao je Europu, Afriku i Amerike. Od neovisnosti od Portugala 1975. Zelenortski Otoci jedna su od najstabilnijih parlamentarnih demokracija Afrike. Turizam na otocima Sal i Boa Vista, ribarstvo, pomorske usluge i obnovljiva energija nose gospodarstvo. Vulkan Pico do Fogo, doline otoka Santo Antão i glazba morna Cesárie Évore obilježavaju otočje.",
+      "overview_en": "Located five hundred kilometres off Senegal, this once-uninhabited volcanic archipelago linked Europe, Africa and the Americas from the 15th century. Independent from Portugal since 1975, Cabo Verde ranks among Africa's most stable parliamentary democracies. Island tourism on Sal and Boa Vista, fisheries, maritime services, remittances and wind-solar power sustain the economy. Pico do Fogo volcano, Santo Antão's valleys and Cesária Évora's morna music define the islands.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Portugiesisch",
+        "Kapverdisches Kreol"
+      ],
+      "timezones_list": [
+        "UTC-01:00"
+      ],
+      "flag_image": "https://flagcdn.com/cv.svg"
+    },
+    {
+      "id": "kamerun",
+      "name": "Kamerun",
+      "official_name": "Republik Kamerun",
+      "capital": "Yaoundé",
+      "region": "Zentralafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "28.650.000",
+      "area_km2": "475.442 km2",
+      "currency": "CFA-Franc BEAC (XAF)",
+      "language": "Französisch, Englisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+237",
+      "internet_tld": ".cm",
+      "landlocked": "Nein",
+      "overview": "Zwischen West- und Zentralafrika gelegen, vereint Kamerun von Regenwäldern und Atlantikküste bis zur Sahelzone fast alle Landschaftsformen Afrikas. Nach deutscher Kolonialzeit sowie britischer und französischer Mandatsverwaltung entstand zwischen 1960 und 1961 die zweisprachige Republik. Erdöl, Kakao, Kaffee, Bananen, Holz, Aluminiumverhüttung und der Hafen von Douala tragen die vielfältige Wirtschaft. Der aktive Vulkan Kamerunberg, das Dja-Wildschutzgebiet und über zweihundertfünfzig Sprachgruppen spiegeln den Beinamen „Afrika im Kleinen“.",
+      "overview_hr": "Smješten između zapadne i središnje Afrike, Kamerun od prašuma i atlantske obale do Sahela spaja gotovo sve afričke krajolike. Nakon njemačke uprave te britanskog i francuskog mandata, između 1960. i 1961. nastala je dvojezična republika. Nafta, kakao, kava, banane, drvo, aluminij i luka Douala nose raznoliko gospodarstvo. Aktivni vulkan Kamerun, rezervat Dja i više od dvjesto pedeset jezičnih zajednica opravdavaju nadimak „Afrika u malom“.",
+      "overview_en": "Bridging West and Central Africa, Cameroon encompasses rainforests, Atlantic beaches, volcanic highlands and Sahelian savanna. Following German colonial rule and French and British mandates, the bilingual republic took shape in 1960–61. Crude oil, cocoa, coffee, bananas, timber, aluminium and Douala's port drive its diversified economy. Active Mount Cameroon, the Dja Faunal Reserve and over two hundred linguistic groups earn it the nickname 'Africa in miniature'.",
+      "neighboring_countries": [
+        "Äquatorialguinea",
+        "Gabun",
+        "Nigeria",
+        "Republik Kongo",
+        "Tschad",
+        "Zentralafrikanische Republik"
+      ],
+      "languages_list": [
+        "Französisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/cm.svg"
+    },
+    {
+      "id": "tschad",
+      "name": "Tschad",
+      "official_name": "Republik Tschad",
+      "capital": "N'Djamena",
+      "region": "Zentralafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "18.280.000",
+      "area_km2": "1.284.000 km2",
+      "currency": "CFA-Franc BEAC (XAF)",
+      "language": "Französisch, Arabisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+235",
+      "internet_tld": ".td",
+      "landlocked": "Ja",
+      "overview": "Im geografischen Zentrum Nord- und Zentralafrikas liegt das riesige Binnenland zwischen dem Tschadsee im Südwesten und dem vulkanischen Tibesti-Gebirge in der Sahara. Nach der Unabhängigkeit von Frankreich 1960 prägten wechselnde Konflikte und Sicherheitsaufgaben in der Sahelregion das politische Leben. Erdöl aus dem Doba-Becken bildet den wichtigsten Export, neben Viehzucht, Baumwolle, Sesam und Gummiarabikum. Das Ennedi-Massiv mit seinen Felsbögen und der wildreiche Zakouma-Nationalpark sind Naturwunder der Region.",
+      "overview_hr": "U zemljopisnom središtu sjeverne i središnje Afrike ova golema kontinentalna zemlja leži između jezera Čad na jugozapadu i vulkanskog gorja Tibesti u Sahari. Od neovisnosti od Francuske 1960. politički život obilježavaju sukobi i regionalni sigurnosni izazovi. Nafta iz bazena Doba glavni je izvozni adut uz stočarstvo, pamuk, sezam i arapsku gumu. Masiv Ennedi s prirodnim lukovima i Nacionalni park Zakouma ističu se prirodnom ljepotom.",
+      "overview_en": "At the geographic heart of northern and central Africa, this huge landlocked nation spans from Lake Chad in the southwest to the volcanic Tibesti Mountains in the Sahara. Independent from France since 1960, its politics have been shaped by internal and regional Sahelian security pressures. Crude oil from the Doba basin leads exports alongside livestock, cotton, sesame and gum arabic. The Ennedi Massif's rock arches and Zakouma National Park are natural marvels.",
+      "neighboring_countries": [
+        "Kamerun",
+        "Libyen",
+        "Niger",
+        "Nigeria",
+        "Sudan",
+        "Zentralafrikanische Republik"
+      ],
+      "languages_list": [
+        "Französisch",
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/td.svg"
+    },
+    {
+      "id": "zentralafrikanische-republik",
+      "name": "Zentralafrikanische Republik",
+      "official_name": "Zentralafrikanische Republik",
+      "capital": "Bangui",
+      "region": "Zentralafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "5.742.000",
+      "area_km2": "622.984 km2",
+      "currency": "CFA-Franc BEAC (XAF)",
+      "language": "Französisch, Sango",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+236",
+      "internet_tld": ".cf",
+      "landlocked": "Ja",
+      "overview": "Im Herzen des Kontinents entlang des Ubangi-Flusses gelegen, wurde die frühere französische Kolonie Ubangi-Schari 1960 unter Barthélemy Boganda unabhängig. Französisch und die landesweit gesprochene Verkehrssprache Sango verbinden die Bevölkerung des dünn besiedelten Binnenstaates. Diamanten, Gold, Tropenholz sowie Subsistenzlandwirtschaft, Kaffee und Baumwolle bilden trotz längerer Konflikte die Wirtschaftsgrundlage. Die Dzanga-Sangha-Regenwälder mit Waldelefanten und Westlichen Flachlandgorillas gehören zu den artenreichsten Schutzgebieten Zentralafrikas.",
+      "overview_hr": "U središtu kontinenta uz rijeku Ubangi, nekadašnja francuska kolonija stekla je neovisnost 1960. pod vodstvom Barthélemyja Bogande. Francuski jezik i svenarodni jezik sango povezuju stanovništvo rijetko naseljene kontinentalne države. Dijamanti, zlato, tropsko drvo te poljoprivreda, kava i pamuk čine gospodarsku osnovu unatoč dugotrajnim krizama. Prašume rezervata Dzanga-Sangha sa šumskim slonovima i gorilama među najbogatijim su staništima središnje Afrike.",
+      "overview_en": "In the heart of the continent along the Ubangi River, the former French colony gained independence in 1960 under Barthélemy Boganda. French and the unifying national language Sango connect communities across the sparsely populated landlocked nation. Diamonds, gold, timber, subsistence farming, coffee and cotton sustain the economy amid recurring instability. The Dzanga-Sangha rainforests, sheltering forest elephants and lowland gorillas, rank among Central Africa's richest habitats.",
+      "neighboring_countries": [
+        "DR Kongo",
+        "Kamerun",
+        "Republik Kongo",
+        "Sudan",
+        "Südsudan",
+        "Tschad"
+      ],
+      "languages_list": [
+        "Französisch",
+        "Sango"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/cf.svg"
+    },
+    {
+      "id": "angola",
+      "name": "Angola",
+      "official_name": "Republik Angola",
+      "capital": "Luanda",
+      "region": "Zentralafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "36.680.000",
+      "area_km2": "1.246.700 km2",
+      "currency": "Kwanza (AOA)",
+      "language": "Portugiesisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+244",
+      "internet_tld": ".ao",
+      "landlocked": "Nein",
+      "overview": "An der südwestlichen Atlantikküste gelegen, war Angola Heimat historischer Königreiche wie Kongo und Ndongo, bevor es fast fünfhundert Jahre unter portugiesischer Herrschaft stand. Nach der Unabhängigkeit 1975 und einem langen Bürgerkrieg bis 2002 baut das Land seine Infrastruktur und regionale Bahnanbindung wie den Lobito-Korridor rasch aus. Angola zählt zu den größten Erdöl- und Diamantenproduzenten Afrikas und fördert zunehmend Landwirtschaft, Fischerei und Wasserkraft. Die Kalandula-Wasserfälle, die Tundavala-Steilküste und die Wüste von Namibe zeigen beeindruckende Kontraste.",
+      "overview_hr": "Na jugozapadnoj atlantskoj obali, Angola je bila dom kraljevstava Kongo i Ndongo prije gotovo pet stoljeća portugalske vladavine. Nakon neovisnosti 1975. i dugog građanskog rata do 2002., zemlja ubrzano gradi infrastrukturu i željeznički koridor Lobito. Ubraja se među najveće afričke proizvođače nafte i dijamanata te razvija poljoprivredu, ribarstvo i hidroenergiju. Slapovi Kalandula, litica Tundavala i pustinja Namibe pokazuju impresivne kontraste.",
+      "overview_en": "On Africa's southwestern Atlantic coast, Angola hosted historic kingdoms like Kongo and Ndongo before nearly five centuries of Portuguese rule. Following independence in 1975 and a civil war ending in 2002, the nation is expanding infrastructure including the Lobito rail corridor. One of Africa's top oil and diamond producers, it is diversifying into farming, fisheries and hydropower. Kalandula Falls, the Tundavala gap and the Namib coast show dramatic contrasts.",
+      "neighboring_countries": [
+        "DR Kongo",
+        "Namibia",
+        "Republik Kongo",
+        "Sambia"
+      ],
+      "languages_list": [
+        "Portugiesisch",
+        "Umbundu",
+        "Kimbundu"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/ao.svg"
+    },
+    {
+      "id": "republik-kongo",
+      "name": "Republik Kongo",
+      "official_name": "Republik Kongo",
+      "capital": "Brazzaville",
+      "region": "Zentralafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "6.107.000",
+      "area_km2": "342.000 km2",
+      "currency": "CFA-Franc BEAC (XAF)",
+      "language": "Französisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+242",
+      "internet_tld": ".cg",
+      "landlocked": "Nein",
+      "overview": "Am Nordwestufer des Kongo-Stroms gelegen, blickt die Hauptstadt Brazzaville direkt über den Fluss nach Kinshasa – das weltweit dichteste Paar zweier Hauptstädte. Das frühere Französisch-Äquatorialafrika erlangte 1960 die Unabhängigkeit. Erdöl vor der Küste bei Pointe-Noire sowie Tropenholz, Kali und Transitlogistik entlang des Kongo prägen die Wirtschaft. Weite Regenwälder und Torfmoore im Odzala-Kokoua-Nationalpark bilden eines der wichtigsten Kohlenstoffreservoirs Afrikas.",
+      "overview_hr": "Smještena na sjeverozapadnoj obali rijeke Kongo, njezina prijestolnica Brazzaville gleda izravno preko rijeke na Kinshasu kao najbliži par glavnih gradova na svijetu. Bivša Francuska Ekvatorska Afrika stekla je neovisnost 1960. Nafta kod luke Pointe-Noire, tropsko drvo, kalij i riječni promet nose gospodarstvo. Prostrane prašume i tresetišta Nacionalnog parka Odzala-Kokoua među najvažnijim su skladištima ugljika u Africi.",
+      "overview_en": "Sitting on the northwestern bank of the Congo River, capital Brazzaville faces Kinshasa across the water—the closest pair of capital cities on Earth. Formerly part of French Equatorial Africa, the country gained independence in 1960. Offshore oil near Pointe-Noire alongside timber, potash and river transport anchors the economy. Vast rainforests and peatlands in Odzala-Kokoua National Park form one of Africa's key ecological reserves.",
+      "neighboring_countries": [
+        "Angola",
+        "DR Kongo",
+        "Gabun",
+        "Kamerun",
+        "Zentralafrikanische Republik"
+      ],
+      "languages_list": [
+        "Französisch",
+        "Lingala",
+        "Kituba"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/cg.svg"
+    },
+    {
+      "id": "gabun",
+      "name": "Gabun",
+      "official_name": "Gabunische Republik",
+      "capital": "Libreville",
+      "region": "Zentralafrika",
+      "state_form": "Übergangsregierung",
+      "population": "2.437.000",
+      "area_km2": "267.668 km2",
+      "currency": "CFA-Franc BEAC (XAF)",
+      "language": "Französisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+241",
+      "internet_tld": ".ga",
+      "landlocked": "Nein",
+      "overview": "Vom Äquator durchschnitten und zu fast neunzig Prozent von dichtem tropischem Regenwald bedeckt, zählt Gabun zu den am dünnsten besiedelten Ländern Afrikas. Seit der Unabhängigkeit von Frankreich 1960 konzentriert sich ein großer Teil der Bevölkerung in Küstenstädten wie Libreville und Port-Gentil. Erdöl, Mangan – wo Gabun zu den weltweit größten Förderern gehört – sowie zertifiziertes Holz tragen den verhältnismäßig hohen Wohlstand. Dreizehn Nationalparks wie Loango zeigen unberührte Lagunen, an denen Flusspferde und Elefanten bis an den Atlantikstrand wandern.",
+      "overview_hr": "Presječen ekvatorom i gotovo devedeset posto prekriven gustom tropskom prašumom, Gabon je među najrjeđe naseljenim zemljama Afrike. Od neovisnosti od Francuske 1960. većina stanovništva živi u obalnim gradovima Librevilleu i Port-Gentilu. Nafta, mangan – među najvećim proizvođačima na svijetu – te održiva drvna industrija nose visok prihod po stanovniku. Trinaest nacionalnih parkova poput Loanga spaja prašumu i atlantske plaže.",
+      "overview_en": "Straddling the equator and nearly ninety percent covered by tropical rainforest, Gabon is one of Africa's most sparsely populated nations. Since independence from France in 1960, most citizens have lived in coastal cities such as Libreville and Port-Gentil. Oil, manganese—making Gabon a top global producer—and certified timber sustain relatively high per-capita income. Thirteen national parks including Loango preserve beaches frequented by forest elephants and hippos.",
+      "neighboring_countries": [
+        "Äquatorialguinea",
+        "Kamerun",
+        "Republik Kongo"
+      ],
+      "languages_list": [
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/ga.svg"
+    },
+    {
+      "id": "aequatorialguinea",
+      "name": "Äquatorialguinea",
+      "official_name": "Republik Äquatorialguinea",
+      "capital": "Ciudad de la Paz",
+      "region": "Zentralafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "1.715.000",
+      "area_km2": "28.051 km2",
+      "currency": "CFA-Franc BEAC (XAF)",
+      "language": "Spanisch, Französisch, Portugiesisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+240",
+      "internet_tld": ".gq",
+      "landlocked": "Nein",
+      "overview": "Als einziges souveränes Land Afrikas mit Spanisch als historischer Amtssprache besteht Äquatorialguinea aus dem Festlandteil Mbini und der Vulkaninsel Bioko mit der Metropole Malabo. Nach spanischer Kolonialzeit wurde das Land 1968 unabhängig und verlegte seinen offiziellen Regierungssitz jüngst ins geplante Ciudad de la Paz im Landesinneren. Große Offshore-Erdöl- und Erdgasvorkommen im Golf von Guinea bestimmen die Wirtschaft neben Holz und Kakao. Vulkanische Kraterseen auf Bioko, Regenwälder und der Monte Alén-Nationalpark prägen die Natur.",
+      "overview_hr": "Kao jedina suverena afrička država sa španjolskim kao povijesnim službenim jezikom, Ekvatorska Gvineja obuhvaća kopneni dio Mbini i vulkanski otok Bioko s gradom Malabom. Nakon španjolske uprave stekla je neovisnost 1968., a službeno sjedište vlade preseljeno je u novoplanirani Ciudad de la Paz u unutrašnjosti. Podmorska nalazišta nafte i plina u Gvinejskom zaljevu dominiraju gospodarstvom uz drvo i kakao. Vulkanski vrhovi otoka Bioko i Nacionalni park Monte Alén krase prirodu.",
+      "overview_en": "Africa's only sovereign nation with Spanish as its historical official language comprises mainland Mbini and volcanic Bioko Island, home to Malabo. Independent from Spain since 1968, the country recently shifted its official seat of government to planned inland city Ciudad de la Paz. Offshore oil and natural gas in the Gulf of Guinea dominate exports alongside timber and cocoa. Bioko's crater lakes and Monte Alén National Park preserve rich rainforest.",
+      "neighboring_countries": [
+        "Gabun",
+        "Kamerun"
+      ],
+      "languages_list": [
+        "Spanisch",
+        "Französisch",
+        "Portugiesisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/gq.svg"
+    },
+    {
+      "id": "namibia",
+      "name": "Namibia",
+      "official_name": "Republik Namibia",
+      "capital": "Windhoek",
+      "region": "Südafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "2.604.000",
+      "area_km2": "825.615 km2",
+      "currency": "Namibia-Dollar (NAD)",
+      "language": "Englisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+264",
+      "internet_tld": ".na",
+      "landlocked": "Nein",
+      "overview": "Das weitläufige Land im Südwesten Afrikas stand zunächst unter deutscher Kolonialherrschaft und später unter südafrikanischer Verwaltung, bevor es 1990 als eine der letzten Nationen des Kontinents unabhängig wurde. Namibia zählt heute zu den stabilsten Demokratien Afrikas und verankerte Naturschutz als erstes Land weltweit in seiner Verfassung. Diamanten, Uran, Zink, Rinderzucht, Fischerei am Benguelastrom und Naturtourismus prägen die Wirtschaft. Die roten Riesendünen von Sossusvlei in der Namib-Wüste, die Skelettküste und der Etosha-Nationalpark sind weltberühmt.",
+      "overview_hr": "Prostrana država na jugozapadu Afrike bila je pod njemačkom kolonijalnom vlašću, a zatim južnoafričkom upravom prije stjecanja neovisnosti 1990. Namibija se ubraja među najstabilnije demokracije Afrike i prva je na svijetu zaštitu prirode unijela u svoj ustav. Dijamanti, uran, cink, stočarstvo, ribarstvo i prirodni turizam nose gospodarstvo. Crvene dine Sossusvleija u pustinji Namib, Obala kostura i Nacionalni park Etosha svjetski su poznati.",
+      "overview_en": "This vast southwestern African country passed from German colonial rule to South African administration before gaining independence in 1990. Today Namibia stands as one of Africa's most stable democracies and was the first nation to enshrine environmental protection in its constitution. Diamonds, uranium, zinc, ranching, Atlantic fisheries and wildlife tourism anchor the economy. Sossusvlei's towering red dunes, the Skeleton Coast and Etosha National Park are iconic.",
+      "neighboring_countries": [
+        "Angola",
+        "Botswana",
+        "Sambia",
+        "Südafrika"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Oshivambo",
+        "Afrikaans",
+        "Deutsch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/na.svg"
+    },
+    {
+      "id": "botswana",
+      "name": "Botswana",
+      "official_name": "Republik Botswana",
+      "capital": "Gaborone",
+      "region": "Südafrika",
+      "state_form": "Parlamentarische Republik",
+      "population": "2.675.000",
+      "area_km2": "581.730 km2",
+      "currency": "Pula (BWP)",
+      "language": "Englisch, Setswana",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+267",
+      "internet_tld": ".bw",
+      "landlocked": "Ja",
+      "overview": "Das Binnenland im südlichen Afrika wurde nach britischem Protektorat 1966 unabhängig und gilt seither als ununterbrochene Mehrparteiendemokratie. Durch umsichtige Nutzung seiner großen Diamantenvorkommen stieg Botswana von einem der ärmsten Länder zu einem Staat mit mittlerem bis hohem Einkommen auf. Diamantenabbau und -schliff, Rinderhaltung, Finanzdienste und hochwertiger Ökotourismus bilden das wirtschaftliche Fundament. Das riesige Binnendelta des Okavango, die Kalahari-Wüste, der Chobe-Nationalpark und die Makgadikgadi-Salzpfannen ziehen Naturfreunde aus aller Welt an.",
+      "overview_hr": "Kontinentalna zemlja na jugu Afrike stekla je neovisnost od britanskog protektorata 1966. i od tada održava neprekinutu višestranačku demokraciju. Mudrim upravljanjem bogatim nalazištima dijamanata Bocvana je izrasla u jedno od najuspješnijih afričkih gospodarstava. Rudarstvo i obrada dijamanata, stočarstvo, financijske usluge i ekoturizam visoke vrijednosti čine temelj razvoja. Delta Okavanga, pustinja Kalahari, Nacionalni park Chobe i slana polja Makgadikadi svjetski su poznati.",
+      "overview_en": "Landlocked in southern Africa, Botswana gained independence from British protection in 1966 and has maintained continuous multiparty democracy ever since. Careful stewardship of vast diamond resources lifted it into an upper-middle-income nation. Diamond mining and sorting, cattle farming, services and high-value conservation tourism drive the economy. The inland Okavango Delta, Kalahari Desert, Chobe National Park and Makgadikgadi salt pans are world-renowned.",
+      "neighboring_countries": [
+        "Namibia",
+        "Sambia",
+        "Simbabwe",
+        "Südafrika"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Setswana"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/bw.svg"
+    },
+    {
+      "id": "lesotho",
+      "name": "Lesotho",
+      "official_name": "Königreich Lesotho",
+      "capital": "Maseru",
+      "region": "Südafrika",
+      "state_form": "Konstitutionelle Monarchie",
+      "population": "2.330.000",
+      "area_km2": "30.355 km2",
+      "currency": "Loti (LSL)",
+      "language": "Sesotho, Englisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+266",
+      "internet_tld": ".ls",
+      "landlocked": "Ja",
+      "overview": "Vollständig von Südafrika umschlossen und im Schnitt über tausend Meter hoch gelegen, bildet Lesotho das „Königreich im Himmel“. Unter König Moshoeshoe I. im 19. Jahrhundert geeint, wurde das frühere Basutoland 1966 von Großbritannien unabhängig. Textil- und Bekleidungsexporte, Diamanten, Landwirtschaft sowie Wasser- und Stromlieferungen durch das Lesotho Highlands Water Project nach Südafrika stützen die Wirtschaft. Die Drakensberge mit dem Thabana Ntlenyana, der Maletsunyane-Wasserfall und die traditionellen Basotho-Decken prägen das Bergland.",
+      "overview_hr": "Potpuno okružen Južnom Afrikom i u cijelosti smješten iznad tisuću metara nadmorske visine, Lesoto nosi naziv „Kraljevstvo na nebu“. Ujedinjen u 19. stoljeću pod kraljem Moshoeshoeom I., stekao je neovisnost od Britanije 1966. Tekstilna industrija, dijamanti, poljoprivreda te izvoz vode i hidroenergije u Južnu Afriku nose gospodarstvo. Gorje Drakensberg, slap Maletsunyane i tradicionalni pokrivači naroda Basotho obilježavaju ovu planinsku zemlju.",
+      "overview_en": "Completely enclaved within South Africa and lying entirely above one thousand metres in elevation, Lesotho is known as the 'Kingdom in the Sky'. United in the 19th century by King Moshoeshoe I, it gained independence from Britain in 1966. Apparel manufacturing, diamonds, agriculture and water transfers to South Africa under the Highlands Water Project sustain the economy. The Drakensberg peaks, Maletsunyane Falls and Basotho highland culture stand out.",
+      "neighboring_countries": [
+        "Südafrika"
+      ],
+      "languages_list": [
+        "Sesotho",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/ls.svg"
+    },
+    {
+      "id": "eswatini",
+      "name": "Eswatini",
+      "official_name": "Königreich Eswatini",
+      "capital": "Mbabane",
+      "region": "Südafrika",
+      "state_form": "Absolute Monarchie",
+      "population": "1.211.000",
+      "area_km2": "17.364 km2",
+      "currency": "Lilangeni (SZL)",
+      "language": "Siswati, Englisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+268",
+      "internet_tld": ".sz",
+      "landlocked": "Ja",
+      "overview": "Zwischen Südafrika und Mosambik gelegen, ist das kleine Königreich eine der letzten absoluten Monarchien der Welt und trägt seit 2018 wieder seinen einheimischen Namen Eswatini (zuvor Swasiland). Nach britischem Protektorat wurde das Land 1968 unabhängig, mit Mbabane als Verwaltungshauptstadt und Lobamba als Königssitz. Zuckerrohranbau, Softdrink-Konzentrate, Forstwirtschaft, Textilien und Handel mit Südafrika prägen die Wirtschaft. Das Bergland von Malolotja, Schutzgebiete mit Breit- und Spitzmaulnashörnern im Hlane-Park und farbenfrohe Traditionen zeichnen das Land aus.",
+      "overview_hr": "Smješten između Južne Afrike i Mozambika, maleno kraljevstvo jedna je od posljednjih apsolutnih monarhija na svijetu i od 2018. ponovno nosi domaće ime Esvatini (ranije Svazi). Nakon britanskog protektorata steklo je neovisnost 1968., s Mbabaneom kao upravnim i Lobambom kao kraljevskim središtem. Šećerna trska, koncentrati pića, šumarstvo, tekstil i trgovina s Južnom Afrikom nose gospodarstvo. Rezervati nosoroga u parku Hlane i gorje Malolotja krase zemlju.",
+      "overview_en": "Tucked between South Africa and Mozambique, this small kingdom is one of the world's last absolute monarchies and restored its Swazi name Eswatini in 2018. Independent from Britain since 1968, it divides administration between Mbabane and royal capital Lobamba. Sugar production, beverage concentrates, forestry, textiles and trade with South Africa drive the economy. Malolotja's highlands, rhino sanctuaries in Hlane Royal National Park and vibrant ceremonies stand out.",
+      "neighboring_countries": [
+        "Mosambik",
+        "Südafrika"
+      ],
+      "languages_list": [
+        "Siswati",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/sz.svg"
+    },
+    {
+      "id": "kenia",
+      "name": "Kenia",
+      "official_name": "Republik Kenia",
+      "capital": "Nairobi",
+      "region": "Ostafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "55.100.000",
+      "area_km2": "580.367 km2",
+      "currency": "Kenia-Schilling (KES)",
+      "language": "Swahili, Englisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+254",
+      "internet_tld": ".ke",
+      "landlocked": "Nein",
+      "overview": "Am Äquator und Indischen Ozean gelegen, beherbergt Kenia einige der wichtigsten Fundstätten der frühen Menschheitsgeschichte sowie alte Swahili-Handelsstädte an der Küste. Seit der Unabhängigkeit von Großbritannien 1963 entwickelte sich Nairobi zum wirtschaftlichen, diplomatischen und technologischen Zentrum Ostafrikas. Hochlandtee, Schnittblumen, Kaffee, mobiles Bezahlen und IT-Dienste („Silicon Savannah“), Hafenlogistik in Mombasa und Safaritourismus tragen das Wachstum. Die Masai Mara, der Mount Kenya, das Große Afrikanische Grabenbruch-Tal und der Diani Beach ziehen Besucher aus aller Welt an.",
+      "overview_hr": "Smještena na ekvatoru uz Indijski ocean, Kenija čuva neka od najvažnijih nalazišta rane ljudske povijesti i drevne svahilijske trgovačke luke. Od neovisnosti od Britanije 1963. Nairobi se razvio u gospodarsko, diplomatsko i tehnološko središte istočne Afrike. Čaj, rezano cvijeće, kava, mobilno bankarstvo, luka Mombasa i safari turizam nose gospodarstvo. Rezervat Masai Mara, planina Kenija, Velika rasjedna dolina i obala kod Mombase svjetski su poznati.",
+      "overview_en": "Straddling the equator along the Indian Ocean, Kenya holds key sites of early human history and centuries-old Swahili coastal cities. Independent from Britain since 1963, Nairobi has grown into East Africa's commercial, diplomatic and tech hub. Highland tea, cut flowers, coffee, mobile fintech ('Silicon Savannah'), Mombasa port logistics and safari tourism drive growth. The Maasai Mara, Mount Kenya, the Great Rift Valley and Indian Ocean beaches shine.",
+      "neighboring_countries": [
+        "Äthiopien",
+        "Somalia",
+        "Südsudan",
+        "Tansania",
+        "Uganda"
+      ],
+      "languages_list": [
+        "Swahili",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/ke.svg"
+    },
+    {
+      "id": "tansania",
+      "name": "Tansania",
+      "official_name": "Vereinigte Republik Tansania",
+      "capital": "Dodoma",
+      "region": "Ostafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "67.440.000",
+      "area_km2": "945.087 km2",
+      "currency": "Tansania-Schilling (TZS)",
+      "language": "Swahili, Englisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+255",
+      "internet_tld": ".tz",
+      "landlocked": "Nein",
+      "overview": "Aus der Vereinigung von Tanganjika und dem Gewürzarchipel Sansibar ging 1964 die Vereinigte Republik Tansania hervor. Während Dodoma politische Hauptstadt ist, bildet die Hafenmetropole Daressalam das wirtschaftliche Drehkreuz Ostafrikas am Indischen Ozean. Landwirtschaft mit Cashewnüssen, Kaffee und Tee, Gold- und Erdgasförderung, Transithandel und Naturtourismus tragen die kräftig wachsende Wirtschaft. Der Kilimandscharo als höchster Berg Afrikas, die Serengeti, der Ngorongoro-Krater und Stone Town auf Sansibar gehören zu den berühmtesten Orten des Kontinents.",
+      "overview_hr": "Ujedinjenjem Tanganjike i otočja Zanzibara 1964. nastala je Ujedinjena Republika Tanzanija. Dok je Dodoma službeni glavni grad, lučki Dar es Salaam glavno je gospodarsko središte na Indijskom oceanu. Poljoprivreda s indijskim oraščićima, kavom i čajem, rudarstvo zlata, prirodni plin, lučki tranzit i safari turizam potiču snažan rast. Kilimandžaro, Serengeti, krater Ngorongoro i Stone Town na Zanzibaru među najpoznatijim su odredištima kontinenta.",
+      "overview_en": "Formed in 1964 by the union of Tanganyika and the Zanzibar archipelago, Tanzania combines Dodoma as political capital with port metropolis Dar es Salaam as commercial engine. Agriculture—cashews, coffee and tea—alongside gold, natural gas, transit trade and wildlife tourism fuels steady expansion. Africa's highest peak Kilimanjaro, the Serengeti, Ngorongoro Crater and Zanzibar's Stone Town rank among the continent's foremost wonders.",
+      "neighboring_countries": [
+        "Burundi",
+        "DR Kongo",
+        "Kenia",
+        "Malawi",
+        "Mosambik",
+        "Ruanda",
+        "Sambia",
+        "Uganda"
+      ],
+      "languages_list": [
+        "Swahili",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/tz.svg"
+    },
+    {
+      "id": "uganda",
+      "name": "Uganda",
+      "official_name": "Republik Uganda",
+      "capital": "Kampala",
+      "region": "Ostafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "48.580.000",
+      "area_km2": "241.038 km2",
+      "currency": "Uganda-Schilling (UGX)",
+      "language": "Englisch, Swahili",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+256",
+      "internet_tld": ".ug",
+      "landlocked": "Ja",
+      "overview": "Am Nordufer des Viktoriasees, wo der Weiße Nil seinen Ursprung nimmt, entstanden historische Königreiche wie Buganda, Bunyoro und Ankole vor der britischen Kolonialzeit. Seit der Unabhängigkeit 1962 prägen fruchtbare Böden und eine sehr junge Bevölkerung das ostafrikanische Binnenland. Kaffee- und Teeexporte, Bananen- und Maisanbau, Fischerei, neue Ölprojekte am Albertsee, Wasserkraft und Ökotourismus treiben die Wirtschaft. Der Bwindi-Urwald mit seinen Berggorillas, die Murchison Falls und das Ruwenzori-Gebirge rechtfertigen den Beinamen „Perle Afrikas“.",
+      "overview_hr": "Na sjevernoj obali Viktorijina jezera, odakle izvire Bijeli Nil, prije britanske vlasti cvjetala su kraljevstva poput Bugande i Bunyora. Od neovisnosti 1962., plodna zemlja i vrlo mlado stanovništvo obilježavaju ovu istočnoafričku državu. Izvoz kave i čaja, ribarstvo, novi naftni projekti uz Albertovo jezero, hidroenergija i ekoturizam pokreću gospodarstvo. Prašuma Bwindi s planinskim gorilama, slapovi Murchison i planine Rwenzori opravdavaju naziv „Biser Afrike“.",
+      "overview_en": "Along Lake Victoria's northern shore where the White Nile begins, kingdoms such as Buganda and Bunyoro flourished prior to British rule. Independent since 1962, the fertile landlocked nation is driven by one of Africa's youngest populations. Coffee and tea exports, farming, fisheries, Albertine oil development, hydropower and ecotourism anchor growth. Bwindi's mountain gorillas, Murchison Falls and the Rwenzori peaks earn it the title 'Pearl of Africa'.",
+      "neighboring_countries": [
+        "DR Kongo",
+        "Kenia",
+        "Ruanda",
+        "Südsudan",
+        "Tansania"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Swahili",
+        "Luganda"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/ug.svg"
+    },
+    {
+      "id": "somalia",
+      "name": "Somalia",
+      "official_name": "Bundesrepublik Somalia",
+      "capital": "Mogadischu",
+      "region": "Ostafrika",
+      "state_form": "Föderale parlamentarische Republik",
+      "population": "18.140.000",
+      "area_km2": "637.657 km2",
+      "currency": "Somalia-Schilling (SOS)",
+      "language": "Somali, Arabisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+252",
+      "internet_tld": ".so",
+      "landlocked": "Nein",
+      "overview": "Am Horn von Afrika besitzt Somalia die längste Küstenlinie des afrikanischen Festlands und eine jahrhundertealte Seefahrer- und Handelstradition am Golf von Aden und Indischen Ozean. Aus italienischen und britischen Kolonialgebieten ging 1960 die unabhängige Republik hervor, die sich seit 2012 als Bundesrepublik neu aufbaut. Viehzucht, Weihrauch, Fischerei, Telekommunikation, mobiles Bezahlen und Hafenhandel sowie Überweisungen tragen die Wirtschaft. Historische Korallensteinbauten in Zeila und Baraawe, die Felsmalereien von Laas Geel und die weißen Dünen bei Mogadischu prägen die Küste.",
+      "overview_hr": "Na Rogu Afrike, Somalija ima najdulju obalu na afričkom kopnu i stoljetnu pomorsku tradiciju uz Adenski zaljev i Indijski ocean. Ujedinjenjem talijanskog i britanskog područja 1960. nastala je neovisna država koja se od 2012. obnavlja kao savezna republika. Stočarstvo, tamjan, ribarstvo, telekomunikacije, mobilno plaćanje i lučka trgovina nose gospodarstvo. Špiljske slikarije Laas Geela i bijele dine uz ocean obilježavaju zemlju.",
+      "overview_en": "At the Horn of Africa, Somalia holds mainland Africa's longest coastline and centuries of maritime trade linking the Gulf of Aden and Indian Ocean. Formed in 1960 from former Italian and British territories, it has been rebuilding institutions as a federal republic since 2012. Livestock exports, frankincense, fisheries, telecommunications, mobile money and port trade sustain livelihoods. Ancient rock art at Laas Geel and Indian Ocean beaches mark the coast.",
+      "neighboring_countries": [
+        "Äthiopien",
+        "Dschibuti",
+        "Kenia"
+      ],
+      "languages_list": [
+        "Somali",
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/so.svg"
+    },
+    {
+      "id": "suedsudan",
+      "name": "Südsudan",
+      "official_name": "Republik Südsudan",
+      "capital": "Juba",
+      "region": "Ostafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "11.090.000",
+      "area_km2": "619.745 km2",
+      "currency": "Südsudanesisches Pfund (SSP)",
+      "language": "Englisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+211",
+      "internet_tld": ".ss",
+      "landlocked": "Ja",
+      "overview": "Als jüngster international anerkannter Staat der Welt erlangte der Südsudan 2011 nach einem Referendum die Unabhängigkeit vom Sudan. Mehr als sechzig Volksgruppen leben entlang des Weißen Nils und seiner riesigen Sumpfgebiete, wenngleich innere Konflikte den Aufbau stark belasteten. Erdölförderung bildet nahezu den gesamten Export, während Landwirtschaft, Viehzucht und Fischerei den Alltag der Mehrheit sichern. Der Sudd – eines der größten Feuchtgebiete der Erde – und gewaltige jährliche Antilopenwanderungen im Boma-Nationalpark prägen die Natur.",
+      "overview_hr": "Kao najmlađa međunarodno priznata država na svijetu, Južni Sudan stekao je neovisnost od Sudana 2011. nakon referenduma. Više od šezdeset etničkih zajednica živi uz Bijeli Nil i njegova golema močvarna prostranstva, dok unutarnji sukobi otežavaju razvoj. Proizvodnja nafte čini gotovo cjelokupni izvoz, a poljoprivreda, stočarstvo i ribarstvo prehranjuju većinu stanovništva. Močvara Sudd i velike migracije antilopa u parku Boma krase prirodu.",
+      "overview_en": "As the world's youngest internationally recognized nation, South Sudan gained independence from Sudan in 2011 following a referendum. More than sixty ethnic groups live along the White Nile and its floodplains amid persistent political and security challenges. Crude oil exports generate almost all state revenue while subsistence farming, cattle herding and fishing support daily life. The vast Sudd wetlands and huge antelope migrations in Boma National Park stand out.",
+      "neighboring_countries": [
+        "Äthiopien",
+        "DR Kongo",
+        "Kenia",
+        "Sudan",
+        "Uganda",
+        "Zentralafrikanische Republik"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Arabisch",
+        "Dinka"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/ss.svg"
+    },
+    {
+      "id": "ruanda",
+      "name": "Ruanda",
+      "official_name": "Republik Ruanda",
+      "capital": "Kigali",
+      "region": "Ostafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "14.090.000",
+      "area_km2": "26.338 km2",
+      "currency": "Ruanda-Franc (RWF)",
+      "language": "Kinyarwanda, Französisch, Englisch, Swahili",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+250",
+      "internet_tld": ".rw",
+      "landlocked": "Ja",
+      "overview": "Das dicht besiedelte „Land der tausend Hügel“ am Kiwusee erlebte 1994 den verheerenden Völkermord und vollzog seither einen bemerkenswerten wirtschaftlichen und sozialen Wiederaufbau. Seit der Unabhängigkeit 1962 verbindet das Binnenland heute vier Amtssprachen mit starker digitaler Verwaltung und sauberer Stadtplanung in Kigali. Kaffee, Tee, Zinn- und Tantalminerale, Konferenz- und Ökotourismus sowie IT-Dienstleistungen tragen das hohe Wachstum. Berggorillas im Vulkan-Nationalpark, der Nyungwe-Bergregenwald und der Kiwusee prägen die Landschaft.",
+      "overview_hr": "Gusto naseljena „Zemlja tisuću brežuljaka“ uz jezero Kivu preživjela je strašan genocid 1994. i otad ostvarila snažnu obnovu i gospodarski rast. Neovisna od 1962., zemlja povezuje četiri službena jezika sa suvremenom digitalnom upravom i uređenim Kigalijem. Kava, čaj, rude, kongresni i ekoturizam te IT usluge nose brz razvoj. Planinske gorile u Nacionalnom parku Vulkani, prašuma Nyungwe i jezero Kivu obilježavaju krajolik.",
+      "overview_en": "The densely populated 'Land of a Thousand Hills' alongside Lake Kivu has achieved remarkable economic and institutional recovery since the 1994 genocide. Independent since 1962, the landlocked country pairs four official languages with digital public services and clean urban planning in Kigali. Specialty coffee, tea, minerals, conference and eco-tourism and tech services drive rapid growth. Mountain gorillas in Volcanoes National Park and Nyungwe rainforest define its scenery.",
+      "neighboring_countries": [
+        "Burundi",
+        "DR Kongo",
+        "Tansania",
+        "Uganda"
+      ],
+      "languages_list": [
+        "Kinyarwanda",
+        "Französisch",
+        "Englisch",
+        "Swahili"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/rw.svg"
+    },
+    {
+      "id": "burundi",
+      "name": "Burundi",
+      "official_name": "Republik Burundi",
+      "capital": "Gitega",
+      "region": "Ostafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "13.240.000",
+      "area_km2": "27.834 km2",
+      "currency": "Burundi-Franc (BIF)",
+      "language": "Kirundi, Französisch, Englisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+257",
+      "internet_tld": ".bi",
+      "landlocked": "Ja",
+      "overview": "Am Nordostufer des Tanganjikasees gelegen, blickt Burundi auf eine jahrhundertealte Monarchie vor der deutschen und belgischen Kolonialzeit bis zur Unabhängigkeit 1962 zurück. Seit 2019 dient die zentral gelegene Stadt Gitega als politische Hauptstadt, während Bujumbura wirtschaftliches Zentrum bleibt. Hochlandkaffee, Tee und kleinbäuerliche Landwirtschaft sichern den Großteil der Beschäftigung neben Nickelvorkommen. Die berühmten Trommler von Gishora, der Kibira-Bergwald und das Ufer des tiefen Tanganjikasees prägen Land und Kultur.",
+      "overview_hr": "Na sjeveroistočnoj obali jezera Tanganjika, Burundi baštini stoljetnu monarhiju prije njemačke i belgijske uprave do neovisnosti 1962. Od 2019. središnji grad Gitega služi kao politički glavni grad, dok Bujumbura ostaje gospodarsko središte. Planinska kava, čaj i poljoprivreda zapošljavaju većinu stanovništva uz nalazišta nikla. Slavni bubnjari Gishore, šuma Kibira i obala dubokog jezera Tanganjika obilježavaju kulturu i krajolik.",
+      "overview_en": "Along the northeastern shore of Lake Tanganyika, Burundi inherits a centuries-old monarchy prior to German and Belgian rule up to independence in 1962. Since 2019 central Gitega has served as political capital while lakeside Bujumbura remains the commercial hub. Highland arabica coffee, tea and smallholder farming anchor livelihoods alongside nickel reserves. Gishora's royal drummers, Kibira forest and Lake Tanganyika's shores define its heritage.",
+      "neighboring_countries": [
+        "DR Kongo",
+        "Ruanda",
+        "Tansania"
+      ],
+      "languages_list": [
+        "Kirundi",
+        "Französisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/bi.svg"
+    },
+    {
+      "id": "madagaskar",
+      "name": "Madagaskar",
+      "official_name": "Republik Madagaskar",
+      "capital": "Antananarivo",
+      "region": "Ostafrika",
+      "state_form": "Semipräsidentielle Republik",
+      "population": "30.330.000",
+      "area_km2": "587.041 km2",
+      "currency": "Ariary (MGA)",
+      "language": "Malagasy, Französisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+261",
+      "internet_tld": ".mg",
+      "landlocked": "Nein",
+      "overview": "Die viertgrößte Insel der Erde vor Südostafrika wurde erst vor rund zweitausend Jahren von Seefahrern aus Borneo und Ostafrika besiedelt, was sich bis heute in der Sprache Malagasy widerspiegelt. Seit der Unabhängigkeit von Frankreich 1960 bildet das Hochland um Antananarivo das Zentrum des Inselstaates. Als weltgrößter Produzent echter Vanille liefert Madagaskar zudem Gewürznelken, Kaffee, Nickel, Kobalt, Textilien und Naturtourismus. Baobab-Alleen, die Kalksteinnadeln der Tsingy de Bemaraha und endemische Lemuren sind weltweit einzigartig.",
+      "overview_hr": "Četvrti najveći otok na svijetu uz jugoistočnu Afriku naselili su pomorci s Bornea i iz istočne Afrike, što se i danas ogleda u jeziku malagasy. Od neovisnosti od Francuske 1960., središnja visoravan oko Antananariva srce je otočne države. Kao najveći svjetski proizvođač prirodne vanilije, Madagaskar izvozi i klinčić, kavu, nikal, kobalt, tekstil i ekoturizam. Aleja baobaba, vapnenački šiljci Tsingy i endemski lemuri jedinstveni su na planetu.",
+      "overview_en": "Earth's fourth-largest island off southeastern Africa was settled by seafarers from Borneo and East Africa, a dual heritage preserved in the Malagasy language. Independent from France since 1960, the highland city of Antananarivo anchors the island nation. As the world's leading producer of natural vanilla, Madagascar also exports cloves, nickel, cobalt, textiles and ecotourism. Baobab avenues, Tsingy limestone spires and endemic lemurs are unmatched worldwide.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Malagasy",
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/mg.svg"
+    },
+    {
+      "id": "mosambik",
+      "name": "Mosambik",
+      "official_name": "Republik Mosambik",
+      "capital": "Maputo",
+      "region": "Ostafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "33.900.000",
+      "area_km2": "801.590 km2",
+      "currency": "Metical (MZN)",
+      "language": "Portugiesisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+258",
+      "internet_tld": ".mz",
+      "landlocked": "Nein",
+      "overview": "Mit einer über zweitausendfünfhundert Kilometer langen Küste am Indischen Ozean verbindet Mosambik die Häfen Südostafrikas mit dem Binnenland. Nach fast fünfhundert Jahren portugiesischer Präsenz wurde das Land 1975 unabhängig und entwickelte sich nach dem Bürgerkrieg bis 1992 zu einem wichtigen Transitkorridor. Große Erdgasfelder im Rovuma-Becken, Kohle, Aluminiumverhüttung in Mozal, Wasserkraft aus Cahora Bassa sowie Cashewnüsse und Garnelen tragen die Wirtschaft. Der Bazaruto-Archipel, die historische Ilha de Moçambique und der Gorongosa-Nationalpark prägen die Küste.",
+      "overview_hr": "S obalom dugom preko dvije tisuće petsto kilometara uz Indijski ocean, Mozambik povezuje luke jugoistočne Afrike s unutrašnjošću. Nakon gotovo pet stoljeća portugalske prisutnosti postao je neovisan 1975., a nakon građanskog rata do 1992. razvio se u važan prometni koridor. Velika plinska polja u bazenu Rovuma, ugljen, proizvodnja aluminija, hidroelektrana Cahora Bassa te ribarstvo nose gospodarstvo. Otočje Bazaruto, povijesna Ilha de Moçambique i park Gorongosa krase zemlju.",
+      "overview_en": "With over twenty-five hundred kilometres of Indian Ocean coastline, Mozambique links southern African ports to landlocked neighbours. Independent from Portugal in 1975 and at peace since 1992, it serves as a major regional transit corridor. Vast Rovuma Basin natural gas reserves, coal, aluminium smelting, Cahora Bassa hydropower, cashews and prawns anchor the economy. The Bazaruto Archipelago, historic Ilha de Moçambique and Gorongosa National Park shine.",
+      "neighboring_countries": [
+        "Eswatini",
+        "Malawi",
+        "Sambia",
+        "Simbabwe",
+        "Südafrika",
+        "Tansania"
+      ],
+      "languages_list": [
+        "Portugiesisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/mz.svg"
+    },
+    {
+      "id": "malawi",
+      "name": "Malawi",
+      "official_name": "Republik Malawi",
+      "capital": "Lilongwe",
+      "region": "Ostafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "20.930.000",
+      "area_km2": "118.484 km2",
+      "currency": "Malawi-Kwacha (MWK)",
+      "language": "Englisch, Chichewa",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+265",
+      "internet_tld": ".mw",
+      "landlocked": "Ja",
+      "overview": "Entlang des langgestreckten Malawisees im Ostafrikanischen Grabenbruch gelegen, erlangte das frühere Njassaland 1964 seine Unabhängigkeit von Großbritannien. Seit der demokratischen Öffnung 1994 veranstaltet das Binnenland regelmäßige Mehrparteienwahlen und trägt den Beinamen „Warmes Herz Afrikas“. Tabak, Tee, Zucker, Macadamianüsse, Erdnüsse und Fischerei im Malawisee bilden die Basis der stark landwirtschaftlichen Wirtschaft. Der kristallklare Malawisee mit über tausend endemischen Buntbarscharten, das Mulanje-Massiv und der Liwonde-Nationalpark prägen die Natur.",
+      "overview_hr": "Smješten uz izduženo jezero Malavi u Istočnoafričkoj rasjednoj dolini, nekadašnji Njasaland stekao je neovisnost od Britanije 1964. Od demokratskog otvaranja 1994. održava redovite višestranačke izbore i nosi nadimak „Toplo srce Afrike“. Duhan, čaj, šećer, makadamija, kikiriki i ribarstvo na jezeru čine okosnicu poljoprivrednog gospodarstva. Kristalno čisto jezero Malavi s više od tisuću endemskih vrsta riba, masiv Mulanje i park Liwonde obilježavaju prirodu.",
+      "overview_en": "Stretching alongside Lake Malawi in the East African Rift, the former Nyasaland gained independence from Britain in 1964. Democratic since 1994, the landlocked nation is warmly known as the 'Warm Heart of Africa'. Tobacco, tea, sugar, macadamia nuts, groundnuts and lake fisheries form the backbone of its agrarian economy. Lake Malawi—home to more endemic fish species than any other lake—Mount Mulanje and Liwonde National Park define its landscape.",
+      "neighboring_countries": [
+        "Mosambik",
+        "Sambia",
+        "Tansania"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Chichewa"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/mw.svg"
+    },
+    {
+      "id": "sambia",
+      "name": "Sambia",
+      "official_name": "Republik Sambia",
+      "capital": "Lusaka",
+      "region": "Ostafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "20.570.000",
+      "area_km2": "752.612 km2",
+      "currency": "Sambia-Kwacha (ZMW)",
+      "language": "Englisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+260",
+      "internet_tld": ".zm",
+      "landlocked": "Ja",
+      "overview": "Im Herzen des südlichen Zentralafrikas liegt das hochgelegene Binnenland entlang der großen Ströme Sambesi und Kafue. Seit der Unabhängigkeit 1964 unter Kenneth Kaunda erlebte Sambia mehrere friedliche Machtwechsel und gilt als ruhiger Anker in der Region. Kupfer und Kobalt aus dem Copperbelt bilden den Großteil der Exporte, ergänzt durch Smaragde, Mais, Zucker und Wasserkraft vom Kariba-Damm. Die donnernden Viktoriafälle (Mosi-oa-Tunya), der South-Luangwa-Nationalpark und der Bangweulu-Sumpf gehören zu den schönsten Naturzielen Afrikas.",
+      "overview_hr": "U središtu južne i središnje Afrike, ova visoravna kontinentalna zemlja proteže se uz velike rijeke Zambezi i Kafue. Od neovisnosti 1964. pod Kennethom Kaundom, Zambija je ostvarila niz mirnih smjena vlasti i stabilno je regionalno uporište. Bakar i kobalt iz pojasa Copperbelt čine glavninu izvoza uz smaragde, poljoprivredu i hidroenergiju brane Kariba. Moćni Viktorijini slapovi (Mosi-oa-Tunya) i Nacionalni park South Luangwa među najljepšim su prirodnim odredištima.",
+      "overview_en": "Set across a high plateau in south-central Africa along the Zambezi and Kafue rivers, Zambia gained independence in 1964 under Kenneth Kaunda and has achieved repeated peaceful transfers of power. Copper and cobalt from the Copperbelt drive exports alongside emeralds, maize, sugar and Kariba Dam hydropower. The thundering Victoria Falls (Mosi-oa-Tunya), South Luangwa walking safaris and the Bangweulu wetlands rank among Africa's premier wild places.",
+      "neighboring_countries": [
+        "Angola",
+        "Botswana",
+        "DR Kongo",
+        "Malawi",
+        "Mosambik",
+        "Namibia",
+        "Simbabwe",
+        "Tansania"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Bemba",
+        "Nyanja"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/zm.svg"
+    },
+    {
+      "id": "simbabwe",
+      "name": "Simbabwe",
+      "official_name": "Republik Simbabwe",
+      "capital": "Harare",
+      "region": "Ostafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "16.670.000",
+      "area_km2": "390.757 km2",
+      "currency": "Simbabwe-Gold (ZWG)",
+      "language": "Englisch, Shona, Ndebele",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+263",
+      "internet_tld": ".zw",
+      "landlocked": "Ja",
+      "overview": "Das Hochland zwischen Sambesi und Limpopo beherbergte im Mittelalter das mächtige Königreich von Groß-Simbabwe, dessen mörtellose Steinmauern dem heutigen Staat seinen Namen gaben. Nach kolonialer Vergangenheit erlangte Simbabwe 1980 international anerkannte Unabhängigkeit und verfügt über eines der höchsten Bildungsniveaus im südlichen Afrika. Platin, Gold, Lithium, Tabak, Zucker und Naturtourismus bilden die wichtigsten Wirtschaftszweige. Die Ruinen von Groß-Simbabwe, die Viktoriafälle, die Matobo-Granitberge und der Hwange-Nationalpark prägen das Land.",
+      "overview_hr": "Visoravan između rijeka Zambezi i Limpopo u srednjem je vijeku bila središte moćnog kraljevstva Velikog Zimbabvea čije su kamene zidine dale ime današnjoj državi. Nakon kolonijalne prošlosti, Zimbabve je 1980. stekao međunarodno priznatu neovisnost i ima visoku stopu pismenosti u regiji. Platina, zlato, litij, duhan, šećer i turizam glavne su gospodarske grane. Ruševine Velikog Zimbabvea, Viktorijini slapovi i park Hwange obilježavaju zemlju.",
+      "overview_en": "Between the Zambezi and Limpopo rivers, the medieval Kingdom of Great Zimbabwe built stone enclosures that gave the modern nation its name. Achieving internationally recognized independence in 1980, Zimbabwe maintains one of southern Africa's highest literacy rates. Platinum, gold, lithium, tobacco, sugarcane and wildlife tourism anchor the economy. Great Zimbabwe's ruins, Victoria Falls, the Matobo Hills and Hwange National Park define the country.",
+      "neighboring_countries": [
+        "Botswana",
+        "Mosambik",
+        "Sambia",
+        "Südafrika"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Shona",
+        "Ndebele"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "https://flagcdn.com/zw.svg"
+    },
+    {
+      "id": "eritrea",
+      "name": "Eritrea",
+      "official_name": "Staat Eritrea",
+      "capital": "Asmara",
+      "region": "Ostafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "3.749.000",
+      "area_km2": "117.600 km2",
+      "currency": "Nakfa (ERN)",
+      "language": "Tigrinya, Arabisch, Englisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+291",
+      "internet_tld": ".er",
+      "landlocked": "Nein",
+      "overview": "Am Roten Meer gelegen, blickt das Land auf die antike Hafenstadt Adulis des Aksumitischen Reiches sowie spätere osmanische und italienische Kolonialherrschaft zurück. Nach einem dreißigjährigen Unabhängigkeitskrieg wurde Eritrea 1993 ein souveräner Staat, geprägt von starker staatlicher Kontrolle. Kupfer-, Zink- und Goldbergbau (wie die Bisha-Mine), Subsistenzlandwirtschaft, Viehzucht und Küstenfischerei tragen die Wirtschaft. Die modernistische Art-déco-Architektur von Asmara, die historische Hafenstadt Massawa und der Dahlak-Archipel im Roten Meer prägen das Land.",
+      "overview_hr": "Smještena uz Crveno more, Eritreja baštini drevnu luku Adulis Aksumskog Carstva te kasnije osmansku i talijansku vladavinu. Nakon tridesetogodišnjeg rata za neovisnost, postala je suverena država 1993. uz snažan državni nadzor. Rudarstvo bakra, cinka i zlata, poljoprivreda, stočarstvo i ribarstvo čine osnovu gospodarstva. Modernistička art déco arhitektura Asmare, povijesna luka Massawa i otočje Dahlak u Crvenom moru obilježavaju zemlju.",
+      "overview_en": "Along the Red Sea coast, Eritrea traces roots to the ancient Aksumite port of Adulis as well as Ottoman and Italian eras. Following a thirty-year struggle, it became an independent state in 1993 under tight centralized governance. Copper, zinc and gold mining alongside subsistence farming, pastoralism and Red Sea fisheries sustain the economy. Asmara's UNESCO-listed modernist architecture, Massawa's coral-stone port and the Dahlak Archipelago stand out.",
+      "neighboring_countries": [
+        "Äthiopien",
+        "Dschibuti",
+        "Sudan"
+      ],
+      "languages_list": [
+        "Tigrinya",
+        "Arabisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/er.svg"
+    },
+    {
+      "id": "dschibuti",
+      "name": "Dschibuti",
+      "official_name": "Republik Dschibuti",
+      "capital": "Dschibuti",
+      "region": "Ostafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "1.136.000",
+      "area_km2": "23.200 km2",
+      "currency": "Dschibuti-Franc (DJF)",
+      "language": "Französisch, Arabisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+253",
+      "internet_tld": ".dj",
+      "landlocked": "Nein",
+      "overview": "An der strategischen Meerenge Bab al-Mandab zwischen Rotem Meer und Golf von Aden gelegen, wurde das frühere Französisch-Somaliland 1977 unabhängig. Heute dient der kleine Küstenstaat am Horn von Afrika als wichtigstes Seetor für das benachbarte Äthiopien und beherbergt internationale Marinestützpunkte. Moderne Containerhäfen, Eisenbahn- und Telekommunikationslogistik sowie Dienstleistungen dominieren fast die gesamte Wirtschaft. Der extrem salzhaltige Assalsee als tiefster Punkt Afrikas, die Kalkschlote des Abbé-Sees und Walhaie vor der Küste sind einzigartige Naturphänomene.",
+      "overview_hr": "Smješten uz strateški tjesnac Bab-el-Mandeb između Crvenog mora i Adenskog zaljeva, bivši Francuski Somaliland stekao je neovisnost 1977. Danas služi kao glavna pomorska luka za susjednu Etiopiju i domaćin je međunarodnim pomorskim bazama. Kontejnerske luke, željeznička i podatkovna infrastruktura te usluge čine gotovo cijelo gospodarstvo. Izuzetno slano jezero Assal kao najniža točka Afrike i jezero Abbé jedinstveni su prirodni fenomeni.",
+      "overview_en": "Positioned at the Bab al-Mandab strait linking the Red Sea and Gulf of Aden, the former French territory gained independence in 1977. Today it serves as landlocked Ethiopia's primary maritime gateway and hosts strategic international bases. Deep-water container terminals, rail corridors, submarine cable hubs and services drive nearly the entire economy. Hypersaline Lake Assal—Africa's lowest point—and Lake Abbé's limestone chimneys create alien scenery.",
+      "neighboring_countries": [
+        "Äthiopien",
+        "Eritrea",
+        "Somalia"
+      ],
+      "languages_list": [
+        "Französisch",
+        "Arabisch",
+        "Somali",
+        "Afar"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/dj.svg"
+    },
+    {
+      "id": "komoren",
+      "name": "Komoren",
+      "official_name": "Union der Komoren",
+      "capital": "Moroni",
+      "region": "Ostafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "852.075",
+      "area_km2": "1.861 km2",
+      "currency": "Komoren-Franc (KMF)",
+      "language": "Komorisch, Französisch, Arabisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+269",
+      "internet_tld": ".km",
+      "landlocked": "Nein",
+      "overview": "Der vulkanische Inselstaat am Nordende der Straße von Mosambik verbindet ostafrikanische, arabische und madagassische Kulturtraditionen. Seit der Unabhängigkeit von Frankreich 1975 bilden die drei Hauptinseln Grande Comore, Anjouan und Mohéli eine Union mit wechselnder Präsidentschaft. Als „Parfüminseln“ zählen die Komoren weltweit zu den führenden Lieferanten von Ylang-Ylang-Öl, Gewürznelken und Vanille neben Fischerei und Überweisungen der Diaspora. Der aktive Schildvulkan Karthala, Korallenriffe und traditionelle Steinmedinas prägen die Inseln.",
+      "overview_hr": "Vulkanska otočna država na sjevernom ulazu u Mozambički kanal spaja istočnoafričku, arapsku i madagaskarsku kulturnu tradiciju. Od neovisnosti od Francuske 1975., tri glavna otoka čine federativnu uniju. Poznati kao „Otok parfema“, Komori su među vodećim svjetskim dobavljačima ulja ylang-ylanga, klinčića i vanilije uz ribarstvo i doznake dijaspore. Aktivni vulkan Karthala, koraljni grebeni i kamene medine obilježavaju otočje.",
+      "overview_en": "This volcanic island nation in the northern Mozambique Channel weaves together East African, Arab and Malagasy heritage. Independent from France since 1975, the three main islands form a federal union. Known as the 'Perfume Islands', Comoros ranks among the world's top suppliers of ylang-ylang oil alongside cloves, vanilla, fisheries and remittances. Active Mount Karthala volcano, coral reefs and historic stone towns define the archipelago.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Komorisch",
+        "Französisch",
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "https://flagcdn.com/km.svg"
+    },
+    {
+      "id": "mauritius",
+      "name": "Mauritius",
+      "official_name": "Republik Mauritius",
+      "capital": "Port Louis",
+      "region": "Ostafrika",
+      "state_form": "Parlamentarische Republik",
+      "population": "1.261.000",
+      "area_km2": "2.040 km2",
+      "currency": "Mauritius-Rupie (MUR)",
+      "language": "Englisch, Französisch, Mauritisches Kreol",
+      "time_zone": "UTC+04:00",
+      "calling_code": "+230",
+      "internet_tld": ".mu",
+      "landlocked": "Nein",
+      "overview": "Vor dem 17. Jahrhundert unbewohnt, wurde die Vulkaninsel im Indischen Ozean nacheinander von Niederländern, Franzosen und Briten kolonisiert und 1968 unabhängig. Seitdem wuchs Mauritius zu einer der wohlhabendsten und stabilsten parlamentarischen Demokratien Afrikas heran. Finanzdienstleistungen, hochwertiger Strandtourismus, Textil- und Meeresfrüchteexporte sowie Informationstechnologie tragen die diversifizierte Wirtschaft. Die siebenvärbigen Erden von Chamarel, das Riff um die Halbinsel Le Morne und der Black-River-Gorges-Nationalpark prägen die Insel.",
+      "overview_hr": "Nenastanjen do 17. stoljeća, ovaj vulkanski otok u Indijskom oceanu kolonizirali su Nizozemci, Francuzi i Britanci prije stjecanja neovisnosti 1968. Otad je Mauricijus izrastao u jednu od najstabilnijih i najrazvijenijih parlamentarnih demokracija Afrike. Financijske usluge, luksuzni turizam, tekstilna industrija, prerada ribe i IT sektor nose raznoliko gospodarstvo. Sedmobojne dine Chamarela, poluotok Le Morne i Nacionalni park Black River Gorges krase otok.",
+      "overview_en": "Uninhabited until the 17th century, this volcanic Indian Ocean island passed through Dutch, French and British rule before independence in 1968. It has since grown into one of Africa's most prosperous and stable parliamentary democracies. Financial services, upscale coastal tourism, textiles, seafood processing and IT sustain its diversified economy. Chamarel's seven-coloured earths, Le Morne Brabant and Black River Gorges stand out.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch",
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+04:00"
+      ],
+      "flag_image": "https://flagcdn.com/mu.svg"
+    }
+  ]
+}

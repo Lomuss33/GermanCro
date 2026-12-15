@@ -214,6 +214,12 @@ export const factsCountryBtn = document.getElementById("factsCountryBtn");
 
 export const factsStatesBtn = document.getElementById("factsStatesBtn");
 
+export const factsAsiaBtn = document.getElementById("factsAsiaBtn");
+
+export const factsAfricaBtn = document.getElementById("factsAfricaBtn");
+
+export const factsAmericasBtn = document.getElementById("factsAmericasBtn");
+
 export const factsWorldBtn = document.getElementById("factsWorldBtn");
 
 export const statePickerWrap = document.getElementById("statePickerWrap");

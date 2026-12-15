@@ -19,7 +19,7 @@ for(const [,file] of [...scripts,...styles]) {
       "Production CSS must include the final people-directory overrides");
   }
 }
-for(const file of ["cards.json","cards.user.json","locales.json","germany-facts.json","europe-facts.json","world-facts.json","api/capabilities"]) {
+for(const file of ["cards.json","cards.user.json","locales.json","germany-facts.json","europe-facts.json","asia-facts.json","africa-facts.json","americas-facts.json","world-facts.json","api/capabilities"]) {
   assert.equal(await fs.readFile(path.join(root,file),"utf8"),await fs.readFile(path.join(repoRoot,file),"utf8"));
 }
 const staticCapabilities=JSON.parse(await fs.readFile(path.join(root,"api","capabilities"),"utf8"));

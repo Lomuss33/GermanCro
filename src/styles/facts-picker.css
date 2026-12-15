@@ -129,7 +129,7 @@ body .facts-panel #statePicker .state-picker-btn.has-flag .state-picker-btn-labe
 /* The artwork is 60:42; the button is a size container so the label can
    leave exactly that much room (100cqh × 60/42). */
 body .facts-panel .facts-mode-switch .facts-switch-btn:not(#_) {
-  --mode-emblem-width: min(calc(100cqh * 60 / 42), 50%);
+  --mode-emblem-width: min(calc(100cqh * 60 / 42), 38%);
   container-type: size;
   border-radius: 11px 0 0 11px !important;
 }

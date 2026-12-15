@@ -54,6 +54,78 @@ const FACT_LANGUAGE_MAP = {
   "Norwegisch (Nynorsk)": { de: "Norwegisch (Nynorsk)", hr: "norveški (nynorsk)", en: "Norwegian (Nynorsk)" },
   "Norwegisch (Bokmål)": { de: "Norwegisch (Bokmål)", hr: "norveški (bokmål)", en: "Norwegian (Bokmål)" },
   smi: { de: "Sami", hr: "sami", en: "Sami" },
+  Estnisch: { de: "Estnisch", hr: "estonski", en: "Estonian" },
+  Lettisch: { de: "Lettisch", hr: "latvijski", en: "Latvian" },
+  Litauisch: { de: "Litauisch", hr: "litavski", en: "Lithuanian" },
+  "Isländisch": { de: "Isländisch", hr: "islandski", en: "Icelandic" },
+  Maltesisch: { de: "Maltesisch", hr: "malteški", en: "Maltese" },
+  Paschtu: { de: "Paschtu", hr: "paštunski", en: "Pashto" },
+  Dari: { de: "Dari", hr: "dari", en: "Dari" },
+  Nepali: { de: "Nepali", hr: "nepalski", en: "Nepali" },
+  Singhalesisch: { de: "Singhalesisch", hr: "sinhalski", en: "Sinhala" },
+  Tamil: { de: "Tamil", hr: "tamilski", en: "Tamil" },
+  Dzongkha: { de: "Dzongkha", hr: "dzongkha", en: "Dzongkha" },
+  Dhivehi: { de: "Dhivehi", hr: "dhivehi", en: "Dhivehi" },
+  Usbekisch: { de: "Usbekisch", hr: "uzbečki", en: "Uzbek" },
+  Turkmenisch: { de: "Turkmenisch", hr: "turkmenski", en: "Turkmen" },
+  Kirgisisch: { de: "Kirgisisch", hr: "kirgiski", en: "Kyrgyz" },
+  Tadschikisch: { de: "Tadschikisch", hr: "tadžički", en: "Tajik" },
+  Filipino: { de: "Filipino", hr: "filipinski", en: "Filipino" },
+  Birmanisch: { de: "Birmanisch", hr: "burmanski", en: "Burmese" },
+  Malaiisch: { de: "Malaiisch", hr: "malajski", en: "Malay" },
+  Khmer: { de: "Khmer", hr: "kmerski", en: "Khmer" },
+  Laotisch: { de: "Laotisch", hr: "laoski", en: "Lao" },
+  Tetum: { de: "Tetum", hr: "tetum", en: "Tetum" },
+  Kurdisch: { de: "Kurdisch", hr: "kurdski", en: "Kurdish" },
+  "Hebräisch": { de: "Hebräisch", hr: "hebrejski", en: "Hebrew" },
+  Georgisch: { de: "Georgisch", hr: "gruzijski", en: "Georgian" },
+  Armenisch: { de: "Armenisch", hr: "armenski", en: "Armenian" },
+  Aserbaidschanisch: { de: "Aserbaidschanisch", hr: "azerbajdžanski", en: "Azerbaijani" },
+  Tamazight: { de: "Tamazight", hr: "tamazight", en: "Tamazight" },
+  Wolof: { de: "Wolof", hr: "wolof", en: "Wolof" },
+  Bambara: { de: "Bambara", hr: "bambara", en: "Bambara" },
+  "Mooré": { de: "Mooré", hr: "mooré", en: "Mooré" },
+  Dioula: { de: "Dioula", hr: "dioula", en: "Dyula" },
+  Hausa: { de: "Hausa", hr: "hausa", en: "Hausa" },
+  Ewe: { de: "Ewe", hr: "ewe", en: "Ewe" },
+  "Kabiyé": { de: "Kabiyé", hr: "kabiyé", en: "Kabiyé" },
+  Krio: { de: "Krio", hr: "krio", en: "Krio" },
+  Kriolu: { de: "Kriolu", hr: "kriolu", en: "Kriolu" },
+  "Kapverdisches Kreol": { de: "Kapverdisches Kreol", hr: "zelenortski kreolski", en: "Cabo Verdean Creole" },
+  Sango: { de: "Sango", hr: "sango", en: "Sango" },
+  Umbundu: { de: "Umbundu", hr: "umbundu", en: "Umbundu" },
+  Kimbundu: { de: "Kimbundu", hr: "kimbundu", en: "Kimbundu" },
+  Lingala: { de: "Lingala", hr: "lingala", en: "Lingala" },
+  Kituba: { de: "Kituba", hr: "kituba", en: "Kituba" },
+  Oshivambo: { de: "Oshivambo", hr: "ošivambo", en: "Oshiwambo" },
+  Afrikaans: { de: "Afrikaans", hr: "afrikaans", en: "Afrikaans" },
+  Setswana: { de: "Setswana", hr: "setswana", en: "Setswana" },
+  Sesotho: { de: "Sesotho", hr: "sesotho", en: "Sesotho" },
+  Siswati: { de: "Siswati", hr: "siswati", en: "Swazi" },
+  Swahili: { de: "Swahili", hr: "svahili", en: "Swahili" },
+  Luganda: { de: "Luganda", hr: "luganda", en: "Luganda" },
+  Dinka: { de: "Dinka", hr: "dinka", en: "Dinka" },
+  Kinyarwanda: { de: "Kinyarwanda", hr: "kinyarwanda", en: "Kinyarwanda" },
+  Kirundi: { de: "Kirundi", hr: "kirundi", en: "Kirundi" },
+  Malagasy: { de: "Malagasy", hr: "malgaški", en: "Malagasy" },
+  Chichewa: { de: "Chichewa", hr: "chichewa", en: "Chichewa" },
+  Bemba: { de: "Bemba", hr: "bemba", en: "Bemba" },
+  Nyanja: { de: "Nyanja", hr: "nyanja", en: "Nyanja" },
+  Shona: { de: "Shona", hr: "šona", en: "Shona" },
+  Ndebele: { de: "Ndebele", hr: "ndebele", en: "Ndebele" },
+  Tigrinya: { de: "Tigrinya", hr: "tigrinja", en: "Tigrinya" },
+  Afar: { de: "Afar", hr: "afar", en: "Afar" },
+  Komorisch: { de: "Komorisch", hr: "komorski", en: "Comorian" },
+  "Mauritisches Kreol": { de: "Mauritisches Kreol", hr: "mauricijski kreolski", en: "Mauritian Creole" },
+  "Haitianisch-Kreolisch": { de: "Haitianisch-Kreolisch", hr: "haićanski kreolski", en: "Haitian Creole" },
+  Kichwa: { de: "Kichwa", hr: "kičva", en: "Kichwa" },
+  Quechua: { de: "Quechua", hr: "kečuanski", en: "Quechua" },
+  Aymara: { de: "Aymara", hr: "ajmarski", en: "Aymara" },
+  "Guaraní": { de: "Guaraní", hr: "gvarani", en: "Guaraní" },
+  "Tok Pisin": { de: "Tok Pisin", hr: "tok pisin", en: "Tok Pisin" },
+  "Hiri Motu": { de: "Hiri Motu", hr: "hiri motu", en: "Hiri Motu" },
+  Fidschianisch: { de: "Fidschianisch", hr: "fidžijski", en: "Fijian" },
+  "Fidschi-Hindi": { de: "Fidschi-Hindi", hr: "fidžijski hindski", en: "Fiji Hindi" },
 };
 
 FACT_LANGUAGE_MAP.Franzoesisch = FACT_LANGUAGE_MAP["Französisch"];
@@ -66,6 +138,7 @@ FACT_LANGUAGE_MAP["Norwegisch (Bokmal)"] = FACT_LANGUAGE_MAP["Norwegisch (Bokmå
 
 const EXTRA_FACT_LABEL_MAP = {
   Monaco: { de: "Monaco", hr: "Monako", en: "Monaco" },
+  "Französisch-Guayana": { de: "Französisch-Guayana", hr: "Francuska Gvajana", en: "French Guiana" },
   Gibraltar: { de: "Gibraltar", hr: "Gibraltar", en: "Gibraltar" },
   Marokko: { de: "Marokko", hr: "Maroko", en: "Morocco" },
   Schottland: { de: "Schottland", hr: "Skotska", en: "Scotland" },
@@ -361,6 +434,14 @@ export function createFactsTranslator({ t, getLocale, getLocaleBundle }) {
     return forms[{ de: 0, hr: 1, en: 2 }[getLocale()] ?? 0];
   }
 
+  function getCountryStateForm(countryId, fallback = "") {
+    const forms = EUROPE_STATE_FORMS[countryId] || WORLD_STATE_FORMS[countryId];
+    if (!forms) {
+      return translateFactScalar(fallback);
+    }
+    return forms[{ de: 0, hr: 1, en: 2 }[getLocale()] ?? 0];
+  }
+
   function getLocalizedFactsOverview(factsData) {
     if (!factsData || !isNonEmptyFactValue(factsData.overview)) {
       return "";
@@ -463,6 +544,7 @@ export function createFactsTranslator({ t, getLocale, getLocaleBundle }) {
     translateFactTimeZone,
     getEuropeanStateForm,
     getWorldStateForm,
+    getCountryStateForm,
     buildGermanyOverview,
     buildEuropeOverview,
     buildWorldOverview,

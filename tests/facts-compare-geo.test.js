@@ -17,8 +17,18 @@ const readJson = async (file) => JSON.parse(await readFile(new URL(`../${file}`,
 test("every pickable state and country has a capital location and a valid time zone", async () => {
   const germany = await readJson("germany-facts.json");
   const europe = await readJson("europe-facts.json");
+  const asia = await readJson("asia-facts.json");
+  const africa = await readJson("africa-facts.json");
+  const americas = await readJson("americas-facts.json");
   const world = await readJson("world-facts.json");
-  const ids = [...germany.states, ...europe.countries, ...world.countries].map((entry) => entry.id);
+  const ids = [
+    ...germany.states,
+    ...europe.countries,
+    ...asia.countries,
+    ...africa.countries,
+    ...americas.countries,
+    ...world.countries,
+  ].map((entry) => entry.id);
   for (const id of ids) {
     const geo = getCapitalGeo(id);
     assert.ok(geo, `missing capital for ${id}`);
