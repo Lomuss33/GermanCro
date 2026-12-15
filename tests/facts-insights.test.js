@@ -27,6 +27,11 @@ test("context avoids assigning sovereign-country badges to subdivisions", () => 
   assert.deepEqual(getPlaceContext("country", "tatarstan", "de").map((badge) => badge.label), ["Republik · Russland"]);
   assert.deepEqual(getPlaceContext("country", "katalonien", "en").map((badge) => badge.label), ["Autonomous community · Spain"]);
   assert.deepEqual(getPlaceContext("country", "nordzypern", "en"), []);
+  assert.deepEqual(getPlaceContext("country", "jugoslawien", "en"), []);
+  assert.deepEqual(getPlaceContext("country", "dach", "de"), []);
+  assert.deepEqual(getPlaceContext("country", "herceg-bosna", "hr"), []);
+  assert.deepEqual(getPlaceContext("country", "korsika", "fr"), [{ label: "Region · Frankreich" }]);
+  assert.deepEqual(getPlaceContext("country", "isle-of-man", "en"), [{ label: "Crown dependency · British Isles" }]);
   assert.deepEqual(getPlaceContext("country", "irland", "en").map((badge) => badge.label), ["UN", "EU", "Euro area"]);
   assert.deepEqual(getPlaceContext("country", "bulgarien", "en").map((badge) => badge.label), ["UN", "EU", "Euro area", "Schengen", "NATO"]);
 });

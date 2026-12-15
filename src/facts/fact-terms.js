@@ -149,7 +149,9 @@ export const FACT_TERMS = {
   Bukarest: term("Bukarest", "Bucharest", "Bukurešt"),
   Kyiv: term("Kiew", "Kyiv", "Kijev"),
   Moskau: term("Moskau", "Moscow", "Moskva"),
-  Prague: term("Prag", "Prague", "Prag"),
+  "Brüssel": term("Brüssel", "Brussels", "Bruxelles"),
+  Prag: term("Prag", "Prague", "Prag"),
+  "Prague": term("Prag", "Prague", "Prag"),
   Rom: term("Rom", "Rome", "Rim"),
   Brussels: term("Brüssel", "Brussels", "Bruxelles"),
   Copenhagen: term("Kopenhagen", "Copenhagen", "Kopenhagen"),
@@ -271,6 +273,23 @@ export const FACT_TERMS = {
   "Washington": same("Washington"),
   "Maine": same("Maine"),
   "New Hampshire": same("New Hampshire"),
+  "Berlin · Wien · Bern": term("Berlin · Wien · Bern", "Berlin · Vienna · Bern", "Berlin · Beč · Bern"),
+  "Mehrere (EUR, RSD, BAM, MKD)": term("Mehrere (EUR, RSD, BAM, MKD)", "Multiple (EUR, RSD, BAM, MKD)", "Više valuta (EUR, RSD, BAM, MKD)"),
+  "Euro (EUR), Schweizer Franken (CHF)": term("Euro (EUR), Schweizer Franken (CHF)", "Euro (EUR), Swiss franc (CHF)", "euro (EUR), švicarski franak (CHF)"),
+  "Tschechische Krone (CZK), Euro (EUR)": term("Tschechische Krone (CZK), Euro (EUR)", "Czech koruna (CZK), Euro (EUR)", "češka kruna (CZK), euro (EUR)"),
+  "Standardhochdeutsch, Schweizerdeutsch": term("Standardhochdeutsch, Schweizerdeutsch", "Standard German, Swiss German", "njemački, švicarski njemački"),
+  "Normandie": term("Normandie", "Normandy", "Normandija"),
+  "Pays de la Loire": same("Pays de la Loire"),
+  "Sansibar-Stadt": term("Sansibar-Stadt", "Zanzibar City", "Zanzibar"),
+  "Sealand-Dollar": term("Sealand-Dollar", "Sealand dollar", "sealandski dolar"),
+  "Manx-Pfund / GBP": term("Manx-Pfund (GBP)", "Manx pound (GBP)", "manska funta (GBP)"),
+  "Jersey-Pfund / GBP": term("Jersey-Pfund (GBP)", "Jersey pound (GBP)", "jerseyska funta (GBP)"),
+  "Guernsey-Pfund / GBP": term("Guernsey-Pfund (GBP)", "Guernsey pound (GBP)", "guernseyska funta (GBP)"),
+  "keine (.uk-Nähe)": term("Keine (Nordsee)", "None (North Sea)", "Nema (Sjeverno more)"),
+  "— (UK +44)": term("+44 (Nordsee)", "+44 (North Sea)", "+44 (Sjeverno more)"),
+  "Mitteleuropa": term("Mitteleuropa", "Central Europe", "Srednja Europa"),
+  "Südamerika": term("Südamerika", "South America", "Južna Amerika"),
+  "Südasien": term("Südasien", "South Asia", "Južna Azija"),
 
   // State parliaments
   "Landtag von Baden-Württemberg": term("Landtag von Baden-Württemberg", "State Parliament of Baden-Württemberg", "Zemaljski sabor Baden-Württemberga"),
@@ -448,6 +467,7 @@ export const FACT_CURRENCIES = {
   AWG: term("Aruba-Florin", "Aruban florin", "arupski florin"),
   SLS: term("Somaliland-Schilling", "Somaliland shilling", "somalilandski šiling"),
   PRB: term("Transnistrien-Rubel", "Transnistrian ruble", "pridnjestrovski rubalj"),
+  FKP: term("Falkland-Pfund", "Falkland Islands pound", "falklandska funta"),
 };
 
 const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];

@@ -163,6 +163,13 @@ const FACT_LANGUAGE_MAP = {
   "Kurdisch (Sorani)": { de: "Kurdisch (Sorani)", hr: "kurdski (sorani)", en: "Kurdish (Sorani)" },
   "Nordirisch": { de: "Nordirisch", hr: "sjevernoirski", en: "Northern Irish" },
   UlsterScots: { de: "Ulster Scots", hr: "ulsterski škotski", en: "Ulster Scots" },
+  Korsisch: { de: "Korsisch", hr: "korzički", en: "Corsican" },
+  Bretonisch: { de: "Bretonisch", hr: "bretonski", en: "Breton" },
+  Gallo: { de: "Gallo", hr: "gallo", en: "Gallo" },
+  Sardisch: { de: "Sardisch", hr: "sardinski", en: "Sardinian" },
+  Sizilianisch: { de: "Sizilianisch", hr: "sicilijanski", en: "Sicilian" },
+  Manx: { de: "Manx", hr: "manski", en: "Manx" },
+  "Rapa Nui": { de: "Rapa Nui", hr: "rapa nui", en: "Rapa Nui" },
 };
 
 FACT_LANGUAGE_MAP.Franzoesisch = FACT_LANGUAGE_MAP["Französisch"];

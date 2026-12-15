@@ -261,6 +261,22 @@ export const CAPITAL_GEO = {
   suedossetien: [42.23, 43.97, "Asia/Tbilisi"],
   somaliland: [9.56, 44.06, "Africa/Mogadishu"],
   "kurdistan-region": [36.19, 44.01, "Asia/Baghdad"],
+  "herceg-bosna": [43.34, 17.81, "Europe/Sarajevo"],
+  jugoslawien: [44.8, 20.46, "Europe/Belgrade"],
+  dach: [52.52, 13.4, "Europe/Berlin"],
+  benelux: [50.85, 4.35, "Europe/Brussels"],
+  tschechoslowakei: [50.08, 14.44, "Europe/Prague"],
+  korsika: [41.92, 8.74, "Europe/Paris"],
+  bretagne: [48.11, -1.68, "Europe/Paris"],
+  sardinien: [39.22, 9.12, "Europe/Rome"],
+  sizilien: [38.12, 13.36, "Europe/Rome"],
+  "isle-of-man": [54.15, -4.48, "Europe/Isle_of_Man"],
+  jersey: [49.19, -2.11, "Europe/Jersey"],
+  guernsey: [49.45, -2.54, "Europe/Guernsey"],
+  falklandinseln: [-51.69, -57.85, "Atlantic/Stanley"],
+  sealand: [51.89, 1.48, "Europe/London"],
+  sansibar: [-6.16, 39.19, "Africa/Dar_es_Salaam"],
+  osterinsel: [-27.15, -109.43, "Pacific/Easter"],
 };
 
 // German state names; the facts data holds the German ones only.

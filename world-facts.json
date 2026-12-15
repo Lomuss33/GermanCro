@@ -1686,6 +1686,504 @@
         "UTC+03:00"
       ],
       "flag_image": "assets/flags/kurdistan-region.svg"
+    },
+    {
+      "id": "herceg-bosna",
+      "name": "Herceg-Bosna",
+      "official_name": "Hrvatska Republika Herceg-Bosna (historisch)",
+      "capital": "Mostar",
+      "region": "Südosteuropa",
+      "state_form": "Historische Einheit / Kulturraum",
+      "population": "ca. 450.000",
+      "area_km2": "ca. 13.000 km2",
+      "currency": "Konvertible Mark (BAM)",
+      "language": "Kroatisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+387",
+      "internet_tld": ".ba",
+      "landlocked": "Nein",
+      "overview": "Herceg-Bosna entstand 1991 bis 1996 als kroatisch geprägte Gemeinschaft und Republik in Bosnien und Herzegowina und ging 1994 mit dem Washingtoner Abkommen in der Föderation Bosnien und Herzegowina auf. Symbolisches Zentrum ist Mostar mit der alten Neretva-Brücke; heute lebt der Begriff vor allem als kultureller und regionaler Bezugspunkt in Teilen der Herzegowina und Zentralbosniens fort. Landwirtschaft, Handel, Energie und Tourismus prägen diese Gebiete.",
+      "overview_hr": "Herceg-Bosna postojala je od 1991. do 1996. kao hrvatska zajednica i republika u Bosni i Hercegovini te je Washingtonskim sporazumom ušla u sastav Federacije Bosne i Hercegovine. Središte joj je Mostar na Neretvi, a danas se naziv ponajprije koristi u kulturnom, sportskom i regionalnom kontekstu dijelova Hercegovine i središnje Bosne.",
+      "overview_en": "Herzeg-Bosnia existed from 1991 to 1996 as a Bosnian Croat entity during the Bosnian War before merging into the Federation of Bosnia and Herzegovina under the Washington Agreement. Centred symbolically on Mostar along the Neretva River, the name today persists mainly in cultural, sporting and regional contexts across Herzegovina and parts of central Bosnia.",
+      "neighboring_countries": [
+        "Föderation BiH",
+        "Republika Srpska",
+        "Kroatien"
+      ],
+      "languages_list": [
+        "Kroatisch",
+        "Bosnisch",
+        "Serbisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "assets/flags/herceg-bosna.svg"
+    },
+    {
+      "id": "jugoslawien",
+      "name": "Jugoslawien (heute)",
+      "official_name": "Gebiet des ehemaligen Jugoslawien (heutige Summen)",
+      "capital": "Belgrad",
+      "region": "Südosteuropa",
+      "state_form": "Gedachte Union heutiger Nachfolgestaaten",
+      "population": "ca. 20,1 Mio.",
+      "area_km2": "256.100 km2",
+      "currency": "Mehrere (EUR, RSD, BAM, MKD)",
+      "language": "Kroatisch, Serbisch, Slowenisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+381–+389",
+      "internet_tld": ".yu (ehem.) / .hr .si .rs",
+      "landlocked": "Nein",
+      "overview": "Addiert man heute die sieben Territorien auf dem Boden des früheren Jugoslawien – Slowenien, Kroatien, Bosnien-Herzegowina, Serbien, Montenegro, Nordmazedonien und Kosovo –, käme ein gemeinsamer Staat auf rund zwanzig Millionen Menschen und 256.100 Quadratkilometer. Er reichte von den Julischen Alpen und der pannonischen Ebene bis zur langen dalmatinischen Adriaküste und den Bergen Mazedoniens. Heute bilden die Nachfolgestaaten vielfältige Tourismus-, Industrie-, Agrar- und Dienstleistungsvolkswirtschaften.",
+      "overview_hr": "Zbrojimo li danas sedam područja nekadašnje Jugoslavije – Sloveniju, Hrvatsku, Bosnu i Hercegovinu, Srbiju, Crnu Goru, Sjevernu Makedoniju i Kosovo – takav bi prostor imao oko 20,1 milijun stanovnika i 256.100 km². Protezao bi se od Julijskih Alpa i Panonske nizine do jadranske obale i makedonskih planina.",
+      "overview_en": "Summed together today, the lands of the former Yugoslavia—Slovenia, Croatia, Bosnia and Herzegovina, Serbia, Montenegro, North Macedonia and Kosovo—hold roughly 20.1 million people across 256,100 square kilometres. Such a footprint spans from the Julian Alps and Pannonian plain to the Adriatic islands and Balkan mountain ranges.",
+      "neighboring_countries": [
+        "Italien",
+        "Österreich",
+        "Ungarn",
+        "Rumänien",
+        "Bulgarien",
+        "Griechenland",
+        "Albanien"
+      ],
+      "languages_list": [
+        "Kroatisch",
+        "Serbisch",
+        "Bosnisch",
+        "Slowenisch",
+        "Mazedonisch",
+        "Albanisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "assets/flags/jugoslawien.svg"
+    },
+    {
+      "id": "dach",
+      "name": "DACH",
+      "official_name": "DACH-Raum (Deutschland · Österreich · Schweiz)",
+      "capital": "Berlin · Wien · Bern",
+      "region": "Mitteleuropa",
+      "state_form": "Gedachte Union heutiger DACH-Staaten",
+      "population": "ca. 101,8 Mio.",
+      "area_km2": "482.748 km2",
+      "currency": "Euro (EUR), Schweizer Franken (CHF)",
+      "language": "Deutsch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+49 / +43 / +41",
+      "internet_tld": ".de / .at / .ch",
+      "landlocked": "Nein",
+      "overview": "Der DACH-Raum verbindet Deutschland, Österreich und die Schweiz nach heutigem Stand zu einem zusammenhängenden Wirtschafts- und Sprachraum mit rund 101,8 Millionen Einwohnern auf 482.748 Quadratkilometern – damit bevölkerungsreicher als jedes einzelne Land West- und Mitteleuropas. Zwischen Nord- und Ostsee und den Viertausendern der Alpen liegen Berlin, Wien, Zürich, München, Frankfurt und Genf. Maschinenbau, Pharma, Forschung, Finanzen und Tourismus machen die Region zu einem globalen Kraftzentrum.",
+      "overview_hr": "Područje DACH danas okuplja Njemačku, Austriju i Švicarsku u povezan gospodarski i jezični prostor s oko 101,8 milijuna stanovnika na 482.748 km², što ga čini brojnijim od svake pojedine zemlje zapadne i srednje Europe. Od Sjevernog i Baltičkog mora do Alpa protežu se Berlin, Beč, Zürich, München i Ženeva.",
+      "overview_en": "Measured today, the DACH region links Germany, Austria and Switzerland into a contiguous German-speaking economic area of roughly 101.8 million people across 482,748 square kilometres—more populous than any single country in western or central Europe. Stretching from the North Sea to the high Alps, Berlin, Vienna, Zurich, Munich and Geneva anchor manufacturing, pharmaceuticals, finance and research.",
+      "neighboring_countries": [
+        "Dänemark",
+        "Polen",
+        "Tschechien",
+        "Slowakei",
+        "Ungarn",
+        "Slowenien",
+        "Italien",
+        "Frankreich",
+        "Belgien",
+        "Niederlande",
+        "Luxemburg",
+        "Liechtenstein"
+      ],
+      "languages_list": [
+        "Deutsch",
+        "Französisch",
+        "Italienisch",
+        "Rätoromanisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "assets/flags/dach.svg"
+    },
+    {
+      "id": "benelux",
+      "name": "Benelux",
+      "official_name": "Benelux-Union (Belgien · Niederlande · Luxemburg)",
+      "capital": "Brüssel",
+      "region": "Westeuropa",
+      "state_form": "Staatenbund heutiger Benelux-Staaten",
+      "population": "ca. 30,6 Mio.",
+      "area_km2": "74.979 km2",
+      "currency": "Euro (EUR)",
+      "language": "Niederländisch, Französisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+32 / +31 / +352",
+      "internet_tld": ".be / .nl / .lu",
+      "landlocked": "Nein",
+      "overview": "Belgien, die Niederlande und Luxemburg bildeten ab 1944 mit der Benelux-Zollunion die Keimzelle der europäischen Integration und erreichen heute zusammen rund 30,6 Millionen Einwohner auf fast 75.000 Quadratkilometern. Mit den Seehäfen Rotterdam und Antwerpen, den EU-Institutionen in Brüssel und dem Finanzplatz Luxemburg bildet das dicht besiedelte Tiefland ein europäisches Drehkreuz für Logistik, Handel und Politik.",
+      "overview_hr": "Belgija, Nizozemska i Luksemburg udružili su se od 1944. u carinsku uniju Benelux kao preteču europske integracije te danas zajedno broje oko 30,6 milijuna stanovnika na gotovo 75.000 km². Uz velike luke Rotterdam i Antwerpen, institucije EU-a u Bruxellesu i financijsko središte Luksemburg, ova gusto naseljena regija ključna je za europsku trgovinu.",
+      "overview_en": "Belgium, the Netherlands and Luxembourg pioneered European customs integration from 1944 onward and today combine roughly 30.6 million people across nearly 75,000 square kilometres. Anchored by Rotterdam and Antwerp's mega-ports, EU headquarters in Brussels and Luxembourg's financial hub, the dense lowland union forms a core logistics and diplomatic crossroads.",
+      "neighboring_countries": [
+        "Deutschland",
+        "Frankreich"
+      ],
+      "languages_list": [
+        "Niederländisch",
+        "Französisch",
+        "Deutsch",
+        "Luxemburgisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "assets/flags/benelux.svg"
+    },
+    {
+      "id": "tschechoslowakei",
+      "name": "Tschechoslowakei (heute)",
+      "official_name": "Gebiet Tschechiens und der Slowakei (heutige Summen)",
+      "capital": "Prag",
+      "region": "Mitteleuropa",
+      "state_form": "Gedachte Union Tschechiens & der Slowakei",
+      "population": "ca. 16,3 Mio.",
+      "area_km2": "127.902 km2",
+      "currency": "Tschechische Krone (CZK), Euro (EUR)",
+      "language": "Tschechisch, Slowakisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+420 / +421",
+      "internet_tld": ".cz / .sk",
+      "landlocked": "Ja",
+      "overview": "Auf dem Gebiet der früheren Tschechoslowakei leben heute in Tschechien und der Slowakei zusammen rund 16,3 Millionen Menschen auf 127.902 Quadratkilometern – von den böhmischen Randgebirgen bis in die Hohe Tatra. Prag und Bratislava pflegen nach der friedlichen Trennung 1993 weiterhin engste politische, sprachliche und wirtschaftliche Verbindungen. Automobilbau, Maschinenbau, Brauwesen und Software prägen die Region.",
+      "overview_hr": "Na području nekadašnje Čehoslovačke u današnjoj Češkoj i Slovačkoj zajedno živi oko 16,3 milijuna stanovnika na 127.902 km², od čeških gorja do Visokih Tatri. Prag i Bratislava nakon mirnog razdruživanja 1993. održavaju iznimno bliske kulturne i gospodarske veze, s jakim osloncem na automobilsku i strojarsku industriju.",
+      "overview_en": "Measured today across Czechia and Slovakia, the territory of former Czechoslovakia encompasses roughly 16.3 million people over 127,902 square kilometres from the Bohemian ridges to the High Tatras. Prague and Bratislava maintain unusually close cultural, linguistic and economic ties following their peaceful 1993 split, anchored in automotive manufacturing and engineering.",
+      "neighboring_countries": [
+        "Deutschland",
+        "Polen",
+        "Ukraine",
+        "Ungarn",
+        "Österreich"
+      ],
+      "languages_list": [
+        "Tschechisch",
+        "Slowakisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "assets/flags/tschechoslowakei.svg"
+    },
+    {
+      "id": "korsika",
+      "name": "Korsika",
+      "official_name": "Collectivité de Corse",
+      "capital": "Ajaccio",
+      "region": "Südeuropa",
+      "state_form": "Region in Frankreich",
+      "population": "ca. 355.000",
+      "area_km2": "8.722 km2",
+      "currency": "Euro (EUR)",
+      "language": "Französisch, Korsisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+33",
+      "internet_tld": ".fr",
+      "landlocked": "Nein",
+      "overview": "Die Gebirgsinsel Korsika im Mittelmeer bildet als Gebietskörperschaft mit Sonderstatus innerhalb Frankreichs die Heimat der korsischen Sprache und starker Autonomiebestrebungen. Hauptstadt ist Ajaccio, der Geburtsort Napoleon Bonapartes; die steilen Granitgipfel ragen bis über 2.700 Meter dicht über türkisfarbenen Buchten empor. Tourismus, Wein, Oliven und Kastanienprägen die Insel.",
+      "overview_hr": "Planinski otok Korzika u Sredozemnome moru ima poseban samoupravni status unutar Francuske te njeguje korziški jezik i snažan otočni identitet. Glavni grad Ajaccio rodno je mjesto Napoleona Bonapartea, a strmi vrhovi uzdižu se iznad 2.700 metara tik uz tirkizne uvale. Turizam, vino i maslinarstvo nose gospodarstvo.",
+      "overview_en": "Rising sharply from the Mediterranean, the mountainous island of Corsica holds special territorial status within France, nurturing the Corsican language and active autonomy politics. Ajaccio is the capital and birthplace of Napoleon Bonaparte, while granite peaks exceed 2,700 metres right behind coastal coves. Tourism, wine and local produce drive the island economy.",
+      "neighboring_countries": [
+        "Sardinien"
+      ],
+      "languages_list": [
+        "Französisch",
+        "Korsisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "assets/flags/korsika.svg"
+    },
+    {
+      "id": "bretagne",
+      "name": "Bretagne",
+      "official_name": "Région Bretagne",
+      "capital": "Rennes",
+      "region": "Westeuropa",
+      "state_form": "Region in Frankreich",
+      "population": "ca. 3,43 Mio.",
+      "area_km2": "27.208 km2",
+      "currency": "Euro (EUR)",
+      "language": "Französisch, Bretonisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+33",
+      "internet_tld": ".bzh",
+      "landlocked": "Nein",
+      "overview": "Die Halbinsel Bretagne im äußersten Nordwesten Frankreichs pflegt ihr keltisches Erbe mit dem Bretonischen als verwandter Sprache zum Walisischen und eigenen Musik- und Seefahrertraditionen. Hauptstadt ist die Universitäts- und Technologiestadt Rennes; raue Atlantikklippen, die Menhire von Carnac und Brest prägen die Küste. Agrarwirtschaft, Schiffbau, Digitalwirtschaft und Küstentourismus tragen die Region.",
+      "overview_hr": "Poluotok Bretanja na krajnjem sjeverozapadu Francuske čuva keltsku baštinu, bretonski jezik srodan velškome te snažnu pomorsku tradiciju. Glavni grad je sveučilišni Rennes, a prepoznatljivi su megaliti Carnaca i strme atlantske litice. Poljoprivreda, brodogradnja, tehnologija i turizam nose regiju.",
+      "overview_en": "Jutting into the Atlantic in northwestern France, the Brittany peninsula maintains Celtic roots expressed in the Breton language—akin to Welsh—alongside maritime and folk-music traditions. Rennes is the university and tech capital, while wild cliffs and the Carnac standing stones line the coast. Agri-food, shipbuilding, telecoms and coastal tourism power the region.",
+      "neighboring_countries": [
+        "Normandie",
+        "Pays de la Loire"
+      ],
+      "languages_list": [
+        "Französisch",
+        "Bretonisch",
+        "Gallo"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "assets/flags/bretagne.svg"
+    },
+    {
+      "id": "sardinien",
+      "name": "Sardinien",
+      "official_name": "Regione Autonoma della Sardegna",
+      "capital": "Cagliari",
+      "region": "Südeuropa",
+      "state_form": "Autonome Region in Italien",
+      "population": "ca. 1,57 Mio.",
+      "area_km2": "24.100 km2",
+      "currency": "Euro (EUR)",
+      "language": "Italienisch, Sardisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+39",
+      "internet_tld": ".it",
+      "landlocked": "Nein",
+      "overview": "Sardinien ist die zweitgrößte Insel des Mittelmeers und besitzt als autonome Region Italiens eine eigene Kultur, die bronzezeitlichen Nuraghen-Türme und mit dem Sardischen eine der konservativsten romanischen Sprachen. Hauptstadt ist die Hafenstadt Cagliari im Süden, während die Costa Smeralda für glasklares Wasser berühmt ist. Tourismus, Schafzucht, Kork und Dienstleistungen tragen die Wirtschaft.",
+      "overview_hr": "Sardinija je drugi najveći otok Sredozemlja i autonomna talijanska regija prepoznatljiva po brončanodobnim kulama nuragima te sardskom jeziku. Glavni grad je luka Cagliari na jugu, dok je obala Costa Smeralda poznata po tirkiznom moru. Turizam, stočarstvo, proizvodnja pluta i usluge čine temelj gospodarstva.",
+      "overview_en": "The second-largest island in the Mediterranean, Sardinia is an autonomous Italian region shaped by Bronze Age Nuraghe stone towers and the distinct Sardinian language. Cagliari serves as the southern port capital while the Costa Smeralda is prized for crystal beaches. Tourism, sheep pastoralism, cork production and services support the island.",
+      "neighboring_countries": [
+        "Korsika"
+      ],
+      "languages_list": [
+        "Italienisch",
+        "Sardisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "assets/flags/sardinien.svg"
+    },
+    {
+      "id": "sizilien",
+      "name": "Sizilien",
+      "official_name": "Regione Siciliana",
+      "capital": "Palermo",
+      "region": "Südeuropa",
+      "state_form": "Autonome Region in Italien",
+      "population": "ca. 4,79 Mio.",
+      "area_km2": "25.832 km2",
+      "currency": "Euro (EUR)",
+      "language": "Italienisch, Sizilianisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+39",
+      "internet_tld": ".it",
+      "landlocked": "Nein",
+      "overview": "Sizilien ist die größte Insel des Mittelmeers und vereint als älteste autonome Region Italiens griechische Tempel von Agrigent, arabisch-normannische Dome in Palermo und mit dem Ätna den höchsten aktiven Vulkan Europas. Rund 4,8 Millionen Einwohner leben zwischen Palermo, Catania und Messina. Landwirtschaft – etwa Zitrusfrüchte, Wein und Oliven –, Hafenlogistik und Kulturtourismus prägen die Insel.",
+      "overview_hr": "Sicilija je najveći otok Sredozemlja i najstarija talijanska autonomna regija u kojoj se spajaju grčki hramovi Agrigenta, arapsko-normanska arhitektura Palerma i vulkan Etna. Između Palerma, Catanije i Messine živi gotovo 4,8 milijuna ljudi. Poljoprivreda, osobito agrumi i vino, te kulturni turizam nose gospodarstvo.",
+      "overview_en": "The largest island in the Mediterranean, Sicily is Italy's oldest autonomous region, uniting Greek temples at Agrigento, Arab-Norman cathedrals in Palermo and Europe's highest active volcano, Mount Etna. Nearly 4.8 million residents live around Palermo, Catania and Messina. Citrus agriculture, wine, shipping and heritage tourism sustain the economy.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Italienisch",
+        "Sizilianisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "assets/flags/sizilien.svg"
+    },
+    {
+      "id": "isle-of-man",
+      "name": "Isle of Man",
+      "official_name": "Isle of Man (Ellan Vannin)",
+      "capital": "Douglas",
+      "region": "Westeuropa",
+      "state_form": "Kronbesitzung (Britische Krone)",
+      "population": "ca. 84.500",
+      "area_km2": "572 km2",
+      "currency": "Manx-Pfund / GBP",
+      "language": "Englisch, Manx",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+44 1624",
+      "internet_tld": ".im",
+      "landlocked": "Nein",
+      "overview": "Die Isle of Man mitten in der Irischen See zwischen Großbritannien und Irland gehört weder zum Vereinigten Königreich noch zur EU, sondern bildet eine selbstverwaltete Kronbesitzung mit dem Tynwald, einem der ältesten ununterbrochen tagenden Parlamente der Welt. Hauptstadt ist Douglas; weltberühmt sind das Motorradrennen Tourist Trophy und die Triskelion-Flagge.",
+      "overview_hr": "Otok Man u Irskom moru između Velike Britanije i Irske nije dio Ujedinjene Kraljevine ni EU-a, nego samoupravni krunski posjed s parlamentom Tynwaldom, jednim od najstarijih na svijetu. Glavni grad je Douglas, a otok je slavan po motociklističkoj utrci TT i zastavi s tri noge.",
+      "overview_en": "Set in the Irish Sea between Great Britain and Ireland, the Isle of Man is a self-governing Crown dependency outside the UK, proud of Tynwald, one of the oldest continuous parliaments on Earth. Douglas is the capital, while the island is world-famous for the Isle of Man TT motorcycle races and its three-legged Triskelion flag.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch",
+        "Manx"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/im.svg"
+    },
+    {
+      "id": "jersey",
+      "name": "Jersey",
+      "official_name": "Bailiwick of Jersey",
+      "capital": "Saint Helier",
+      "region": "Westeuropa",
+      "state_form": "Kronbesitzung (Britische Krone)",
+      "population": "ca. 103.600",
+      "area_km2": "118 km2",
+      "currency": "Jersey-Pfund / GBP",
+      "language": "Englisch, Französisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+44 1534",
+      "internet_tld": ".je",
+      "landlocked": "Nein",
+      "overview": "Jersey ist die größte und südlichste der Kanalinseln vor der Küste der Normandie und regiert sich als britische Kronbesitzung außerhalb des Vereinigten Königreichs mit eigener Gesetzgebung und Steuerhoheit selbst. Hauptstadt ist der Hafen Saint Helier; neben dem globalen Finanzsektor ist die Insel Namensgeber der berühmten Jersey-Milchrinder und des Strickstoffs.",
+      "overview_hr": "Jersey je najveći i najjužniji od Kanalskih otoka uz obalu Normandije te kao samoupravni krunski posjed ima vlastite zakone i porezni sustav izvan Ujedinjene Kraljevine. Glavni grad je luka Saint Helier, a otok je poznat po financijskim uslugama i čuvenom govedu pasmine jersey.",
+      "overview_en": "The largest and southernmost Channel Island near the Normandy coast, Jersey is a self-governing Crown dependency with its own parliament and legal system outside the UK. Saint Helier is the bustling port capital, while the island pairs global financial services with its famous Jersey dairy cattle heritage.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch",
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/je.svg"
+    },
+    {
+      "id": "guernsey",
+      "name": "Guernsey",
+      "official_name": "Bailiwick of Guernsey",
+      "capital": "Saint Peter Port",
+      "region": "Westeuropa",
+      "state_form": "Kronbesitzung (Britische Krone)",
+      "population": "ca. 64.800",
+      "area_km2": "78 km2",
+      "currency": "Guernsey-Pfund / GBP",
+      "language": "Englisch, Französisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+44 1481",
+      "internet_tld": ".gg",
+      "landlocked": "Nein",
+      "overview": "Die Vogtei Guernsey umfasst neben der Hauptinsel auch die kleineren Kanalinseln Alderney, Sark und Herm im Ärmelkanal und bildet wie Jersey eine selbstverwaltete britische Kronbesitzung. Hauptstadt ist das am Hang gelegene Saint Peter Port, wo Victor Hugo einst im Exil „Die Elenden“ schrieb. Finanzen, Online-Unternehmen, Blumenanbau und Tourismus prägen das Gebiet.",
+      "overview_hr": "Guernsey uz glavni otok obuhvaća i susjedne otočiće Alderney, Sark i Herm u La Mancheu kao samoupravni krunski posjed izvan Ujedinjene Kraljevine. Glavni grad je slikoviti Saint Peter Port, gdje je Victor Hugo napisao 'Jadnike'. Financije, digitalne usluge i turizam nose gospodarstvo.",
+      "overview_en": "Encompassing Guernsey alongside tiny Alderney, Sark and Herm in the English Channel, the Bailiwick of Guernsey governs itself independently from the UK as a Crown dependency. Its terraced capital Saint Peter Port famously hosted Victor Hugo while he wrote Les Misérables. Finance, digital registries, horticulture and tourism sustain the islands.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch",
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/gg.svg"
+    },
+    {
+      "id": "falklandinseln",
+      "name": "Falklandinseln",
+      "official_name": "Falkland Islands (Islas Malvinas)",
+      "capital": "Stanley",
+      "region": "Südamerika",
+      "state_form": "Britisches Überseegebiet",
+      "population": "ca. 3.700",
+      "area_km2": "12.173 km2",
+      "currency": "Falkland-Pfund (FKP)",
+      "language": "Englisch",
+      "time_zone": "UTC-03:00",
+      "calling_code": "+500",
+      "internet_tld": ".fk",
+      "landlocked": "Nein",
+      "overview": "Die kargen, windumtosten Falklandinseln im Südatlantik östlich Patagoniens sind ein selbstverwaltetes britisches Überseegebiet, das zugleich von Argentinien beansprucht wird. Rund drei Viertel der Einwohner leben in der bunten Hafenstadt Stanley, während Millionen Pinguine und Seevögel die über siebenhundert Inseln bevölkern. Fischerei, Schafwolle und Naturtourismus tragen die Wirtschaft.",
+      "overview_hr": "Vjetrovito otočje u južnom Atlantiku istočno od Patagonije samoupravni je britanski prekomorski teritorij na koji pravo polaže i Argentina. Većina stanovnika živi u gradiću Stanleyju, a stotine otoka naseljavaju milijuni pingvina i morskih ptica. Ribarstvo, vuna i eko-turizam čine temelj gospodarstva.",
+      "overview_en": "Windswept in the South Atlantic east of Patagonia, the Falkland Islands are a self-governing British Overseas Territory also claimed by Argentina as the Islas Malvinas. Most residents live in colourful Stanley, outnumbered vastly by penguins, sheep and seabirds across over seven hundred islands. Squid fisheries, wool and wildlife tourism anchor life there.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-03:00"
+      ],
+      "flag_image": "https://flagcdn.com/fk.svg"
+    },
+    {
+      "id": "sealand",
+      "name": "Sealand",
+      "official_name": "Fürstentum Sealand",
+      "capital": "Roughs Tower",
+      "region": "Westeuropa",
+      "state_form": "Mikronation",
+      "population": "ca. 50",
+      "area_km2": "0,004 km2",
+      "currency": "Sealand-Dollar",
+      "language": "Englisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+44",
+      "internet_tld": "keine (.uk-Nähe)",
+      "landlocked": "Nein",
+      "overview": "Das Fürstentum Sealand auf der ehemaligen britischen Flak-Plattform Roughs Tower zwölf Kilometer vor der Küste Suffolks in der Nordsee ist die wohl berühmteste Mikronation der Welt. Seit 1967 erhebt die Familie Bates Anspruch auf Souveränität und vergibt eigene Pässe, Adelstitel, Briefmarken und Sealand-Dollar-Münzen, bleibt völkerrechtlich jedoch unanerkannt.",
+      "overview_hr": "Kneževina Sealand na nekadašnjoj britanskoj pomorskoj platformi Roughs Tower dvanaest kilometara od obale Engleske najpoznatija je mikronacija na svijetu. Od 1967. obitelj Bates proglašava suverenitet te izdaje vlastite putovnice, poštanske marke i kolekcionarske kovanice bez međunarodnog priznanja.",
+      "overview_en": "Sitting atop the former British sea fort Roughs Tower twelve kilometres off Suffolk in the North Sea, the Principality of Sealand is the world's best-known micronation. Declared in 1967 by the Bates family, it issues symbolic passports, stamps and collector titles while remaining unrecognised as a sovereign state under international law.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "assets/flags/sealand.svg"
+    },
+    {
+      "id": "sansibar",
+      "name": "Sansibar",
+      "official_name": "Revolutionäre Regierung Sansibar",
+      "capital": "Sansibar-Stadt",
+      "region": "Ostafrika",
+      "state_form": "Halbautonomer Landesteil (Tansania)",
+      "population": "ca. 1,89 Mio.",
+      "area_km2": "2.461 km2",
+      "currency": "Tansania-Schilling (TZS)",
+      "language": "Swahili, Englisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+255",
+      "internet_tld": ".tz",
+      "landlocked": "Nein",
+      "overview": "Der Inselarchipel Sansibar – vor allem Unguja und Pemba – vor der Küste Ostafrikas vereinigte sich 1964 mit Tanganjika zu Tansania, behielt jedoch als halbautonomer Landesteil einen eigenen Präsidenten, ein eigenes Parlament und eigene Regierung. Die historische Altstadt Stone Town ist UNESCO-Welterbe; Gewürznelken, Muskatnuss und Badetourismus prägen die Inselgruppe.",
+      "overview_hr": "Otočje Zanzibar (ponajprije Unguja i Pemba) uz obalu istočne Afrike ujedinilo se 1964. s Tanganjikom u Tanzaniju, ali je zadržalo poluautonomiju s vlastitim predsjednikom i parlamentom. Povijesna jezgra Stone Towna pod zaštitom je UNESCO-a, a klinčići, začini i turizam nose gospodarstvo.",
+      "overview_en": "Located off East Africa's coast, the Zanzibar archipelago (principally Unguja and Pemba) united with Tanganyika in 1964 to form Tanzania while retaining semi-autonomy with its own president and legislature. UNESCO-listed Stone Town showcases Swahili, Arab and maritime heritage alongside clove spice farming and coastal tourism.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Swahili",
+        "Englisch",
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "assets/flags/sansibar.svg"
+    },
+    {
+      "id": "osterinsel",
+      "name": "Osterinsel (Rapa Nui)",
+      "official_name": "Rapa Nui (Isla de Pascua)",
+      "capital": "Hanga Roa",
+      "region": "Ozeanien",
+      "state_form": "Sondergebiet (Chile)",
+      "population": "ca. 8.700",
+      "area_km2": "163,6 km2",
+      "currency": "Chilenischer Peso (CLP)",
+      "language": "Spanisch, Rapa Nui",
+      "time_zone": "UTC-06:00",
+      "calling_code": "+56",
+      "internet_tld": ".cl",
+      "landlocked": "Nein",
+      "overview": "Die Osterinsel (Rapa Nui) gehört zu den abgelegensten bewohnten Inseln der Welt, liegt mitten im südöstlichen Pazifik über 3.500 Kilometer westlich des chilenischen Festlands und genießt innerhalb Chiles einen Sonderstatus. Weltberühmt sind die rund tausend monumentalen Moai-Steinstatuen der polynesischen Ureinwohner. Hauptort Hanga Roa und die ganze Insel leben vor allem vom Kulturtourismus.",
+      "overview_hr": "Uskršnji otok (Rapa Nui) jedan je od najizoliranijih naseljenih otoka na Zemlji, više od 3.500 kilometara zapadno od čileanskog kopna u Tihom oceanu, s posebnim statusom unutar Čilea. Svjetski je slavan po gotovo tisuću kamenih kipova moaija polinezijske kulture. Jedino veće mjesto je Hanga Roa.",
+      "overview_en": "Over 3,500 kilometres west of mainland Chile in the southeastern Pacific, Easter Island (Rapa Nui) is one of Earth's most isolated inhabited places and holds special territory status under Chile. It is famed worldwide for nearly a thousand monumental stone Moai statues carved by Polynesian Rapa Nui ancestors, drawing cultural tourism to the main town of Hanga Roa.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Spanisch",
+        "Rapa Nui"
+      ],
+      "timezones_list": [
+        "UTC-06:00"
+      ],
+      "flag_image": "assets/flags/osterinsel.svg"
     }
   ]
 }
