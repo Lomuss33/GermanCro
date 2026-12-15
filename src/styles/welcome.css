@@ -329,15 +329,40 @@ body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn {
   transition: background-color 180ms ease;
 }
 
-#onboardingDialog.is-card-start.is-welcome .onboarding-primary-icon::before {
+/* Just the play triangle. It breathes while waiting; on hover it glides
+   right with a faint trail (::after) behind it; on launch both streak out.
+   `translate` and `scale` are separate properties, so the breathing and
+   the glide combine instead of overriding each other. */
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-icon::before,
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-icon::after {
   content: "";
-  width: clamp(52px, 6.5vw, 76px);
-  height: clamp(52px, 6.5vw, 76px);
+  grid-area: 1 / 1;
+  width: clamp(46px, 5.6vw, 64px);
+  height: clamp(46px, 5.6vw, 64px);
   background: url("../../assets/icons/play-launch.svg") center / contain no-repeat;
-  filter: drop-shadow(0 2px 2px rgba(5, 31, 18, .34));
-  transform: translateX(0) scale(1);
-  transition: transform 360ms cubic-bezier(.2, .8, .2, 1), filter 220ms ease;
-  transform-origin: center;
+  transform-origin: 40% 50%;
+  translate: 0 0;
+  transition: translate 420ms cubic-bezier(.2, .8, .2, 1), opacity 260ms ease, filter 220ms ease;
+}
+
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-icon::before {
+  z-index: 1;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .28));
+  animation: welcome-play-breathe 2.6s ease-in-out infinite;
+}
+
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-icon::after {
+  opacity: 0;
+  filter: blur(1px);
+}
+
+html[data-effects="reduced"] #onboardingDialog.is-card-start.is-welcome .onboarding-primary-icon::before {
+  animation: none;
+}
+
+@keyframes welcome-play-breathe {
+  0%, 100% { scale: 1; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .28)); }
+  50% { scale: 1.07; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .28)) drop-shadow(0 0 14px rgba(255, 255, 255, .55)); }
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-copy {
@@ -527,23 +552,33 @@ body #onboardingDialog.is-card-start.is-welcome :is(.onboarding-secondary-btn, .
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn:is(:hover, :focus-visible) .onboarding-primary-icon::before {
-  transform: translateX(clamp(18px, 3vw, 30px)) scale(1.1);
-  filter: drop-shadow(0 3px 5px rgba(5, 31, 18, .42)) brightness(1.08);
+  translate: clamp(18px, 3vw, 30px) 0;
+  scale: 1.1;
+  animation: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .3)) drop-shadow(0 0 16px rgba(255, 255, 255, .6));
+}
+
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn:is(:hover, :focus-visible) .onboarding-primary-icon::after {
+  opacity: .32;
+  translate: calc(clamp(18px, 3vw, 30px) - 14px) 0;
 }
 
 #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn.is-launching .onboarding-primary-icon::before {
-  animation: welcome-play-launch 210ms cubic-bezier(.18, .82, .28, 1) both;
+  animation: welcome-play-launch 260ms cubic-bezier(.5, 0, .75, 0) both;
+}
+
+#onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn.is-launching .onboarding-primary-icon::after {
+  animation: welcome-play-trail 260ms cubic-bezier(.5, 0, .75, 0) 30ms both;
 }
 
 @keyframes welcome-play-launch {
-  from {
-    opacity: 1;
-    transform: translateX(clamp(18px, 3vw, 30px)) scale(1.1);
-  }
-  to {
-    opacity: .28;
-    transform: translateX(calc(50cqw - clamp(48px, 6vw, 66px))) scale(.72);
-  }
+  from { opacity: 1; translate: clamp(18px, 3vw, 30px) 0; scale: 1.1; }
+  to { opacity: 0; translate: calc(50cqw - clamp(48px, 6vw, 66px)) 0; scale: .8; }
+}
+
+@keyframes welcome-play-trail {
+  from { opacity: .4; translate: calc(clamp(18px, 3vw, 30px) - 14px) 0; scale: 1.05; }
+  to { opacity: 0; translate: calc(50cqw - clamp(48px, 6vw, 66px) - 40px) 0; scale: .7; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -586,7 +621,8 @@ body.is-keyboard-navigation #onboardingDialog.is-card-start.is-welcome button:fo
   #onboardingDialog.is-card-start.is-welcome .onboarding-actions button { gap: 6px; font-size: 12px; padding-inline: 7px; }
   body #onboardingDialog.is-card-start.is-welcome .onboarding-actions .onboarding-primary-btn { font-size: 16px; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-icon { width: 76px; }
-  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-icon::before { width: 46px; height: 46px; }
+  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-icon::before,
+  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-icon::after { width: 42px; height: 42px; }
   body #onboardingDialog.is-card-start.is-welcome .onboarding-primary-btn { --welcome-strip-h: 17px; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-copy { gap: 3px; padding-inline: 76px 86px; }
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-hint { font-size: 9px; }
@@ -622,6 +658,7 @@ body.is-keyboard-navigation #onboardingDialog.is-card-start.is-welcome button:fo
   body #onboardingDialog.is-card-start.is-welcome button,
   body #onboardingDialog.is-card-start.is-welcome button::after,
   #onboardingDialog.is-card-start.is-welcome .onboarding-primary-icon::before,
+  #onboardingDialog.is-card-start.is-welcome .onboarding-primary-icon::after,
   body #onboardingDialog.is-card-start.is-welcome button .onboarding-language-flag {
     animation: none;
     transition: none;

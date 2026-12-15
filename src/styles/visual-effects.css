@@ -31,14 +31,14 @@ body[data-learning-mode="hr"] {
     #275fbd 69% 100%);
 }
 
-body.has-promoted-onboarding-title #heroStage > .site-title-row.has-install-guides {
-  grid-template-columns: minmax(0, 1fr);
-  column-gap: 0;
-}
-
+/* Start screen: the welcome title takes the game title's own cell, at its
+   fitted size and spacing (welcome-card-anchor.js mirrors them). The game
+   title and the install guides stay laid out but invisible, so the row
+   keeps the exact shape it has after Play and the game title keeps
+   fitting itself (a hidden-by-display title has no width to fit). */
 body.has-promoted-onboarding-title #heroStage > .site-title-row .title-guide,
 body.has-promoted-onboarding-title #heroStage > .site-title-row > .site-title:not(#onboardingTitle) {
-  display: none;
+  visibility: hidden;
 }
 
 body.has-promoted-onboarding-title #heroStage > .site-title-row > #onboardingTitle.site-title {
@@ -50,11 +50,19 @@ body.has-promoted-onboarding-title #heroStage > .site-title-row > #onboardingTit
   font-family: "Segoe UI Black", "Arial Black", Tahoma, sans-serif;
   font-size: var(--promoted-title-font-size, var(--pretext-font-size, clamp(16px, 5.2vw, 21px)));
   font-weight: 900;
-  letter-spacing: -0.058em;
+  letter-spacing: var(--promoted-title-letter-spacing, -0.045em);
   line-height: var(--promoted-title-line-height, var(--pretext-line-height, 1.05));
   text-align: center;
   overflow-wrap: normal;
   pointer-events: auto;
+}
+
+body.has-promoted-onboarding-title #heroStage > .site-title-row.has-install-guides > #onboardingTitle.site-title {
+  grid-column: 2;
+}
+
+body.has-promoted-onboarding-title #heroStage > .site-title-row > #onboardingTitle.site-title :is(.pretext-line, .site-title-letter) {
+  letter-spacing: inherit;
 }
 
 body.has-promoted-onboarding-title #heroStage > .site-title-row > #onboardingTitle.site-title:focus,

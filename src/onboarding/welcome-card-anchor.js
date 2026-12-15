@@ -13,6 +13,9 @@ export function createWelcomeCardAnchor({
     nextSibling: elements.title?.nextSibling || null,
   };
   let promotedTitle = false;
+  // While promoted, the welcome title mirrors the game title, which stays
+  // laid out (invisible) in its own cell and keeps re-fitting itself.
+  let titleMirror = null;
   let titleProgress = 0;
   const titleSequence = "germancro";
 
@@ -125,14 +128,46 @@ export function createWelcomeCardAnchor({
       restoreWelcomeTitle();
       return;
     }
-    const appTitleStyles = window.getComputedStyle(appTitle);
-    titleRow.style.setProperty("--promoted-title-font-size", appTitleStyles.fontSize);
-    titleRow.style.setProperty("--promoted-title-line-height", appTitleStyles.lineHeight);
     if (elements.title.parentElement !== titleRow) {
       appTitle.after(elements.title);
     }
     promotedTitle = true;
     document.body.classList.add("has-promoted-onboarding-title");
+    mirrorAppTitle(titleRow, appTitle);
+  }
+
+  // Copy the game title's fitted size, line height and letter spacing onto
+  // the welcome title, now and whenever the game title re-fits (language
+  // switch, resize). A game title without width (not laid out yet) is
+  // skipped, so a fallback size never leaks into the welcome title.
+  function syncTitleMirror(titleRow, appTitle) {
+    if (appTitle.clientWidth <= 0) {
+      return;
+    }
+    const styles = window.getComputedStyle(appTitle);
+    const line = appTitle.querySelector(".pretext-line");
+    titleRow.style.setProperty("--promoted-title-font-size", styles.fontSize);
+    titleRow.style.setProperty("--promoted-title-line-height", styles.lineHeight);
+    titleRow.style.setProperty("--promoted-title-letter-spacing", window.getComputedStyle(line || appTitle).letterSpacing);
+  }
+
+  function mirrorAppTitle(titleRow, appTitle) {
+    syncTitleMirror(titleRow, appTitle);
+    if (titleMirror?.appTitle === appTitle) {
+      return;
+    }
+    titleMirror?.observer.disconnect();
+    if (typeof window.MutationObserver !== "function") {
+      titleMirror = null;
+      return;
+    }
+    const observer = new window.MutationObserver(() => {
+      if (promotedTitle) {
+        syncTitleMirror(titleRow, appTitle);
+      }
+    });
+    observer.observe(appTitle, { attributes: true, attributeFilter: ["style", "class"], childList: true });
+    titleMirror = { appTitle, observer };
   }
 
   function restoreWelcomeTitle() {
@@ -147,9 +182,12 @@ export function createWelcomeCardAnchor({
       }
     }
     promotedTitle = false;
+    titleMirror?.observer.disconnect();
+    titleMirror = null;
     document.body.classList.remove("has-promoted-onboarding-title");
     document.querySelector("#heroStage > .site-title-row")?.style.removeProperty("--promoted-title-font-size");
     document.querySelector("#heroStage > .site-title-row")?.style.removeProperty("--promoted-title-line-height");
+    document.querySelector("#heroStage > .site-title-row")?.style.removeProperty("--promoted-title-letter-spacing");
   }
 
   window.addEventListener("keydown", (event) => {
