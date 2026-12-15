@@ -789,3 +789,14 @@ body #searchPanel .grammar-reference-intro > .grammar-reference-description:not(
   text-align: center;
   text-wrap: balance;
 }
+
+/* The flag dock floats over the page: only the flags take taps, the gaps
+   and padding around them let taps through to whatever lies beneath (the
+   footer's corner zones on phones). */
+body .language-dock:not(#_):not(.is-scroll-hidden) {
+  pointer-events: none;
+}
+
+body .language-dock:not(#_) .language-dock-btn {
+  pointer-events: auto;
+}

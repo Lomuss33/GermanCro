@@ -37,6 +37,13 @@ body > .site-footer .site-footer-links:not(#_) {
   justify-content: center;
   gap: 0;
   margin: 0;
+  /* The row itself lets clicks through to the corner zones beside the
+     links; the links take their own. */
+  pointer-events: none;
+}
+
+body > .site-footer .site-footer-links > .site-footer-btn:not(#_) {
+  pointer-events: auto;
 }
 
 body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_) {
@@ -74,16 +81,44 @@ body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_)
   transition: color .2s ease;
 }
 
-/* Hairline between neighbours. */
-body > #siteFooter .site-footer-links > .site-footer-btn + .site-footer-btn:not(#_):not(#_):not(#_)::before {
+/* Hairline between neighbours: a 1px background line, so ::before stays
+   free for the corner zones below. */
+body > #siteFooter .site-footer-links > .site-footer-btn + .site-footer-btn:not(#_):not(#_):not(#_) {
+  background: linear-gradient(rgba(255, 255, 255, .14), rgba(255, 255, 255, .14)) left center / 1px 14px no-repeat !important;
+}
+
+/* Corner zones (site-footer.js measures them): back to top owns the
+   bottom-right corner, the website link the bottom-left one. Each zone is
+   the link's own ::before, L-shaped around the title; on hover a soft glow
+   rises from its corner so the bigger target explains itself. */
+body > #siteFooter .site-footer-links > .site-footer-btn.has-corner-zone:not(#_):not(#_):not(#_)::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 50%;
-  width: 1px;
-  height: 14px;
-  background: rgba(255, 255, 255, .14);
-  transform: translateY(-50%);
+  z-index: -1;
+  top: 0;
+  left: var(--zone-x, 0px);
+  width: var(--zone-w, 100%);
+  height: var(--zone-h, 100%);
+  clip-path: var(--zone-clip, none);
+  background: radial-gradient(85% 130% at var(--zone-corner, 100% 100%), rgba(var(--v-accent-rgb, 255, 206, 0), .2), transparent 72%);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+body > #siteFooter #siteFooterLink.has-corner-zone:not(#_) {
+  --zone-corner: 0% 100%;
+}
+
+body > #siteFooter .site-footer-links > .site-footer-btn.has-corner-zone:not(#_):not(#_):not(#_):is(:hover, :focus-visible)::before {
+  opacity: 1;
+}
+
+body > #siteFooter #siteFooterTop:not(#_) svg {
+  transition: translate .25s cubic-bezier(.2, .8, .2, 1);
+}
+
+body > #siteFooter #siteFooterTop:not(#_):is(:hover, :focus-visible) svg {
+  translate: 0 -3px;
 }
 
 /* The accent line under the text, drawn in on hover and focus. */
