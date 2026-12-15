@@ -1,0 +1,160 @@
+/* Each activity retains the shared title and footer. */
+body[data-page="typing"] > :is(#readingPanel, #searchPanel, .facts-panel),
+body[data-page="reading"] > :is(#phoneGuideBar, #searchToolsPanel, #catPanel, #authorPanel, .facts-panel),
+body[data-page="quiz"] > :is(#phoneGuideBar, #searchToolsPanel, #catPanel, #authorPanel, #readingPanel, #searchPanel),
+body[data-page]:not([data-page="typing"]) #heroStage > .stats-bar,
+body[data-page]:not([data-page="typing"]) #heroStage > .card:not(:has(#onboardingDialog[open])) { display: none !important; }
+body[data-page]:not([data-page="typing"]) #heroStage { height: auto; }
+body[data-page] { padding-bottom: 125px; }
+body[data-page="reading"] > #readingPanel, body[data-page="quiz"] > .facts-panel { min-height: calc(100dvh - 125px); }
+body[data-page] #arrowDock { display: none; }
+@media (min-width: 768px) and (min-height: 600px) and (any-pointer: fine) { body[data-page] #arrowDock { display: grid; } }
+@media (min-width: 768px) and (min-height: 600px) { body[data-page].has-hardware-keyboard #arrowDock { display: grid; } }
+body[data-page]:not([data-page="typing"]) #arrowDock { opacity: .35; }
+body[data-learning-mode="de"] .page-dock { --page-accent: #ffd600; }
+body[data-learning-mode="en"] .page-dock { --page-accent: #44a6ff; }
+body[data-learning-mode="hr"] .page-dock { --page-accent: #ff526b; }
+body .page-dock {
+  --page-accent: #ffd600;
+  position: fixed;
+  z-index: 15;
+  left: 50%;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  isolation: isolate;
+  display: flex;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+body .page-dock button {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  min-height: 48px;
+  gap: 7px;
+  padding: 0 15px;
+  border: 1px solid rgba(202,239,255,.55);
+  border-radius: 999px;
+  background:
+    linear-gradient(165deg, rgba(235,253,255,.24) 0%, rgba(162,226,255,.09) 40%, transparent 52%),
+    linear-gradient(145deg, rgba(59,134,182,.24), rgba(4,17,32,.58) 75%);
+  backdrop-filter: blur(15px) saturate(155%);
+  -webkit-backdrop-filter: blur(15px) saturate(155%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 -2px 0 rgba(7,22,38,.44), inset 1px 0 0 rgba(190,238,255,.16), 0 3px 0 rgba(1,10,19,.55), 0 8px 18px rgba(0,0,0,.4);
+  color: #fff;
+  text-shadow: 0 1px 3px #00111f, 0 0 8px rgba(0,0,0,.7);
+  font: 600 12px/1.1 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, filter .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+body .page-dock button::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: 3px;
+  left: 13%;
+  width: 52%;
+  height: 1px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.9), transparent);
+  box-shadow: 0 0 5px rgba(178,235,255,.8);
+}
+body .page-dock button[aria-current="page"] {
+  color: #fff;
+  border-color: rgba(215,249,255,.9);
+  background:
+    linear-gradient(160deg, rgba(236,253,255,.31), rgba(147,227,255,.10) 43%, transparent 55%),
+    linear-gradient(145deg, rgba(14,150,209,.46), rgba(3,27,51,.72));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 0 var(--page-accent), 0 3px 0 rgba(1,10,19,.55), 0 6px 21px rgba(17,177,255,.35);
+}
+@media (hover: hover) and (pointer: fine) {
+  body .page-dock button:hover {
+    transform: translateY(-4px) scale(1.035);
+    border-color: rgba(234,252,255,.95);
+    box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(43,180,255,.55), 0 6px 0 rgba(1,10,19,.4), 0 12px 24px rgba(0,147,255,.3);
+  }
+}
+body .page-dock button:active {
+  transform: translateY(2px) scale(.98);
+  box-shadow: inset 0 2px 6px rgba(0,12,24,.5), 0 1px 0 rgba(1,10,19,.6);
+}
+body .page-dock button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+body .page-dock svg { width: 19px; height: 19px; flex: none; }
+body #heroStage > .site-title-row > .site-title:not(#onboardingTitle), body > #siteFooter .site-footer-title:not(#_) {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: clamp(30px,5vw,48px);
+  font-weight: 300;
+}
+body #heroStage > .site-title-row > .site-title:not(#onboardingTitle) .site-title-letter, body > #siteFooter .site-footer-title:not(#_) .site-title-letter {
+  color: #fff; -webkit-text-fill-color: #fff; -webkit-text-stroke: 0; background: none; text-shadow: none; filter: none; transform: none; font-weight: inherit;
+}
+body #heroStage > .site-title-row > .site-title:not(#onboardingTitle) .site-title-letter::before, body #heroStage > .site-title-row > .site-title:not(#onboardingTitle) .site-title-letter::after, body > #siteFooter .site-footer-title:not(#_) .site-title-letter::before, body > #siteFooter .site-footer-title:not(#_) .site-title-letter::after { content: none; }
+@media (max-width: 700px) {
+  body .page-dock { bottom: calc(max(4px, env(safe-area-inset-bottom)) + 61px + env(keyboard-inset-height, 0px)); gap: 6px; }
+  body .page-dock button { min-width: 0; min-height: 44px; padding: 0 12px; font-size: 11px; }
+  body .page-dock svg { width: 17px; height: 17px; }
+  body .page-dock::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none; left: 50%; top: 0; bottom: -62px; width: min(120vw, 480px);
+    transform: translateX(-50%) skewX(-5deg);
+    background: conic-gradient(from 330deg at 50% 100%, transparent 0deg, rgba(0,0,0,.62) 19deg, rgba(0,0,0,.97) 30deg, rgba(0,0,0,.62) 41deg, transparent 60deg);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.32) 28%, #000 65%);
+    mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.32) 28%, #000 65%);
+  }
+  body #languageDock:not(#_) {
+    z-index: 16;
+    left: 50%; right: auto;
+    bottom: calc(max(4px, env(safe-area-inset-bottom)) + env(keyboard-inset-height, 0px));
+    gap: 2px; padding: 0 4px;
+    transform-origin: bottom center;
+    transform: translateX(-50%);
+  }
+  body #languageDock:not(#_)::before { content: none; }
+  body #languageDock.is-scroll-hidden:not(#_), body #languageDock.is-zoom-hidden:not(#_) { translate: none; opacity: 1; visibility: visible; pointer-events: auto; }
+  body[data-page] #languageDock .language-dock-btn:not(#_) { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+  body[data-page] #languageDock .language-dock-btn:not(#_) .language-dock-flag { width: 28px; height: 19px; }
+  body #heroStage > .site-title-row > .site-title:not(#onboardingTitle), body > #siteFooter .site-footer-title:not(#_) { font-size: clamp(27px,8vw,36px); }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body .page-dock button { background: #10243b; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  body .page-dock button[aria-current="page"] { background: #b9ecff; color: #06121e; text-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .page-dock button { transition: none; }
+  body .page-dock button:hover, body .page-dock button:active { transform: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body .page-dock button { background: #10243b; }
+  body .page-dock button[aria-current="page"] { background: #07527b; }
+}
+
+/* Keep the pills usable on narrow devices without crowding the flags. */
+@media (max-width: 330px) {
+  body .page-dock { gap: 4px; }
+  body .page-dock button { padding-inline: 8px; gap: 4px; }
+}
+
+/* Keep the floating controls on stable layers while the page moves beneath. */
+@media (max-width: 700px) {
+  body .page-dock, body #languageDock:not(#_) {
+    transform: translate3d(-50%, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform;
+  }
+  body #languageDock:not(#_) { transition: none; }
+  /* Live backdrop sampling makes glass flicker during mobile scrolling. The
+     translucent tint and highlights remain, without resampling the page. */
+  body .page-dock button { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (max-width: 700px) and (hover: none) {
+  body .page-dock button:active { transform: none; }
+}

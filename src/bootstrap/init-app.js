@@ -1104,6 +1104,7 @@ async function recoverPlayableSession(reason = "unknown", requestedSize = SESSIO
 }
 
 async function startSession(size) {
+  window.dispatchEvent(new window.Event("germancro:session-start"));
   const renderablePool = getRenderablePool(getPool());
   const count = resolveSessionSize(size);
 
@@ -1118,8 +1119,7 @@ async function startSession(size) {
 
   animateStatsOnStart();
 
-  const scrollTarget = heroStageEl || mainCard;
-  scrollTarget.scrollIntoView({
+  mainCard.scrollIntoView({
     behavior: prefersReducedEffects() ? "instant" : "smooth",
     block: "start",
   });
@@ -1477,7 +1477,7 @@ async function initApp() {
     shouldPause: () => onboardingPending || firstRunTour?.isOpen() || Boolean(onboardingDialogEl?.open),
   });
   initLanguageDockAutoHide(document.getElementById("languageDock"), {
-    isEnabled: () => document.body.classList.contains("layout-phone-portrait"),
+    isEnabled: () => !document.querySelector(".page-dock") && document.body.classList.contains("layout-phone-portrait"),
   });
   initGuideTabGap(document.getElementById("answerGuide"));
   initSiteFooter(document.getElementById("siteFooter"));

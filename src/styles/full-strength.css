@@ -1,0 +1,166 @@
+/* Full-strength colours. The page now shows the flag behind every panel, so
+   nothing on top of it may be see-through: text is pure white, pure black or
+   a pure accent; buttons are solid black (or solid accent when chosen). */
+
+/* ── Bottom navigation ─────────────────────────────────────────────── */
+body .page-dock:not(#_)::before { content: none !important; }
+body .page-dock:not(#_) button {
+  border: 1px solid var(--page-accent) !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+  color: #fff !important;
+  text-shadow: none !important;
+  box-shadow: 0 0 0 2px #000, 0 4px 14px rgba(0, 0, 0, .55) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body .page-dock:not(#_) button::before { content: none !important; }
+body .page-dock:not(#_) button[aria-current="page"] {
+  background: var(--page-accent) !important;
+  color: #000 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  body .page-dock:not(#_) button:not([aria-current="page"]):hover { background: #111 !important; }
+}
+body .page-dock:not(#_) button:active { box-shadow: 0 0 0 2px #000 !important; }
+
+/* ── Text that was faded with alpha or opacity ─────────────────────── */
+body :is(.stat-label, .category-badge-meta, #legendCorrect, #legendNext, #legendWrong,
+  .round-timer-value, #enterHintLabel, #settingsPanelTitleText, #sliderUnitLabel,
+  .round-tick-label, #catSelectToggleTitle, #catSelectToggleSummary,
+  #factsPanelTitle, #factsPanelSubtitle, .facts-mode-toggle-hint, .facts-switch-btn-label,
+  .state-picker-hint, .state-picker-btn-label,
+  #readingTitle, .reading-source-text, .reading-search-btn, .reading-idea-group,
+  .reading-idea-icon, .reading-idea-word, .grammar-reference-title, .pretext-line--prompt,
+  .grammar-reference-description):not(#_):not(#_):not(#_) {
+  color: #fff !important;
+  -webkit-text-fill-color: currentColor;
+  opacity: 1 !important;
+}
+body .category-badge-meta:not(#_):not(#_):not(#_) { color: inherit !important; }
+
+/* Quiz: stats, timer, keys, skip and the locked note. */
+body #factsContent .facts-quiz :is(.fq-stat-of, .fq-timer, .fq-key, .fq-verdict,
+  .fq-skip-label, .fq-tip-copy small, .fq-result small):not(#_):not(#_) {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+/* Question and answers sit on solid black instead of a glass tint. */
+body #factsContent .facts-quiz :is(.fq-clues, .fq-clues-head, .fq-options):not(#_):not(#_) {
+  background: #000 !important;
+}
+body #factsContent .facts-quiz .fq-option:not(.is-answer):not(.is-wrong):not(#_):not(#_) {
+  background: #000 !important;
+}
+@media (hover: hover) {
+  body #factsContent .facts-quiz .fq-option:not(.is-locked):not(.is-answer):not(.is-wrong):not(#_):not(#_):hover {
+    background: #111 !important;
+  }
+}
+body #factsContent .facts-quiz .fq-seg:not(#_) { border-radius: 0 !important; }
+
+/* ── Quiz settings ─────────────────────────────────────────────────── */
+body #factsContent .fq-settings :is(.fq-set-title, .fq-set-label, .fq-set-record,
+  .fq-set-record-label, .fq-set-level-name, .fq-set-level-icon, .fq-set-seg-value,
+  .fq-set-mode-icon, .fq-set-mode-name, .fq-set-switch-name):not(#_):not(#_) {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+/* Levels: black with a full-colour frame; the chosen one is solid colour. */
+body #factsContent .fq-settings .fq-set-level:not(#_):not(#_) {
+  border-color: rgb(var(--lv)) !important;
+  background: #000 !important;
+  color: #fff !important;
+}
+body #factsContent .fq-settings .fq-set-level:not(#_):not(#_) .fq-set-level-hint {
+  color: rgb(var(--lv)) !important;
+}
+body #factsContent .fq-settings .fq-set-level[aria-checked="true"]:not(#_):not(#_) {
+  background: rgb(var(--lv)) !important;
+}
+body #factsContent .fq-settings .fq-set-level[aria-checked="true"]:not(#_):not(#_) :is(.fq-set-level-name, .fq-set-level-hint) {
+  color: #000 !important;
+  text-shadow: none !important;
+}
+/* Segments: black keys, the chosen one is solid accent with black text. */
+body #factsContent .fq-settings .fq-set-segs:not(#_):not(#_) {
+  border-color: var(--seg, var(--s-accent)) !important;
+  background: #000 !important;
+}
+body #factsContent .fq-settings .fq-set-seg[aria-checked="true"]:not(#_):not(#_) {
+  background: var(--seg) !important;
+}
+body #factsContent .fq-settings .fq-set-seg[aria-checked="true"]:not(#_):not(#_) :is(.fq-set-seg-value, .fq-set-mode-name) {
+  color: #000 !important;
+  text-shadow: none !important;
+}
+body #factsContent .fq-settings .fq-set-seg[aria-checked="true"]:not(#_):not(#_)::after { background: #000 !important; }
+body #factsContent .fq-settings .fq-set-seg[aria-checked="true"] .fq-set-dot { box-shadow: 0 0 0 1px #000; }
+/* Switches: one solid black strip; hints in the accent. */
+body #factsContent .fq-settings .fq-set-switches:not(#_):not(#_) {
+  border: 1px solid var(--s-accent) !important;
+  background: #000 !important;
+}
+body #factsContent .fq-settings .fq-set-switch-hint:not(#_):not(#_) {
+  color: var(--s-accent) !important;
+  opacity: 1 !important;
+}
+body #factsContent .fq-settings .fq-set-name:not(#_):not(#_) {
+  border-color: var(--pc) !important;
+  background: #000 !important;
+}
+body #factsContent .fq-settings .fq-set-name:not(#_):not(#_)::placeholder {
+  color: var(--pc) !important;
+  opacity: 1 !important;
+}
+
+/* ── Game buttons ──────────────────────────────────────────────────── */
+body #catPanel .difficulty-panel button:not(#_):not(#_):not(#_) {
+  border-color: rgb(var(--diff-rgb)) !important;
+  background: #000 !important;
+  color: #fff !important;
+}
+body #catPanel .difficulty-panel button.active:not(#_):not(#_):not(#_) {
+  background: rgb(var(--diff-rgb)) !important;
+  color: #000 !important;
+  text-shadow: none !important;
+}
+body #searchToolsPanel #searchLinks .search-link:not(#_):not(#_):not(#_) {
+  border-color: var(--search-link-accent) !important;
+  background: #000 !important;
+  color: #fff !important;
+}
+
+/* ── Footer ────────────────────────────────────────────────────────── */
+body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_) { color: #fff !important; }
+body > #siteFooter .site-footer-links > .site-footer-btn + .site-footer-btn:not(#_):not(#_):not(#_) {
+  background: linear-gradient(#fff, #fff) left center / 1px 16px no-repeat !important;
+}
+
+/* Reading: the search key is solid accent. */
+body #readingPanel .reading-search-btn:not(#_):not(#_):not(#_):not(#_) {
+  background: rgb(var(--rd-accent-rgb, var(--v-accent-rgb))) !important;
+  color: #000 !important;
+  text-shadow: none !important;
+}
+body #searchPanel .grammar-reference-filter:not(#_):not(#_):not(#_) {
+  border-color: var(--filter-accent) !important;
+  background: #000 !important;
+  color: #fff !important;
+}
+body #searchPanel .grammar-reference-filter:is([aria-pressed="true"], [aria-expanded="true"]):not(#_):not(#_):not(#_) {
+  background: var(--filter-accent) !important;
+  color: #000 !important;
+  text-shadow: none !important;
+}
+
+/* Grammar lessons and the reading search: solid black, never a tint. */
+body #searchPanel .grammar-card:not(#_):not(#_):not(#_) {
+  background: #000 !important;
+}
+body #searchPanel :is(.grammar-lesson-example, .grammar-lesson-tip, .grammar-lesson-practice,
+  .grammar-slider-table-row--body):not(#_):not(#_):not(#_) {
+  background: #000 !important;
+}
+body #searchPanel .grammar-slider-table-row--header:not(#_):not(#_):not(#_) { background: #0d0d0d !important; }
+body #readingPanel .reading-search:not(#_):not(#_):not(#_) { background: #000 !important; }

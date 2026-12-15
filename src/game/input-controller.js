@@ -280,6 +280,7 @@ export function createGameInputController({
 
     document.addEventListener("keydown", (event) => {
       if (
+        (document.body.dataset.page && document.body.dataset.page !== "typing") ||
         event.defaultPrevented ||
         event.repeat ||
         event.altKey ||
@@ -290,6 +291,12 @@ export function createGameInputController({
         return;
       }
 
+      // Arrow keys belong to focused navigation and form controls; the answer
+      // input keeps the game's existing shortcuts.
+      const target = event.target;
+      if (target instanceof Element && target !== inputEl && target.closest("button, a, input, textarea, select, [contenteditable]:not([contenteditable='false'])")) {
+        return;
+      }
       const action = arrowActions[event.key];
       if (!action) {
         return;
@@ -307,7 +314,7 @@ export function createGameInputController({
     });
 
     document.addEventListener("keydown", (event) => {
-      if (!shouldCaptureTypingForAnswer(event)) {
+      if ((document.body.dataset.page && document.body.dataset.page !== "typing") || !shouldCaptureTypingForAnswer(event)) {
         return;
       }
 
@@ -423,6 +430,7 @@ export function createGameInputController({
 
     document.addEventListener("keydown", (event) => {
       if (
+        (document.body.dataset.page && document.body.dataset.page !== "typing") ||
         !getPendingFinishAt() ||
         event.key !== "Enter" ||
         event.repeat ||

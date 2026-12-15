@@ -1,0 +1,60 @@
+/* The quiz sits on the page rather than on a solid black sheet. */
+body .facts-panel #factsContent > .facts-quiz,
+body .facts-panel #factsContent > .fq-settings {
+  background: transparent;
+  border: 0;
+}
+body .facts-panel #factsContent > .facts-quiz { overflow: visible; }
+body .facts-panel #factsContent > .facts-quiz::before {
+  height: 1px;
+  opacity: .8;
+}
+body .facts-panel #factsContent > .fq-settings {
+  margin-top: 20px;
+  border-top: 1px solid rgba(185, 225, 247, .2);
+}
+/* A quiet glass tint highlights the question and its choices while preserving
+   the existing separators and the right/wrong feedback colors. */
+body #factsContent .facts-quiz .fq-clues {
+  border-color: color-mix(in srgb, var(--q-accent) 42%, rgba(196, 230, 255, .18));
+  background: linear-gradient(145deg, rgba(54, 100, 133, .18), rgba(4, 12, 24, .72));
+  box-shadow: inset 0 1px 0 rgba(220, 246, 255, .12), 0 5px 18px rgba(0, 0, 0, .18);
+}
+body #factsContent .facts-quiz .fq-clues-head {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--q-accent) 12%, transparent), rgba(19, 51, 75, .2));
+}
+body #factsContent .facts-quiz .fq-options {
+  background: rgba(5, 15, 27, .7);
+  border-color: rgba(185, 225, 247, .26);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 6px 18px rgba(0,0,0,.2);
+}
+body #factsContent .facts-quiz .fq-option:not(.is-answer):not(.is-wrong) {
+  background: linear-gradient(150deg, rgba(113, 192, 230, .09), transparent 70%);
+  transition: background-color .18s ease, box-shadow .18s ease, opacity .2s ease;
+}
+@media (hover: hover) {
+  body #factsContent .facts-quiz .fq-option:not(.is-locked):not(.is-answer):not(.is-wrong):hover {
+    background: linear-gradient(145deg, rgba(89, 190, 239, .24), rgba(10, 40, 62, .2));
+  }
+}
+body #factsContent .facts-quiz .fq-option:not(.is-locked):focus-visible {
+  outline: 2px solid #c8efff;
+  outline-offset: -3px;
+}
+body #factsContent .facts-quiz .fq-seg { border-radius: 999px; }
+/* Shadows stay close to the letters so the text remains crisp. */
+body :is(#promptHeadTitle, #promptText, #promptSub, #readingTitle, #factsPanelTitle,
+  .grammar-reference-title, .cat-panel-title, .site-footer-title):not(#_) {
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .82), 0 0 14px rgba(68, 166, 218, .12);
+}
+body #factsContent .facts-quiz :is(.fq-ask, .fq-clue-label, .fq-clue-value, .fq-option-name,
+  .fq-verdict, .fq-points, .fq-r-name-text, .fq-r-fact-value, .fq-result-title, .fq-recap-name),
+body #factsContent .fq-settings :is(.fq-set-title, .fq-set-level-name, .fq-set-label) {
+  text-shadow: 0 2px 5px rgba(0, 0, 0, .9), 0 0 12px rgba(82, 171, 224, .13);
+}
+body #factsContent .facts-quiz .fq-stat-value {
+  text-shadow: 0 2px 5px rgba(0,0,0,.9), 0 0 12px color-mix(in srgb, currentColor 32%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  body #factsContent .facts-quiz .fq-option { transition: none; }
+}

@@ -8,6 +8,7 @@
 @import "./08-game-refinements.css";
 @import "./09-facts-refinements.css";
 @import "./10-mobile-keyboard.css";
+@import "./page-navigation.css";
 @import "./onboarding.css";
 @import "./theme.css";
 @import "./reference.css";
@@ -29,4 +30,8 @@
 @import "./facts-premium.css";
 @import "./facts-quiz.css";
 @import "./country-palette.css";
+@import "./footer-glass.css";
+@import "./seamless-panels.css";
+@import "./quiz-polish.css";
+@import "./full-strength.css";
 @import "../../interaction-lock.css";

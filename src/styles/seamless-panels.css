@@ -1,0 +1,21 @@
+/* Clear only the outer page surfaces; inner cards, dividers and controls retain
+   their own backgrounds and colors. */
+body :is(#mainCard, #catPanel, #searchToolsPanel, #readingPanel, #searchPanel, .facts-panel, .author-panel):not(#_) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body #mainCard::before,
+body #catPanel::after,
+body #searchToolsPanel::after,
+body #readingPanel::after,
+body #searchPanel::after,
+body > .facts-panel::after,
+body .author-panel::after {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* The welcome state previously replaced this one surface with solid black. */
+body.has-promoted-onboarding-title #searchToolsPanel:not(#_):not(#_) {
+  background: transparent !important;
+}

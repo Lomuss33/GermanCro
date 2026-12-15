@@ -1,4 +1,4 @@
-const CACHE_NAME = "germancro-shell-v2";
+const CACHE_NAME = "germancro-shell-v10";
 const APP_SHELL = [
   "./",
   "./index.html",
