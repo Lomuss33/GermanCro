@@ -196,11 +196,7 @@
       "overview": "Aus einem frühen Kaiserreich entwickelte sich Japan über Jahrhunderte unter der Herrschaft regionaler Kriegereliten und Shogunate. Die Meiji-Restauration von 1868 leitete die rasche Modernisierung ein, während die Verfassung von 1947 den demokratischen Nachkriegsstaat begründete. Automobilbau, Elektronik, Maschinenbau, Robotik, Chemie, Pharma und Präzisionstechnik prägen die Wirtschaft. Kyoto und Nara, der Fuji, historische Pilgerwege und die vielfältigen Insel- und Küstenlandschaften verbinden Kultur und Natur.",
       "overview_hr": "Od ranog carstva, Japan se stoljećima razvijao pod vlašću regionalnih ratničkih elita i šogunata. Meiji restauracija iz 1868. pokrenula je brzu modernizaciju, dok je Ustavom iz 1947. uspostavljena poslijeratna demokratska država. Automobilska industrija, elektronika, strojarstvo, robotika, kemija, farmacija i precizno inženjerstvo oblikuju gospodarstvo. Kyoto i Nara, planina Fuji, povijesne hodočasničke rute i raznoliki otočni i obalni krajolici spajaju kulturu i prirodu.",
       "overview_en": "From an early empire, Japan developed over centuries under the rule of regional warrior elites and shogunates. The Meiji Restoration of 1868 initiated rapid modernization, while the Constitution of 1947 established the postwar democratic state. Automotive engineering, electronics, mechanical engineering, robotics, chemistry, pharmaceuticals and precision engineering shape the economy. Kyoto and Nara, Mount Fuji, historical pilgrimage routes and the diverse island and coastal landscapes combine culture and nature.",
-      "neighboring_countries": [
-        "Russland",
-        "Südkorea",
-        "China"
-      ],
+      "neighboring_countries": [],
       "languages_list": [
         "Japanisch"
       ],
@@ -1508,7 +1504,7 @@
       "time_zone": "UTC+04:00",
       "calling_code": "+994",
       "internet_tld": ".az",
-      "landlocked": "Nein",
+      "landlocked": "Ja",
       "overview": "Zwischen Großem Kaukasus und Kaspischem Meer gelegen, rief Aserbaidschan 1918 eine der ersten demokratischen Republiken der islamischen Welt aus und wurde 1991 erneut unabhängig. Die Hauptstadt Baku verbindet historische Seidenstraßenarchitektur mit futuristischen Hochhäusern am tiefsten Binnenmeer der Erde. Erdöl- und Erdgasexporte über Pipelines nach Europa bilden das wirtschaftliche Rückgrat neben Landwirtschaft, Petrochemie und Transitlogistik. Die Altstadt Icherisheher in Baku, die Felszeichnungen von Gobustan und die Bergdörfer von Quba prägen das Land.",
       "overview_hr": "Smješten između Velikog Kavkaza i Kaspijskog mora, Azerbajdžan je 1918. proglasio jednu od prvih demokratskih republika u islamskom svijetu, a 1991. ponovno stekao neovisnost. Glavni grad Baku spaja povijesnu arhitekturu Puta svile sa suvremenim neboderima uz obalu najvećeg jezera na svijetu. Izvoz nafte i plina cjevovodima prema Europi čini gospodarsku okosnicu uz poljoprivredu, petrokemiju i promet. Stara jezgra Bakua, petroglifi Gobustana i kavkaska sela obilježavaju zemlju.",
       "overview_en": "Set between the Greater Caucasus and the Caspian Sea, Azerbaijan proclaimed one of the Muslim world's earliest democratic republics in 1918 and regained independence in 1991. Capital Baku blends Silk Road heritage with futuristic towers beside Earth's largest inland sea. Oil and natural gas exports via pipelines to Europe anchor the economy alongside agriculture, petrochemicals and transit corridors. Baku's Walled City, Gobustan rock art and Caucasus villages define the country.",

@@ -2,17 +2,25 @@
   <rect width="900" height="600" fill="#ffffff"/>
   <rect x="405" width="90" height="600" fill="#ce1126"/>
   <rect y="255" width="900" height="90" fill="#ce1126"/>
-  
-    <circle cx="202" cy="127" r="52" fill="#111111"/>
-    <rect x="154" y="101" width="96" height="16" fill="#ffffff"/>
-  
-    <circle cx="698" cy="127" r="52" fill="#111111"/>
-    <rect x="650" y="101" width="96" height="16" fill="#ffffff"/>
-  
-    <circle cx="202" cy="473" r="52" fill="#111111"/>
-    <rect x="154" y="447" width="96" height="16" fill="#ffffff"/>
-  
-    <circle cx="698" cy="473" r="52" fill="#111111"/>
-    <rect x="650" y="447" width="96" height="16" fill="#ffffff"/>
-  
+  <g transform="translate(202,128) scale(0.95)">
+  <path d="M 35,-65 C -5,-65 -42,-35 -48,12 L -60,26 L -44,34 L -48,46 L -34,54 L -38,68 L -14,70 L -6,96 L 44,96 L 46,45 C 62,25 68,-15 50,-48 C 44,-59 40,-65 35,-65 Z" fill="#111111"/>
+  <path d="M -43,-16 Q 5,-32 54,-18 L 57,2 Q 5,-10 -46,6 Z" fill="#ffffff"/>
+  <path d="M 52,-12 L 82,-22 L 75,-4 L 54,-4 Z" fill="#ffffff"/>
+  <path d="M 54,-6 L 86,8 L 72,20 L 50,4 Z" fill="#ffffff"/>
+</g><g transform="translate(698,128) scale(0.95)">
+  <path d="M 35,-65 C -5,-65 -42,-35 -48,12 L -60,26 L -44,34 L -48,46 L -34,54 L -38,68 L -14,70 L -6,96 L 44,96 L 46,45 C 62,25 68,-15 50,-48 C 44,-59 40,-65 35,-65 Z" fill="#111111"/>
+  <path d="M -43,-16 Q 5,-32 54,-18 L 57,2 Q 5,-10 -46,6 Z" fill="#ffffff"/>
+  <path d="M 52,-12 L 82,-22 L 75,-4 L 54,-4 Z" fill="#ffffff"/>
+  <path d="M 54,-6 L 86,8 L 72,20 L 50,4 Z" fill="#ffffff"/>
+</g><g transform="translate(202,472) scale(0.95)">
+  <path d="M 35,-65 C -5,-65 -42,-35 -48,12 L -60,26 L -44,34 L -48,46 L -34,54 L -38,68 L -14,70 L -6,96 L 44,96 L 46,45 C 62,25 68,-15 50,-48 C 44,-59 40,-65 35,-65 Z" fill="#111111"/>
+  <path d="M -43,-16 Q 5,-32 54,-18 L 57,2 Q 5,-10 -46,6 Z" fill="#ffffff"/>
+  <path d="M 52,-12 L 82,-22 L 75,-4 L 54,-4 Z" fill="#ffffff"/>
+  <path d="M 54,-6 L 86,8 L 72,20 L 50,4 Z" fill="#ffffff"/>
+</g><g transform="translate(698,472) scale(0.95)">
+  <path d="M 35,-65 C -5,-65 -42,-35 -48,12 L -60,26 L -44,34 L -48,46 L -34,54 L -38,68 L -14,70 L -6,96 L 44,96 L 46,45 C 62,25 68,-15 50,-48 C 44,-59 40,-65 35,-65 Z" fill="#111111"/>
+  <path d="M -43,-16 Q 5,-32 54,-18 L 57,2 Q 5,-10 -46,6 Z" fill="#ffffff"/>
+  <path d="M 52,-12 L 82,-22 L 75,-4 L 54,-4 Z" fill="#ffffff"/>
+  <path d="M 54,-6 L 86,8 L 72,20 L 50,4 Z" fill="#ffffff"/>
+</g>
 </svg>

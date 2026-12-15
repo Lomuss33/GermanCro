@@ -150,6 +150,7 @@ export const FACT_TERMS = {
   Kyiv: term("Kiew", "Kyiv", "Kijev"),
   Moskau: term("Moskau", "Moscow", "Moskva"),
   "Brüssel": term("Brüssel", "Brussels", "Bruxelles"),
+  Kopenhagen: term("Kopenhagen", "Copenhagen", "Kopenhagen"),
   Prag: term("Prag", "Prague", "Prag"),
   "Prague": term("Prag", "Prague", "Prag"),
   Rom: term("Rom", "Rome", "Rim"),

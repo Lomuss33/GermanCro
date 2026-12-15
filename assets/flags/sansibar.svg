@@ -2,8 +2,11 @@
   <rect width="900" height="200" fill="#00a3dd"/>
   <rect y="200" width="900" height="200" fill="#111111"/>
   <rect y="400" width="900" height="200" fill="#1eb53a"/>
-  <rect width="340" height="225" fill="#1eb53a"/>
-  <polygon points="0,225 340,0 340,40 40,225" fill="#fcd116"/>
-  <polygon points="0,185 280,0 340,0 0,225" fill="#111111"/>
-  <polygon points="340,0 340,225 40,225" fill="#00a3dd"/>
+  <clipPath id="tz-canton"><rect width="360" height="225"/></clipPath>
+  <g clip-path="url(#tz-canton)">
+    <polygon points="0,0 360,0 0,225" fill="#1eb53a"/>
+    <polygon points="360,0 360,225 0,225" fill="#00a3dd"/>
+    <line x1="0" y1="225" x2="360" y2="0" stroke="#fcd116" stroke-width="64"/>
+    <line x1="0" y1="225" x2="360" y2="0" stroke="#111111" stroke-width="44"/>
+  </g>
 </svg>
