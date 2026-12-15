@@ -111,6 +111,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   let africaFacts = null;
   let americasFacts = null;
   let worldFacts = null;
+  let allWorldCountries = [];
 
   let germanyLoadPromise = null;
   let europeLoadPromise = null;
@@ -161,7 +162,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     t,
     translator,
     contentEl: factsContentEl,
-    getEntries: (list) => getListEntries(list),
+    getEntries: (list) => (list === "world" ? allWorldCountries : getListEntries(list)),
     getLabel: (list, entry) => getPickLabel({ list }, entry),
     getFlag: (list, entry) => getPickFlag({ list }, entry),
     getNameIn: (locale, list, entry) => (list === "germany"
@@ -309,7 +310,9 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
               }
             }
           }
-          normalized.countries = mergedCountries;
+          // Keep worldFacts.countries as the rest-of-world picker items, while
+          // the Welt quiz draws from all countries worldwide.
+          allWorldCountries = mergedCountries;
           normalized.union = {
             ...normalized.union,
             name: "UN",

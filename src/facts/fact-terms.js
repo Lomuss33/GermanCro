@@ -196,6 +196,9 @@ export const FACT_TERMS = {
   "Panama-Stadt": term("Panama-Stadt", "Panama City", "Panama"),
   Havanna: term("Havanna", "Havana", "Havana"),
   "São Paulo": same("São Paulo"),
+  "Keine (Forschungsstationen)": term("Keine (Forschungs\u00ADstationen)", "None (research stations)", "Nema (istraživačke postaje)"),
+  "Keine (Vertragsgebiet)": term("Keine (Vertragsgebiet)", "None (treaty territory)", "Nema (ugovorno područje)"),
+  "Englisch, Spanisch, Russisch u. a.": term("Englisch, Spanisch, Russisch u. a.", "English, Spanish, Russian, etc.", "engleski, španjolski, ruski i dr."),
 
   // State parliaments
   "Landtag von Baden-Württemberg": term("Landtag von Baden-Württemberg", "State Parliament of Baden-Württemberg", "Zemaljski sabor Baden-Württemberga"),

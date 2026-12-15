@@ -675,7 +675,8 @@
           "guyana": "Guyana",
           "suriname": "Suriname",
           "papua-neuguinea": "Papua-Neuguinea",
-          "fidschi": "Fidschi"
+          "fidschi": "Fidschi",
+          "antarktika": "Antarktika"
         },
         "world": "UN",
         "asia": "Asien",
@@ -713,7 +714,8 @@
         "Osteuropa": "Osteuropa",
         "Suedosteuropa und Vorderasien": "Südosteuropa und Vorderasien",
         "Mittelamerika": "Mittelamerika",
-        "Karibik": "Karibik"
+        "Karibik": "Karibik",
+        "Antarktika": "Antarktika"
       },
       "stateTypes": {
         "Flächenland": "Flächenland",
@@ -738,7 +740,8 @@
         "Übergangsregierung": "Übergangsregierung",
         "Parlamentarische konstitutionelle Monarchie": "Parlamentarische konstitutionelle Monarchie",
         "Kontinentales Staatengebiet": "Kontinentales Staatengebiet",
-        "Kontinentales Doppelkontinent-Gebiet": "Kontinentales Doppelkontinent-Gebiet"
+        "Kontinentales Doppelkontinent-Gebiet": "Kontinentales Doppelkontinent-Gebiet",
+        "Internationales Vertragsgebiet": "Internationales Vertragsgebiet"
       },
       "values": {
         "yes": "Ja",
@@ -1585,7 +1588,8 @@
           "guyana": "Gvajana",
           "suriname": "Surinam",
           "papua-neuguinea": "Papua Nova Gvineja",
-          "fidschi": "Fidži"
+          "fidschi": "Fidži",
+          "antarktika": "Antarktika"
         },
         "world": "UN",
         "asia": "Azija",
@@ -1623,7 +1627,8 @@
         "Osteuropa": "Istočna Europa",
         "Suedosteuropa und Vorderasien": "Jugoistočna Europa i Zapadna Azija",
         "Mittelamerika": "Srednja Amerika",
-        "Karibik": "Karibi"
+        "Karibik": "Karibi",
+        "Antarktika": "Antarktika"
       },
       "stateTypes": {
         "Flächenland": "teritorijalna savezna zemlja",
@@ -1648,7 +1653,8 @@
         "Übergangsregierung": "Prijelazna vlada",
         "Parlamentarische konstitutionelle Monarchie": "Parlamentarna ustavna monarhija",
         "Kontinentales Staatengebiet": "Kontinent",
-        "Kontinentales Doppelkontinent-Gebiet": "Dvojni kontinent"
+        "Kontinentales Doppelkontinent-Gebiet": "Dvojni kontinent",
+        "Internationales Vertragsgebiet": "Međunarodno ugovorno područje"
       },
       "values": {
         "yes": "Da",
@@ -2499,7 +2505,8 @@
           "guyana": "Guyana",
           "suriname": "Suriname",
           "papua-neuguinea": "Papua New Guinea",
-          "fidschi": "Fiji"
+          "fidschi": "Fiji",
+          "antarktika": "Antarctica"
         },
         "world": "UN",
         "asia": "Asia",
@@ -2537,7 +2544,8 @@
         "Osteuropa": "Eastern Europe",
         "Suedosteuropa und Vorderasien": "Southeastern Europe and West Asia",
         "Mittelamerika": "Central America",
-        "Karibik": "Caribbean"
+        "Karibik": "Caribbean",
+        "Antarktika": "Antarctica"
       },
       "stateTypes": {
         "Flächenland": "territorial state",
@@ -2562,7 +2570,8 @@
         "Übergangsregierung": "Transitional government",
         "Parlamentarische konstitutionelle Monarchie": "Parliamentary constitutional monarchy",
         "Kontinentales Staatengebiet": "Continent",
-        "Kontinentales Doppelkontinent-Gebiet": "Double continent"
+        "Kontinentales Doppelkontinent-Gebiet": "Double continent",
+        "Internationales Vertragsgebiet": "International treaty territory"
       },
       "values": {
         "yes": "Yes",

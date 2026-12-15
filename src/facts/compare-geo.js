@@ -202,6 +202,7 @@ export const CAPITAL_GEO = {
   suriname: [5.85, -55.2, "America/Paramaribo"],
   "papua-neuguinea": [-9.44, 147.18, "Pacific/Port_Moresby"],
   fidschi: [-18.14, 178.44, "Pacific/Fiji"],
+  antarktika: [-77.85, 166.67, "Antarctica/McMurdo"],
 };
 
 // German state names; the facts data holds the German ones only.

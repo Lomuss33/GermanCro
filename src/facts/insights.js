@@ -44,7 +44,7 @@ export function createNumericalInsights(population, area, germanyArea, locale) {
   return insights;
 }
 
-const NON_UN_PLACES = new Set(["vatikanstadt", "taiwan", "palaestina", "kosovo", "westsahara"]);
+const NON_UN_PLACES = new Set(["vatikanstadt", "taiwan", "palaestina", "kosovo", "westsahara", "antarktika"]);
 
 export function getPlaceContext(kind, id, locale) {
   const copy = factsInsightCopy(locale);

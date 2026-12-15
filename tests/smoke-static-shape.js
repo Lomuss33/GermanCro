@@ -562,8 +562,8 @@ assert(
   factsControllerJs.includes("asia-facts.json")
     && factsControllerJs.includes("africa-facts.json")
     && factsControllerJs.includes("americas-facts.json")
-    && factsControllerJs.includes("mergedCountries"),
-  "facts controller must load continent datasets and merge them into Welt",
+    && factsControllerJs.includes("allWorldCountries"),
+  "facts controller must load continent datasets and supply all countries to the Welt quiz",
 );
 
 const installGuideCss = await readText("src/styles/install-guide.css");

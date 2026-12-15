@@ -177,6 +177,38 @@
         "UTC+12:00"
       ],
       "flag_image": "https://flagcdn.com/fj.svg"
+    },
+    {
+      "id": "antarktika",
+      "name": "Antarktika",
+      "official_name": "Antarktika",
+      "capital": "Keine (Forschungsstationen)",
+      "region": "Antarktika",
+      "state_form": "Internationales Vertragsgebiet",
+      "population": "ca. 4.000",
+      "area_km2": "14.200.000 km2",
+      "currency": "Keine (Vertragsgebiet)",
+      "language": "Englisch, Spanisch, Russisch u. a.",
+      "time_zone": "UTC+00:00 bis UTC+12:00",
+      "calling_code": "+672",
+      "internet_tld": ".aq",
+      "landlocked": "Nein",
+      "overview": "Rund um den Südpol gelegen, bildet Antarktika den kältesten, windigsten und trockensten Kontinent der Erde – zugleich ohne ständige Einwohner oder eigene Regierung. Der Antarktisvertrag von 1959 widmet die gesamte Landmasse ausschließlich friedlicher Forschung und wissenschaftlicher Zusammenarbeit. Über neunzig Prozent des weltweiten Eises liegen auf dem Kontinent, an dessen Küsten Kaiserpinguine, Robben und Wale leben. Internationale Forschungsstationen wie McMurdo, Amundsen-Scott und Neumayer III erforschen hier Klima, Glaziologie und Kosmos.",
+      "overview_hr": "Smještena oko Južnog pola, Antarktika je najhladniji, najvjetrovitiji i najsuši kontinent na Zemlji – bez stalnih stanovnika ili vlastite vlade. Antarktički ugovor iz 1959. posvećuje čitavo područje isključivo mirnim znanstvenim istraživanjima i međunarodnoj suradnji. Više od devedeset posto svjetskog leda nalazi se na ovom kontinentu, čije obale nastanjuju carski pingvini, tuljani i kitovi. Postaje poput McMurda, Amundsen-Scotta i Neumayera III istražuju klimu, ledenjake i svemir.",
+      "overview_en": "Centred around the South Pole, Antarctica is Earth’s coldest, windiest and driest continent—with no permanent residents or sovereign government. The 1959 Antarctic Treaty dedicates the entire landmass exclusively to peaceful science and international cooperation. More than ninety percent of the planet’s ice sits across the continent while emperor penguins, seals and whales thrive along its coasts. Research stations such as McMurdo, Amundsen-Scott and Neumayer III study climate, ice cores and space.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch",
+        "Spanisch",
+        "Russisch",
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00",
+        "UTC+08:00",
+        "UTC+12:00"
+      ],
+      "flag_image": "https://flagcdn.com/aq.svg"
     }
   ]
 }
