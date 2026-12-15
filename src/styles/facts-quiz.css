@@ -1,8 +1,9 @@
 /* Facts quiz (src/facts/country-quiz.js): five questions per round, one or
    two facts, three answers. It looks and reacts like the typing game:
-   stats on top, a segmented progress track, keycaps, square tabs for Tip
-   and Skip, sparks and a halo for right answers, a shake for wrong ones and
-   a results screen that counts up. Colours come from the language palette
+   stats on top, a segmented progress track, keycaps, sparks and a halo for
+   right answers, a shake for wrong ones and a results screen that counts
+   up. The tip slot and the reveal panel are there from the start, covered,
+   and open in place, so the card keeps its height. Colours come from the language palette
    (--pal-1 … --pal-8); right and wrong use the game's --fx-green / --fx-red. */
 
 body .facts-panel #factsContent > .facts-quiz {
@@ -285,7 +286,7 @@ body #factsContent .facts-quiz .fq-option {
 }
 
 @media (hover: hover) {
-  body #factsContent .facts-quiz .fq-option:not(:disabled):hover {
+  body #factsContent .facts-quiz .fq-option:not(.is-locked):hover {
     border-color: var(--q-accent);
     background: linear-gradient(90deg, color-mix(in srgb, var(--q-accent) 16%, transparent), transparent 70%), #05070b;
     box-shadow: 0 4px 0 #000, 0 0 24px color-mix(in srgb, var(--q-accent) 26%, transparent);
@@ -293,19 +294,19 @@ body #factsContent .facts-quiz .fq-option {
   }
 }
 
-body #factsContent .facts-quiz .fq-option:not(:disabled):active {
+body #factsContent .facts-quiz .fq-option:not(.is-locked):active {
   transform: translateY(2px);
   box-shadow: 0 1px 0 #000;
 }
 
-body #factsContent .facts-quiz :is(.fq-option, .fq-tip, .fq-skip, .fq-next, .fq-again):focus-visible {
+body #factsContent .facts-quiz :is(.fq-option, .fq-tip-cover, .fq-skip, .fq-again):focus-visible {
   /* The site's one focus colour (button-states.css); shape here. */
   outline: 2px solid var(--v-focus, #fff);
   outline-offset: 2px;
 }
 
-body #factsContent .facts-quiz .fq-option:disabled {
-  cursor: default;
+body #factsContent .facts-quiz .fq-option.is-locked {
+  cursor: pointer;
 }
 
 .facts-quiz .fq-key {
@@ -401,131 +402,6 @@ body #factsContent .facts-quiz .fq-option.is-dim {
   100% { transform: scale(1); }
 }
 
-/* ── Tip · keys · Skip, then one wide Next button ────────────────────── */
-.facts-quiz .fq-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-body #factsContent .facts-quiz :is(.fq-tip, .fq-skip) {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 42px;
-  margin: 0;
-  padding: 6px 12px;
-  border: 1px solid color-mix(in srgb, var(--q-accent) 70%, transparent);
-  border-radius: 0;
-  background: #000;
-  color: #fff;
-  font: inherit;
-  font-size: 13.5px;
-  font-weight: 850;
-  cursor: pointer;
-  transition: background-color 150ms ease, opacity 150ms ease, transform 120ms ease;
-}
-
-body #factsContent .facts-quiz .fq-tip {
-  justify-self: start;
-  border-color: color-mix(in srgb, var(--q-tip) 75%, transparent);
-}
-
-body #factsContent .facts-quiz .fq-skip {
-  justify-self: end;
-}
-
-@media (hover: hover) {
-  body #factsContent .facts-quiz .fq-tip:not(:disabled):hover { background: rgba(255, 196, 0, .14); }
-  body #factsContent .facts-quiz .fq-skip:not(:disabled):hover { background: color-mix(in srgb, var(--q-accent) 14%, transparent); }
-}
-
-body #factsContent .facts-quiz :is(.fq-tip, .fq-skip):not(:disabled):active {
-  transform: translateY(1px);
-}
-
-body #factsContent .facts-quiz :is(.fq-tip, .fq-skip):disabled {
-  opacity: .4;
-  cursor: default;
-}
-
-body #factsContent .facts-quiz .fq-tip.is-used:disabled {
-  opacity: .75;
-  background: rgba(255, 196, 0, .12);
-}
-
-.facts-quiz .fq-btn-note {
-  white-space: nowrap;
-  color: rgba(255, 255, 255, .6);
-  font-size: 11.5px;
-  font-weight: 750;
-}
-
-.facts-quiz .fq-keys {
-  color: rgba(255, 255, 255, .5);
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: .06em;
-  white-space: nowrap;
-}
-
-/* Answered: Tip, keys and Skip step aside for Next, under the info card. */
-body #factsContent .facts-quiz .fq-actions.is-answered > :not(.fq-next) {
-  display: none;
-}
-
-body #factsContent .facts-quiz .fq-next {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 52px;
-  margin: 0;
-  padding: 8px 18px;
-  overflow: hidden;
-  border: 2px solid var(--q-accent);
-  border-radius: 0;
-  background:
-    linear-gradient(110deg, color-mix(in srgb, var(--q-accent) 30%, transparent), color-mix(in srgb, var(--q-accent-3) 18%, transparent) 70%),
-    #05070b;
-  box-shadow: inset 0 -3px 0 var(--q-accent-2), 0 3px 0 #000, 0 0 26px color-mix(in srgb, var(--q-accent) 24%, transparent);
-  color: #fff;
-  font: inherit;
-  font-size: 17px;
-  font-weight: 950;
-  cursor: pointer;
-  animation: fqOptIn 380ms var(--q-ease) 180ms both;
-  transition: transform 140ms ease, filter 160ms ease;
-}
-
-body #factsContent .facts-quiz .fq-next[hidden] {
-  display: none;
-}
-
-body #factsContent .facts-quiz .fq-next::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .16) 50%, transparent 70%);
-  transform: translateX(-100%);
-  animation: factsDeckSweep 3.4s ease-in-out 600ms infinite;
-  pointer-events: none;
-}
-
-@media (hover: hover) {
-  body #factsContent .facts-quiz .fq-next:hover { filter: brightness(1.15) saturate(1.1); transform: translateY(-1px); }
-}
-
-body #factsContent .facts-quiz .fq-next:active { transform: translateY(2px); }
-
-.facts-quiz .fq-next-arrow {
-  font-size: 20px;
-  line-height: 1;
-}
-
 /* What the shown fact is worth: a tag in the corner, +2, or +1 once the
    tip is used. */
 .facts-quiz .fq-clue.is-main {
@@ -554,30 +430,121 @@ body #factsContent .facts-quiz .fq-next:active { transform: translateY(2px); }
   animation: fqBump 420ms var(--q-spring);
 }
 
-/* ── Info card after an answer ────────────────────────────────────────── */
-.facts-quiz .fq-info {
-  --info: var(--q-right);
-  display: grid;
-  gap: 10px;
-  padding: 12px 14px;
-  border: 1px solid color-mix(in srgb, var(--info) 45%, transparent);
-  border-left: 4px solid var(--info);
-  background: linear-gradient(100deg, color-mix(in srgb, var(--info) 15%, transparent), transparent 60%), #04060a;
-  animation: fqInfoIn 460ms var(--q-ease) both;
+/* ── Tip slot: the second fact under a cover that is the Tip button ──── */
+.facts-quiz .fq-clue.is-tip {
+  position: relative;
 }
 
-.facts-quiz .fq-info[data-result="tip"] { --info: var(--q-tip); }
-.facts-quiz .fq-info[data-result="wrong"] { --info: var(--q-wrong); }
-.facts-quiz .fq-info[data-result="skip"] { --info: rgba(255, 255, 255, .55); }
+.facts-quiz .fq-clue.is-tip.is-concealed {
+  border-style: dashed;
+  background: #04060a;
+}
 
-.facts-quiz .fq-info-head {
+.facts-quiz .fq-clue.is-tip.is-concealed > :not(.fq-tip-cover) {
+  visibility: hidden;
+}
+
+/* Lifted: the fact wipes in where the cover was. */
+.facts-quiz .fq-clue.is-tip:not(.is-concealed) :is(.fq-clue-icon, .fq-clue-copy) {
+  animation: fqUnveil 420ms var(--q-ease) both;
+}
+
+body #factsContent .facts-quiz .fq-tip-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 196, 0, .05) 0 10px, transparent 10px 20px),
+    linear-gradient(90deg, rgba(255, 196, 0, .1), transparent 70%);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+body #factsContent .facts-quiz .fq-tip-cover[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  body #factsContent .facts-quiz .fq-tip-cover:hover {
+    background-color: rgba(255, 196, 0, .12);
+  }
+}
+
+body #factsContent .facts-quiz .fq-tip-cover:active {
+  transform: scale(.99);
+}
+
+.facts-quiz .fq-tip-icon {
+  font-size: 24px;
+  line-height: 1;
+  filter: drop-shadow(0 0 10px rgba(255, 196, 0, .5));
+}
+
+.facts-quiz .fq-tip-copy {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+
+.facts-quiz .fq-tip-copy b {
+  color: var(--q-tip);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+
+.facts-quiz .fq-tip-copy small {
+  color: rgba(255, 255, 255, .6);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@keyframes fqUnveil {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+/* ── Reveal panel: a skeleton until the answer, then the place ────────── */
+.facts-quiz .fq-reveal {
+  --info: rgba(255, 255, 255, .3);
+  display: grid;
+  gap: 10px;
+  padding: 10px 14px 8px;
+  border: 1px solid color-mix(in srgb, var(--info) 50%, transparent);
+  border-left: 4px solid var(--info);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--info) 14%, transparent), transparent 60%), #04060a;
+  transition: border-color 260ms ease, background-color 260ms ease;
+}
+
+.facts-quiz .fq-reveal[data-state="closed"] {
+  border-style: dashed;
+  border-left-style: solid;
+  background: #030407;
+}
+
+.facts-quiz .fq-reveal[data-result="right"] { --info: var(--q-right); }
+.facts-quiz .fq-reveal[data-result="tip"] { --info: var(--q-tip); }
+.facts-quiz .fq-reveal[data-result="wrong"] { --info: var(--q-wrong); }
+.facts-quiz .fq-reveal[data-result="skip"] { --info: rgba(255, 255, 255, .55); }
+
+.facts-quiz .fq-reveal-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  min-height: 26px;
 }
 
-.facts-quiz .fq-info-verdict {
+.facts-quiz .fq-verdict {
   color: var(--info);
   font-size: 15px;
   font-weight: 950;
@@ -585,114 +552,334 @@ body #factsContent .facts-quiz .fq-next:active { transform: translateY(2px); }
   text-transform: uppercase;
 }
 
-.facts-quiz .fq-info-points {
+.facts-quiz .fq-reveal[data-state="closed"] .fq-verdict {
+  color: rgba(255, 255, 255, .5);
+  font-size: 12.5px;
+  letter-spacing: .1em;
+}
+
+.facts-quiz .fq-reveal[data-state="open"] .fq-verdict {
+  animation: fqIconPop 420ms var(--q-spring) both;
+}
+
+.facts-quiz .fq-points {
   min-width: 40px;
-  padding: 3px 8px;
-  border: 1px solid var(--info);
-  color: var(--info);
+  padding: 2px 8px;
+  background: var(--info);
+  color: #000;
   font-size: 15px;
   font-weight: 950;
   font-variant-numeric: tabular-nums;
   text-align: center;
-  animation: fqIconPop 480ms var(--q-spring) 220ms both;
+  animation: fqIconPop 480ms var(--q-spring) 180ms both;
 }
 
-.facts-quiz .fq-info-body {
-  display: flex;
+.facts-quiz .fq-points:empty {
+  display: none;
+}
+
+.facts-quiz .fq-reveal-body {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-areas: "flag names" "facts facts";
   align-items: center;
-  gap: 14px;
+  gap: 10px 14px;
 }
 
-.facts-quiz .fq-info-flag {
-  flex: none;
-  width: auto;
-  height: 56px;
-  max-width: 92px;
+.facts-quiz .fq-r-flagbox {
+  grid-area: flag;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 62px;
+  background: rgba(255, 255, 255, .05);
+}
+
+.facts-quiz .fq-r-flag {
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   border: 1px solid rgba(255, 255, 255, .25);
   box-shadow: 0 6px 18px rgba(0, 0, 0, .6);
-  animation: factsFlagIn 520ms var(--q-ease) 120ms both;
 }
 
-.facts-quiz .fq-info-copy {
-  display: grid;
-  gap: 8px;
+.facts-quiz .fq-r-names {
+  grid-area: names;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
   min-width: 0;
 }
 
-.facts-quiz .fq-info-name {
-  font-size: clamp(20px, 2.6vw, 26px);
-  font-weight: 950;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-}
-
-.facts-quiz .fq-info-words {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.facts-quiz .fq-info-word {
+.facts-quiz .fq-r-name {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 4px 10px 4px 6px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  background: rgba(255, 255, 255, .03);
-  color: rgba(255, 255, 255, .82);
+  min-width: 0;
+  color: rgba(255, 255, 255, .72);
   font-size: 15px;
   font-weight: 800;
 }
 
-/* The language being learnt: the accent frame and full white. */
-.facts-quiz .fq-info-word.is-target {
-  border-color: var(--q-accent);
-  background: color-mix(in srgb, var(--q-accent) 14%, transparent);
+/* The language being learnt: first, large, white, on its own line. */
+.facts-quiz .fq-r-name.is-target {
+  flex: 1 0 100%;
   color: #fff;
-  box-shadow: 0 0 16px color-mix(in srgb, var(--q-accent) 22%, transparent);
+  font-size: clamp(21px, 2.6vw, 27px);
+  font-weight: 950;
+  line-height: 1.1;
 }
 
-.facts-quiz .fq-info-word-flag {
-  width: 20px;
-  height: 14px;
+.facts-quiz .fq-r-name-flag {
+  flex: none;
+  width: 18px;
+  height: 12px;
   object-fit: cover;
   border: 1px solid rgba(255, 255, 255, .25);
 }
 
-.facts-quiz .fq-info-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.facts-quiz .fq-r-name.is-target .fq-r-name-flag {
+  width: 24px;
+  height: 16px;
 }
 
-.facts-quiz .fq-info-fact {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  max-width: 100%;
-  padding: 5px 9px;
-  border: 1px solid rgba(255, 255, 255, .14);
-  background: rgba(255, 255, 255, .04);
-  font-size: 14px;
-}
-
-.facts-quiz .fq-info-fact-label {
-  color: rgba(255, 255, 255, .6);
-  font-size: 11px;
-  font-weight: 850;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.facts-quiz .fq-info-fact b {
-  font-weight: 850;
+.facts-quiz .fq-r-name-text {
+  min-width: 0;
   overflow-wrap: anywhere;
 }
 
-@keyframes fqInfoIn {
-  from { opacity: 0; transform: translateY(10px); clip-path: inset(0 0 100% 0); }
-  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+.facts-quiz .fq-r-facts {
+  grid-area: facts;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.facts-quiz .fq-r-fact {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 9px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .03);
+}
+
+.facts-quiz .fq-r-fact-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: rgba(255, 255, 255, .58);
+  font-size: 10.5px;
+  font-weight: 850;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.facts-quiz .fq-r-fact-value {
+  display: -webkit-box;
+  min-height: 2.4em;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 850;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Closed: the same boxes as grey bars, nothing readable, no flags. */
+.facts-quiz .fq-reveal[data-state="closed"] :is(.fq-r-name-text, .fq-r-fact-label > span:last-child, .fq-r-fact-value) {
+  color: transparent;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .13), rgba(255, 255, 255, .07)) 0 0 / 200% 100%;
+  animation: fqSkeleton 1.8s ease-in-out infinite;
+  user-select: none;
+}
+
+.facts-quiz .fq-reveal[data-state="closed"] .fq-r-fact-value {
+  min-height: 1.2em;
+  margin-bottom: 1.2em;
+  -webkit-line-clamp: 1;
+}
+
+.facts-quiz .fq-reveal[data-state="closed"] :is(.fq-r-flag, .fq-r-name-flag, .fq-r-fact-icon) {
+  visibility: hidden;
+}
+
+.facts-quiz .fq-reveal[data-state="closed"] .fq-r-flagbox::after {
+  content: "?";
+  position: absolute;
+  color: rgba(255, 255, 255, .28);
+  font-size: 30px;
+  font-weight: 950;
+}
+
+.facts-quiz .fq-r-flagbox {
+  position: relative;
+}
+
+/* Open: the place arrives piece by piece. */
+.facts-quiz .fq-reveal[data-state="open"] :is(.fq-r-flag, .fq-r-name, .fq-r-fact) {
+  animation: fqRevealIn 440ms var(--q-ease) both;
+}
+
+.facts-quiz .fq-reveal[data-state="open"] .fq-r-name:nth-child(2) { animation-delay: 70ms; }
+.facts-quiz .fq-reveal[data-state="open"] .fq-r-name:nth-child(3) { animation-delay: 110ms; }
+.facts-quiz .fq-reveal[data-state="open"] .fq-r-fact:nth-child(1) { animation-delay: 150ms; }
+.facts-quiz .fq-reveal[data-state="open"] .fq-r-fact:nth-child(2) { animation-delay: 200ms; }
+.facts-quiz .fq-reveal[data-state="open"] .fq-r-fact:nth-child(3) { animation-delay: 250ms; }
+
+@keyframes fqSkeleton {
+  0%, 100% { background-position: 0 0; }
+  50% { background-position: 100% 0; }
+}
+
+@keyframes fqRevealIn {
+  from { opacity: 0; transform: translateY(6px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* Foot: Skip and the key hint before the answer, the continue hint after. */
+.facts-quiz .fq-reveal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  /* Fixed: Skip before the answer and the hint after it take the same room. */
+  box-sizing: border-box;
+  height: 47px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  padding-top: 6px;
+}
+
+body #factsContent .facts-quiz .fq-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 0;
+  background: #000;
+  color: rgba(255, 255, 255, .85);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+body #factsContent .facts-quiz .fq-skip[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  body #factsContent .facts-quiz .fq-skip:hover {
+    border-color: var(--q-accent);
+    background: color-mix(in srgb, var(--q-accent) 12%, transparent);
+  }
+}
+
+body #factsContent .facts-quiz .fq-skip:active {
+  transform: translateY(1px);
+}
+
+.facts-quiz .fq-skip .fq-key,
+.facts-quiz .fq-tip-cover .fq-key {
+  min-width: 22px;
+  height: 22px;
+  font-size: 11.5px;
+}
+
+.facts-quiz .fq-keys {
+  color: rgba(255, 255, 255, .45);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+
+.facts-quiz .fq-continue {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+  color: rgba(255, 255, 255, .62);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.facts-quiz .fq-continue-next {
+  color: var(--info);
+  font-size: 15px;
+  font-weight: 950;
+  letter-spacing: .02em;
+}
+
+.facts-quiz .fq-continue-next::before {
+  content: "·";
+  margin-right: 8px;
+  color: rgba(255, 255, 255, .35);
+}
+
+.facts-quiz .fq-continue-arrow {
+  color: var(--info);
+  font-size: 19px;
+  font-weight: 950;
+  line-height: 1;
+  animation: fqNudge 1.1s ease-in-out infinite;
+}
+
+.facts-quiz .fq-continue-touch { display: none; }
+
+.facts-quiz .fq-reveal[data-state="open"] :is(.fq-keys) { display: none; }
+
+.facts-quiz .fq-reveal[data-state="open"] .fq-continue {
+  display: flex;
+  animation: fqRevealIn 360ms var(--q-ease) 320ms both;
+}
+
+@keyframes fqNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+/* Answered: the whole quiz is the "next" button. */
+.facts-quiz.is-answered,
+.facts-quiz.is-answered .fq-option.is-locked {
+  cursor: pointer;
+}
+
+body .facts-panel #factsContent > .facts-quiz:focus {
+  outline: none;
+}
+
+/* Leaving: the card slides out before the next question slides in. */
+.facts-quiz .fq-card.is-leaving > :not(.fq-fx) {
+  animation: fqLeave 170ms ease-in both;
+}
+
+@keyframes fqLeave {
+  to { opacity: 0; transform: translateX(-14px); }
+}
+
+/* "Retry": a missed place back from an earlier round. */
+.facts-quiz .fq-retry {
+  margin-left: 10px;
+  padding: 2px 7px;
+  border: 1px solid #ff7a1a;
+  color: #ff9a4a;
+  font-size: 11px;
+  letter-spacing: .08em;
+  vertical-align: 2px;
 }
 
 /* ── Effects layer: sparks and the streak pop ─────────────────────────── */
@@ -978,7 +1165,7 @@ body #factsContent .facts-quiz .fq-again:active { transform: translateY(2px); }
 }
 
 /* Re-rendered (language switch): no entrance effects. */
-.facts-quiz .fq-card.is-static :is(.fq-clue, .fq-clue-icon, .fq-option, .fq-info, .fq-info-points, .fq-info-flag, .fq-result, .fq-result-emoji, .fq-result-best, .fq-metric, .fq-recap-item) {
+.facts-quiz .fq-card.is-static :is(.fq-clue, .fq-clue-icon, .fq-clue-copy, .fq-option, .fq-verdict, .fq-points, .fq-r-flag, .fq-r-name, .fq-r-fact, .fq-continue, .fq-result, .fq-result-emoji, .fq-result-best, .fq-metric, .fq-recap-item) {
   animation: none;
 }
 
@@ -1012,17 +1199,20 @@ body #factsContent .facts-quiz .fq-again:active { transform: translateY(2px); }
     font-size: 16px;
   }
 
-  body #factsContent .facts-quiz :is(.fq-tip, .fq-skip) {
-    min-height: 44px;
-    padding: 6px 9px;
-    font-size: 13px;
-  }
+  body #factsContent .facts-quiz .fq-skip { min-height: 38px; }
 
   .facts-quiz .fq-ask { font-size: 12.5px; letter-spacing: .06em; }
   .facts-quiz .fq-keys { display: none; }
 
-  .facts-quiz .fq-info-body { align-items: flex-start; }
-  .facts-quiz .fq-info-flag { height: 42px; max-width: 64px; }
+  .facts-quiz .fq-reveal { padding: 8px 10px 6px; gap: 8px; }
+  .facts-quiz .fq-reveal-body { grid-template-columns: 66px minmax(0, 1fr); gap: 8px 12px; }
+  .facts-quiz .fq-r-flagbox { width: 66px; height: 44px; }
+  .facts-quiz .fq-r-name { font-size: 14px; }
+  .facts-quiz .fq-r-fact { padding: 5px 7px; }
+  .facts-quiz .fq-r-fact-label { font-size: 9.5px; letter-spacing: .03em; }
+  .facts-quiz .fq-r-fact-icon { display: none; }
+  .facts-quiz .fq-r-fact-value { font-size: 13px; }
+  .facts-quiz .fq-tip-copy b { font-size: 14px; }
 
   .facts-quiz .fq-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* The recap as rows: flag, name, mark. */
@@ -1046,9 +1236,11 @@ body #factsContent .facts-quiz .fq-again:active { transform: translateY(2px); }
 
 /* Touch screens: no keys to press, so no keycaps or key hints. */
 @media (pointer: coarse) {
-  .facts-quiz :is(.fq-option .fq-key, .fq-keys, .fq-next .fq-key, .fq-again .fq-key) {
+  .facts-quiz :is(.fq-option .fq-key, .fq-keys, .fq-tip-cover .fq-key, .fq-skip .fq-key, .fq-again .fq-key, .fq-continue-fine) {
     display: none;
   }
+
+  .facts-quiz .fq-continue-touch { display: inline; }
 }
 
 @media (max-width: 380px) {
