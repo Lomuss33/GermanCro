@@ -572,6 +572,7 @@ assert(
     && factsPickerCss.includes(".state-picker-btn[hidden]")
     && factsPickerCss.includes("-webkit-search-cancel-button")
     && (await readText("src/facts/view-renderer.js")).includes('t("facts.fields.internetTld")')
+    && (await readText("src/facts/view-renderer.js")).includes("FIELD_SPECS")
     && ["de", "en", "hr"].every((lang) => (
       typeof localesJson[lang].facts?.picker?.searchPlaceholder === "string"
         && typeof localesJson[lang].facts?.compare?.hintWorld === "string"

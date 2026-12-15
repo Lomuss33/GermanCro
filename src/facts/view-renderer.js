@@ -97,16 +97,47 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
     });
   }
 
-  // Emoji cues so each fact reads at a glance. Labels are localized, so
-  // the lookup goes label -> key per locale.
-  const FIELD_ICONS = {
-    capital: "🏛️", largestCity: "🏙️", anthem: "🎵", founded: "📜", stateForm: "⚖️", nationalDay: "🎉",
-    population: "👥", area: "📐", statesCount: "🗺️", euMemberStates: "🤝", currency: "💶", language: "🗣️",
-    timeZone: "🕒", callingCode: "📞", internetTld: "🌐", bordersCount: "🧭", gdp: "💰", euSince: "🤝",
-    abbreviation: "🔤", stateType: "🏷️", region: "📍", joined: "📜", headOfGovernment: "👤", parliament: "🏛️",
-    landlocked: "⛰️", headquarters: "🏢", institutionSeats: "🏢", organizationType: "🏷️", europeDay: "🎉",
-    unDay: "🎉", euroAreaMembers: "💶", neighboringPartsCount: "🧭", memberStates: "🌍", secretaryGeneral: "👤",
-    officialLanguages: "🗣️",
+  // Permanent canonical display order (short -> medium -> long, languages always last)
+  // paired with emoji cues so every card row stays compact and consistent.
+  const FIELD_SPECS = {
+    callingCode: ["📞", 10],
+    internetTld: ["🌐", 11],
+    abbreviation: ["🔤", 12],
+    statesCount: ["🗺️", 13],
+    countriesCount: ["🌍", 13],
+    memberStates: ["🌍", 14],
+    euMemberStates: ["🤝", 14],
+    euroAreaMembers: ["💶", 15],
+    bordersCount: ["🧭", 16],
+    neighboringPartsCount: ["🧭", 16],
+    landlocked: ["⛰️", 17],
+    founded: ["📜", 20],
+    euSince: ["🤝", 21],
+    joined: ["📜", 21],
+    nationalDay: ["🎉", 22],
+    europeDay: ["🎉", 22],
+    unDay: ["🎉", 22],
+    population: ["👥", 30],
+    area: ["📐", 31],
+    density: ["🏘️", 32],
+    timeZone: ["🕒", 35],
+    capital: ["🏛️", 40],
+    headquarters: ["🏢", 41],
+    largestCity: ["🏙️", 42],
+    region: ["📍", 45],
+    size: ["📏", 48],
+    currency: ["💶", 55],
+    gdp: ["💰", 58],
+    secretaryGeneral: ["👤", 60],
+    headOfGovernment: ["👤", 61],
+    stateType: ["🏷️", 70],
+    stateForm: ["⚖️", 71],
+    organizationType: ["🏷️", 72],
+    anthem: ["🎵", 75],
+    parliament: ["🏛️", 78],
+    institutionSeats: ["🏢", 80],
+    language: ["🗣️", 98],
+    officialLanguages: ["🗣️", 99],
   };
   const LIST_KINDS = {
     neighbors: ["🧭", "neighbors"], neighboringParts: ["🧭", "neighbors"], neighborStates: ["🧭", "neighbors"],
@@ -118,12 +149,21 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
   function getIconLookup() {
     const locale = getLocale();
     if (!iconCache.has(locale)) {
-      const fields = new Map(Object.entries(FIELD_ICONS).map(([key, icon]) => [t(`facts.fields.${key}`), icon]));
+      const fields = new Map();
+      const orders = new Map();
+      for (const [key, [icon, order]] of Object.entries(FIELD_SPECS)) {
+        if (key === "density" || key === "size") continue;
+        const label = t(`facts.fields.${key}`);
+        fields.set(label, icon);
+        orders.set(label, order);
+      }
       const insight = factsInsightCopy(locale);
-      fields.set(insight.density, "🏘️");
-      fields.set(insight.size, "📏");
+      fields.set(insight.density, FIELD_SPECS.density[0]);
+      orders.set(insight.density, FIELD_SPECS.density[1]);
+      fields.set(insight.size, FIELD_SPECS.size[0]);
+      orders.set(insight.size, FIELD_SPECS.size[1]);
       const lists = new Map(Object.entries(LIST_KINDS).map(([key, kind]) => [t(`facts.lists.${key}`), kind]));
-      iconCache.set(locale, { fields, lists });
+      iconCache.set(locale, { fields, orders, lists });
     }
     return iconCache.get(locale);
   }
@@ -150,6 +190,9 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
     const unavailable = Array.isArray(field) && field[3] === true;
     const card = document.createElement(featured || unavailable ? "div" : "a");
     card.className = "facts-card";
+    if (!featured && String(value).length > 26) {
+      card.classList.add("facts-card--wide");
+    }
     if (!featured && String(value).length > 38) {
       card.classList.add("facts-card--dense");
     }
@@ -491,19 +534,21 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
 
     const grid = document.createElement("div");
     grid.className = "facts-grid";
-    const orderedFields = selectAvailableFactsFields(fields);
-    const addField = (fieldData) => {
+    const insights = place.population && place.area
+      ? createNumericalInsights(place.population, place.area, getGermanyAreaKm2(), locale)
+      : [];
+    const { orders } = getIconLookup();
+    const orderedFields = selectAvailableFactsFields([...fields, ...insights])
+      .map((fieldData, index) => ({ fieldData, index, label: normalizeFactsField(fieldData)?.label }))
+      .sort((a, b) => ((orders.get(a.label) ?? 500) - (orders.get(b.label) ?? 500)) || (a.index - b.index))
+      .map(({ fieldData }) => fieldData);
+    orderedFields.forEach((fieldData) => {
       if (normalizeFactsField(fieldData)?.featured) {
         return;
       }
       const field = createFactsField(fieldData, title);
       if (field) grid.appendChild(field);
-    };
-    orderedFields.forEach(addField);
-    if (place.population && place.area) {
-      createNumericalInsights(place.population, place.area, getGermanyAreaKm2(), locale)
-        .forEach(addField);
-    }
+    });
 
     if (grid.children.length) {
       view.appendChild(grid);

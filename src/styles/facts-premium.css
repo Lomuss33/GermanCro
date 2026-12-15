@@ -103,12 +103,32 @@ body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-label .fac
 
 body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-value:not(#_) {
   display: block !important;
+  flex: 0 0 auto !important;
+  align-self: auto !important;
+  justify-content: flex-start !important;
   color: #fff !important;
   font-size: clamp(15.5px, 2vw, 18px) !important;
   font-weight: 800 !important;
   line-height: 1.25 !important;
   text-align: left !important;
   overflow-wrap: anywhere;
+}
+
+@media (min-width: 560px) {
+  body .facts-panel #factsContent .facts-grid > .facts-card.facts-card--wide:last-child:not(#_) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 559px) {
+  body .facts-panel #factsContent .facts-grid > .facts-card:nth-child(odd):last-child:not(#_) {
+    grid-column: 1 / -1;
+  }
+
+  body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-label:not(#_) {
+    font-size: 10.5px !important;
+    letter-spacing: .05em !important;
+  }
 }
 
 body .facts-panel #factsContent .facts-grid > .facts-card.facts-card--dense .facts-card-value:not(#_) {
