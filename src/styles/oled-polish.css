@@ -618,3 +618,169 @@ body #searchToolsPanel .search-tools-label:not(#_) {
     white-space: nowrap;
   }
 }
+
+/* ── Start screen: the search tools wait in plain black ────────────────── */
+/* While the welcome card is up there is no word to look up yet: the panel
+   keeps its place (no jump when the game starts) but shows nothing. */
+body #searchToolsPanel:not(#_) > * {
+  transition: opacity .35s ease;
+}
+
+body.has-promoted-onboarding-title #searchToolsPanel:not(#_):not(#_) {
+  border-color: transparent !important;
+  background: #000 !important;
+  box-shadow: none !important;
+}
+
+body.has-promoted-onboarding-title #searchToolsPanel:not(#_)::before,
+body.has-promoted-onboarding-title #searchToolsPanel:not(#_)::after {
+  opacity: 0;
+}
+
+body.has-promoted-onboarding-title #searchToolsPanel:not(#_) > * {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ── Calm intros: reading and grammar ───────────────────────────────────── */
+/* Soft white titles without glow or gradient bars, a quiet search field,
+   even chips with only a small dot of colour, and the grammar heading
+   stacked and centred with its description. */
+body #readingPanel .reading-intro:not(#_) {
+  padding-bottom: 12px;
+}
+
+body #readingPanel .reading-intro:not(#_)::after,
+body #searchPanel .grammar-reference-intro .grammar-reference-title:not(#_)::after {
+  content: none;
+}
+
+body #readingPanel .reading-title:not(#_),
+body #searchPanel .grammar-reference-intro .grammar-reference-title:not(#_) {
+  color: rgba(255, 255, 255, .93);
+  font-size: clamp(17px, 3vw, 20px);
+  font-weight: 700;
+  letter-spacing: .005em;
+  text-shadow: none;
+}
+
+body #readingPanel .reading-search:not(#_):not(#_) {
+  border: 1px solid rgba(255, 255, 255, .15);
+  background: rgba(255, 255, 255, .035);
+  box-shadow: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+body #readingPanel .reading-search:not(#_):not(#_):focus-within {
+  border-color: rgba(var(--rd-accent-rgb, var(--v-accent-rgb)), .55);
+  box-shadow: 0 0 0 3px rgba(var(--rd-accent-rgb, var(--v-accent-rgb)), .1);
+}
+
+body #readingPanel .reading-search:not(#_):not(#_)::before {
+  background: rgba(255, 255, 255, .45);
+}
+
+body #readingPanel .reading-search-input:not(#_):not(#_):not(#_) {
+  height: 46px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+body #readingPanel .reading-search-input:not(#_):not(#_)::placeholder {
+  color: rgba(255, 255, 255, .42);
+}
+
+body #readingPanel .reading-search-btn:not(#_):not(#_):not(#_) {
+  height: 46px;
+  padding: 0 22px;
+  background: rgba(var(--rd-accent-rgb, var(--v-accent-rgb)), .15) !important;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, .1);
+  color: rgba(255, 255, 255, .92) !important;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: .02em;
+  text-shadow: none;
+  text-transform: none;
+  transition: background-color .2s ease;
+}
+
+@media (hover: hover) {
+  body #readingPanel .reading-search-btn:not(#_):not(#_):not(#_):hover {
+    background: rgba(var(--rd-accent-rgb, var(--v-accent-rgb)), .26) !important;
+    filter: none;
+  }
+}
+
+/* Ideas: chips at their own width, centred, wrapping evenly. */
+body #readingPanel .reading-ideas:not(#_) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+body #readingPanel .reading-idea:not(#_):not(#_) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px 0 12px;
+  border: 1px solid rgba(255, 255, 255, .1) !important;
+  border-left: 1px solid rgba(255, 255, 255, .1) !important;
+  background: rgba(255, 255, 255, .04) !important;
+  color: rgba(255, 255, 255, .84) !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+body #readingPanel .reading-idea:not(#_):not(#_)::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--tone);
+  opacity: .75;
+}
+
+@media (hover: hover) {
+  body #readingPanel .reading-idea:not(#_):not(#_):hover {
+    border-color: rgba(var(--tone-rgb), .35) !important;
+    border-left-color: rgba(var(--tone-rgb), .35) !important;
+    background: rgba(var(--tone-rgb), .09) !important;
+    color: #fff !important;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Phones keep one row that scrolls sideways. */
+  body #readingPanel .reading-ideas:not(#_) {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+}
+
+body #searchPanel .grammar-reference-intro:not(#_):not(#_) {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  row-gap: 4px;
+  padding: 6px 12px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  background: none !important;
+  text-align: center;
+}
+
+body #searchPanel .grammar-reference-intro .grammar-reference-title:not(#_) {
+  white-space: normal;
+  text-wrap: balance;
+}
+
+body #searchPanel .grammar-reference-intro > .grammar-reference-description:not(#_) {
+  max-width: 60ch;
+  color: rgba(255, 255, 255, .58);
+  font-size: 13.5px;
+  text-align: center;
+  text-wrap: balance;
+}
