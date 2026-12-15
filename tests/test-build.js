@@ -22,6 +22,18 @@ for(const [,file] of [...scripts,...styles]) {
 for(const file of ["cards.json","cards.user.json","locales.json","germany-facts.json","europe-facts.json","asia-facts.json","africa-facts.json","americas-facts.json","world-facts.json","api/capabilities"]) {
   assert.equal(await fs.readFile(path.join(root,file),"utf8"),await fs.readFile(path.join(repoRoot,file),"utf8"));
 }
+for(const file of ["manifest.webmanifest","sw.js","assets/icons/icon-192.png","assets/icons/icon-512.png",".well-known/assetlinks.json"]) {
+  await fs.stat(path.join(root,file));
+}
+const manifest=JSON.parse(await fs.readFile(path.join(root,"manifest.webmanifest"),"utf8"));
+assert.equal(manifest.start_url,"./");
+assert.equal(manifest.display,"standalone");
+const assetLinks=JSON.parse(await fs.readFile(path.join(root,".well-known/assetlinks.json"),"utf8"));
+assert.ok(Array.isArray(assetLinks));
+assert.deepEqual(assetLinks,JSON.parse(await fs.readFile(path.join(repoRoot,".well-known/assetlinks.json"),"utf8")));
+const pagesWorkflow=await fs.readFile(path.join(repoRoot,".github/workflows/pages.yml"),"utf8");
+assert.match(pagesWorkflow,/actions\/upload-pages-artifact@v5/);
+assert.match(pagesWorkflow,/include-hidden-files:\s*true/);
 const staticCapabilities=JSON.parse(await fs.readFile(path.join(root,"api","capabilities"),"utf8"));
 assert.equal(staticCapabilities.persistentSave,false);
 const meta=JSON.parse(await fs.readFile(path.join(root,"meta.json"),"utf8"));

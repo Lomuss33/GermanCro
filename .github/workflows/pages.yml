@@ -36,9 +36,10 @@ jobs:
       - run: node tests/test-build.js
       # Build statistics are for local inspection, not for the site.
       - run: rm build/meta.json
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: build
+          include-hidden-files: true
 
   deploy:
     needs: build

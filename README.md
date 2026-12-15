@@ -12,7 +12,8 @@ not expose that mode to an untrusted network.
 
 See [the architecture guide](docs/ARCHITECTURE.md) for source ownership, CSS ordering,
 performance safeguards and deployment. `dist/` is a preserved historical snapshot;
-new releases should use the generated `build/` directory.
+new releases should use the generated `build/` directory. For Android and Google
+Play packaging, see the [release guide](docs/ANDROID-RELEASE.md).
 
 GermanCro is a browser-based German trainer with Croatian and English support. The learner sees two prompt languages, types the German answer, and gets live character-by-character feedback.
 
