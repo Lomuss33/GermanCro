@@ -1496,6 +1496,11 @@ const categoryToggleController = createCategoryToggleController({ translate: t }
 
 window.startSession = startSession;
 viewportController.init();
+if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+  navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch((error) => {
+    console.warn("GerManCro offline cache unavailable", error);
+  });
+}
 initApp()
   .catch((error) => {
     console.error(error);
