@@ -711,54 +711,76 @@ body #readingPanel .reading-search-btn:not(#_):not(#_):not(#_) {
   }
 }
 
-/* Ideas: chips at their own width, centred, wrapping evenly. */
-body #readingPanel .reading-ideas:not(#_) {
+/* Ideas: a small table of topic groups (two side by side where there is
+   room): the group name, then its words, each with an icon that says what
+   it means. Plain text on black, hairlines between groups. */
+body #readingPanel .reading-ideas:not(#_):not(#_) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  column-gap: 28px;
+  margin: 10px var(--rd-pad, 14px) 0;
+  padding: 0;
+  overflow: visible;
+}
+
+body #readingPanel .reading-idea-row {
+  display: grid;
+  gap: 2px;
+  padding: 8px 0 6px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+body #readingPanel .reading-idea-group {
+  color: rgba(255, 255, 255, .48);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+body #readingPanel .reading-idea-list {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 12px;
+  margin-left: -8px;
 }
 
 body #readingPanel .reading-idea:not(#_):not(#_) {
   display: inline-flex;
+  flex: none;
   align-items: center;
-  gap: 8px;
-  height: 32px;
-  padding: 0 14px 0 12px;
-  border: 1px solid rgba(255, 255, 255, .1) !important;
-  border-left: 1px solid rgba(255, 255, 255, .1) !important;
-  background: rgba(255, 255, 255, .04) !important;
-  color: rgba(255, 255, 255, .84) !important;
-  font-size: 13.5px;
+  gap: 7px;
+  height: 34px;
+  padding: 0 10px 0 8px;
+  border: 0 !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, .88) !important;
+  font-size: 14.5px;
   font-weight: 600;
   line-height: 1;
-  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  transition: background-color .18s ease, color .18s ease;
 }
 
-body #readingPanel .reading-idea:not(#_):not(#_)::before {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  background: var(--tone);
-  opacity: .75;
+body #readingPanel .reading-idea-icon {
+  font-size: 16px;
+  line-height: 1;
 }
 
 @media (hover: hover) {
   body #readingPanel .reading-idea:not(#_):not(#_):hover {
-    border-color: rgba(var(--tone-rgb), .35) !important;
-    border-left-color: rgba(var(--tone-rgb), .35) !important;
-    background: rgba(var(--tone-rgb), .09) !important;
+    background: rgba(255, 255, 255, .07) !important;
     color: #fff !important;
   }
 }
 
+body #readingPanel .reading-idea:not(#_):not(#_):hover .reading-idea-word {
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--rd-accent-rgb, var(--v-accent-rgb)), .7);
+  text-underline-offset: 4px;
+}
+
 @media (max-width: 560px) {
-  /* Phones keep one row that scrolls sideways. */
-  body #readingPanel .reading-ideas:not(#_) {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
+  body #readingPanel .reading-ideas:not(#_):not(#_) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

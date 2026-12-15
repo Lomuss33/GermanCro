@@ -19,7 +19,13 @@ const COPY = {
     searchPlaceholder: "Thema suchen, z. B. Kaffee",
     searchButton: "Suchen",
     suggestions: "Vorschläge",
-    topics: ["Kaffee", "Brot", "Fahrrad", "Berlin", "Fußball", "Internet", "Eisenbahn", "Rhein", "Weihnachten", "Hund", "Alpen", "Bier"],
+    // Suggested topics in small groups: [group, [[icon, topic], …]].
+    topicGroups: [
+      ["Essen & Trinken", [["☕", "Kaffee"], ["🍞", "Brot"], ["🍺", "Bier"]]],
+      ["Orte & Natur", [["🏙️", "Berlin"], ["🌊", "Rhein"], ["🏔️", "Alpen"]]],
+      ["Freizeit & Feste", [["⚽", "Fußball"], ["🚲", "Fahrrad"], ["🎄", "Weihnachten"]]],
+      ["Alltag & Technik", [["🐕", "Hund"], ["🌐", "Internet"], ["🚂", "Eisenbahn"]]],
+    ],
     searching: "Suche …",
     noResults: "Nichts gefunden. Ein anderes Wort versuchen?",
     offline: "Wikipedia ist gerade nicht erreichbar.",
@@ -129,7 +135,14 @@ const COPY = {
     searchPlaceholder: "Traži temu, npr. kava",
     searchButton: "Traži",
     suggestions: "Prijedlozi",
-    topics: ["Kava", "Kruh", "Bicikl", "Zagreb", "Nogomet", "Internet", "Jadransko more", "Dubrovnik", "Božić", "Pas", "Plitvička jezera", "Maslina"],
+    // Suggested topics in small groups: [group, [[icon, topic], …]].
+    topicGroups: [
+      ["Hrana i piće", [["☕", "Kava"], ["🍞", "Kruh"], ["🫒", "Maslina"]]],
+      ["Mjesta", [["🏙️", "Zagreb"], ["🏰", "Dubrovnik"]]],
+      ["Priroda", [["🌊", "Jadransko more"], ["💧", "Plitvička jezera"]]],
+      ["Slobodno vrijeme", [["⚽", "Nogomet"], ["🚲", "Bicikl"], ["🎄", "Božić"]]],
+      ["Svakodnevica", [["🐕", "Pas"], ["🌐", "Internet"]]],
+    ],
     searching: "Tražim …",
     noResults: "Ništa nije pronađeno. Pokušaj drugu riječ?",
     offline: "Wikipedija trenutačno nije dostupna.",
@@ -216,7 +229,13 @@ const COPY = {
     searchPlaceholder: "Search a topic, e.g. coffee",
     searchButton: "Search",
     suggestions: "Ideas",
-    topics: ["Coffee", "Bread", "Bicycle", "London", "Football", "Internet", "Train", "Alps", "Christmas", "Dog", "Moon", "Tea"],
+    // Suggested topics in small groups: [group, [[icon, topic], …]].
+    topicGroups: [
+      ["Food & drink", [["☕", "Coffee"], ["🫖", "Tea"], ["🍞", "Bread"]]],
+      ["Places & nature", [["🏙️", "London"], ["🏔️", "Alps"], ["🌙", "Moon"]]],
+      ["Free time", [["⚽", "Football"], ["🚲", "Bicycle"], ["🎄", "Christmas"]]],
+      ["Everyday & tech", [["🐕", "Dog"], ["🌐", "Internet"], ["🚂", "Train"]]],
+    ],
     searching: "Searching …",
     noResults: "Nothing found. Try another word?",
     offline: "Wikipedia can't be reached right now.",

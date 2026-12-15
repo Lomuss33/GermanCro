@@ -561,7 +561,7 @@ body #factsContent .facts-quiz .fq-tip-cover:active {
 .facts-quiz .fq-reveal-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 10px;
   min-height: 26px;
 }
@@ -625,19 +625,22 @@ body #factsContent .facts-quiz .fq-tip-cover:active {
   box-shadow: 0 6px 18px rgba(0, 0, 0, .6);
 }
 
+/* Names flow in one line when they fit and spread over the width; long
+   ones wrap, and every line still fills the row. */
 .facts-quiz .fq-r-names {
   grid-area: names;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 14px;
+  align-items: baseline;
+  gap: 6px 22px;
   min-width: 0;
 }
 
 .facts-quiz .fq-r-name {
   display: inline-flex;
+  flex: 1 1 auto;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
   color: rgba(255, 255, 255, .72);
   font-size: 15px;
@@ -646,11 +649,17 @@ body #factsContent .facts-quiz .fq-tip-cover:active {
 
 /* The language being learnt: first, large, white, on its own line. */
 .facts-quiz .fq-r-name.is-target {
-  flex: 1 0 100%;
+  flex-grow: 2;
   color: #fff;
   font-size: clamp(21px, 2.6vw, 27px);
   font-weight: 950;
   line-height: 1.1;
+}
+
+.facts-quiz .fq-r-name-flags {
+  display: inline-flex;
+  flex: none;
+  gap: 3px;
 }
 
 .facts-quiz .fq-r-name-flag {
@@ -682,13 +691,11 @@ body #factsContent .facts-quiz .fq-tip-cover:active {
 .facts-quiz .fq-r-fact {
   display: grid;
   align-content: start;
-  gap: 3px;
+  justify-items: center;
+  gap: 4px;
   min-width: 0;
-  padding: 0 12px;
-}
-
-.facts-quiz .fq-r-fact:first-child {
-  padding-left: 0;
+  padding: 2px 12px;
+  text-align: center;
 }
 
 .facts-quiz .fq-r-fact + .fq-r-fact {
@@ -698,26 +705,32 @@ body #factsContent .facts-quiz .fq-tip-cover:active {
 .facts-quiz .fq-r-fact-label {
   display: flex;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
+  gap: 6px;
   min-width: 0;
-  color: rgba(255, 255, 255, .58);
-  font-size: 10.5px;
-  font-weight: 850;
-  letter-spacing: .08em;
+  color: rgba(255, 255, 255, .55);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  line-height: 1.2;
   text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.facts-quiz .fq-r-fact-icon {
+  font-size: 14px;
+  letter-spacing: 0;
 }
 
 .facts-quiz .fq-r-fact-value {
   display: -webkit-box;
-  min-height: 2.4em;
+  max-width: 100%;
   overflow: hidden;
-  font-size: 14px;
-  font-weight: 850;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  text-wrap: balance;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -728,12 +741,6 @@ body #factsContent .facts-quiz .fq-tip-cover:active {
   background: linear-gradient(90deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .13), rgba(255, 255, 255, .07)) 0 0 / 200% 100%;
   animation: fqSkeleton 1.8s ease-in-out infinite;
   user-select: none;
-}
-
-.facts-quiz .fq-reveal[data-state="closed"] .fq-r-fact-value {
-  min-height: 1.2em;
-  margin-bottom: 1.2em;
-  -webkit-line-clamp: 1;
 }
 
 .facts-quiz .fq-reveal[data-state="closed"] :is(.fq-r-flag, .fq-r-name-flag, .fq-r-fact-icon) {
@@ -1254,10 +1261,10 @@ body #factsContent .facts-quiz .fq-again:active { transform: translateY(2px); }
   .facts-quiz .fq-reveal-body { grid-template-columns: 66px minmax(0, 1fr); gap: 8px 12px; }
   .facts-quiz .fq-r-flagbox { width: 66px; height: 44px; }
   .facts-quiz .fq-r-name { font-size: 14px; }
-  .facts-quiz .fq-r-fact { padding: 0 8px; }
-  .facts-quiz .fq-r-fact-label { font-size: 9.5px; letter-spacing: .03em; white-space: normal; }
+  .facts-quiz .fq-r-fact { padding: 2px 6px; }
+  .facts-quiz .fq-r-fact-label { font-size: 9.5px; letter-spacing: .04em; }
   .facts-quiz .fq-r-fact-icon { display: none; }
-  .facts-quiz .fq-r-fact-value { font-size: 13px; }
+  .facts-quiz .fq-r-fact-value { font-size: 13.5px; }
   .facts-quiz .fq-tip-copy b { font-size: 14px; }
 
   .facts-quiz .fq-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }

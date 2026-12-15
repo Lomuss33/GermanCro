@@ -112,13 +112,23 @@ export function createReadingController({ getLocale, getCards }) {
       runSearch(input.value);
     });
 
+    // Suggestions as a small table: one row per group (its name, then its
+    // topics), each topic with an icon that says what the word means.
     const ideas = node("div", "reading-ideas");
     ideas.setAttribute("role", "group");
     ideas.setAttribute("aria-label", copy().suggestions);
-    copy().topics.forEach((topic, index) => {
-      const idea = button("reading-idea", topic, () => openArticle(topic));
-      idea.dataset.tone = String(index % TONES);
-      ideas.append(idea);
+    copy().topicGroups.forEach(([groupName, topics]) => {
+      const row = node("div", "reading-idea-row");
+      const list = node("div", "reading-idea-list");
+      for (const [icon, topic] of topics) {
+        const idea = button("reading-idea", "", () => openArticle(topic));
+        const iconEl = node("span", "reading-idea-icon", icon);
+        iconEl.setAttribute("aria-hidden", "true");
+        idea.append(iconEl, node("span", "reading-idea-word", topic));
+        list.append(idea);
+      }
+      row.append(node("span", "reading-idea-group", groupName), list);
+      ideas.append(row);
     });
     return [form, ideas];
   }

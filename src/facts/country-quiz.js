@@ -162,7 +162,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     },
     joined: {
       icon: "📜", ease: 1, lists: ["germany"],
-      label: () => t("facts.fields.joined"),
+      label: () => t("facts.quiz.founded"),
       value: (list, entry) => translateFactYear(entry.joined_or_founded),
     },
     currency: {
@@ -690,22 +690,38 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     rootEl.classList.toggle("is-answered", Boolean(result));
   }
 
-  // The place's name in all three languages: the one being learnt first
-  // and large, the other two beside it.
+  // The place's name in all three languages, the one being learnt first
+  // and large. Languages that share a spelling share one entry with all
+  // their flags ("Berlin" once, not three times).
   function createNames(entry) {
     const names = node("div", "fq-r-names");
     const target = getTargetLanguage?.();
     const ordered = [...WORD_LANGUAGES].sort(([a], [b]) => Number(b === target) - Number(a === target));
-    ordered.forEach(([locale, flagCode], index) => {
+    const groups = [];
+    for (const [locale, flagCode] of ordered) {
+      const name = getNameIn(locale, round.list, entry);
+      const group = groups.find((item) => fold(item.name) === fold(name));
+      if (group) {
+        group.flags.push([locale, flagCode]);
+      } else {
+        groups.push({ name, locale, flags: [[locale, flagCode]] });
+      }
+    }
+    groups.forEach((group, index) => {
       const word = node("span", `fq-r-name${index === 0 ? " is-target" : ""}`);
-      word.lang = locale;
-      const flag = node("img", "fq-r-name-flag");
-      flag.src = `https://flagcdn.com/${flagCode}.svg`;
-      flag.alt = locale.toUpperCase();
-      flag.decoding = "async";
-      word.append(flag, node("span", "fq-r-name-text", getNameIn(locale, round.list, entry)));
+      word.lang = group.locale;
+      const flags = node("span", "fq-r-name-flags");
+      for (const [locale, flagCode] of group.flags) {
+        const flag = node("img", "fq-r-name-flag");
+        flag.src = `https://flagcdn.com/${flagCode}.svg`;
+        flag.alt = locale.toUpperCase();
+        flag.decoding = "async";
+        flags.appendChild(flag);
+      }
+      word.append(flags, node("span", "fq-r-name-text", group.name));
       names.appendChild(word);
     });
+    names.dataset.count = String(groups.length);
     return names;
   }
 
