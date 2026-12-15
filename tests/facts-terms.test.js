@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import test from "node:test";
 import {
   localizeFactDate,
@@ -7,6 +8,7 @@ import {
   localizeFactYear,
   lookupFactTerm,
 } from "../src/facts/fact-terms.js";
+import { createFactsTranslator } from "../src/facts/localization.js";
 
 test("quantities get localized numbers, words and km²", () => {
   assert.equal(localizeFactQuantity("58.834.800 (Mitte 2025)", "en"), "58,834,800 (mid-2025)");
@@ -36,4 +38,16 @@ test("terms and currencies, including fixes to the German source text", () => {
   assert.equal(lookupFactTerm("Pfund Sterling (GBP)", "hr"), "funta sterlinga (GBP)");
   assert.equal(lookupFactTerm("Bayerischer Landtag", "en"), "Bavarian State Parliament");
   assert.equal(lookupFactTerm("unbekannt", "en"), null);
+});
+
+test("comma-separated terms with trailing u. a. translate cleanly in en and hr", () => {
+  const locales = JSON.parse(fs.readFileSync(new URL("../locales.json", import.meta.url), "utf8"));
+  const forLocale = (lang) => createFactsTranslator({
+    t: (path) => path.split(".").reduce((cur, part) => cur?.[part], locales[lang]) ?? path,
+    getLocale: () => lang,
+    getLocaleBundle: (code = lang) => locales[code],
+  });
+  const asiaInput = "Chinesisch, Hindi, Arabisch, Japanisch, Indonesisch u. a.";
+  assert.equal(forLocale("en").translateFactScalar(asiaInput), "Chinese, Hindi, Arabic, Japanese, Indonesian etc.");
+  assert.equal(forLocale("hr").translateFactScalar(asiaInput), "kineski, hindski, arapski, japanski, indonezijski i dr.");
 });

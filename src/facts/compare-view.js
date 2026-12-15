@@ -323,15 +323,21 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
     if (a.population && b.population && a.area && b.area) {
       const densityA = a.population / a.area;
       const densityB = b.population / b.area;
+      const formatDensity = (value) => {
+        if (value < 0.01) {
+          return `< ${formatNumber(0.01, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+        return formatNumber(value, { maximumFractionDigits: value < 1 ? 2 : value < 10 ? 1 : 0 });
+      };
       items.push({
         key: "density", label: insightCopy.density,
         valueA: densityA, valueB: densityB,
-        textA: `${formatInt(densityA)} ${insightCopy.people}`, textB: `${formatInt(densityB)} ${insightCopy.people}`,
+        textA: `${formatDensity(densityA)} ${insightCopy.people}`, textB: `${formatDensity(densityB)} ${insightCopy.people}`,
       });
     }
-    // Neighbour counts only within the German states or within Europe: the
-    // world list names a handful of neighbours, not all of them.
-    if (a.list === b.list && a.list !== "world" && a.neighbors.length && b.neighbors.length) {
+    // Neighbour counts compare cleanly within German states or across
+    // non-island sovereign countries (World holds island/polar entries).
+    if (a.isState === b.isState && a.list !== "world" && b.list !== "world" && a.neighbors.length && b.neighbors.length) {
       items.push({
         key: "neighbors",
         label: a.isState ? t("facts.lists.neighborStates") : t("facts.fields.bordersCount"),
@@ -349,7 +355,13 @@ export function createFactsComparisonRenderer({ t, getLocale, getLocaleBundle, t
 
     // Share of everyone on Earth.
     if (a.population && b.population) {
-      const percent = (profile) => `${formatNumber((profile.population / WORLD_POPULATION) * 100, { maximumSignificantDigits: 2 })} %`;
+      const percent = (profile) => {
+        const pct = (profile.population / WORLD_POPULATION) * 100;
+        if (pct < 0.001) {
+          return `< ${formatNumber(0.001, { minimumFractionDigits: 3, maximumFractionDigits: 3 })} %`;
+        }
+        return `${formatNumber(pct, { maximumSignificantDigits: 2 })} %`;
+      };
       metrics.appendChild(createMetric({
         key: "share", label: t("facts.compare.share"), a, b,
         valueA: a.population, valueB: b.population, textA: percent(a), textB: percent(b),

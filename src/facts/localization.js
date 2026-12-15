@@ -407,6 +407,12 @@ export function createFactsTranslator({ t, getLocale, getLocaleBundle }) {
         .map((part) => translateFactScalar(part.trim()))
         .join(", ");
     }
+    const etcMatch = trimmed.match(/^(.*?)\s+u\.\s*a\.$/i);
+    if (etcMatch?.[1]) {
+      const base = translateFactScalar(etcMatch[1]);
+      const suffix = { de: "u. a.", en: "etc.", hr: "i dr." }[getLocale()] || "u. a.";
+      return `${base} ${suffix}`;
+    }
     return translateCountryOrRegionName(trimmed);
   }
 

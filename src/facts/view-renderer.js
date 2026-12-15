@@ -160,7 +160,11 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
       card.classList.add("facts-card--unavailable");
     }
     // Blind mode (panel switch) hides the fields that name the place.
-    if (label === t("facts.fields.capital") || label === t("facts.fields.largestCity")) {
+    if (
+      label === t("facts.fields.capital")
+      || label === t("facts.fields.largestCity")
+      || label === t("facts.fields.internetTld")
+    ) {
       card.dataset.blind = "";
     }
     if (featured) {

@@ -541,6 +541,12 @@ body .facts-panel .state-picker-search-input:not(#_) {
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 
+body .facts-panel .state-picker-search-input:not(#_)::-webkit-search-cancel-button,
+body .facts-panel .state-picker-search-input:not(#_)::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 body .facts-panel .state-picker-search-input:not(#_)::placeholder {
   color: rgba(234, 240, 252, .45);
 }
@@ -568,6 +574,11 @@ body .facts-panel .state-picker-search-clear:not(#_) {
   font-size: 16px;
   line-height: 1;
   cursor: pointer;
+}
+
+body .facts-panel .state-picker-search-clear:not(#_):hover,
+body .facts-panel .state-picker-search-clear:not(#_):focus-visible {
+  color: #fff !important;
 }
 
 body .facts-panel .state-picker-search-clear[hidden] {

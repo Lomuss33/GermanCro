@@ -1606,6 +1606,9 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       return;
     }
     if (field) {
+      if (field.closest(".facts-panel")) {
+        return;
+      }
       const fieldBox = field.getBoundingClientRect();
       if (fieldBox.bottom > 0 && fieldBox.top < window.innerHeight) {
         return;

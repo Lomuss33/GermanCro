@@ -17,6 +17,7 @@ import { fetchJson } from "../core/http.js";
 import { holdScroll } from "../ui/scroll-floor.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
+import { lookupFactTerm } from "./fact-terms.js";
 import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js";
 import { createFactsComparisonRenderer } from "./compare-view.js";
 import { createCountryQuiz } from "./country-quiz.js";
@@ -370,6 +371,13 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     if (pickerMode === "germany") {
       return (germanyFacts?.states || []).map((state) => ({
         id: state.id,
+        rawName: state.name || "",
+        searchTerms: [
+          ...Object.values(STATE_NAMES[state.id] || {}),
+          state.capital,
+          lookupFactTerm(state.capital, "en"),
+          lookupFactTerm(state.capital, "hr"),
+        ],
         label: STATE_NAMES[state.id]?.[getLocale()] || state.name,
         flagSrc: getStateFlagPath(state.id),
         ariaLabel: t("facts.picker.stateButton", { name: STATE_NAMES[state.id]?.[getLocale()] || state.name }),
@@ -379,6 +387,11 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     return (getCollection(pickerMode)?.countries || []).map((country) => ({
       id: country.id,
       rawName: country.name || "",
+      searchTerms: [
+        ...["de", "en", "hr"].map((locale) => getLocaleBundle(locale)?.facts?.names?.countries?.[country.id]),
+        country.capital,
+        ...["de", "en", "hr"].map((locale) => lookupFactTerm(country.capital, locale)),
+      ],
       label: getLocalizedCountryNameById(country.id, country.name),
       flagSrc: country.flag_image || "",
       ariaLabel: t("facts.picker.countryButton", {
@@ -407,13 +420,18 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     renderFactsSelection();
     if (factsCompareOn && factsPicks.length === 2) {
       scrollToFactsResult();
+    } else if (!factsCompareOn && factsPicks.length === 1) {
+      scrollToFactsResult(true);
     }
   }
 
-  function scrollToFactsResult() {
+  function scrollToFactsResult(onlyIfOffScreen = false) {
     requestAnimationFrame(() => {
       const top = factsContentEl?.getBoundingClientRect().top ?? 0;
-      if (top > window.innerHeight * 0.3 || top < 0) {
+      const shouldScroll = onlyIfOffScreen
+        ? top > window.innerHeight - 64 || top < 0
+        : top > window.innerHeight * 0.3 || top < 0;
+      if (shouldScroll) {
         const targetTop = Math.max(0, window.scrollY + top - 12);
         window.scrollTo({ top: targetTop, behavior: prefersReducedEffects() ? "instant" : "smooth" });
       }
@@ -474,6 +492,23 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
         pickerFilterQuery = factsPickerSearchInputEl.value;
         applyPickerFilter();
       });
+      factsPickerSearchInputEl.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && pickerFilterQuery) {
+          event.preventDefault();
+          event.stopPropagation();
+          pickerFilterQuery = "";
+          factsPickerSearchInputEl.value = "";
+          applyPickerFilter();
+          return;
+        }
+        if (event.key === "Enter" && pickerFilterQuery.trim()) {
+          const matches = [...factsPickerButtons.values()].filter((button) => !button.hidden);
+          if (matches.length === 1) {
+            event.preventDefault();
+            matches[0].click();
+          }
+        }
+      });
 
       factsPickerSearchClearEl = document.createElement("button");
       factsPickerSearchClearEl.type = "button";
@@ -515,8 +550,9 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     }
     if (factsPickerEmptyEl) {
       factsPickerEmptyEl.textContent = t("facts.picker.searchEmpty");
-      factsPickerEmptyEl.hidden = visibleCount > 0 || factsPickerButtons.size === 0;
+      factsPickerEmptyEl.hidden = !query || visibleCount > 0 || factsPickerButtons.size === 0;
     }
+    updateFactsPickerHint(getFactsPickerMode(), visibleCount);
   }
 
   function syncPickerSearchChrome(pickerMode, itemCount) {
@@ -539,13 +575,17 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     applyPickerFilter();
   }
 
-  function updateFactsPickerHint(pickerMode = getFactsPickerMode()) {
+  function updateFactsPickerHint(pickerMode = getFactsPickerMode(), visibleCount = null) {
     ensurePickerChrome();
     if (!factsPickerHintEl) {
       return;
     }
     const count = factsPicks.length;
     const itemCount = factsPickerButtons.size;
+    const isFiltering = Boolean(foldSearchTerm(pickerFilterQuery));
+    const shownCount = isFiltering && visibleCount !== null
+      ? `${visibleCount} / ${itemCount}`
+      : itemCount;
     factsPickerHintEl.dataset.count = String(count);
     if (factsBlindOn && count < 2) {
       factsPickerHintEl.textContent = t("facts.modes.blindPick");
@@ -553,15 +593,19 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     }
     if (!factsCompareOn) {
       factsPickerHintEl.textContent = pickerMode === "world"
-        ? t("facts.compare.hintWorld", { count: itemCount, total: allWorldCountries.length || itemCount })
-        : t("facts.compare.hintSingle", { count: itemCount });
+        ? t("facts.compare.hintWorld", { count: shownCount, total: allWorldCountries.length || itemCount })
+        : t("facts.compare.hintSingle", { count: shownCount });
       return;
     }
+    const firstEntry = count === 1 ? getPickEntry(factsPicks[0]) : null;
+    const firstPrefix = firstEntry ? `${getPickLabel(factsPicks[0], firstEntry)} · ` : "";
     if (pickerMode === "world" && count === 1) {
-      factsPickerHintEl.textContent = t("facts.compare.hintWorldCompare", { count: itemCount });
+      factsPickerHintEl.textContent = `${firstPrefix}${t("facts.compare.hintWorldCompare", { count: shownCount })}`;
       return;
     }
-    factsPickerHintEl.textContent = t(["facts.compare.hintNone", "facts.compare.hintOne", "facts.compare.hintTwo"][count]);
+    const compareText = t(["facts.compare.hintNone", "facts.compare.hintOne", "facts.compare.hintTwo"][count]);
+    const filterPrefix = isFiltering && visibleCount !== null ? `${visibleCount} / ${itemCount} · ` : "";
+    factsPickerHintEl.textContent = count === 1 ? `${filterPrefix}${firstPrefix}${compareText}` : `${filterPrefix}${compareText}`;
   }
 
   function updateFactsPickerSelection() {
@@ -619,7 +663,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       const button = document.createElement("button");
       button.type = "button";
       button.className = "state-picker-btn";
-      button.dataset.filterTerms = foldSearchTerm(`${item.label} ${item.rawName || ""} ${item.id}`);
+      button.dataset.filterTerms = foldSearchTerm([item.label, item.rawName, item.id, ...(item.searchTerms || [])].filter(Boolean).join(" "));
       // --i staggers the entrance; --flag-url feeds the selected-state wash.
       button.style.setProperty("--i", String(Math.min(index, 40)));
       if (item.flagSrc) {
@@ -958,7 +1002,14 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     blindDealing = true;
     blindRandomBtn?.setAttribute("aria-busy", "true");
     try {
-      await Promise.all([loadGermanyFacts(), loadWorldFacts()]);
+      await Promise.all([
+        loadGermanyFacts(),
+        loadEuropeFacts(),
+        loadAsiaFacts(),
+        loadAfricaFacts(),
+        loadAmericasFacts(),
+        loadWorldFacts(),
+      ]);
     } finally {
       blindDealing = false;
       blindRandomBtn?.removeAttribute("aria-busy");
@@ -995,59 +1046,34 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     return factsPicks.map((pick) => `${pick.list}:${pick.id}`).sort().join("|");
   }
 
+  function setSubMode(targetMode) {
+    factsQuizOn = targetMode === "quiz" ? !factsQuizOn : false;
+    factsCompareOn = targetMode === "compare" ? !factsCompareOn : false;
+    factsBlindOn = targetMode === "blind" ? !factsBlindOn : false;
+    writeFlag(QUIZ_STORAGE_KEY, factsQuizOn);
+    writeFlag(COMPARE_STORAGE_KEY, factsCompareOn);
+    writeFlag(BLIND_STORAGE_KEY, factsBlindOn);
+    if (!factsCompareOn && factsPicks.length > 1) {
+      factsPicks.splice(0, factsPicks.length - 1);
+    }
+    syncFactsModeToggles();
+  }
+
   function initFactsModeToggles() {
     syncFactsModeToggles();
     factsQuizToggle?.addEventListener("click", () => {
-      factsQuizOn = !factsQuizOn;
-      writeFlag(QUIZ_STORAGE_KEY, factsQuizOn);
-      if (factsQuizOn) {
-        if (factsBlindOn) {
-          factsBlindOn = false;
-          writeFlag(BLIND_STORAGE_KEY, false);
-        }
-        if (factsCompareOn) {
-          factsCompareOn = false;
-          writeFlag(COMPARE_STORAGE_KEY, false);
-        }
-      }
-      syncFactsModeToggles();
+      setSubMode("quiz");
       renderFactsSelection();
       if (factsQuizOn) {
         scrollFactsContentIntoView();
       }
     });
     factsCompareToggle?.addEventListener("click", () => {
-      factsCompareOn = !factsCompareOn;
-      writeFlag(COMPARE_STORAGE_KEY, factsCompareOn);
-      if (factsCompareOn) {
-        if (factsQuizOn) {
-          factsQuizOn = false;
-          writeFlag(QUIZ_STORAGE_KEY, false);
-        }
-        if (factsBlindOn) {
-          factsBlindOn = false;
-          writeFlag(BLIND_STORAGE_KEY, false);
-        }
-      } else if (factsPicks.length > 1) {
-        factsPicks.splice(0, factsPicks.length - 1);
-      }
-      syncFactsModeToggles();
+      setSubMode("compare");
       renderFactsSelection();
     });
     factsBlindToggle?.addEventListener("click", () => {
-      factsBlindOn = !factsBlindOn;
-      writeFlag(BLIND_STORAGE_KEY, factsBlindOn);
-      if (factsBlindOn) {
-        if (factsQuizOn) {
-          factsQuizOn = false;
-          writeFlag(QUIZ_STORAGE_KEY, false);
-        }
-        if (factsCompareOn) {
-          factsCompareOn = false;
-          writeFlag(COMPARE_STORAGE_KEY, false);
-        }
-      }
-      syncFactsModeToggles();
+      setSubMode("blind");
       if (factsBlindOn) {
         void dealRandomPlace();
       } else {
