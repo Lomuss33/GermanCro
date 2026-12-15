@@ -851,11 +851,33 @@ body #searchPanel .grammar-reference-intro > .grammar-reference-description:not(
   text-wrap: balance;
 }
 
-/* The flag dock floats over the page: only the flags take taps, the gaps
-   and padding around them let taps through to whatever lies beneath (the
-   footer's corner zones on phones). */
-body .language-dock:not(#_):not(.is-scroll-hidden) {
+/* The flag dock floats over the page: absorb misclicks around the flags so
+   taps in the gaps or padding never hit elements beneath. A soft corner
+   shadow creeps up gently from the bottom and right edges past the flags. */
+body .language-dock:not(#_) {
+  padding: 8px 10px 8px 10px;
+}
+
+body .language-dock:not(#_)::before {
+  content: "";
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: calc(100% + 36px);
+  height: calc(100% + 22px);
+  z-index: -1;
   pointer-events: none;
+  background: radial-gradient(
+    ellipse 96% 96% at 100% 100%,
+    rgba(0, 0, 0, .92) 0%,
+    rgba(0, 0, 0, .68) 44%,
+    rgba(0, 0, 0, .26) 70%,
+    transparent 100%
+  );
+}
+
+body .language-dock:not(#_):not(.is-scroll-hidden):not(.is-zoom-hidden) {
+  pointer-events: auto;
 }
 
 body .language-dock:not(#_) .language-dock-btn {
