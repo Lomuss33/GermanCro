@@ -26,6 +26,7 @@ const CONTINUE_GUARD_MS = 280;
 // One record per list: 16 states are easier than 32 world countries.
 const BEST_STORAGE_PREFIX = "germancro.factsQuizBest.";
 const WORD_LANGUAGES = [["de", "de"], ["hr", "hr"], ["en", "gb"]];
+const OPTION_LETTERS = ["A", "B", "C"];
 
 const PEOPLE_GROUPS = [["science", "🔬"], ["engineering", "⚙️"], ["art", "🎨"], ["politics", "🗳️"]];
 const BURST_RIGHT = ["✨", "⭐", "💫", "🌟", "✨", "⭐", "💫", "✨"];
@@ -470,22 +471,20 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     return track;
   }
 
-  // The question on the left (the list is the lit button above), the
-  // round clock on the right.
-  function createTopbar() {
-    const bar = node("div", "fq-topbar");
-    const timer = node("span", "fq-timer", "00:00");
+  // The head of the clue block: the question on the left, the round clock
+  // on the right, so the question and its clues read as one piece.
+  function createCluesHead() {
+    const head = node("div", "fq-clues-head");
+    const timer = node("span", "fq-timer", formatClock(performance.now() - round.startedAt));
     timer.setAttribute("aria-hidden", "true");
-    bar.append(node("span", "fq-ask"), timer);
-    return bar;
+    head.append(node("span", "fq-ask"), timer);
+    return head;
   }
 
   function syncAsk() {
     const ask = rootEl?.querySelector(".fq-ask");
     if (ask && round) {
-      ask.textContent = isDone()
-        ? t("facts.quiz.done")
-        : round.list === "germany" ? t("facts.quiz.askState") : t("facts.quiz.askCountry");
+      ask.textContent = round.list === "germany" ? t("facts.quiz.askState") : t("facts.quiz.askCountry");
       if (!isDone() && current()?.retry) {
         ask.appendChild(node("span", "fq-retry", `🔁 ${t("facts.quiz.retry")}`));
       }
@@ -554,7 +553,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     button.type = "button";
     button.dataset.id = entry.id;
     button.style.setProperty("--i", String(index));
-    const key = node("kbd", "fq-key", String(index + 1));
+    const key = node("kbd", "fq-key", OPTION_LETTERS[index] || String(index + 1));
     key.setAttribute("aria-hidden", "true");
     button.appendChild(key);
     const flag = createFlag(round.list, entry, "fq-option-flag");
@@ -564,8 +563,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const name = getLabel(round.list, entry);
     button.append(node("span", "fq-option-name", name), node("span", "fq-option-mark"));
     button.querySelector(".fq-option-mark").setAttribute("aria-hidden", "true");
-    button.setAttribute("aria-label", t("facts.quiz.option", { n: index + 1, name }));
-    button.setAttribute("aria-keyshortcuts", String(index + 1));
+    button.setAttribute("aria-label", t("facts.quiz.option", { n: OPTION_LETTERS[index] || index + 1, name }));
+    button.setAttribute("aria-keyshortcuts", `${OPTION_LETTERS[index] || ""} ${index + 1}`.trim());
     button.addEventListener("click", (event) => {
       answerEvent = event;
       answer(entry.id);
@@ -646,7 +645,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const keys = node("span", "fq-keys", t("facts.quiz.keys"));
     keys.setAttribute("aria-hidden", "true");
     const hint = node("span", "fq-continue");
-    const arrow = node("span", "fq-continue-arrow", "→");
+    const arrow = node("span", "fq-continue-arrow");
     arrow.setAttribute("aria-hidden", "true");
     hint.append(
       node("span", "fq-continue-touch", t("facts.quiz.tapAnywhere")),
@@ -723,7 +722,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
         break;
       }
       const { icon, label, value } = clueText(round.list, entry, { kind });
-      if (!isNonEmptyFactValue(value)) {
+      // "Capital: Bremen" next to Bremen tells nothing new.
+      if (!isNonEmptyFactValue(value) || [entry.name, getLabel(round.list, entry)].some((name) => fold(name) === fold(value))) {
         continue;
       }
       const fact = node("span", "fq-r-fact");
@@ -751,7 +751,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     }
 
     const clues = node("div", "fq-clues");
-    clues.append(createClue(answer, question.clues[0], "is-main"), createTipSlot(answer, question));
+    clues.append(createCluesHead(), createClue(answer, question.clues[0], "is-main"), createTipSlot(answer, question));
     card.appendChild(clues);
 
     const options = node("div", "fq-options");
@@ -900,7 +900,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     rootEl.tabIndex = -1;
     rootEl.dataset.list = round.list;
     rootEl.setAttribute("aria-label", t("facts.quiz.title"));
-    rootEl.append(createStats(), createProgress(), createTopbar(), node("div", "fq-card"));
+    rootEl.append(createStats(), createProgress(), node("div", "fq-card"));
     contentEl.replaceChildren(rootEl);
     if (isDone()) {
       renderResult({ animate });
@@ -1097,7 +1097,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     if (!question || !isAnswered(question) || event === answerEvent) {
       return;
     }
-    if (performance.now() - settledAt < CONTINUE_GUARD_MS || document.querySelector("dialog[open]")) {
+    if (performance.now() - settledAt < CONTINUE_GUARD_MS || isModalOpen()) {
       return;
     }
     const target = event.target instanceof Element ? event.target : null;
@@ -1147,7 +1147,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     event.stopPropagation();
   }
 
-  // Keys like the typing game: 1–3 answer, T tip, S skip, Enter (or Space,
+  // Keys like the typing game: A–C (or 1–3) answer, T tip, S skip, Enter (or Space,
   // →) next. Only
   // while the quiz is on screen and nothing else takes typing.
   function onKeyDown(event) {
@@ -1160,7 +1160,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const field = target instanceof Element
       ? target.closest("input, textarea, select, [contenteditable=''], [contenteditable='true']")
       : null;
-    if (document.querySelector("dialog[open]")) {
+    if (isModalOpen()) {
       return;
     }
     if (field) {
@@ -1186,8 +1186,9 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     if (!question) {
       return;
     }
-    if (/^[1-9]$/.test(key)) {
-      const option = rootEl.querySelectorAll(".fq-option")[Number(key) - 1];
+    const letter = OPTION_LETTERS.indexOf(key.toUpperCase());
+    if (/^[1-9]$/.test(key) || (key.length === 1 && letter >= 0)) {
+      const option = rootEl.querySelectorAll(".fq-option")[letter >= 0 ? letter : Number(key) - 1];
       if (option && !isAnswered(question)) {
         take(event);
         option.click();
@@ -1229,6 +1230,18 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   }
 
   return { show, stop };
+}
+
+// Only a modal dialog takes the page; the welcome card is an open but
+// non-modal dialog and must not stop the quiz.
+function isModalOpen() {
+  return [...document.querySelectorAll("dialog[open]")].some((dialog) => {
+    try {
+      return dialog.matches(":modal");
+    } catch {
+      return true;
+    }
+  });
 }
 
 // Option ids are plain slugs; quote characters that would end the selector.
