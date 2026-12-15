@@ -21,6 +21,12 @@ test("density and area comparisons use the displayed values", () => {
 test("context avoids assigning sovereign-country badges to subdivisions", () => {
   assert.deepEqual(getPlaceContext("state", "berlin", "de").map((badge) => badge.label), ["Bundesland · Deutschland"]);
   assert.deepEqual(getPlaceContext("country", "england", "en").map((badge) => badge.label), ["Constituent country · United Kingdom"]);
+  assert.deepEqual(getPlaceContext("country", "schottland", "hr").map((badge) => badge.label), ["Dio zemlje · Ujedinjena Kraljevina"]);
+  assert.deepEqual(getPlaceContext("country", "kalifornien", "en").map((badge) => badge.label), ["U.S. State · United States"]);
+  assert.deepEqual(getPlaceContext("country", "republika-srpska", "hr").map((badge) => badge.label), ["Entitet · Bosna i Hercegovina"]);
+  assert.deepEqual(getPlaceContext("country", "tatarstan", "de").map((badge) => badge.label), ["Republik · Russland"]);
+  assert.deepEqual(getPlaceContext("country", "katalonien", "en").map((badge) => badge.label), ["Autonomous community · Spain"]);
+  assert.deepEqual(getPlaceContext("country", "nordzypern", "en"), []);
   assert.deepEqual(getPlaceContext("country", "irland", "en").map((badge) => badge.label), ["UN", "EU", "Euro area"]);
   assert.deepEqual(getPlaceContext("country", "bulgarien", "en").map((badge) => badge.label), ["UN", "EU", "Euro area", "Schengen", "NATO"]);
 });

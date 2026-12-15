@@ -525,6 +525,1167 @@
         "UTC+12:00"
       ],
       "flag_image": "https://flagcdn.com/aq.svg"
+    },
+    {
+      "id": "republika-srpska",
+      "name": "Republika Srpska",
+      "official_name": "Republika Srpska",
+      "capital": "Banja Luka",
+      "region": "Südosteuropa",
+      "state_form": "Entität in Bosnien und Herzegowina",
+      "population": "ca. 1,12 Mio.",
+      "area_km2": "24.641 km2",
+      "currency": "Konvertible Mark (BAM)",
+      "language": "Serbisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+387",
+      "internet_tld": ".ba",
+      "landlocked": "Ja",
+      "overview": "Die Republika Srpska bildet eine der beiden Verfassungsentitäten von Bosnien und Herzegowina und umfasst den Norden und Osten des Landes. Verwaltungssitz ist Banja Luka am Vrbas; die Landschaft reicht von der Save-Ebene der Posavina bis zu den Dinarischen Alpen und der Sutjeska. Land- und Forstwirtschaft, Energiewirtschaft, Holzverarbeitung und Dienstleistungen prägen die regionale Wirtschaft.",
+      "overview_hr": "Republika Srpska jedan je od dvaju ustavnih entiteta Bosne i Hercegovine te obuhvaća sjeverne i istočne dijelove zemlje. Sjedište vlasti je Banja Luka na Vrbasu, a krajolik se proteže od posavske ravnice do Dinarskih planina i Nacionalnog parka Sutjeska. Poljoprivreda, šumarstvo, energetika i usluge čine okosnicu gospodarstva.",
+      "overview_en": "Republika Srpska is one of the two constitutional entities of Bosnia and Herzegovina, covering the northern and eastern parts of the country. Its seat of government is Banja Luka on the Vrbas River, with landscapes stretching from the Sava plain to the Dinaric Alps and Sutjeska National Park. Agriculture, forestry, energy and services underpin the regional economy.",
+      "neighboring_countries": [
+        "Föderation BiH",
+        "Kroatien",
+        "Serbien",
+        "Montenegro"
+      ],
+      "languages_list": [
+        "Serbisch",
+        "Kroatisch",
+        "Bosnisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "assets/flags/republika-srpska.svg"
+    },
+    {
+      "id": "foederation-bih",
+      "name": "Föderation BiH",
+      "official_name": "Föderation Bosnien und Herzegowina",
+      "capital": "Sarajevo",
+      "region": "Südosteuropa",
+      "state_form": "Entität in Bosnien und Herzegowina",
+      "population": "ca. 2,18 Mio.",
+      "area_km2": "26.110 km2",
+      "currency": "Konvertible Mark (BAM)",
+      "language": "Bosnisch, Kroatisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+387",
+      "internet_tld": ".ba",
+      "landlocked": "Nein",
+      "overview": "Die Föderation Bosnien und Herzegowina ist in zehn Kantone gegliedert und umfasst etwas mehr als die Hälfte des Staatsgebiets von Bosnien und Herzegowina, einschließlich des kurzen Adriazugangs bei Neum. Hauptstadt ist Sarajevo; neben der Hauptstadt sind Tuzla, Zenica und Mostar bedeutende Zentren. Industrie, Handel, Tourismus rund um die Altstädte und Wasserkraft prägen die Wirtschaft.",
+      "overview_hr": "Federacija Bosne i Hercegovine podijeljena je u deset kantona i obuhvaća nešto više od polovice teritorija Bosne i Hercegovine, uključujući izlaz na Jadransko more kod Neuma. Glavni grad je Sarajevo, uz važna središta Tuzlu, Zenicu i Mostar. Industrija, trgovina, turizam i hidroenergija nose gospodarstvo.",
+      "overview_en": "The Federation of Bosnia and Herzegovina is divided into ten cantons and spans just over half of Bosnia and Herzegovina, including its short Adriatic coastline at Neum. Sarajevo serves as its capital alongside major centres such as Tuzla, Zenica and Mostar. Manufacturing, trade, cultural tourism and hydropower drive the economy.",
+      "neighboring_countries": [
+        "Republika Srpska",
+        "Kroatien"
+      ],
+      "languages_list": [
+        "Bosnisch",
+        "Kroatisch",
+        "Serbisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "assets/flags/foederation-bih.svg"
+    },
+    {
+      "id": "katalonien",
+      "name": "Katalonien",
+      "official_name": "Autonome Gemeinschaft Katalonien",
+      "capital": "Barcelona",
+      "region": "Südeuropa",
+      "state_form": "Autonome Gemeinschaft in Spanien",
+      "population": "ca. 8,0 Mio.",
+      "area_km2": "32.108 km2",
+      "currency": "Euro (EUR)",
+      "language": "Katalanisch, Spanisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+34",
+      "internet_tld": ".cat",
+      "landlocked": "Nein",
+      "overview": "Katalonien im Nordosten Spaniens zwischen Pyrenäen und Mittelmeer besitzt ein eigenes Parlament, eine eigene Polizei und starke kulturelle Eigenständigkeit sowie eine aktive Unabhängigkeitsbewegung. Die Metropole Barcelona ist eines der größten Industrie-, Hafen-, Forschungs- und Kulturzentren Südeuropas. Gaudís Architektur, die Costa Brava und eine traditionsreiche Küche machen die Region weltweit bekannt.",
+      "overview_hr": "Katalonija na sjeveroistoku Španjolske između Pireneja i Sredozemnog mora ima vlastiti parlament, snažan kulturni identitet i izražen pokret za neovisnost. Barcelona je jedno od najvećih industrijskih, lučkih, istraživačkih i kulturnih središta južne Europe. Gaudíjeva arhitektura, Costa Brava i bogata gastronomija svjetski su prepoznate.",
+      "overview_en": "Located in northeastern Spain between the Pyrenees and the Mediterranean, Catalonia has its own parliament, regional institutions and a prominent independence movement. Barcelona is one of southern Europe's leading industrial, maritime, research and cultural hubs. Gaudí's architecture, the Costa Brava and Catalan cuisine attract visitors worldwide.",
+      "neighboring_countries": [
+        "Frankreich",
+        "Andorra",
+        "Aragonien",
+        "Valencia"
+      ],
+      "languages_list": [
+        "Katalanisch",
+        "Spanisch",
+        "Aranesisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "assets/flags/katalonien.svg"
+    },
+    {
+      "id": "baskenland",
+      "name": "Baskenland",
+      "official_name": "Autonome Gemeinschaft Baskenland",
+      "capital": "Vitoria-Gasteiz",
+      "region": "Südeuropa",
+      "state_form": "Autonome Gemeinschaft in Spanien",
+      "population": "ca. 2,22 Mio.",
+      "area_km2": "7.234 km2",
+      "currency": "Euro (EUR)",
+      "language": "Baskisch, Spanisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+34",
+      "internet_tld": ".eus",
+      "landlocked": "Nein",
+      "overview": "Das Baskenland am Golf von Biskaya pflegt mit Euskara eine nicht-indoeuropäische Sprache und verfügt in Spanien über weitreichende Steuer- und Selbstverwaltungsrechte. Verwaltungssitz ist Vitoria-Gasteiz, während Bilbao mit dem Guggenheim-Museum und San Sebastián wirtschaftlich und kulturell hervorstechen. Maschinenbau, erneuerbare Energien, Schiffbau und Gastronomie tragen den hohen Wohlstand.",
+      "overview_hr": "Baskija uz Biskajski zaljev njeguje baskijski jezik koji nije indoeuropskog podrijetla te uživa široku fiskalnu i upravnu autonomiju unutar Španjolske. Sjedište je Vitoria-Gasteiz, a Bilbao s Guggenheimovim muzejom i San Sebastián prednjače gospodarstvom i kulturom. Strojogradnja, čista energija i gastronomija nose visoki standard.",
+      "overview_en": "Set on the Bay of Biscay, the Basque Country preserves Basque (Euskara), Europe's oldest non-Indo-European language, alongside broad fiscal self-government in Spain. Vitoria-Gasteiz is the institutional seat while Bilbao, home to the Guggenheim Museum, and San Sebastián stand out economically and culturally. Advanced manufacturing and gastronomy anchor the region.",
+      "neighboring_countries": [
+        "Frankreich",
+        "Navarra",
+        "La Rioja",
+        "Kantabrien",
+        "Kastilien und León"
+      ],
+      "languages_list": [
+        "Baskisch",
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "assets/flags/baskenland.svg"
+    },
+    {
+      "id": "kalifornien",
+      "name": "Kalifornien",
+      "official_name": "State of California",
+      "capital": "Sacramento",
+      "region": "Nordamerika",
+      "state_form": "Bundesstaat der Vereinigten Staaten",
+      "population": "ca. 39,0 Mio.",
+      "area_km2": "423.967 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Englisch",
+      "time_zone": "UTC-08:00",
+      "calling_code": "+1",
+      "internet_tld": ".us",
+      "landlocked": "Nein",
+      "overview": "Kalifornien ist der bevölkerungsreichste Bundesstaat der USA und wäre allein betrachtet eine der größten Volkswirtschaften der Erde. Hauptstadt ist Sacramento, während Los Angeles, San Francisco und das Silicon Valley Filmindustrie, Software und Forschung weltweit prägen. Zwischen Pazifikküste, Sierra Nevada, Yosemite und Mojave-Wüste vereint der Staat enorme Landschaftsgegensätze.",
+      "overview_hr": "Kalifornija je najnaseljenija savezna država SAD-a i jedna od najvećih svjetskih ekonomija sama po sebi. Glavni grad je Sacramento, dok Los Angeles, San Francisco i Silicijska dolina oblikuju globalnu tehnologiju, film i znanost. Od Tihog oceana do Sierre Nevade i pustinje Mojave protežu se izraziti prirodni kontrasti.",
+      "overview_en": "California is the most populous US state and ranks on its own among the world's largest economies. Sacramento is the state capital, while Los Angeles, San Francisco and Silicon Valley drive global technology, entertainment and research. From the Pacific coast and Yosemite in the Sierra Nevada to the Mojave Desert, its geography is remarkably varied.",
+      "neighboring_countries": [
+        "Oregon",
+        "Nevada",
+        "Arizona",
+        "Mexiko"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-08:00"
+      ],
+      "flag_image": "https://flagcdn.com/us-ca.svg"
+    },
+    {
+      "id": "texas",
+      "name": "Texas",
+      "official_name": "State of Texas",
+      "capital": "Austin",
+      "region": "Nordamerika",
+      "state_form": "Bundesstaat der Vereinigten Staaten",
+      "population": "ca. 31,3 Mio.",
+      "area_km2": "695.662 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Englisch",
+      "time_zone": "UTC-06:00",
+      "calling_code": "+1",
+      "internet_tld": ".us",
+      "landlocked": "Nein",
+      "overview": "Texas ist der zweitgrößte und zweitbevölkerungsreichste Bundesstaat der Vereinigten Staaten und bestand vor 1845 zeitweise als unabhängige Republik. Hauptstadt ist die Technologie- und Musikstadt Austin, während Houston, Dallas und San Antonio gewaltige Metropolen am Golf von Mexiko und im Landesinneren bilden. Energie, Raumfahrt, Halbleiterindustrie und Viehzucht bestimmen die Wirtschaft.",
+      "overview_hr": "Teksas je druga najveća i druga najnaseljenija američka savezna država, a do 1845. bio je neovisna republika. Glavni grad je Austin, dok Houston, Dallas i San Antonio čine velika gospodarska središta. Energetika, svemirska industrija u Houstonu, elektronika i stočarstvo pokreću snažno gospodarstvo.",
+      "overview_en": "Texas is the second-largest and second-most-populous US state, having existed as an independent republic prior to 1845. Austin serves as the capital and tech hub, while Houston, Dallas and San Antonio form sprawling metropolitan regions. Energy, aerospace, semiconductors and ranching power its vast economy.",
+      "neighboring_countries": [
+        "Mexiko",
+        "New Mexico",
+        "Oklahoma",
+        "Arkansas",
+        "Louisiana"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-06:00",
+        "UTC-07:00"
+      ],
+      "flag_image": "https://flagcdn.com/us-tx.svg"
+    },
+    {
+      "id": "florida",
+      "name": "Florida",
+      "official_name": "State of Florida",
+      "capital": "Tallahassee",
+      "region": "Nordamerika",
+      "state_form": "Bundesstaat der Vereinigten Staaten",
+      "population": "ca. 23,4 Mio.",
+      "area_km2": "170.312 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Englisch",
+      "time_zone": "UTC-05:00",
+      "calling_code": "+1",
+      "internet_tld": ".us",
+      "landlocked": "Nein",
+      "overview": "Die Halbinsel Florida trennt den Atlantik vom Golf von Mexiko und verbindet subtropisches Klima mit den Feuchtgebieten der Everglades und den Florida Keys. Hauptstadt ist Tallahassee; Miami, Orlando und Tampa sind Zentren für Tourismus, internationalen Handel und Lateinamerika-Verbindungen. Cape Canaveral gilt als wichtigster US-Weltraumbahnhof.",
+      "overview_hr": "Poluotok Florida razdvaja Atlantski ocean od Meksičkog zaljeva i spaja suptropsku klimu s močvarama Evergladesa i otočjem Florida Keys. Glavni grad je Tallahassee, a Miami, Orlando i Tampa središta su turizma, trgovine i svemirskih lansiranja s rta Canaveral.",
+      "overview_en": "The Florida peninsula separates the Atlantic Ocean from the Gulf of Mexico, combining subtropical coastlines with the Everglades wetlands and the Florida Keys. Tallahassee is the capital, while Miami, Orlando and Tampa anchor tourism, international trade and spaceflight launches from Cape Canaveral.",
+      "neighboring_countries": [
+        "Georgia",
+        "Alabama"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-05:00",
+        "UTC-06:00"
+      ],
+      "flag_image": "https://flagcdn.com/us-fl.svg"
+    },
+    {
+      "id": "new-york",
+      "name": "New York",
+      "official_name": "State of New York",
+      "capital": "Albany",
+      "region": "Nordamerika",
+      "state_form": "Bundesstaat der Vereinigten Staaten",
+      "population": "ca. 19,9 Mio.",
+      "area_km2": "141.297 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Englisch",
+      "time_zone": "UTC-05:00",
+      "calling_code": "+1",
+      "internet_tld": ".us",
+      "landlocked": "Nein",
+      "overview": "Der Bundesstaat New York reicht vom Atlantikhafen von New York City über den Hudson River bis zu den Niagarafällen und den Adirondack-Bergen an der kanadischen Grenze. Politische Hauptstadt ist Albany am Hudson, während New York City als globales Finanz-, Medien- und UN-Zentrum herausragt. Finanzwesen, Hochtechnologie, Hochschulen und Landwirtschaft prägen den Staat.",
+      "overview_hr": "Savezna država New York proteže se od atlantske luke grada New Yorka duž rijeke Hudson sve do slapova Niagare i planina Adirondack na kanadskoj granici. Političko središte je Albany, dok je grad New York globalno središte financija, kulture i sjedište UN-a.",
+      "overview_en": "New York State stretches from New York City's Atlantic harbour up the Hudson Valley to the Adirondacks and Niagara Falls on the Canadian border. Albany is the state capital, while New York City serves as a global hub for finance, media and the United Nations.",
+      "neighboring_countries": [
+        "Kanada",
+        "Pennsylvania",
+        "New Jersey",
+        "Connecticut",
+        "Massachusetts",
+        "Vermont"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-05:00"
+      ],
+      "flag_image": "https://flagcdn.com/us-ny.svg"
+    },
+    {
+      "id": "alaska",
+      "name": "Alaska",
+      "official_name": "State of Alaska",
+      "capital": "Juneau",
+      "region": "Nordamerika",
+      "state_form": "Bundesstaat der Vereinigten Staaten",
+      "population": "ca. 740.000",
+      "area_km2": "1.723.337 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Englisch",
+      "time_zone": "UTC-09:00",
+      "calling_code": "+1",
+      "internet_tld": ".us",
+      "landlocked": "Nein",
+      "overview": "Alaska ist mit Abstand der flächengrößte US-Bundesstaat, grenzt ausschließlich an Kanada und liegt durch das Land von den übrigen Staaten getrennt am Pazifik und Nordpolarmeer. Die Hauptstadt Juneau ist nur per Schiff oder Flugzeug erreichbar; Denali ist der höchste Gipfel Nordamerikas. Erdöl, Fischerei, Naturtourismus und indigene Kulturen prägen das dünn besiedelte Land.",
+      "overview_hr": "Aljaska je površinom daleko najveća američka savezna država, odvojena od matičnog dijela SAD-a i okružena Kanadom, Tihim oceanom i Arktikom. Glavni grad Juneau dostupan je samo brodom ili zrakoplovom, a Denali je najviši vrh Sjeverne Amerike. Nafta, ribarstvo i divlja priroda obilježavaju ovu prostranu zemlju.",
+      "overview_en": "Separated from the contiguous United States, Alaska is by far the largest US state, bordering Canada between the Pacific and Arctic oceans. Its capital, Juneau, has no road links to the mainland, and Denali rises as North America's highest peak. Oil, fisheries and wilderness tourism define its sparsely populated expanse.",
+      "neighboring_countries": [
+        "Kanada",
+        "Yukon",
+        "Britisch-Kolumbien"
+      ],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-09:00",
+        "UTC-10:00"
+      ],
+      "flag_image": "https://flagcdn.com/us-ak.svg"
+    },
+    {
+      "id": "hawaii",
+      "name": "Hawaii",
+      "official_name": "State of Hawaiʻi",
+      "capital": "Honolulu",
+      "region": "Ozeanien",
+      "state_form": "Bundesstaat der Vereinigten Staaten",
+      "population": "ca. 1,44 Mio.",
+      "area_km2": "28.311 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Englisch, Hawaiisch",
+      "time_zone": "UTC-10:00",
+      "calling_code": "+1",
+      "internet_tld": ".us",
+      "landlocked": "Nein",
+      "overview": "Die vulkanische Inselkette Hawaii liegt mitten im Nordpazifik und verbindet polynesische Kulturtraditionen mit dem einzigen tropischen US-Bundesstaat. Hauptstadt ist Honolulu auf Oʻahu, während Big Island mit aktiven Vulkanen wie dem Kīlauea und hohen Observatorien auf dem Mauna Kea beeindruckt. Tourismus, Wissenschaft, Landwirtschaft und strategische Pazifikhäfen prägen den Archipel.",
+      "overview_hr": "Vulkansko otočje Havaji leži usred sjevernog Tihog oceana i spaja polinezijsku tradiciju s tropskom prirodom kao jedina otočna savezna država SAD-a. Glavni grad je Honolulu na otoku Oʻahu, a aktivni vulkani i zvjezdarnice na Mauna Kei čine ga jedinstvenim. Turizam i znanost pokreću gospodarstvo.",
+      "overview_en": "Set in the central North Pacific, the volcanic Hawaiian archipelago blends Polynesian heritage with tropical island ecosystems as the only US state outside North America. Honolulu on Oʻahu is the capital, while Hawaiʻi Island hosts active volcanoes and summit observatories atop Mauna Kea. Tourism, astronomy and ocean research anchor island life.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch",
+        "Hawaiisch"
+      ],
+      "timezones_list": [
+        "UTC-10:00"
+      ],
+      "flag_image": "https://flagcdn.com/us-hi.svg"
+    },
+    {
+      "id": "illinois",
+      "name": "Illinois",
+      "official_name": "State of Illinois",
+      "capital": "Springfield",
+      "region": "Nordamerika",
+      "state_form": "Bundesstaat der Vereinigten Staaten",
+      "population": "ca. 12,7 Mio.",
+      "area_km2": "149.995 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Englisch",
+      "time_zone": "UTC-06:00",
+      "calling_code": "+1",
+      "internet_tld": ".us",
+      "landlocked": "Ja",
+      "overview": "Illinois liegt im Mittleren Westen zwischen dem Michigansee im Nordosten und den fruchtbaren Prärieebenen entlang des Mississippi. Hauptstadt ist die Abraham-Lincoln-Stadt Springfield, während Chicago als drittgrößte Stadt der USA Wolkenkratzerarchitektur, Bahnkreuz und Finanzbörsen bündelt. Logistik, Finanzen, Industrie und Getreideanbau bestimmen die Wirtschaft.",
+      "overview_hr": "Illinois se nalazi na Srednjem zapadu SAD-a između jezera Michigan i plodnih prerija uz rijeku Mississippi. Glavni grad je Springfield, grad Abrahama Lincolna, dok je Chicago treći najveći grad SAD-a te središte arhitekture, prometa i financija. Logistika, industrija i poljoprivreda nose gospodarstvo.",
+      "overview_en": "Illinois spans the US Midwest from Lake Michigan down through fertile prairie plains along the Mississippi River. Springfield is the capital linked to Abraham Lincoln, while Chicago anchors skyscrapers, rail hubs and commodities markets as America's third-largest city. Logistics, finance, industry and agriculture drive the state.",
+      "neighboring_countries": [
+        "Wisconsin",
+        "Indiana",
+        "Kentucky",
+        "Missouri",
+        "Iowa"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-06:00"
+      ],
+      "flag_image": "https://flagcdn.com/us-il.svg"
+    },
+    {
+      "id": "colorado",
+      "name": "Colorado",
+      "official_name": "State of Colorado",
+      "capital": "Denver",
+      "region": "Nordamerika",
+      "state_form": "Bundesstaat der Vereinigten Staaten",
+      "population": "ca. 5,96 Mio.",
+      "area_km2": "269.601 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Englisch",
+      "time_zone": "UTC-07:00",
+      "calling_code": "+1",
+      "internet_tld": ".us",
+      "landlocked": "Ja",
+      "overview": "Colorado bildet ein nahezu rechteckiges Hochland im Westen der USA, wo die Great Plains abrupt auf über fünfzig Viertausender-Gipfel der Rocky Mountains treffen. Hauptstadt ist die „Mile High City“ Denver; der Colorado River und zahlreiche Nationalparks wie Rocky Mountain und Mesa Verde prägen das Land. Luft- und Raumfahrt, Software, Forschung und Wintertourismus florieren.",
+      "overview_hr": "Colorado je gotovo pravokutna visokoplaninska savezna država gdje se Velike ravnice susreću s više od pedeset vrhova Stjenjaka iznad 4.000 metara. Glavni grad je Denver, a rijeka Colorado i nacionalni parkovi poput Mesa Verdea privlače brojne posjetitelje. Zrakoplovstvo, tehnologija i planinski turizam pokreću rast.",
+      "overview_en": "Shaped as a near-rectangle across the American West, Colorado rises abruptly from the High Plains into more than fifty Rocky Mountain peaks above 4,000 metres. Denver, the Mile High City, is its capital, while the Colorado River and parks like Mesa Verde stand out. Aerospace, tech, research and mountain tourism thrive.",
+      "neighboring_countries": [
+        "Wyoming",
+        "Nebraska",
+        "Kansas",
+        "Oklahoma",
+        "New Mexico",
+        "Utah"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC-07:00"
+      ],
+      "flag_image": "https://flagcdn.com/us-co.svg"
+    },
+    {
+      "id": "tatarstan",
+      "name": "Tatarstan",
+      "official_name": "Republik Tatarstan",
+      "capital": "Kasan",
+      "region": "Osteuropa",
+      "state_form": "Republik der Russischen Föderation",
+      "population": "ca. 4,0 Mio.",
+      "area_km2": "67.847 km2",
+      "currency": "Russischer Rubel (RUB)",
+      "language": "Tatarisch, Russisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+7",
+      "internet_tld": ".ru",
+      "landlocked": "Ja",
+      "overview": "Die Republik Tatarstan am Zusammenfluss von Wolga und Kama gehört zu den wirtschaftsstärksten und eigenständigsten Teilrepubliken Russlands mit einer eigenen Verfassung. Hauptstadt ist Kasan mit seinem UNESCO-geschützten Kreml aus Moschee und Kathedrale. Erdölförderung, Petrochemie, Flugzeug- und Lkw-Bau sowie IT-Parks bilden die industrielle Basis.",
+      "overview_hr": "Republika Tatarstan na ušću rijeka Volge i Kame jedna je od gospodarski najsnažnijih republika unutar Ruske Federacije s vlastitim ustavom. Glavni grad je Kazanj s Kremljem pod zaštitom UNESCO-a u kojem stoje džamija i katedrala. Naftna industrija, petrokemija, strojogradnja i IT sektor čine snažnu bazu.",
+      "overview_en": "Located at the confluence of the Volga and Kama rivers, Tatarstan is one of Russia's most economically developed federal republics, maintaining its own constitution and bilingual heritage. Kazan is the capital, famed for its UNESCO-listed Kremlin housing both mosque and cathedral. Oil, petrochemicals, truck manufacturing and IT parks anchor its industry.",
+      "neighboring_countries": [
+        "Baschkortostan",
+        "Samara",
+        "Uljanowsk",
+        "Tschuwaschien",
+        "Mari El",
+        "Kirow",
+        "Udmurtien",
+        "Orenburg"
+      ],
+      "languages_list": [
+        "Tatarisch",
+        "Russisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "assets/flags/tatarstan.svg"
+    },
+    {
+      "id": "tschetschenien",
+      "name": "Tschetschenien",
+      "official_name": "Tschetschenische Republik",
+      "capital": "Grosny",
+      "region": "Osteuropa",
+      "state_form": "Republik der Russischen Föderation",
+      "population": "ca. 1,55 Mio.",
+      "area_km2": "16.171 km2",
+      "currency": "Russischer Rubel (RUB)",
+      "language": "Tschetschenisch, Russisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+7",
+      "internet_tld": ".ru",
+      "landlocked": "Ja",
+      "overview": "Die Tschetschenische Republik liegt an den Nordhängen des Großen Kaukasus und blickt auf eine wechselvolle Geschichte rund um Eigenständigkeit und zwei Kriege in den 1990er- und 2000er-Jahren zurück. Hauptstadt ist das komplett neu aufgebaute Grosny entlang des Terek-Tals. Landwirtschaft, Erdölverarbeitung, Bauwirtschaft und Kaukasus-Tourismus prägen heute die Region.",
+      "overview_hr": "Čečenska Republika smještena je na sjevernim padinama Velikoga Kavkaza i obilježena burnom novijom poviješću borbe za neovisnost i dvaju ratova. Glavni grad je obnovljeni Grozni uz rijeku Terek i planinske klance. Poljoprivreda, prerada nafte, graditeljstvo i planinski turizam današnje su glavne grane.",
+      "overview_en": "Positioned on the northern slopes of the Greater Caucasus, Chechnya is marked by a turbulent modern history of independence movements and two conflicts in the 1990s and 2000s. Its rebuilt capital is Grozny, bordered by high alpine gorges to the south. Agriculture, oil refining, construction and mountain tourism shape the economy.",
+      "neighboring_countries": [
+        "Dagestan",
+        "Inguschetien",
+        "Nordossetien",
+        "Stawropol",
+        "Georgien"
+      ],
+      "languages_list": [
+        "Tschetschenisch",
+        "Russisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "assets/flags/tschetschenien.svg"
+    },
+    {
+      "id": "baschkortostan",
+      "name": "Baschkortostan",
+      "official_name": "Republik Baschkortostan",
+      "capital": "Ufa",
+      "region": "Osteuropa",
+      "state_form": "Republik der Russischen Föderation",
+      "population": "ca. 4,06 Mio.",
+      "area_km2": "142.947 km2",
+      "currency": "Russischer Rubel (RUB)",
+      "language": "Baschkirisch, Russisch",
+      "time_zone": "UTC+05:00",
+      "calling_code": "+7",
+      "internet_tld": ".ru",
+      "landlocked": "Ja",
+      "overview": "Baschkortostan erstreckt sich zwischen den Ausläufern des Südlichen Urals und der Wolga-Steppe und war 1917 eine der ersten autonomen Republiken auf dem Gebiet des heutigen Russland. Hauptstadt ist die Millionenstadt Ufa an der Belaja. Raffinerien, Maschinenbau, Metallurgie, Forstwirtschaft und der berühmte baschkirische Wildblütenhonig prägen das Land.",
+      "overview_hr": "Baškortostan se proteže između obronaka Južnog Urala i stepa te je 1917. bio jedna od prvih autonomnih republika u današnjoj Rusiji. Glavni grad je Ufa na rijeci Belaji. Naftne rafinerije, strojogradnja, šumarstvo i nadaleko poznati baškirski med čine prepoznatljiv identitet regije.",
+      "overview_en": "Stretching from the Southern Urals onto the eastern steppe, Bashkortostan became one of the earliest autonomous republics in modern Russian history in 1917. Its capital is Ufa on the Belaya River. Refining, machinery, forestry and renowned wild Bashkir honey define its economy and traditions.",
+      "neighboring_countries": [
+        "Tatarstan",
+        "Udmurtien",
+        "Perm",
+        "Swerdlowsk",
+        "Tscheljabinsk",
+        "Orenburg"
+      ],
+      "languages_list": [
+        "Baschkirisch",
+        "Russisch",
+        "Tatarisch"
+      ],
+      "timezones_list": [
+        "UTC+05:00"
+      ],
+      "flag_image": "assets/flags/baschkortostan.svg"
+    },
+    {
+      "id": "dagestan",
+      "name": "Dagestan",
+      "official_name": "Republik Dagestan",
+      "capital": "Machatschkala",
+      "region": "Osteuropa",
+      "state_form": "Republik der Russischen Föderation",
+      "population": "ca. 3,23 Mio.",
+      "area_km2": "50.270 km2",
+      "currency": "Russischer Rubel (RUB)",
+      "language": "Russisch, Awarisch, Darginisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+7",
+      "internet_tld": ".ru",
+      "landlocked": "Nein",
+      "overview": "Dagestan liegt zwischen den Gipfeln des Ostkaukasus und dem Kaspischen Meer und gilt mit über dreißig einheimischen Völkern als eine der sprachlich vielfältigsten Regionen der Welt. Hauptstadt ist die Hafenstadt Machatschkala, während das über zweitausendjährige Derbent eine der ältesten Städte der Region ist. Landwirtschaft, Weinbau, Wasserkraft und die Sulak-Schlucht prägen das Land.",
+      "overview_hr": "Dagestan leži između vrhova istočnog Kavkaza i Kaspijskog jezera te s više od trideset autohtonih naroda spada među jezično najraznolikije regije svijeta. Glavni grad je luka Mahačkala, a drevni Derbent jedno je od najstarijih naselja kavkaskog područja. Poljoprivreda, vinogradarstvo i kanjon Sulak ističu se krajolikom.",
+      "overview_en": "Bordered by the eastern Caucasus peaks and the Caspian Sea, Dagestan is one of Earth's most linguistically diverse regions, home to over thirty indigenous peoples. Makhachkala is the coastal capital, while ancient Derbent guards the Caspian Gates. Agriculture, hydropower, vineyards and the dramatic Sulak Canyon define the republic.",
+      "neighboring_countries": [
+        "Tschetschenien",
+        "Kalmückien",
+        "Stawropol",
+        "Georgien",
+        "Aserbaidschan"
+      ],
+      "languages_list": [
+        "Russisch",
+        "Awarisch",
+        "Darginisch",
+        "Kumykisch",
+        "Lesgisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "assets/flags/dagestan.svg"
+    },
+    {
+      "id": "jakutien",
+      "name": "Jakutien (Sacha)",
+      "official_name": "Republik Sacha (Jakutien)",
+      "capital": "Jakutsk",
+      "region": "Nordasien",
+      "state_form": "Republik der Russischen Föderation",
+      "population": "ca. 1,0 Mio.",
+      "area_km2": "3.083.523 km2",
+      "currency": "Russischer Rubel (RUB)",
+      "language": "Jakutisch, Russisch",
+      "time_zone": "UTC+09:00 bis UTC+11:00",
+      "calling_code": "+7",
+      "internet_tld": ".ru",
+      "landlocked": "Nein",
+      "overview": "Die Republik Sacha (Jakutien) im Nordosten Sibiriens ist die größte subnationale Verwaltungseinheit der Welt und beinahe so groß wie Indien, bei nur rund einer Million Einwohnern. Hauptstadt ist Jakutsk an der Lena, die größte Stadt auf dauerhaftem Permafrost; Oimjakon zählt zu den kältesten bewohnten Orten der Erde. Diamanten, Gold, Erdgas und Rentierzucht prägen das arktische Gebiet.",
+      "overview_hr": "Republika Saha (Jakutija) u sjeveroistočnom Sibiru površinom je najveća subnacionalna jedinica na svijetu, gotovo velika kao Indija, s tek oko milijun stanovnika. Glavni grad Jakutsk leži na trajno smrznutom tlu uz rijeku Lenu, a Ojmjakon je među najhladnijim naseljenim mjestima na Zemlji. Dijamanti, zlato i plin čine temelj gospodarstva.",
+      "overview_en": "Covering northeastern Siberia, the Sakha Republic (Yakutia) is the largest subnational territory on Earth—nearly the size of India—yet home to around one million people. Yakutsk on the Lena River is the world's largest city built on continuous permafrost, and Oymyakon ranks among the coldest inhabited settlements. Diamonds, gold, gas and reindeer herding sustain the region.",
+      "neighboring_countries": [
+        "Amur",
+        "Chabarowsk",
+        "Magadan",
+        "Tschukotka",
+        "Krasnojarsk",
+        "Irkutsk"
+      ],
+      "languages_list": [
+        "Jakutisch",
+        "Russisch"
+      ],
+      "timezones_list": [
+        "UTC+09:00",
+        "UTC+10:00",
+        "UTC+11:00"
+      ],
+      "flag_image": "assets/flags/jakutien.svg"
+    },
+    {
+      "id": "schottland",
+      "name": "Schottland",
+      "official_name": "Scotland",
+      "capital": "Edinburgh",
+      "region": "Nordeuropa",
+      "state_form": "Landesteil des Vereinigten Königreichs",
+      "population": "ca. 5,49 Mio.",
+      "area_km2": "77.933 km2",
+      "currency": "Pfund Sterling (GBP)",
+      "language": "Englisch, Scots, Schottisch-Gälisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+44",
+      "internet_tld": ".uk",
+      "landlocked": "Nein",
+      "overview": "Schottland bildet den Norden Großbritanniens und besitzt ein eigenes Parlament, ein eigenes Rechtssystem sowie eine traditionsreiche Diskussion über staatliche Unabhängigkeit. Hauptstadt ist das historische Edinburgh, während Glasgow das größte Wirtschafts- und Kulturzentrum darstellt; hinzu kommen Highlands, Lochs und Hunderte Inseln. Erneuerbare Windenergie, Finanzen, Whisky und Forschung prägen das Land.",
+      "overview_hr": "Škotska zauzima sjever Velike Britanije te ima vlastiti parlament, pravni sustav i dugotrajnu raspravu o neovisnosti. Glavni grad je povijesni Edinburgh, dok je Glasgow najveće gospodarsko središte uz visočja Highlands i stotine otoka. Energija vjetra, financije, viski i sveučilišta oblikuju zemlju.",
+      "overview_en": "Covering northern Great Britain, Scotland has its own parliament, distinct legal system and long-running debate over independence. Historic Edinburgh serves as the capital while Glasgow is its largest city, backed by the Highlands, lochs and hundreds of islands. Offshore wind energy, finance, Scotch whisky and university research power its economy.",
+      "neighboring_countries": [
+        "England"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Scots",
+        "Schottisch-Gälisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/gb-sct.svg"
+    },
+    {
+      "id": "wales",
+      "name": "Wales",
+      "official_name": "Wales (Cymru)",
+      "capital": "Cardiff",
+      "region": "Westeuropa",
+      "state_form": "Landesteil des Vereinigten Königreichs",
+      "population": "ca. 3,16 Mio.",
+      "area_km2": "20.779 km2",
+      "currency": "Pfund Sterling (GBP)",
+      "language": "Walisisch, Englisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+44",
+      "internet_tld": ".uk",
+      "landlocked": "Nein",
+      "overview": "Wales (Cymru) im Westen Großbritanniens ist bekannt für seine lebendige keltische Sprache Walisisch, mehr als sechshundert Burgen und bergige Nationalparks wie Eryri (Snowdonia). Hauptstadt und Hafenmetropole ist Cardiff mit dem modernen Senedd-Parlament am Wasser. Dienstleistungssektor, Luftfahrtzulieferung, erneuerbare Energien und Naturtourismus tragen die Wirtschaft.",
+      "overview_hr": "Wales (Cymru) na zapadu Velike Britanije poznat je po očuvanom keltskom jeziku velškom, više od šest stotina srednjovjekovnih dvoraca i nacionalnom parku Snowdonia. Glavni grad i luka je Cardiff s modernim parlamentom Senedd. Usluge, industrija, čista energija i turizam nose gospodarstvo.",
+      "overview_en": "On the western side of Great Britain, Wales (Cymru) is celebrated for its living Celtic Welsh language, more than six hundred castles and rugged national parks such as Eryri (Snowdonia). Cardiff is the capital and home to the Senedd parliament. Services, aerospace manufacturing, clean energy and coastal tourism sustain the economy.",
+      "neighboring_countries": [
+        "England"
+      ],
+      "languages_list": [
+        "Walisisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/gb-wls.svg"
+    },
+    {
+      "id": "nordirland",
+      "name": "Nordirland",
+      "official_name": "Northern Ireland",
+      "capital": "Belfast",
+      "region": "Westeuropa",
+      "state_form": "Landesteil des Vereinigten Königreichs",
+      "population": "ca. 1,92 Mio.",
+      "area_km2": "14.130 km2",
+      "currency": "Pfund Sterling (GBP)",
+      "language": "Englisch, Irisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+44",
+      "internet_tld": ".uk",
+      "landlocked": "Nein",
+      "overview": "Nordirland liegt im Nordosten der irischen Insel und verbindet auf Grundlage des Karfreitagsabkommens von 1998 eigene Institutionen in Belfast mit offenen Grenzen zur Republik Irland. Bekannt sind die Basaltsäulen des Giant’s Causeway, der Lough Neagh und die Werftgeschichte von Belfast, wo einst die Titanic entstand. Technologie, Landwirtschaft, Filmproduktion und Handel wachsen stetig.",
+      "overview_hr": "Sjeverna Irska smještena je na sjeveroistoku irskog otoka i na temelju Sporazuma na Veliki petak iz 1998. povezuje vlastitu samoupravu u Belfastu s otvorenom granicom prema Republici Irskoj. Poznate su bazaltne stijene Giant's Causeway i brodograditeljska baština Belfasta. Tehnologija, poljoprivreda i filmska industrija danas bilježe rast.",
+      "overview_en": "Located in northeastern Ireland, Northern Ireland operates devolved power-sharing institutions in Belfast under the 1998 Good Friday Agreement alongside an open border with the Republic of Ireland. It is known for the basalt columns of the Giant's Causeway and Belfast's historic shipyards. Software, agri-food, film production and trade power its modern economy.",
+      "neighboring_countries": [
+        "Irland"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Irisch",
+        "UlsterScots"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/gb-nir.svg"
+    },
+    {
+      "id": "quebec",
+      "name": "Québec",
+      "official_name": "Québec",
+      "capital": "Québec",
+      "region": "Nordamerika",
+      "state_form": "Provinz von Kanada",
+      "population": "ca. 9,05 Mio.",
+      "area_km2": "1.542.056 km2",
+      "currency": "Kanadischer Dollar (CAD)",
+      "language": "Französisch",
+      "time_zone": "UTC-05:00",
+      "calling_code": "+1",
+      "internet_tld": ".ca",
+      "landlocked": "Nein",
+      "overview": "Québec ist die größte Provinz Kanadas, hat als einzige Französisch als alleinige Amtssprache und beherbergt eine historische Souveränitätsbewegung. Hauptstadt ist die befestigte Altstadt Québec City am Sankt-Lorenz-Strom, während Montréal die größte französischsprachige Metropole Amerikas bildet. Wasserkraft, Luftfahrt, KI-Forschung, Forstwirtschaft und Ahornsirup prägen die Provinz.",
+      "overview_hr": "Québec je površinom najveća kanadska pokrajina te jedina s francuskim kao jedinim službenim jezikom, uz snažan pokret za suverenitet. Glavni grad je povijesni Québec uz rijeku sv. Lovre, dok je Montréal najveća frankofona metropola Amerika. Hidroenergija, zrakoplovstvo, umjetna inteligencija i šumarstvo pokreću gospodarstvo.",
+      "overview_en": "Canada's largest province by area, Quebec is the only province with French as its sole official language and has a storied sovereignty movement. Its capital is walled Quebec City along the St. Lawrence River, while Montreal is the largest French-speaking metropolis in the Americas. Hydropower, aerospace, AI research and forestry lead its economy.",
+      "neighboring_countries": [
+        "Ontario",
+        "New Brunswick",
+        "Neufundland und Labrador",
+        "New York",
+        "Vermont",
+        "Maine",
+        "New Hampshire"
+      ],
+      "languages_list": [
+        "Französisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-05:00",
+        "UTC-04:00"
+      ],
+      "flag_image": "assets/flags/quebec.svg"
+    },
+    {
+      "id": "hongkong",
+      "name": "Hongkong",
+      "official_name": "Sonderverwaltungszone Hongkong",
+      "capital": "Hongkong",
+      "region": "Ostasien",
+      "state_form": "Sonderverwaltungszone Chinas",
+      "population": "ca. 7,52 Mio.",
+      "area_km2": "1.114 km2",
+      "currency": "Hongkong-Dollar (HKD)",
+      "language": "Chinesisch, Englisch",
+      "time_zone": "UTC+08:00",
+      "calling_code": "+852",
+      "internet_tld": ".hk",
+      "landlocked": "Nein",
+      "overview": "Hongkong am Perlflussdelta bildet eine dicht besiedelte Küstenmetropole aus über zweihundert Inseln und der Halbinsel Kowloon mit eigener Währung, eigenem Rechtssystem und eigenem Zollgebiet. Victoria Harbour trennt die berühmte Skyline von Hong Kong Island und Kowloon. Finanzdienstleistungen, Containerlogistik, Handel und Gastronomie machen die Stadt zu einem Weltzentrum.",
+      "overview_hr": "Hong Kong na delti Biserne rijeke gusto je naseljena metropola od preko dvjesto otoka i poluotoka Kowloona s vlastitom valutom, pravnim sustavom i carinskim područjem. Luka Victoria spaja prepoznatljivi horizont nebodera i brdovitih zaljeva. Financije, pomorska logistika i trgovina čine ga globalnim središtem.",
+      "overview_en": "Perched on China's Pearl River Delta, Hong Kong spans Kowloon and more than two hundred islands, operating its own currency, legal framework and customs territory. Victoria Harbour sits between steep green peaks and one of the world's densest skylines. Banking, container shipping and international trade anchor the hub.",
+      "neighboring_countries": [
+        "China",
+        "Macau",
+        "Guangdong"
+      ],
+      "languages_list": [
+        "Kantonesisch",
+        "Englisch",
+        "Chinesisch"
+      ],
+      "timezones_list": [
+        "UTC+08:00"
+      ],
+      "flag_image": "https://flagcdn.com/hk.svg"
+    },
+    {
+      "id": "macau",
+      "name": "Macau",
+      "official_name": "Sonderverwaltungszone Macau",
+      "capital": "Macau",
+      "region": "Ostasien",
+      "state_form": "Sonderverwaltungszone Chinas",
+      "population": "ca. 687.000",
+      "area_km2": "33 km2",
+      "currency": "Macau-Pataca (MOP)",
+      "language": "Chinesisch, Portugiesisch",
+      "time_zone": "UTC+08:00",
+      "calling_code": "+853",
+      "internet_tld": ".mo",
+      "landlocked": "Nein",
+      "overview": "Macau an der Westseite des Perlflussdeltas war über vier Jahrhunderte portugiesischer Handelsposten und verbindet bis heute südeuropäisches Altstadterbe mit chinesischer Kultur. Über die gigantische Brücke nach Hongkong und Zhuhai ist das Gebiet eng vernetzt und weist die höchste Bevölkerungsdichte aller Gebiete weltweit auf. Tourismus, Unterhaltung, Kongresse und Finanzen prägen Macau.",
+      "overview_hr": "Makao na zapadnoj strani delte Biserne rijeke više je od četiri stoljeća bio portugalsko trgovačko središte te do danas spaja južnoeuropsku baštinu i kinesku kulturu. Povezan velikim mostom s Hong Kongom, ima najveću gustoću naseljenosti na svijetu. Turizam, zabavna industrija i kongresi nose gospodarstvo.",
+      "overview_en": "Sitting across the Pearl River Delta from Hong Kong, Macau spent over four centuries under Portuguese administration and retains bilingual streetscapes and a UNESCO historic centre. Linked by sea bridges to Hong Kong and Zhuhai, it is the world's most densely populated territory. Hospitality, resorts and finance drive its economy.",
+      "neighboring_countries": [
+        "China",
+        "Hongkong",
+        "Guangdong"
+      ],
+      "languages_list": [
+        "Kantonesisch",
+        "Portugiesisch",
+        "Chinesisch"
+      ],
+      "timezones_list": [
+        "UTC+08:00"
+      ],
+      "flag_image": "https://flagcdn.com/mo.svg"
+    },
+    {
+      "id": "puerto-rico",
+      "name": "Puerto Rico",
+      "official_name": "Commonwealth of Puerto Rico",
+      "capital": "San Juan",
+      "region": "Karibik",
+      "state_form": "Außengebiet der Vereinigten Staaten",
+      "population": "ca. 3,20 Mio.",
+      "area_km2": "9.104 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Spanisch, Englisch",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+1 787",
+      "internet_tld": ".pr",
+      "landlocked": "Nein",
+      "overview": "Puerto Rico im Osten der Großen Antillen ist ein nichtinkorporiertes Außengebiet der Vereinigten Staaten: Einwohner sind US-Bürger mit eigenem Pass, wählen jedoch nicht bei US-Präsidentschaftswahlen mit. San Juan zählt mit seiner kolonialen Festung El Morro zu den ältesten Städten Amerikas. Pharmaindustrie, Medizintechnik, Musik und Karibiktourismus tragen die Insel.",
+      "overview_hr": "Portoriko u istočnim Velikim Antilima samoupravni je neinkorporirani teritorij SAD-a čiji stanovnici imaju američko državljanstvo, ali ne glasuju na saveznim predsjedničkim izborima. San Juan s utvrdom El Morro među najstarijim je gradovima Amerika. Farmaceutska industrija, glazba i turizam nose gospodarstvo.",
+      "overview_en": "Situated in the northeastern Caribbean, Puerto Rico is a self-governing US unincorporated territory whose residents hold US citizenship while retaining a distinct Hispanic Caribbean identity. Historic Old San Juan and the El Yunque rainforest are iconic landmarks. Pharmaceuticals, medical devices, culture and tourism underpin the island's economy.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Spanisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/pr.svg"
+    },
+    {
+      "id": "faeroeer",
+      "name": "Färöer",
+      "official_name": "Færøerne / Føroyar",
+      "capital": "Tórshavn",
+      "region": "Nordatlantik und Arktis",
+      "state_form": "Autonomes Gebiet (Königreich Dänemark)",
+      "population": "ca. 54.700",
+      "area_km2": "1.399 km2",
+      "currency": "Dänische Krone (DKK)",
+      "language": "Färöisch, Dänisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+298",
+      "internet_tld": ".fo",
+      "landlocked": "Nein",
+      "overview": "Die achtzehn vulkanischen Färöer-Inseln liegen im stürmischen Nordatlantik zwischen Schottland, Norwegen und Island und verwalten sich weitgehend selbst innerhalb des Königreichs Dänemark, bleiben aber außerhalb der EU. Unterseetunnel verbinden die Hauptinseln rund um die kleine Hauptstadt Tórshavn. Fischerei, Lachsaquakultur, Schifffahrt und Wander-Tourismus tragen die Inselgesellschaft.",
+      "overview_hr": "Osamnaest vulkanskih Farskih otoka leži u sjevernom Atlantiku između Škotske, Norveške i Islanda kao samoupravno područje Kraljevine Danske izvan Europske unije. Podmorski tuneli povezuju glavne otoke oko gradića Tórshavna. Ribarstvo, uzgoj lososa, pomorstvo i prirodni turizam pokreću gospodarstvo.",
+      "overview_en": "Between Scotland, Norway and Iceland in the North Atlantic, the eighteen volcanic Faroe Islands form an autonomous territory within the Kingdom of Denmark outside the European Union. Subsea road tunnels link islands around the tiny capital Tórshavn. Fishing, salmon aquaculture, shipping and dramatic cliff landscapes define life there.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Färöisch",
+        "Dänisch"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/fo.svg"
+    },
+    {
+      "id": "franzoesisch-polynesien",
+      "name": "Französisch-Polynesien",
+      "official_name": "Polynésie française",
+      "capital": "Papeete",
+      "region": "Ozeanien",
+      "state_form": "Französisches Überseegebiet",
+      "population": "ca. 282.000",
+      "area_km2": "4.167 km2",
+      "currency": "CFP-Franc (XPF)",
+      "language": "Französisch, Tahitianisch",
+      "time_zone": "UTC-10:00 bis UTC-09:00",
+      "calling_code": "+689",
+      "internet_tld": ".pf",
+      "landlocked": "Nein",
+      "overview": "Französisch-Polynesien umfasst 118 Inseln und Atolle – darunter Tahiti, Bora Bora und die Marquesas – über eine Meeresfläche so groß wie Westeuropa im Südpazifik. Verwaltungssitz ist Papeete auf Tahiti, während das Gebiet als französisches Übersee-Land über weitreichende Autonomie verfügt. Lagunentourismus, schwarze Tahiti-Perlen, Kopra und Fischerei bilden die Wirtschaft.",
+      "overview_hr": "Francuska Polinezija obuhvaća 118 otoka i atola, među kojima su Tahiti, Bora Bora i Markižansko otočje, rasutih golemim prostranstvom južnog Tihog oceana. Sjedište je Papeete na Tahitiju, a teritorij ima široku samoupravu unutar Francuske. Turizam, crni tahićanski biseri i ribarstvo nose gospodarstvo.",
+      "overview_en": "French Polynesia spans 118 islands and atolls—including Tahiti, Bora Bora and the Marquesas—across a South Pacific ocean zone roughly the size of Western Europe. Papeete on Tahiti is the capital of this autonomous French overseas collectivity. Lagoon tourism, black Tahitian pearls, vanilla and fisheries anchor the islands.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Französisch",
+        "Tahitianisch"
+      ],
+      "timezones_list": [
+        "UTC-10:00",
+        "UTC-09:30",
+        "UTC-09:00"
+      ],
+      "flag_image": "https://flagcdn.com/pf.svg"
+    },
+    {
+      "id": "neukaledonien",
+      "name": "Neukaledonien",
+      "official_name": "Nouvelle-Calédonie",
+      "capital": "Nouméa",
+      "region": "Ozeanien",
+      "state_form": "Französisches Überseegebiet",
+      "population": "ca. 270.000",
+      "area_km2": "18.575 km2",
+      "currency": "CFP-Franc (XPF)",
+      "language": "Französisch",
+      "time_zone": "UTC+11:00",
+      "calling_code": "+687",
+      "internet_tld": ".nc",
+      "landlocked": "Nein",
+      "overview": "Neukaledonien in Melanesien ist bekannt für eines der größten geschlossenen Barriereriffe der Welt und einen Sonderstatus innerhalb Frankreichs mit wiederholten Unabhängigkeitsreferenden. Hauptstadt ist Nouméa auf der Hauptinsel Grande Terre. Das Gebiet besitzt einen erheblichen Anteil der weltweiten Nickelreserven und verbindet Kanak-Traditionen mit pazifisch-französischem Alltag.",
+      "overview_hr": "Nova Kaledonija u Melaneziji poznata je po jednom od najvećih koraljnih grebena na svijetu i posebnom statusu unutar Francuske uz održane referendume o neovisnosti. Glavni grad je Nouméa na otoku Grande Terre. Zemlja raspolaže velikim zalihama nikla i spaja kanaksku tradiciju s francuskim utjecajem.",
+      "overview_en": "Located in Melanesia, New Caledonia features one of Earth's largest coral lagoons and holds a unique constitutional status within France shaped by independence referendums. Nouméa is the capital on the main island of Grande Terre. Holding major global nickel reserves, it blends Kanak heritage with Pacific-French life.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+11:00"
+      ],
+      "flag_image": "https://flagcdn.com/nc.svg"
+    },
+    {
+      "id": "gibraltar",
+      "name": "Gibraltar",
+      "official_name": "Gibraltar",
+      "capital": "Gibraltar",
+      "region": "Südeuropa",
+      "state_form": "Britisches Überseegebiet",
+      "population": "ca. 38.000",
+      "area_km2": "6,8 km2",
+      "currency": "Gibraltar-Pfund (GIP)",
+      "language": "Englisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+350",
+      "internet_tld": ".gi",
+      "landlocked": "Nein",
+      "overview": "Gibraltar ragt auf einem markanten Kalksteinfelsen an der Südspitze der Iberischen Halbinsel direkt über die strategische Straße von Gibraltar nach Afrika. Das britische Überseegebiet mit eigener Regierung ist bekannt für frei lebende Berberaffen und eine Start- und Landebahn, die von der Hauptstraße gekreuzt wird. Schiffsbetankung, Finanzdienste, Onlinewirtschaft und Tourismus tragen die Stadt.",
+      "overview_hr": "Gibraltar se uzdiže na vapnenačkoj stijeni na južnom vrhu Pirenejskog poluotoka nad strateškim Gibraltarskim vratima. Britanski prekomorski teritorij poznat je po slobodnim berberskim makakijima i zrakoplovnoj pisti preko koje prolazi gradska cesta. Pomorske usluge, financije i turizam nose gospodarstvo.",
+      "overview_en": "Rising on a dramatic limestone promontory at the southern tip of Iberia, Gibraltar overlooks the strategic strait linking the Atlantic and Mediterranean. This self-governing British Overseas Territory is famous for its wild Barbary macaques and a runway crossed by road traffic. Maritime bunkering, finance, tech services and tourism drive the enclave.",
+      "neighboring_countries": [
+        "Spanien"
+      ],
+      "languages_list": [
+        "Englisch",
+        "Spanisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/gi.svg"
+    },
+    {
+      "id": "bermuda",
+      "name": "Bermuda",
+      "official_name": "Bermuda",
+      "capital": "Hamilton",
+      "region": "Nordamerika",
+      "state_form": "Britisches Überseegebiet",
+      "population": "ca. 64.000",
+      "area_km2": "53,2 km2",
+      "currency": "Bermuda-Dollar (BMD)",
+      "language": "Englisch",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+1 441",
+      "internet_tld": ".bm",
+      "landlocked": "Nein",
+      "overview": "Bermuda ist ein isolierter Inselarchipel mitten im westlichen Nordatlantik rund tausend Kilometer östlich der US-Küste und das älteste noch bestehende britische Überseegebiet. Hauptstadt ist das farbenfrohe Hafenstädtchen Hamilton, während rosafarbene Korallenstrände und Kalkstein-Dächer für Regenwasser charakteristisch sind. Internationale Rückversicherungen, Finanzdienste und Tourismus prägen den hohen Lebensstandard.",
+      "overview_hr": "Bermudi su osamljeno otočje u sjevernom Atlantiku oko tisuću kilometara istočno od američke obale i najstariji britanski prekomorski teritorij. Glavni grad je luka Hamilton, a otočje je poznato po ružičastim pješčanim plažama i bijelim krovovima za prikupljanje kišnice. Reosiguranje, financije i turizam donose visok standard.",
+      "overview_en": "Located in the western North Atlantic roughly a thousand kilometres off the US coast, Bermuda is the oldest remaining British Overseas Territory. Hamilton is the colourful harbour capital alongside pink coral-sand beaches and white stepped limestone roofs designed to harvest rainwater. Global reinsurance, financial services and tourism sustain high prosperity.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/bm.svg"
+    },
+    {
+      "id": "aruba",
+      "name": "Aruba",
+      "official_name": "Land Aruba",
+      "capital": "Oranjestad",
+      "region": "Karibik",
+      "state_form": "Autonomes Gebiet (Königreich der Niederlande)",
+      "population": "ca. 107.000",
+      "area_km2": "180 km2",
+      "currency": "Aruba-Florin (AWG)",
+      "language": "Niederländisch, Papiamentu",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+297",
+      "internet_tld": ".aw",
+      "landlocked": "Nein",
+      "overview": "Aruba liegt in der südlichen Karibik dicht vor der Küste Venezuelas außerhalb des üblichen Hurrikan-Gürtels und ist seit 1986 ein eigenständiges Land innerhalb des Königreichs der Niederlande. Hauptstadt ist die pastellbunte Hafenstadt Oranjestad; viele Einwohner sprechen vier Sprachen einschließlich Papiamentu. Ganzjähriger Badetourismus und Küstenservices tragen die Insel.",
+      "overview_hr": "Aruba leži na jugu Kariba nedaleko od venezuelske obale izvan glavnog pojasa uragana te je od 1986. samoupravna zemlja unutar Kraljevine Nizozemske. Glavni grad je Oranjestad, a uz nizozemski se govori kreolski jezik papiamento. Cjelogodišnji turizam glavna je gospodarska grana.",
+      "overview_en": "Sitting in the southern Caribbean near Venezuela just outside the main hurricane belt, Aruba has been a constituent country of the Kingdom of the Netherlands since 1986. Its harbour capital is Oranjestad, and locals routinely speak Papiamento, Dutch, English and Spanish. Year-round beach tourism anchors the island economy.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Niederländisch",
+        "Papiamentu"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/aw.svg"
+    },
+    {
+      "id": "nordzypern",
+      "name": "Nordzypern",
+      "official_name": "Türkische Republik Nordzypern",
+      "capital": "Nord-Nikosia",
+      "region": "Südosteuropa und Vorderasien",
+      "state_form": "De-facto-Republik",
+      "population": "ca. 383.000",
+      "area_km2": "3.355 km2",
+      "currency": "Türkische Lira (TRY)",
+      "language": "Türkisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+90",
+      "internet_tld": ".tr",
+      "landlocked": "Nein",
+      "overview": "Nordzypern umfasst seit der Teilung der Insel 1974 das nördliche Drittel Zyperns und wird völkerrechtlich bislang nur von der Türkei anerkannt. Hauptstadt ist der Nordteil des geteilten Nikosia, während die Küstenstadt Girne (Kyrenia) und die antiken Ruinen von Salamis das Landschaftsbild prägen. Hochschulen mit tausenden internationalen Studierenden, Tourismus und Landwirtschaft tragen die Wirtschaft.",
+      "overview_hr": "Sjeverni Cipar od podjele otoka 1974. obuhvaća sjevernu trećinu Cipra i međunarodno ga priznaje samo Turska. Sjedište je sjeverni dio podijeljene Nikozije, a ističu se obalni grad Girne (Kirenija) i antičke ruševine Salamine. Sveučilišta, turizam i poljoprivreda čine glavne gospodarske stupove.",
+      "overview_en": "Covering the northern third of Cyprus since the island's division in 1974, Northern Cyprus functions as a self-declared state recognised diplomatically only by Turkey. Its seat is the northern sector of divided Nicosia, alongside harbour towns such as Kyrenia and ancient Salamis. Universities, coastal tourism and agriculture sustain its economy.",
+      "neighboring_countries": [
+        "Zypern"
+      ],
+      "languages_list": [
+        "Türkisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "assets/flags/nordzypern.svg"
+    },
+    {
+      "id": "transnistrien",
+      "name": "Transnistrien",
+      "official_name": "Pridnestrowische Moldauische Republik",
+      "capital": "Tiraspol",
+      "region": "Osteuropa",
+      "state_form": "De-facto-Republik",
+      "population": "ca. 465.000",
+      "area_km2": "4.163 km2",
+      "currency": "Transnistrien-Rubel (PRB)",
+      "language": "Russisch, Rumänisch, Ukrainisch",
+      "time_zone": "UTC+02:00",
+      "calling_code": "+373",
+      "internet_tld": ".md",
+      "landlocked": "Ja",
+      "overview": "Transnistrien ist ein schmaler Gebietsstreifen östlich des Flusses Dnister an der Grenze zur Ukraine, der völkerrechtlich zur Republik Moldau gehört, sich seit 1990 jedoch selbst verwaltet. Hauptstadt ist Tiraspol; das Gebiet prägt eine eigene Währung, eigene Pässe und sichtbares sowjetisches Architekturerbe. Stahlwerke, Textilindustrie, Energieerzeugung und Weinbau bestimmen den Alltag.",
+      "overview_hr": "Pridnjestrovlje je uzak pojas istočno od rijeke Dnjestar uz granicu s Ukrajinom koji međunarodno pripada Moldaviji, ali od 1990. djeluje kao samoproglašena republika. Glavni grad je Tiraspol s vlastitom valutom i očuvanom sovjetskom ikonografijom. Čeličane, energetika i tekstilna industrija nose gospodarstvo.",
+      "overview_en": "Transnistria is a narrow strip east of the Dniester River bordering Ukraine that is internationally recognised as part of Moldova yet has governed itself separately since 1990. Its capital is Tiraspol, featuring its own currency, passports and preserved Soviet-era monuments. Steel production, textiles, power generation and agriculture drive local industry.",
+      "neighboring_countries": [
+        "Moldawien",
+        "Ukraine"
+      ],
+      "languages_list": [
+        "Russisch",
+        "Rumänisch",
+        "Ukrainisch"
+      ],
+      "timezones_list": [
+        "UTC+02:00"
+      ],
+      "flag_image": "assets/flags/transnistrien.svg"
+    },
+    {
+      "id": "abchasien",
+      "name": "Abchasien",
+      "official_name": "Republik Abchasien",
+      "capital": "Sochumi",
+      "region": "Westasien",
+      "state_form": "De-facto-Republik",
+      "population": "ca. 244.000",
+      "area_km2": "8.665 km2",
+      "currency": "Russischer Rubel (RUB)",
+      "language": "Abchasisch, Russisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+7",
+      "internet_tld": ".ge",
+      "landlocked": "Nein",
+      "overview": "Abchasien erstreckt sich zwischen den schneebedeckten Gipfeln des Westkaukasus und den subtropischen Palmenküsten des Schwarzen Meeres und wird von wenigen Staaten anerkannt, während die Mehrheit der Welt es zu Georgien zählt. Hauptstadt ist die Küstenstadt Sochumi; der Riza-See und tiefe Karsthöhlen zählen zu den Naturwundern. Badetourismus, Zitrusfrüchte und Tee tragen die Wirtschaft.",
+      "overview_hr": "Abhazija se proteže od snježnih vrhova zapadnog Kavkaza do suptropske crnomorske obale te djeluje kao de-facto republika koju većina svijeta smatra dijelom Gruzije. Glavni grad je luka Suhumi, a jezero Rica i duboke krške špilje ističu se prirodom. Turizam i uzgoj agruma nose gospodarstvo.",
+      "overview_en": "Lying between snow-capped western Caucasus ridges and subtropical Black Sea beaches, Abkhazia functions as a breakaway republic recognised by only a handful of states and claimed by Georgia. Sukhumi is its coastal capital, while alpine Lake Ritsa and deep karst caves draw visitors. Seaside tourism, citrus and tea sustain the economy.",
+      "neighboring_countries": [
+        "Russland",
+        "Georgien"
+      ],
+      "languages_list": [
+        "Abchasisch",
+        "Russisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "assets/flags/abchasien.svg"
+    },
+    {
+      "id": "suedossetien",
+      "name": "Südossetien",
+      "official_name": "Republik Südossetien",
+      "capital": "Zchinwali",
+      "region": "Westasien",
+      "state_form": "De-facto-Republik",
+      "population": "ca. 56.500",
+      "area_km2": "3.900 km2",
+      "currency": "Russischer Rubel (RUB)",
+      "language": "Ossetisch, Russisch",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+7",
+      "internet_tld": ".ge",
+      "landlocked": "Ja",
+      "overview": "Südossetien liegt hoch an den Südhängen des Zentralkaukasus und ist über den Roki-Tunnel mit Nordossetien in Russland verbunden, während der Großteil der Staatengemeinschaft es als Teil Georgiens ansieht. Hauptstadt ist die Gebirgsstadt Zchinwali. Viehzucht, Obstbau, kleine Betriebe und staatliche Infrastrukturtransfers prägen die schwach industrialisierte Bergregion.",
+      "overview_hr": "Južna Osetija nalazi se na južnim obroncima središnjeg Kavkaza, povezana tunelom Roki s Rusijom, dok je većina država smatra dijelom Gruzije. Glavni grad je planinski Chinvali. Stočarstvo, voćarstvo i osnovne javne djelatnosti obilježavaju ovu slabo naseljenu planinsku regiju.",
+      "overview_en": "High on the southern slopes of the central Caucasus, South Ossetia links across the mountain crest to Russia via the Roki Tunnel while remaining internationally recognised as part of Georgia. Tskhinvali serves as its administrative centre. Livestock farming, orchards and public-sector support shape life in its rugged valleys.",
+      "neighboring_countries": [
+        "Russland",
+        "Georgien"
+      ],
+      "languages_list": [
+        "Ossetisch",
+        "Russisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "assets/flags/suedossetien.svg"
+    },
+    {
+      "id": "somaliland",
+      "name": "Somaliland",
+      "official_name": "Republik Somaliland",
+      "capital": "Hargeisa",
+      "region": "Ostafrika",
+      "state_form": "De-facto-Republik",
+      "population": "ca. 5,7 Mio.",
+      "area_km2": "177.000 km2",
+      "currency": "Somaliland-Schilling (SLS)",
+      "language": "Somali",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+252",
+      "internet_tld": ".so",
+      "landlocked": "Nein",
+      "overview": "Somaliland am Golf von Aden erklärte 1991 im Nordwesten Somalias seine Unabhängigkeit und pflegt seither eigene Wahlen, eigene Pässe, eine eigene Währung und vergleichsweise hohe innere Stabilität. Hauptstadt ist Hargeisa; der Hafen von Berbera und die neolithischen Felsmalereien von Laas Geel sind überregional bekannt. Viehhandel und Überweisungen aus der Diaspora stützen die Wirtschaft.",
+      "overview_hr": "Somaliland uz Adenski zaljev proglasio je neovisnost 1991. na sjeverozapadu Somalije te održava vlastite izbore, valutu, putovnice i stabilnu upravu unatoč izostanku širokog međunarodnog priznanja. Glavni grad je Hargeisa, a poznati su luka Berbera i prapovijesne spiljske slike Laas Geel. Stočarstvo i trgovina nose gospodarstvo.",
+      "overview_en": "Bordering the Gulf of Aden in northwestern Somalia, Somaliland declared independence in 1991 and has maintained its own elections, currency, passports and relative stability without formal international recognition. Hargeisa is the capital, alongside the Red Sea port of Berbera and ancient rock art at Laas Geel. Livestock trade and diaspora remittances sustain the economy.",
+      "neighboring_countries": [
+        "Dschibuti",
+        "Äthiopien",
+        "Somalia"
+      ],
+      "languages_list": [
+        "Somali",
+        "Arabisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "assets/flags/somaliland.svg"
+    },
+    {
+      "id": "kurdistan-region",
+      "name": "Kurdistan",
+      "official_name": "Autonome Region Kurdistan",
+      "capital": "Erbil",
+      "region": "Westasien",
+      "state_form": "Autonome Region im Irak",
+      "population": "ca. 6,5 Mio.",
+      "area_km2": "46.861 km2",
+      "currency": "Irakischer Dinar (IQD)",
+      "language": "Kurdisch (Sorani)",
+      "time_zone": "UTC+03:00",
+      "calling_code": "+964",
+      "internet_tld": ".iq",
+      "landlocked": "Ja",
+      "overview": "Die Autonome Region Kurdistan im Bergland des Nordirak besitzt ein eigenes Parlament, eine eigene Regionalregierung und eigene Sicherheitskräfte innerhalb des föderalen Irak. Hauptstadt ist das jahrtausendealte Erbil mit seiner Zitadelle, neben den Kulturzentren Sulaimaniyya und Duhok. Erdöl, Handel, Baugewerbe und Gebirgstourismus am Zagros prägen die Region.",
+      "overview_hr": "Autonomna regija Kurdistan u planinskom sjeveru Iraka ima vlastiti parlament, vladu i sigurnosne snage unutar iračke federacije. Glavni grad je drevni Erbil sa znamenitom citadelom uz važna središta Sulajmaniju i Duhok. Nafta, trgovina, graditeljstvo i planinski turizam pokreću gospodarstvo.",
+      "overview_en": "Set across the mountains of northern Iraq, the Kurdistan Region operates its own parliament, regional government and security forces under Iraq's federal constitution. Its capital is ancient Erbil, crowned by a multi-millennia citadel, alongside Sulaymaniyah and Duhok. Oil, trade, construction and Zagros mountain tourism shape the economy.",
+      "neighboring_countries": [
+        "Türkei",
+        "Iran",
+        "Syrien",
+        "Irak"
+      ],
+      "languages_list": [
+        "Kurdisch (Sorani)",
+        "Arabisch"
+      ],
+      "timezones_list": [
+        "UTC+03:00"
+      ],
+      "flag_image": "assets/flags/kurdistan-region.svg"
     }
   ]
 }

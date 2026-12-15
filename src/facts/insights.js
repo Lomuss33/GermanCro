@@ -5,9 +5,9 @@ const SCHENGEN = new Set("frankreich spanien schweden polen oesterreich ungarn k
 const NATO = new Set("frankreich spanien schweden polen ungarn kroatien griechenland bulgarien rumaenien tschechien slowakei slowenien italien niederlande belgien daenemark finnland norwegen portugal luxemburg montenegro albanien nordmazedonien tuerkei kanada usa".split(" "));
 
 const COPY = {
-  de: { density: "Bevölkerungs\u00ADdichte", size: "Größe im Vergleich", roughly: "etwa", times: "× Deutschland", share: "% von Deutschland", people: "Einw./km²", context: "Einordnung", federal: "Bundesland · Deutschland", constituent: "Landesteil · Vereinigtes Königreich", eu: "EU", euro: "Eurozone", schengen: "Schengen", nato: "NATO", un: "UN" },
-  en: { density: "Population density", size: "Size compared", roughly: "about", times: "× Germany", share: "% of Germany", people: "people/km²", context: "In context", federal: "Federal state · Germany", constituent: "Constituent country · United Kingdom", eu: "EU", euro: "Euro area", schengen: "Schengen", nato: "NATO", un: "UN" },
-  hr: { density: "Gustoća naseljenosti", size: "Usporedba površine", roughly: "oko", times: "× Njemačka", share: "% Njemačke", people: "stan./km²", context: "Pripadnost", federal: "Savezna pokrajina · Njemačka", constituent: "Dio zemlje · Ujedinjena Kraljevina", eu: "EU", euro: "Eurozona", schengen: "Schengen", nato: "NATO", un: "UN" },
+  de: { density: "Bevölkerungs\u00ADdichte", size: "Größe im Vergleich", roughly: "etwa", times: "× Deutschland", share: "% von Deutschland", people: "Einw./km²", context: "Einordnung", federal: "Bundesland · Deutschland", constituent: "Landesteil · Vereinigtes Königreich", usState: "Bundesstaat · USA", ruRepublic: "Republik · Russland", bihEntity: "Entität · Bosnien-Herzegowina", esRegion: "Autonome Gemeinschaft · Spanien", caProvince: "Provinz · Kanada", eu: "EU", euro: "Eurozone", schengen: "Schengen", nato: "NATO", un: "UN" },
+  en: { density: "Population density", size: "Size compared", roughly: "about", times: "× Germany", share: "% of Germany", people: "people/km²", context: "In context", federal: "Federal state · Germany", constituent: "Constituent country · United Kingdom", usState: "U.S. State · United States", ruRepublic: "Republic · Russia", bihEntity: "Entity · Bosnia and Herzegovina", esRegion: "Autonomous community · Spain", caProvince: "Province · Canada", eu: "EU", euro: "Euro area", schengen: "Schengen", nato: "NATO", un: "UN" },
+  hr: { density: "Gustoća naseljenosti", size: "Usporedba površine", roughly: "oko", times: "× Njemačka", share: "% Njemačke", people: "stan./km²", context: "Pripadnost", federal: "Savezna pokrajina · Njemačka", constituent: "Dio zemlje · Ujedinjena Kraljevina", usState: "Savezna država · SAD", ruRepublic: "Republika · Rusija", bihEntity: "Entitet · Bosna i Hercegovina", esRegion: "Autonomna zajednica · Španjolska", caProvince: "Pokrajina · Kanada", eu: "EU", euro: "Eurozona", schengen: "Schengen", nato: "NATO", un: "UN" },
 };
 
 export function factsInsightCopy(locale) {
@@ -44,13 +44,44 @@ export function createNumericalInsights(population, area, germanyArea, locale) {
   return insights;
 }
 
-const NON_UN_PLACES = new Set(["vatikanstadt", "taiwan", "palaestina", "kosovo", "westsahara", "groenland", "antarktika"]);
+const NON_UN_PLACES = new Set([
+  "vatikanstadt", "taiwan", "palaestina", "kosovo", "westsahara", "groenland", "antarktika",
+  "hongkong", "macau", "puerto-rico", "faeroeer", "franzoesisch-polynesien", "neukaledonien",
+  "gibraltar", "bermuda", "aruba", "nordzypern", "transnistrien", "abchasien", "suedossetien",
+  "somaliland", "kurdistan-region",
+]);
+
+const SUBDIVISION_CONTEXT = {
+  england: "constituent",
+  schottland: "constituent",
+  wales: "constituent",
+  nordirland: "constituent",
+  "republika-srpska": "bihEntity",
+  "foederation-bih": "bihEntity",
+  katalonien: "esRegion",
+  baskenland: "esRegion",
+  kalifornien: "usState",
+  texas: "usState",
+  florida: "usState",
+  "new-york": "usState",
+  alaska: "usState",
+  hawaii: "usState",
+  illinois: "usState",
+  colorado: "usState",
+  tatarstan: "ruRepublic",
+  tschetschenien: "ruRepublic",
+  baschkortostan: "ruRepublic",
+  dagestan: "ruRepublic",
+  jakutien: "ruRepublic",
+  quebec: "caProvince",
+};
 
 export function getPlaceContext(kind, id, locale) {
   const copy = factsInsightCopy(locale);
   if (kind === "state") return [{ label: copy.federal }];
   if (kind === "eu" || kind === "world" || kind === "continent") return [];
-  if (id === "england") return [{ label: copy.constituent }];
+  const subdivisionKey = SUBDIVISION_CONTEXT[id];
+  if (subdivisionKey) return [{ label: copy[subdivisionKey] }];
   if (NON_UN_PLACES.has(id)) return [];
   const german = kind === "germany";
   const member = (set) => german || set.has(id);
