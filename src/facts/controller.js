@@ -10,6 +10,7 @@ import {
   statePickerWrap,
 } from "../ui/dom.js";
 import { fetchJson } from "../core/http.js";
+import { holdScroll } from "../ui/scroll-floor.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js";
@@ -531,7 +532,12 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     }
   }
 
+  // Switching lists, modes or places can shorten the panel; the page stays put.
   function renderFactsSelection() {
+    holdScroll(renderFactsSelectionNow);
+  }
+
+  function renderFactsSelectionNow() {
     syncFactsModeToggles();
     const pickerMode = getFactsPickerMode();
     const collection = pickerMode === "germany"

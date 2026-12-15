@@ -9,6 +9,7 @@
 import { COUNTRY_NOTABLE_PEOPLE } from "./notable-people.js";
 import { STATE_NOTABLE_PEOPLE } from "./config.js";
 import { isNonEmptyFactValue } from "./localization.js";
+import { holdScroll } from "../ui/scroll-floor.js";
 
 export const QUIZ_ROUND_LENGTH = 5;
 const OPTION_COUNT = 3;
@@ -764,7 +765,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     again.append(key, node("span", "", t("facts.quiz.again")));
     again.addEventListener("click", () => {
       startRound(round.list);
-      render({ animate: true });
+      holdScroll(() => render({ animate: true }));
       rootEl.querySelector(".fq-option")?.focus({ preventScroll: true });
       keepInView(rootEl.querySelector(".fq-actions"));
     });
@@ -946,7 +947,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     }
     if (round.index < round.questions.length - 1) {
       round.index += 1;
-      renderQuestion({ animate: true });
+      holdScroll(() => renderQuestion({ animate: true }));
       syncStats();
       rootEl.querySelector(".fq-option")?.focus({ preventScroll: true });
       keepInView(rootEl.querySelector(".fq-actions"));
@@ -961,7 +962,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       bests.set(round.list, points);
       writeBest(round.list, points);
     }
-    renderResult({ animate: true });
+    holdScroll(() => renderResult({ animate: true }));
     syncStats();
     syncAsk();
     runTimer();
@@ -972,8 +973,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   // One scroll rule for the whole round, so the page never pumps up and
   // down: bring the given element into view, but never push the top of the
   // quiz (stats and progress) off the screen; if that top is already off,
-  // bring it back. The page has room below the footer (facts-quiz.css), so
-  // a shorter next question does not drag the page up either.
+  // bring it back. The page keeps room below the footer while it shrinks, so
+  // a shorter next question does not drag the page up either (holdScroll).
   function keepInView(element) {
     requestAnimationFrame(() => {
       if (!rootEl?.isConnected || !element) {

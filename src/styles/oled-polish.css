@@ -53,23 +53,28 @@ body #siteFooter:not(#_) {
     #000 !important;
 }
 
-/* Room to scroll past the footer: content near the end of the page (the
-   facts quiz) can grow and shrink without the browser pulling the page
-   back up at the bottom edge. */
+/* Room past the footer only while content above shrinks (scroll-floor.js
+   sets --scroll-floor and lets it melt away as the page scrolls up), so
+   the page never gets pulled up, and never scrolls into empty space. */
 body > #siteFooter:not(#_) {
-  margin-bottom: 70vh;
+  margin-bottom: calc(max(10px, env(safe-area-inset-bottom)) + var(--scroll-floor, 0px));
 }
 
-/* That room continues the page column in black, fading out, so the fixed
-   flag behind the page shows only faintly down there. */
+@media (max-width: 700px) {
+  body > #siteFooter:not(#_) {
+    margin-bottom: var(--scroll-floor, 0px);
+  }
+}
+
+/* That room continues the page column in black. */
 body > #siteFooter:not(#_):not(#_)::after {
   content: "";
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
-  height: 70vh;
-  background: linear-gradient(180deg, #000, rgba(0, 0, 0, .92) 35%, rgba(0, 0, 0, .78));
+  height: var(--scroll-floor, 0px);
+  background: #000;
   pointer-events: none;
 }
 
@@ -172,21 +177,58 @@ body #searchPanel .grammar-reference-filter[aria-pressed="true"] {
 }
 
 /* ── Floating pieces ───────────────────────────────────────────────────── */
+/* Language dock: just the three flags, floating as buttons. No tray,
+   no chips, no frames; the learning language stands lit and lifted, the
+   other two wait darker (solid, so nothing shows through). */
 body .language-dock:not(#_) {
+  gap: 10px;
+  padding: 6px;
+  border: 0 !important;
   border-radius: 0 !important;
-  border-color: rgba(var(--v-accent-rgb), .45) !important;
-  background: #000 !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .6), 0 0 22px rgba(var(--v-accent-rgb), .16) !important;
+  background: none !important;
+  box-shadow: none !important;
 }
 
 body .language-dock .language-dock-btn:not(#_) {
+  width: 34px;
+  height: 24px;
+  border: 0 !important;
   border-radius: 0 !important;
-  background: #000 !important;
+  background: none !important;
+  box-shadow: none !important;
+  filter: brightness(.62) saturate(.7);
+  transition: filter .18s ease, transform .18s ease;
+}
+
+body .language-dock .language-dock-btn:not(#_) .language-dock-flag {
+  width: 100%;
+  height: 100%;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .75);
 }
 
 body .language-dock .language-dock-btn.is-active:not(#_) {
-  background: rgba(var(--v-accent-rgb), .18) !important;
-  box-shadow: inset 0 -3px 0 var(--v-accent), 0 0 14px rgba(var(--v-accent-rgb), .4) !important;
+  filter: none;
+  transform: translateY(-3px) scale(1.08);
+}
+
+body .language-dock .language-dock-btn.is-active:not(#_) .language-dock-flag {
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .8), 0 0 16px rgba(var(--v-accent-rgb), .55);
+}
+
+@media (hover: hover) {
+  body .language-dock .language-dock-btn:not(.is-active):not(#_):hover {
+    filter: none;
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 430px) {
+  body .language-dock .language-dock-btn:not(#_) {
+    width: 30px;
+    height: 21px;
+  }
 }
 
 body .arrow-dock:not(#_),
