@@ -61,6 +61,9 @@ body .facts-panel #factsContent .facts-view > .facts-grid:not(#_) {
 }
 
 body .facts-panel #factsContent .facts-grid > .facts-card:not(#_):not(#_) {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden !important;
   display: flex !important;
   flex-direction: column;
   align-items: center !important;
@@ -79,10 +82,8 @@ body .facts-panel #factsContent .facts-grid > .facts-card:not(#_):not(#_) {
 }
 
 body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-label:not(#_) {
-  display: flex !important;
-  align-items: center;
-  justify-content: center !important;
-  gap: 7px;
+  position: static !important;
+  display: block !important;
   max-width: 100%;
   margin: 0 !important;
   color: var(--fp-soft) !important;
@@ -92,6 +93,7 @@ body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-label:not(
   line-height: 1.25 !important;
   text-align: center !important;
   text-transform: uppercase !important;
+  text-shadow: 0 1px 4px rgba(5, 7, 11, .9), 0 0 9px color-mix(in srgb, var(--tile, var(--card-accent)) 22%, transparent);
   overflow-wrap: normal !important;
   word-break: normal !important;
   hyphens: auto;
@@ -100,10 +102,21 @@ body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-label:not(
 }
 
 body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-label .facts-icon {
-  font-size: 16px;
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  z-index: -1;
+  font-size: 13.5px;
+  line-height: 1;
+  opacity: .56;
+  text-shadow: none;
+  pointer-events: none;
+  user-select: none;
 }
 
 body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-value:not(#_) {
+  position: relative;
+  z-index: 1;
   display: flex !important;
   flex: 0 0 auto !important;
   align-self: stretch !important;
@@ -115,6 +128,7 @@ body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-value:not(
   font-weight: 800 !important;
   line-height: 1.25 !important;
   text-align: center !important;
+  text-shadow: 0 1px 6px rgba(5, 7, 11, .92);
   overflow-wrap: anywhere;
 }
 
