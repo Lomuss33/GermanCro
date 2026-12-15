@@ -14,6 +14,7 @@ import { holdScroll } from "../ui/scroll-floor.js";
 import {
   PLAYER_COLORS,
   SPEED_SECONDS,
+  cleanName,
   isRoundRule,
   readQuizSettings,
   renderQuizSettings,
@@ -472,7 +473,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   }
 
   function playerName(index) {
-    return t("facts.quiz.player", { n: index + 1 });
+    return settings.names[index]?.trim() || t("facts.quiz.player", { n: index + 1 });
   }
 
   function streakOf(question) {
@@ -755,9 +756,14 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const key = node("kbd", "fq-key", OPTION_LETTERS[index] || String(index + 1));
     key.setAttribute("aria-hidden", "true");
     button.appendChild(key);
-    const flag = settings.flags ? createFlag(round.list, entry, "fq-option-flag") : null;
+    // Flag only: the name stays in the button (and its label) but shows
+    // only after the answer, or when the flag cannot load.
+    const flag = settings.answers !== "names" ? createFlag(round.list, entry, "fq-option-flag") : null;
     if (flag) {
+      flag.addEventListener("error", () => button.classList.add("has-no-flag"));
       button.appendChild(flag);
+    } else {
+      button.classList.add("has-no-flag");
     }
     const name = getLabel(round.list, entry);
     button.append(node("span", "fq-option-name", name), node("span", "fq-option-mark"));
@@ -1002,7 +1008,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       fill?.style.setProperty("--total", `${total}ms`);
       fill?.style.setProperty("--elapsed", `${Math.min(total, total - (question.deadline - performance.now()))}ms`);
     }
-    rootEl.classList.toggle("is-noflags", !settings.flags);
+    rootEl.dataset.answers = settings.answers;
     syncTip();
     syncReveal();
     fitAll(card);
@@ -1210,11 +1216,14 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
 
   // ── Settings ─────────────────────────────────────────────────────────
   function createSettings() {
+    const multi = settings.players > 1;
     return renderQuizSettings({
       t,
       settings,
       pending: Boolean(round) && !isDone() && !sameRoundRules(round.rules, settings),
+      record: round && !multi ? readBest(bestKey(round.list, settings)) : null,
       onChange: changeSetting,
+      onName: renamePlayer,
       onRestart: restartRound,
     });
   }
@@ -1226,6 +1235,18 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const fresh = createSettings();
     settingsEl.replaceWith(fresh);
     settingsEl = fresh;
+  }
+
+  // Names change as they are typed: the chips follow, nothing re-renders
+  // (the field keeps its focus).
+  function renamePlayer(index, value) {
+    const names = [...settings.names];
+    names[index] = cleanName(value);
+    settings = { ...settings, names };
+    writeQuizSettings(settings);
+    rootEl?.querySelectorAll(".fq-player-name").forEach((label, player) => {
+      label.textContent = playerName(player);
+    });
   }
 
   function restartRound() {
@@ -1502,6 +1523,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     syncStats();
     syncAsk();
     runTimer();
+    refreshSettings();
     rootEl.querySelector(".fq-again")?.focus({ preventScroll: true });
     keepInView(rootEl.querySelector(".fq-again"));
   }

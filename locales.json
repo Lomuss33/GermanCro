@@ -692,7 +692,17 @@
         "wins": "{name} gewinnt!",
         "draw": "Unentschieden!",
         "timeUp": "Zeit um!",
-        "tipOff": "Zweiter Hinweis nach der Antwort"
+        "tipOff": "Zweiter Hinweis nach der Antwort",
+        "levelEasyShort": "Bekannte Hinweise",
+        "levelMediumShort": "Gemischt",
+        "levelHardShort": "Nachbarn & Zahlen",
+        "answers": "Antworten",
+        "answersBoth": "Name + Flagge",
+        "answersNames": "Nur Name",
+        "answersFlags": "Nur Flagge",
+        "names": "Namen",
+        "nameLabel": "Name von Spieler {n}",
+        "pendingShort": "Ab nächster Runde"
       }
     },
     "installGuide": {
@@ -1456,7 +1466,17 @@
         "wins": "{name} pobjeđuje!",
         "draw": "Neriješeno!",
         "timeUp": "Vrijeme je isteklo!",
-        "tipOff": "Drugi trag nakon odgovora"
+        "tipOff": "Drugi trag nakon odgovora",
+        "levelEasyShort": "Poznati tragovi",
+        "levelMediumShort": "Mješovito",
+        "levelHardShort": "Susjedi i brojke",
+        "answers": "Odgovori",
+        "answersBoth": "Ime + zastava",
+        "answersNames": "Samo ime",
+        "answersFlags": "Samo zastava",
+        "names": "Imena",
+        "nameLabel": "Ime igrača {n}",
+        "pendingShort": "Od sljedeće runde"
       }
     },
     "installGuide": {
@@ -2224,7 +2244,17 @@
         "wins": "{name} wins!",
         "draw": "It's a draw!",
         "timeUp": "Time's up!",
-        "tipOff": "Second clue after you answer"
+        "tipOff": "Second clue after you answer",
+        "levelEasyShort": "Well-known clues",
+        "levelMediumShort": "Mixed",
+        "levelHardShort": "Neighbours & numbers",
+        "answers": "Answers",
+        "answersBoth": "Name + flag",
+        "answersNames": "Name only",
+        "answersFlags": "Flag only",
+        "names": "Names",
+        "nameLabel": "Name of player {n}",
+        "pendingShort": "From next round"
       }
     },
     "installGuide": {

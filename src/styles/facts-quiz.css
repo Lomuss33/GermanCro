@@ -1659,64 +1659,142 @@ body #factsContent .facts-quiz .fq-option {
 }
 
 /* ── Quiz settings: a small panel under the quiz ─────────────────────────
-   Like the typing game's settings for the next round: the level as three
-   keys in their colours, questions and players as small numbered keys,
-   and four switches. Square, hairline, black. */
+   Like the typing game's settings for the next round. It lays itself out
+   by its own width (a container query), so it reads the same in a narrow
+   column and on a phone. Square, hairline, black. The head line has one
+   fixed height: the record, or the "next round" note with a restart. */
 body .facts-panel #factsContent > .fq-settings {
   --s-edge: rgba(255, 255, 255, .14);
+  --s-soft: rgba(255, 255, 255, .08);
   --s-accent: var(--pal-1, #ffce00);
+  --s-ease: cubic-bezier(.2, .8, .2, 1);
+  --s-label: 96px;
+  container: fqset / inline-size;
   display: grid;
   gap: 10px;
   margin: 8px 0 0;
-  padding: 10px 12px 12px;
+  padding: 8px 12px 12px;
   border: 1px solid var(--s-edge);
   background: #000;
   color: #fff;
 }
 
+.fq-settings [hidden] {
+  display: none !important;
+}
+
+/* Head: title left; record or note right; always 30px. */
 .fq-settings .fq-set-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 12px;
+  gap: 12px;
+  height: 30px;
+  min-width: 0;
 }
 
 .fq-settings .fq-set-title {
+  flex: none;
   margin: 0;
-  color: rgba(255, 255, 255, .75);
+  color: rgba(255, 255, 255, .72);
   font-size: 12px;
   font-weight: 900;
   letter-spacing: .14em;
   text-transform: uppercase;
 }
 
-.fq-settings .fq-set-note {
-  display: inline-flex;
+.fq-settings .fq-set-side {
+  display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 10px;
-  margin: 0;
+  min-width: 0;
+}
+
+.fq-settings .fq-set-record {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: rgba(255, 255, 255, .5);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fq-settings .fq-set-record b {
+  color: var(--q-tip, #ffc400);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.fq-settings .fq-set-note {
+  overflow: hidden;
   color: #ffa24d;
   font-size: 12px;
   font-weight: 750;
-  animation: fqRetryIn 320ms var(--q-ease, ease) both;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: fqSetNoteIn 320ms var(--s-ease) both;
+}
+
+.fq-settings .fq-set-note-short {
+  display: none;
+}
+
+@keyframes fqSetNoteIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: none; }
 }
 
 body #factsContent .fq-settings .fq-set-restart {
-  min-height: 28px;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
   margin: 0;
   padding: 0 10px;
   border: 1px solid #ffa24d;
   border-radius: 0;
-  background: rgba(255, 162, 77, .12);
-  color: #ffd2a8;
+  background: rgba(255, 162, 77, .14);
+  box-shadow: none;
+  color: #ffe2c6;
   font: inherit;
   font-size: 12px;
   font-weight: 850;
+  white-space: nowrap;
   cursor: pointer;
+  animation: fqSetRestartIn 520ms var(--s-ease) both;
+  transition: background-color 160ms ease;
 }
 
-/* Level keys: green, orange, violet like the game's difficulty. */
+.fq-settings .fq-set-restart-glyph {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1;
+  transition: rotate 360ms var(--s-ease);
+}
+
+@media (hover: hover) {
+  body #factsContent .fq-settings .fq-set-restart:hover {
+    background: rgba(255, 162, 77, .26);
+  }
+
+  body #factsContent .fq-settings .fq-set-restart:hover .fq-set-restart-glyph {
+    rotate: 180deg;
+  }
+}
+
+@keyframes fqSetRestartIn {
+  0% { opacity: 0; transform: scale(.85); box-shadow: 0 0 0 0 rgba(255, 162, 77, .6); }
+  60% { opacity: 1; transform: scale(1.04); box-shadow: 0 0 0 6px rgba(255, 162, 77, 0); }
+  100% { transform: none; }
+}
+
+/* Level keys: green, orange, violet like the game's difficulty; each says
+   what it means in a short line. */
 .fq-settings .fq-set-levels {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1725,62 +1803,99 @@ body #factsContent .fq-settings .fq-set-restart {
 
 body #factsContent .fq-settings .fq-set-level {
   --lv: 104, 232, 140;
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, auto);
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 40px;
+  gap: 9px;
+  min-height: 50px;
   margin: 0;
-  padding: 0 8px;
-  border: 1px solid rgba(var(--lv), .35);
+  padding: 4px 10px;
+  border: 1px solid rgba(var(--lv), .32);
   border-radius: 0;
   background: #05070b;
   box-shadow: none;
-  color: rgba(255, 255, 255, .8);
+  color: rgba(255, 255, 255, .78);
   font: inherit;
-  font-size: 14px;
-  font-weight: 850;
+  text-align: left;
   cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 220ms var(--s-ease);
 }
 
 body #factsContent .fq-settings .fq-set-level[data-level="medium"] { --lv: 255, 170, 80; }
 body #factsContent .fq-settings .fq-set-level[data-level="hard"] { --lv: 182, 146, 255; }
 
+.fq-settings .fq-set-level-icon {
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 260ms var(--s-ease);
+}
+
+.fq-settings .fq-set-level-copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.fq-settings .fq-set-level-name {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.fq-settings .fq-set-level-hint {
+  overflow: hidden;
+  color: rgba(255, 255, 255, .5);
+  font-size: 10.5px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 body #factsContent .fq-settings .fq-set-level[aria-checked="true"] {
   border-color: rgb(var(--lv));
-  background: linear-gradient(180deg, rgba(var(--lv), .28), rgba(var(--lv), .08));
-  box-shadow: inset 0 -2px 0 rgb(var(--lv));
+  background: linear-gradient(180deg, rgba(var(--lv), .26), rgba(var(--lv), .06));
+  box-shadow: inset 0 -2px 0 rgb(var(--lv)), 0 0 18px rgba(var(--lv), .16);
   color: #fff;
+}
+
+body #factsContent .fq-settings .fq-set-level[aria-checked="true"] .fq-set-level-hint {
+  color: rgba(var(--lv), .95);
+}
+
+body #factsContent .fq-settings .fq-set-level[aria-checked="true"] .fq-set-level-icon {
+  transform: scale(1.18);
 }
 
 @media (hover: hover) {
   body #factsContent .fq-settings .fq-set-level:not([aria-checked="true"]):hover {
     border-color: rgba(var(--lv), .75);
-    background: rgba(var(--lv), .1);
+    background: rgba(var(--lv), .09);
   }
 }
 
-/* Questions and players: a label and a strip of numbered keys. */
+/* Rows with a label: questions, players, names, answers. */
 .fq-settings .fq-set-counts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 14px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
 }
 
-.fq-settings .fq-set-field {
+.fq-settings :is(.fq-set-field, .fq-set-names) {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: var(--s-label) minmax(0, 1fr);
   align-items: center;
   gap: 10px;
 }
 
 .fq-settings .fq-set-label {
-  color: rgba(255, 255, 255, .6);
-  font-size: 11.5px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, .58);
+  font-size: 11px;
   font-weight: 850;
   letter-spacing: .1em;
+  text-overflow: ellipsis;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .fq-settings .fq-set-segs {
@@ -1800,28 +1915,44 @@ body #factsContent .fq-settings .fq-set-seg {
   gap: 3px;
   min-height: 38px;
   margin: 0;
-  padding: 0;
+  padding: 0 4px;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  color: rgba(255, 255, 255, .7);
+  color: rgba(255, 255, 255, .68);
   font: inherit;
   font-size: 14px;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 body #factsContent .fq-settings .fq-set-seg + .fq-set-seg {
   box-shadow: inset 1px 0 0 var(--s-edge);
 }
 
+/* The chosen key: tinted, with an underline that grows in. */
+body #factsContent .fq-settings .fq-set-seg::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--seg);
+  transform: scaleX(0);
+  transition: transform 260ms var(--s-ease);
+}
+
 body #factsContent .fq-settings .fq-set-seg[aria-checked="true"] {
-  background: color-mix(in srgb, var(--seg) 22%, transparent);
-  box-shadow: inset 0 -2px 0 var(--seg);
+  background: color-mix(in srgb, var(--seg) 20%, transparent);
   color: #fff;
+}
+
+body #factsContent .fq-settings .fq-set-seg[aria-checked="true"]::after {
+  transform: scaleX(1);
 }
 
 @media (hover: hover) {
@@ -1842,11 +1973,63 @@ body #factsContent .fq-settings .fq-set-seg[aria-checked="true"] {
   background: var(--dot);
 }
 
-/* Switches: icon, name, the hint under it, a square switch. */
+/* Answer modes: icon and name side by side. */
+body #factsContent .fq-settings .fq-set-seg.is-mode {
+  flex-direction: row;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 850;
+}
+
+.fq-settings .fq-set-mode-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Names: a field per player, underlined in their colour. */
+.fq-settings .fq-set-name-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+body #factsContent .fq-settings .fq-set-name {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--pc) 35%, transparent);
+  border-bottom: 2px solid var(--pc);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--pc) 9%, #000);
+  box-shadow: none;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  outline: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+body #factsContent .fq-settings .fq-set-name::placeholder {
+  color: color-mix(in srgb, var(--pc) 70%, #fff);
+  opacity: .7;
+}
+
+body #factsContent .fq-settings .fq-set-name:focus {
+  border-color: var(--pc);
+  background: color-mix(in srgb, var(--pc) 18%, #000);
+}
+
+/* Switches: icon, name, a short hint under it, a square switch. */
 .fq-settings .fq-set-switches {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid rgba(255, 255, 255, .08);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--s-soft);
   padding-top: 8px;
 }
 
@@ -1855,7 +2038,7 @@ body #factsContent .fq-settings .fq-set-switch {
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 46px;
   margin: 0;
   padding: 4px 8px;
   border: 0;
@@ -1866,19 +2049,26 @@ body #factsContent .fq-settings .fq-set-switch {
   font: inherit;
   text-align: left;
   cursor: pointer;
+  transition: background-color 160ms ease;
 }
 
 body #factsContent .fq-settings .fq-set-switch + .fq-set-switch {
-  box-shadow: inset 1px 0 0 rgba(255, 255, 255, .08);
+  box-shadow: inset 1px 0 0 var(--s-soft);
 }
 
 .fq-settings .fq-set-switch-icon {
   font-size: 16px;
   line-height: 1;
+  transition: transform 260ms var(--s-ease);
+}
+
+.fq-settings .fq-set-switch[aria-checked="true"] .fq-set-switch-icon {
+  transform: scale(1.15) rotate(-8deg);
 }
 
 .fq-settings .fq-set-switch-copy {
   display: grid;
+  gap: 1px;
   min-width: 0;
 }
 
@@ -1888,17 +2078,17 @@ body #factsContent .fq-settings .fq-set-switch + .fq-set-switch {
   font-weight: 850;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: color 160ms ease;
 }
 
 .fq-settings .fq-set-switch-hint {
-  display: -webkit-box;
   overflow: hidden;
   color: rgba(255, 255, 255, .5);
   font-size: 10.5px;
   font-weight: 650;
   line-height: 1.25;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .fq-settings .fq-set-knob {
@@ -1918,7 +2108,7 @@ body #factsContent .fq-settings .fq-set-switch + .fq-set-switch {
   width: 9px;
   height: 9px;
   background: rgba(255, 255, 255, .55);
-  transition: translate 200ms cubic-bezier(.2, .8, .2, 1), background-color 160ms ease;
+  transition: translate 220ms var(--s-ease), background-color 160ms ease;
 }
 
 .fq-settings .fq-set-switch[aria-checked="true"] .fq-set-knob {
@@ -1941,34 +2131,102 @@ body #factsContent .fq-settings .fq-set-switch + .fq-set-switch {
   }
 }
 
-body #factsContent .fq-settings :is(button):focus-visible {
+body #factsContent .fq-settings button:focus-visible {
   outline: 2px solid var(--v-focus, #fff);
   outline-offset: -2px;
 }
 
+/* Wide panel: questions and players side by side. */
+@container fqset (min-width: 600px) {
+  .fq-settings .fq-set-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+
+  .fq-settings .fq-set-counts .fq-set-field + .fq-set-field {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+/* Narrow panel: the short note, smaller labels, switch hints dropped to
+   a second line under the name. */
+@container fqset (max-width: 520px) {
+  .fq-settings .fq-set-note-long { display: none; }
+  .fq-settings .fq-set-note-short { display: inline; }
+
+  body .facts-panel #factsContent > .fq-settings { --s-label: 82px; }
+
+  body #factsContent .fq-settings .fq-set-level {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 3px;
+    padding: 6px 4px;
+    text-align: center;
+  }
+
+  .fq-settings .fq-set-level-copy {
+    justify-items: center;
+  }
+
+  .fq-settings .fq-set-level-hint {
+    max-width: 100%;
+  }
+
+  body #factsContent .fq-settings .fq-set-switch {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    row-gap: 2px;
+    padding: 4px 6px;
+  }
+
+  .fq-settings .fq-set-switch-icon {
+    display: none;
+  }
+
+  .fq-settings .fq-set-switch-copy {
+    display: contents;
+  }
+
+  .fq-settings .fq-set-switch-name { grid-column: 1; grid-row: 1; }
+  .fq-settings .fq-set-switch-hint { grid-column: 1 / -1; grid-row: 2; }
+  .fq-settings .fq-set-knob { grid-column: 2; grid-row: 1; }
+
+  body #factsContent .fq-settings .fq-set-seg.is-mode {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 11px;
+  }
+}
+
+/* Very narrow: the restart alone says it. */
+@container fqset (max-width: 440px) {
+  .fq-settings .fq-set-note { display: none; }
+}
+
 @media (max-width: 620px) {
   body .facts-panel #factsContent > .fq-settings {
-    padding: 8px 8px 10px;
+    padding: 6px 8px 10px;
   }
+}
 
-  .fq-settings .fq-set-counts {
-    grid-template-columns: minmax(0, 1fr);
-  }
+/* Flag-only answers: the name waits under the flag until the answer. */
+.facts-quiz[data-answers="flags"] .fq-option:not(.has-no-flag):not(.is-locked) .fq-option-name {
+  visibility: hidden;
+}
 
-  .fq-settings .fq-set-field {
-    grid-template-columns: 74px minmax(0, 1fr);
-  }
+.facts-quiz[data-answers="flags"] .fq-option-flag {
+  height: 52px;
+  max-width: 84px;
+}
 
-  .fq-settings .fq-set-switches {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.facts-quiz[data-answers="flags"] .fq-option.is-locked .fq-option-name {
+  animation: fqRevealIn 360ms var(--q-ease) both;
+}
 
-  body #factsContent .fq-settings .fq-set-switch:nth-child(3) {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
-  }
-
-  body #factsContent .fq-settings .fq-set-switch:nth-child(4) {
-    box-shadow: inset 1px 0 0 rgba(255, 255, 255, .08), inset 0 1px 0 rgba(255, 255, 255, .08);
+@media (max-width: 620px) {
+  .facts-quiz[data-answers="flags"] .fq-option-flag {
+    height: 42px;
+    max-width: 76px;
   }
 }
 
@@ -2151,8 +2409,8 @@ body #factsContent .facts-quiz .fq-tip-cover.is-off .fq-tip-icon {
   }
 }
 
-/* ── Flags off: the names alone, a little larger ───────────────────────── */
-.facts-quiz.is-noflags .fq-option-name {
+/* ── Names only: the names alone, a little larger ──────────────────────── */
+.facts-quiz[data-answers="names"] .fq-option-name {
   font-size: 1.1em;
 }
 
