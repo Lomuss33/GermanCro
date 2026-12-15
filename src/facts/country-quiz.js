@@ -46,6 +46,31 @@ function createSkipGlyph() {
   return svg;
 }
 
+// Every text box in the quiz card has a fixed size in CSS; text that
+// would overflow its box (too long for its lines, or one word too wide)
+// is shrunk a pixel at a time, never below --fit-min. So long names and
+// values change their size, never the card's.
+const FIT_SELECTOR = ".fq-clue-value, .fq-option-name, .fq-r-names, .fq-r-fact-value, .fq-recap-name";
+
+function fitText(element) {
+  element.style.fontSize = "";
+  if (!element.clientWidth) {
+    return;
+  }
+  const style = getComputedStyle(element);
+  const min = parseFloat(style.getPropertyValue("--fit-min")) || 11;
+  let size = parseFloat(style.fontSize);
+  const overflows = () => element.scrollHeight > element.clientHeight + 1 || element.scrollWidth > element.clientWidth + 1;
+  while (size > min && overflows()) {
+    size -= 1;
+    element.style.fontSize = `${size}px`;
+  }
+}
+
+function fitAll(root) {
+  root?.querySelectorAll(FIT_SELECTOR).forEach(fitText);
+}
+
 function node(tagName, className = "", text = null) {
   const element = document.createElement(tagName);
   if (className) {
@@ -769,7 +794,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const question = current();
     const card = rootEl.querySelector(".fq-card");
     card.replaceChildren();
-    card.classList.remove("is-leaving");
+    card.classList.remove("is-leaving", "is-result");
     card.classList.toggle("is-static", !animate);
     card.dataset.result = resultOf(question);
     const answer = entryOf(question.answerId);
@@ -798,6 +823,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     }
     syncTip();
     syncReveal();
+    fitAll(card);
   }
 
   function paintOptions(question) {
@@ -818,7 +844,17 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
 
   function renderResult({ animate }) {
     const card = rootEl.querySelector(".fq-card");
-    card.replaceChildren();
+    // The last question stays in the card, hidden, and the results lie over
+    // it: the end screen takes exactly the room a question takes.
+    if (!card.querySelector(".fq-clues")) {
+      renderQuestion({ animate: false });
+    }
+    const ghost = node("div", "fq-ghost");
+    ghost.append(...Array.from(card.children).filter((child) => !child.classList.contains("fq-fx")));
+    ghost.inert = true;
+    ghost.setAttribute("aria-hidden", "true");
+    card.replaceChildren(ghost);
+    card.classList.add("is-result");
     card.classList.remove("is-leaving");
     card.classList.toggle("is-static", !animate);
     card.dataset.result = "";
@@ -893,6 +929,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const fx = node("div", "fq-fx");
     fx.setAttribute("aria-hidden", "true");
     card.append(result, fx);
+    fitAll(result);
 
     if (animate && !prefersReducedEffects()) {
       countUp(scoreValue, points);
@@ -929,6 +966,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     rootEl.setAttribute("aria-label", t("facts.quiz.title"));
     rootEl.append(createStats(), createProgress(), node("div", "fq-card"));
     contentEl.replaceChildren(rootEl);
+    watchWidth();
     if (isDone()) {
       renderResult({ animate });
     } else {
@@ -1238,6 +1276,25 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   // Capture phase: a key the quiz takes does not also reach the game.
   document.addEventListener("keydown", onKeyDown, true);
 
+  // A new width changes what fits: fit the text again (the boxes stay).
+  let widthObserver = null;
+  let observedWidth = 0;
+  function watchWidth() {
+    if (typeof ResizeObserver !== "function") {
+      return;
+    }
+    widthObserver?.disconnect();
+    observedWidth = 0;
+    widthObserver = new ResizeObserver(([entry]) => {
+      const width = Math.round(entry.contentRect.width);
+      if (width && width !== observedWidth) {
+        observedWidth = width;
+        fitAll(rootEl);
+      }
+    });
+    widthObserver.observe(rootEl);
+  }
+
   // ── Public ───────────────────────────────────────────────────────────
   // show(list): keep a running round of the same list (re-render after a
   // language switch), otherwise deal a new one.
@@ -1253,6 +1310,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   function stop() {
     clearInterval(timerId);
     timerId = 0;
+    widthObserver?.disconnect();
     rootEl = null;
   }
 

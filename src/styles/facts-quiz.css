@@ -1363,3 +1363,189 @@ html[data-effects="reduced"] .facts-quiz :is(*, *::before, *::after) {
   animation: none !important;
   transition: none !important;
 }
+
+/* ── Fixed stage ───────────────────────────────────────────────────────
+   The card is the same size for every question: each block has a fixed
+   height and each text a fixed box (fitText in country-quiz.js shrinks
+   what would not fit). The results lie over a hidden copy of the last
+   question, so the end screen takes exactly that room too; spare room
+   goes between the result's parts, never below the card. */
+.facts-quiz {
+  --fq-main-h: 84px;
+  --fq-main-value: 46px;
+  --fq-tip-h: 64px;
+  --fq-tip-value: 36px;
+  --fq-option-h: 108px;
+  --fq-names-h: 62px;
+  --fq-fact-h: 56px;
+}
+
+.facts-quiz .fq-ask,
+.facts-quiz .fq-clue-label,
+.facts-quiz .fq-r-fact-label > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.facts-quiz .fq-clue-label {
+  max-width: 100%;
+}
+
+.facts-quiz .fq-clue.is-main {
+  height: var(--fq-main-h);
+  min-height: 0;
+}
+
+.facts-quiz .fq-clue.is-tip {
+  height: var(--fq-tip-h);
+  min-height: 0;
+}
+
+.facts-quiz .fq-clue-value {
+  --fit-min: 13px;
+  overflow: hidden;
+}
+
+.facts-quiz .fq-clue.is-main .fq-clue-value { max-height: var(--fq-main-value); }
+.facts-quiz .fq-clue.is-tip .fq-clue-value { max-height: var(--fq-tip-value); }
+
+body #factsContent .facts-quiz .fq-option {
+  height: var(--fq-option-h);
+  min-height: 0;
+}
+
+/* At most two lines; longer names get smaller. */
+.facts-quiz .fq-option-name {
+  --fit-min: 11px;
+  max-height: 2.4em;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+/* Names: one box, the size of the flag. The learnt name first and large
+   (sized in em, so a shrink keeps the proportions). */
+.facts-quiz .fq-r-names {
+  --fit-min: 9px;
+  align-content: center;
+  height: var(--fq-names-h);
+  overflow: hidden;
+  font-size: 15px;
+}
+
+.facts-quiz .fq-r-name {
+  font-size: 1em;
+}
+
+.facts-quiz .fq-r-name.is-target {
+  font-size: 1.75em;
+}
+
+/* Facts: a label line and room for two value lines, whatever they hold. */
+.facts-quiz .fq-r-fact {
+  align-content: center;
+  height: var(--fq-fact-h);
+  overflow: hidden;
+}
+
+.facts-quiz .fq-r-fact-value {
+  --fit-min: 11px;
+  line-height: 1.15;
+}
+
+/* Results over the hidden question. */
+.facts-quiz .fq-card.is-result {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.facts-quiz .fq-card.is-result > :is(.fq-ghost, .fq-result) {
+  grid-area: 1 / 1;
+  min-height: 0;
+}
+
+.facts-quiz .fq-ghost {
+  display: grid;
+  gap: inherit;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.facts-quiz .fq-ghost * {
+  animation: none !important;
+}
+
+.facts-quiz .fq-card.is-result .fq-result {
+  align-content: space-evenly;
+  overflow: hidden;
+}
+
+.facts-quiz .fq-recap-name {
+  --fit-min: 9px;
+  max-height: 2.4em;
+  overflow: hidden;
+}
+
+@media (max-width: 620px) {
+  .facts-quiz {
+    --fq-main-h: 80px;
+    --fq-main-value: 46px;
+    --fq-tip-h: 64px;
+    --fq-tip-value: 40px;
+    --fq-option-h: 54px;
+    --fq-names-h: 52px;
+    --fq-fact-h: 54px;
+  }
+
+  .facts-quiz .fq-clue-value { --fit-min: 14px; }
+
+  .facts-quiz .fq-r-names {
+    font-size: 13.5px;
+    gap: 2px 14px;
+  }
+
+  .facts-quiz .fq-r-name.is-target {
+    font-size: 1.6em;
+  }
+
+  /* The end screen on a phone: a smaller head, the four numbers in one
+     row, the five places as slim rows. */
+  .facts-quiz .fq-card.is-result .fq-result {
+    gap: 8px;
+    padding: 12px 10px;
+  }
+
+  .facts-quiz .fq-card.is-result .fq-result-emoji { font-size: 32px; }
+  .facts-quiz .fq-card.is-result .fq-result-score b { font-size: 52px; }
+  .facts-quiz .fq-card.is-result .fq-result-score small { font-size: 20px; }
+  .facts-quiz .fq-card.is-result .fq-result-title { font-size: 18px; }
+
+  .facts-quiz .fq-card.is-result .fq-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .facts-quiz .fq-card.is-result .fq-metric {
+    padding: 6px 2px;
+  }
+
+  .facts-quiz .fq-card.is-result .fq-metric span {
+    overflow: hidden;
+    max-width: 100%;
+    font-size: 9px;
+    letter-spacing: .04em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .facts-quiz .fq-card.is-result .fq-metric strong { font-size: 17px; }
+
+  .facts-quiz .fq-card.is-result .fq-recap-item {
+    padding-block: 4px;
+  }
+
+  .facts-quiz .fq-card.is-result .fq-recap-flag { height: 22px; }
+
+  body #factsContent .facts-quiz .fq-card.is-result .fq-again {
+    min-height: 48px;
+  }
+}
