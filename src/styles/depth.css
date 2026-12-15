@@ -141,3 +141,12 @@ body #searchPanel .grammar-card:not(#_):not(#_):not(#_) {
   background: rgba(0, 0, 0, .88) !important;
   box-shadow: var(--drop-m), var(--rim) !important;
 }
+
+/* Reading: each section of an article is one connected block of shadow,
+   so the text reads easily while the flag still shows around it. */
+body #readingPanel :is(.reading-article-head, .reading-section):not(#_):not(#_) {
+  background: rgba(0, 0, 0, .64) !important;
+  box-shadow: 0 0 0 10px rgba(0, 0, 0, .64), var(--drop-m) !important;
+}
+body #readingPanel .reading-section + .reading-section:not(#_):not(#_) { margin-top: 22px; }
+body #readingPanel .reading-para:not(#_):not(#_) { color: #fff !important; }

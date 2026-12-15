@@ -3,7 +3,7 @@ body[data-page="typing"] > :is(#readingPanel, #searchPanel, .facts-panel),
 body[data-page="reading"] > :is(#phoneGuideBar, #searchToolsPanel, #catPanel, #authorPanel, .facts-panel),
 body[data-page="quiz"] > :is(#phoneGuideBar, #searchToolsPanel, #catPanel, #authorPanel, #readingPanel, #searchPanel),
 body[data-page]:not([data-page="typing"]) #heroStage > .stats-bar,
-body[data-page]:not([data-page="typing"]) #heroStage > .card:not(:has(#onboardingDialog[open])) { display: none !important; }
+body[data-page]:not([data-page="typing"]) #heroStage > .card { display: none !important; }
 body[data-page]:not([data-page="typing"]) #heroStage { height: auto; }
 body[data-page] { padding-bottom: 125px; }
 body[data-page="reading"] > #readingPanel, body[data-page="quiz"] > .facts-panel { min-height: calc(100dvh - 125px); }

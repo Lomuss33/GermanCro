@@ -14,7 +14,7 @@ function renderLabels() {
   buttons.forEach((button) => { button.querySelector("span").textContent = copy[button.dataset.pageLink]; });
 }
 function scrollToActivity(page) {
-  if (document.querySelector("#onboardingDialog[open]")) return;
+  if (document.querySelector("#onboardingDialog:modal")) return;
   const target = document.querySelector({ typing: "#mainCard", reading: "#readingPanel", quiz: ".facts-panel" }[page]);
   target?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
 }
