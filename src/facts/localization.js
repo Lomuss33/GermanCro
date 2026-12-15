@@ -126,6 +126,21 @@ const FACT_LANGUAGE_MAP = {
   "Hiri Motu": { de: "Hiri Motu", hr: "hiri motu", en: "Hiri Motu" },
   Fidschianisch: { de: "Fidschianisch", hr: "fidžijski", en: "Fijian" },
   "Fidschi-Hindi": { de: "Fidschi-Hindi", hr: "fidžijski hindski", en: "Fiji Hindi" },
+  Forro: { de: "Forro", hr: "forro", en: "Forro" },
+  Seychellenkreol: { de: "Seychellenkreol", hr: "sejšelski kreolski", en: "Seychellois Creole" },
+  "Kwéyòl": { de: "Kwéyòl", hr: "kwéyòl", en: "Kwéyòl" },
+  Pijin: { de: "Pijin", hr: "pijin", en: "Pijin" },
+  Bislama: { de: "Bislama", hr: "bislama", en: "Bislama" },
+  Samoanisch: { de: "Samoanisch", hr: "samoanski", en: "Samoan" },
+  Tongaisch: { de: "Tongaisch", hr: "tonganski", en: "Tongan" },
+  Pohnpeianisch: { de: "Pohnpeianisch", hr: "pohnpejski", en: "Pohnpeian" },
+  Chuukesisch: { de: "Chuukesisch", hr: "čukeški", en: "Chuukese" },
+  Gilbertesisch: { de: "Gilbertesisch", hr: "gilbertski", en: "Gilbertese" },
+  Marshallesisch: { de: "Marshallesisch", hr: "maršalski", en: "Marshallese" },
+  Palauisch: { de: "Palauisch", hr: "palauski", en: "Palauan" },
+  Nauruisch: { de: "Nauruisch", hr: "nauruski", en: "Nauruan" },
+  Tuvaluisch: { de: "Tuvaluisch", hr: "tuvaluski", en: "Tuvaluan" },
+  "Grönländisch": { de: "Grönländisch", hr: "grenlandski", en: "Greenlandic" },
 };
 
 FACT_LANGUAGE_MAP.Franzoesisch = FACT_LANGUAGE_MAP["Französisch"];

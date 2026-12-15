@@ -400,7 +400,9 @@
         "hintNone": "Eine Flagge wählen – oder zwei zum Vergleichen, auch aus verschiedenen Listen",
         "hintOne": "Noch eine wählen zum Vergleichen – auch aus anderen Listen",
         "hintTwo": "Vergleich · erneut tippen zum Abwählen, eine dritte ersetzt die ältere",
-        "hintSingle": "Eine Flagge wählen"
+        "hintSingle": "{count} Einträge · Eine Flagge wählen",
+        "hintWorld": "{count} Orte (Ozeanien & Polargebiete) · Quiz nutzt alle {total} weltweit",
+        "hintWorldCompare": "{count} Orte (Ozeanien & Polargebiete) · Noch einen zum Vergleichen wählen"
       },
       "panelTitle": "Länder entdecken, Sprache lernen!",
       "panelSubtitle": "Flaggen, Fakten & Vergleiche – in drei Sprachen.",
@@ -426,9 +428,12 @@
         "toFacts": "Ansehen",
         "toCompare": "Vergleich",
         "toFlags": "Flaggen",
-        "countriesAria": "Europäische Länder auswählen",
+        "countriesAria": "Länder auswählen",
         "stateButton": "Bundesland {name} auswählen",
-        "countryButton": "Land {name} auswählen"
+        "countryButton": "Land {name} auswählen",
+        "searchPlaceholder": "Land filtern…",
+        "searchClear": "Filter löschen",
+        "searchEmpty": "Kein passender Eintrag"
       },
       "fields": {
         "capital": "Hauptstadt",
@@ -677,7 +682,29 @@
           "suriname": "Suriname",
           "papua-neuguinea": "Papua-Neuguinea",
           "fidschi": "Fidschi",
-          "antarktika": "Antarktika"
+          "antarktika": "Antarktika",
+          "monaco": "Monaco",
+          "san-marino": "San Marino",
+          "sao-tome-und-principe": "São Tomé und Príncipe",
+          "seychellen": "Seychellen",
+          "barbados": "Barbados",
+          "st-lucia": "St. Lucia",
+          "grenada": "Grenada",
+          "st-vincent-und-die-grenadinen": "St. Vincent und die Grenadinen",
+          "antigua-und-barbuda": "Antigua und Barbuda",
+          "dominica": "Dominica",
+          "st-kitts-und-nevis": "St. Kitts und Nevis",
+          "salomonen": "Salomonen",
+          "vanuatu": "Vanuatu",
+          "samoa": "Samoa",
+          "tonga": "Tonga",
+          "mikronesien": "Mikronesien",
+          "kiribati": "Kiribati",
+          "marshallinseln": "Marshallinseln",
+          "palau": "Palau",
+          "nauru": "Nauru",
+          "tuvalu": "Tuvalu",
+          "groenland": "Grönland"
         },
         "world": "UN",
         "asia": "Asien",
@@ -716,7 +743,8 @@
         "Suedosteuropa und Vorderasien": "Südosteuropa und Vorderasien",
         "Mittelamerika": "Mittelamerika",
         "Karibik": "Karibik",
-        "Antarktika": "Antarktika"
+        "Antarktika": "Antarktika",
+        "Nordatlantik und Arktis": "Nordatlantik und Arktis"
       },
       "stateTypes": {
         "Flächenland": "Flächenland",
@@ -742,7 +770,10 @@
         "Parlamentarische konstitutionelle Monarchie": "Parlamentarische konstitutionelle Monarchie",
         "Kontinentales Staatengebiet": "Kontinentales Staatengebiet",
         "Kontinentales Doppelkontinent-Gebiet": "Kontinentales Doppelkontinent-Gebiet",
-        "Internationales Vertragsgebiet": "Internationales Vertragsgebiet"
+        "Internationales Vertragsgebiet": "Internationales Vertragsgebiet",
+        "Föderale Republik": "Föderale Republik",
+        "Föderale konstitutionelle Monarchie": "Föderale konstitutionelle Monarchie",
+        "Autonomes Gebiet (Königreich Dänemark)": "Autonomes Gebiet (Königreich Dänemark)"
       },
       "values": {
         "yes": "Ja",
@@ -1316,7 +1347,9 @@
         "hintNone": "Odaberi zastavu – ili dvije za usporedbu, i iz različitih popisa",
         "hintOne": "Odaberi još jednu za usporedbu – i iz drugih popisa",
         "hintTwo": "Usporedba · ponovno dodirni za poništavanje, treća zamjenjuje stariju",
-        "hintSingle": "Odaberi zastavu"
+        "hintSingle": "{count} unosa · Odaberi zastavu",
+        "hintWorld": "{count} mjesta (Oceanija i polarni krajevi) · Kviz uključuje svih {total}",
+        "hintWorldCompare": "{count} mjesta (Oceanija i polarni krajevi) · Odaberi još jedno"
       },
       "panelTitle": "Otkrij zemlje, uči jezik!",
       "panelSubtitle": "Zastave, činjenice i usporedbe – na tri jezika.",
@@ -1342,9 +1375,12 @@
         "toFacts": "Pogledaj",
         "toCompare": "Usporedba",
         "toFlags": "Zastave",
-        "countriesAria": "Odaberi europsku državu",
+        "countriesAria": "Odaberi državu",
         "stateButton": "Odaberi saveznu zemlju {name}",
-        "countryButton": "Odaberi državu {name}"
+        "countryButton": "Odaberi državu {name}",
+        "searchPlaceholder": "Filtriraj državu…",
+        "searchClear": "Očisti filtar",
+        "searchEmpty": "Nema rezultata"
       },
       "fields": {
         "capital": "Glavni grad",
@@ -1593,7 +1629,29 @@
           "suriname": "Surinam",
           "papua-neuguinea": "Papua Nova Gvineja",
           "fidschi": "Fidži",
-          "antarktika": "Antarktika"
+          "antarktika": "Antarktika",
+          "monaco": "Monako",
+          "san-marino": "San Marino",
+          "sao-tome-und-principe": "Sveti Toma i Princip",
+          "seychellen": "Sejšeli",
+          "barbados": "Barbados",
+          "st-lucia": "Sveta Lucija",
+          "grenada": "Grenada",
+          "st-vincent-und-die-grenadinen": "Sveti Vincent i Grenadini",
+          "antigua-und-barbuda": "Antigva i Barbuda",
+          "dominica": "Dominika",
+          "st-kitts-und-nevis": "Sveti Kristofor i Nevis",
+          "salomonen": "Salomonski Otoci",
+          "vanuatu": "Vanuatu",
+          "samoa": "Samoa",
+          "tonga": "Tonga",
+          "mikronesien": "Mikronezija",
+          "kiribati": "Kiribati",
+          "marshallinseln": "Maršalovi Otoci",
+          "palau": "Palau",
+          "nauru": "Nauru",
+          "tuvalu": "Tuvalu",
+          "groenland": "Grenland"
         },
         "world": "UN",
         "asia": "Azija",
@@ -1632,7 +1690,8 @@
         "Suedosteuropa und Vorderasien": "Jugoistočna Europa i Zapadna Azija",
         "Mittelamerika": "Srednja Amerika",
         "Karibik": "Karibi",
-        "Antarktika": "Antarktika"
+        "Antarktika": "Antarktika",
+        "Nordatlantik und Arktis": "Sjeverni Atlantik i Arktik"
       },
       "stateTypes": {
         "Flächenland": "teritorijalna savezna zemlja",
@@ -1658,7 +1717,10 @@
         "Parlamentarische konstitutionelle Monarchie": "Parlamentarna ustavna monarhija",
         "Kontinentales Staatengebiet": "Kontinent",
         "Kontinentales Doppelkontinent-Gebiet": "Dvojni kontinent",
-        "Internationales Vertragsgebiet": "Međunarodno ugovorno područje"
+        "Internationales Vertragsgebiet": "Međunarodno ugovorno područje",
+        "Föderale Republik": "Savezna republika",
+        "Föderale konstitutionelle Monarchie": "Savezna ustavna monarhija",
+        "Autonomes Gebiet (Königreich Dänemark)": "Samoupravno područje (Kraljevina Danska)"
       },
       "values": {
         "yes": "Da",
@@ -2236,7 +2298,9 @@
         "hintNone": "Pick a flag – or two to compare, even from different lists",
         "hintOne": "Pick one more to compare – even from other lists",
         "hintTwo": "Comparing · tap again to deselect, a third replaces the older one",
-        "hintSingle": "Pick a flag"
+        "hintSingle": "{count} entries · Pick a flag",
+        "hintWorld": "{count} places (Oceania & polar) · Quiz covers all {total} worldwide",
+        "hintWorldCompare": "{count} places (Oceania & polar) · Pick one more to compare"
       },
       "panelTitle": "Discover countries, learn the language!",
       "panelSubtitle": "Flags, facts & comparisons – in three languages.",
@@ -2262,9 +2326,12 @@
         "toFacts": "View",
         "toCompare": "Compare",
         "toFlags": "Flags",
-        "countriesAria": "Choose a European country",
+        "countriesAria": "Choose a country",
         "stateButton": "Choose state {name}",
-        "countryButton": "Choose country {name}"
+        "countryButton": "Choose country {name}",
+        "searchPlaceholder": "Filter country…",
+        "searchClear": "Clear filter",
+        "searchEmpty": "No matching entries"
       },
       "fields": {
         "capital": "Capital",
@@ -2513,7 +2580,29 @@
           "suriname": "Suriname",
           "papua-neuguinea": "Papua New Guinea",
           "fidschi": "Fiji",
-          "antarktika": "Antarctica"
+          "antarktika": "Antarctica",
+          "monaco": "Monaco",
+          "san-marino": "San Marino",
+          "sao-tome-und-principe": "São Tomé and Príncipe",
+          "seychellen": "Seychelles",
+          "barbados": "Barbados",
+          "st-lucia": "Saint Lucia",
+          "grenada": "Grenada",
+          "st-vincent-und-die-grenadinen": "Saint Vincent and the Grenadines",
+          "antigua-und-barbuda": "Antigua and Barbuda",
+          "dominica": "Dominica",
+          "st-kitts-und-nevis": "Saint Kitts and Nevis",
+          "salomonen": "Solomon Islands",
+          "vanuatu": "Vanuatu",
+          "samoa": "Samoa",
+          "tonga": "Tonga",
+          "mikronesien": "Micronesia",
+          "kiribati": "Kiribati",
+          "marshallinseln": "Marshall Islands",
+          "palau": "Palau",
+          "nauru": "Nauru",
+          "tuvalu": "Tuvalu",
+          "groenland": "Greenland"
         },
         "world": "UN",
         "asia": "Asia",
@@ -2552,7 +2641,8 @@
         "Suedosteuropa und Vorderasien": "Southeastern Europe and West Asia",
         "Mittelamerika": "Central America",
         "Karibik": "Caribbean",
-        "Antarktika": "Antarctica"
+        "Antarktika": "Antarctica",
+        "Nordatlantik und Arktis": "North Atlantic and Arctic"
       },
       "stateTypes": {
         "Flächenland": "territorial state",
@@ -2578,7 +2668,10 @@
         "Parlamentarische konstitutionelle Monarchie": "Parliamentary constitutional monarchy",
         "Kontinentales Staatengebiet": "Continent",
         "Kontinentales Doppelkontinent-Gebiet": "Double continent",
-        "Internationales Vertragsgebiet": "International treaty territory"
+        "Internationales Vertragsgebiet": "International treaty territory",
+        "Föderale Republik": "Federal republic",
+        "Föderale konstitutionelle Monarchie": "Federal constitutional monarchy",
+        "Autonomes Gebiet (Königreich Dänemark)": "Autonomous territory (Kingdom of Denmark)"
       },
       "values": {
         "yes": "Yes",

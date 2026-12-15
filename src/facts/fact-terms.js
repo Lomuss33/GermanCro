@@ -360,6 +360,14 @@ export const FACT_CURRENCIES = {
   SRD: term("Suriname-Dollar", "Surinamese dollar", "surinamski dolar"),
   PGK: term("Kina", "Papua New Guinean kina", "papuanska kina"),
   FJD: term("Fidschi-Dollar", "Fijian dollar", "fidžijski dolar"),
+  STN: term("Dobra", "São Tomé and Príncipe dobra", "saotomeška dobra"),
+  SCR: term("Seychellen-Rupie", "Seychellois rupee", "sejšelska rupija"),
+  BBD: term("Barbados-Dollar", "Barbadian dollar", "barbadoški dolar"),
+  XCD: term("Ostkaribischer Dollar", "Eastern Caribbean dollar", "istočnokaripski dolar"),
+  SBD: term("Salomonen-Dollar", "Solomon Islands dollar", "salomonski dolar"),
+  VUV: term("Vatu", "Vanuatu vatu", "vanuatski vatu"),
+  WST: term("Tala", "Samoan tālā", "samoanska tala"),
+  TOP: term("Paʻanga", "Tongan paʻanga", "tonganska paʻanga"),
 };
 
 const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];

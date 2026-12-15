@@ -5,7 +5,7 @@
     "largest_city": "São Paulo",
     "population": "ca. 1,04 Mrd.",
     "area_km2": "ca. 42.549.000 km2",
-    "states_count": "28",
+    "states_count": "35",
     "language": "Spanisch, Englisch, Portugiesisch, Französisch",
     "time_zone": "UTC-10:00 bis UTC-02:00",
     "state_form": "Kontinentales Doppelkontinent-Gebiet",
@@ -911,6 +911,197 @@
         "UTC-03:00"
       ],
       "flag_image": "https://flagcdn.com/sr.svg"
+    },
+    {
+      "id": "barbados",
+      "name": "Barbados",
+      "official_name": "Barbados",
+      "capital": "Bridgetown",
+      "region": "Karibik",
+      "state_form": "Parlamentarische Republik",
+      "population": "281.995",
+      "area_km2": "430 km2",
+      "currency": "Barbados-Dollar (BBD)",
+      "language": "Englisch",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+1-246",
+      "internet_tld": ".bb",
+      "landlocked": "Nein",
+      "overview": "Als östlichste Insel der Kleinen Antillen stand Barbados über dreihundert Jahre unter britischer Herrschaft, wurde 1966 unabhängig und wandelte sich 2021 zur parlamentarischen Republik. Mit hohem Bildungsstand und stabilen Institutionen gilt der Inselstaat als Vorreiter kleiner Inselstaaten im Klimaschutz. Tourismus, internationale Finanzdienstleistungen, Rumtradition und Leichtindustrie bilden die wirtschaftlichen Säulen. Das historische Bridgetown mit seiner Garnison, Korallenkalkküsten und die berühmte Bajan-Kultur prägen das Land.",
+      "overview_hr": "Kao najistočniji otok Malih Antila, Barbados je više od tri stoljeća bio pod britanskom vlašću, stekao neovisnost 1966. te 2021. postao parlamentarna republika. S visokom razinom obrazovanja i stabilnim institucijama predvodi glas malih otočnih država u zaštiti klime. Turizam, financijske usluge, tradicija ruma i laka industrija nose gospodarstvo. Povijesni Bridgetown, koraljne obale i živopisna kultura obilježavaju otok.",
+      "overview_en": "The easternmost island of the Lesser Antilles spent over three centuries under British rule, gained independence in 1966 and became a parliamentary republic in 2021. With strong education and stable governance, it leads small island nations on climate advocacy. Tourism, international financial services, heritage rum distilling and light manufacturing drive the economy. Historic Bridgetown, coral beaches and lively Bajan culture stand out.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/bb.svg"
+    },
+    {
+      "id": "st-lucia",
+      "name": "St. Lucia",
+      "official_name": "St. Lucia",
+      "capital": "Castries",
+      "region": "Karibik",
+      "state_form": "Parlamentarische konstitutionelle Monarchie",
+      "population": "180.251",
+      "area_km2": "617 km2",
+      "currency": "Ostkaribischer Dollar (XCD)",
+      "language": "Englisch",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+1-758",
+      "internet_tld": ".lc",
+      "landlocked": "Nein",
+      "overview": "Die vulkanische Insel der Kleinen Antillen wechselte in der Kolonialzeit vierzehnmal zwischen Frankreich und Großbritannien, bevor sie 1979 unabhängig wurde. Mit Sir Arthur Lewis und Derek Walcott brachte der kleine Staat zwei Nobelpreisträger hervor. Tourismus, Landwirtschaft mit Bananen und Kakao sowie Offshore-Dienstleistungen tragen die Wirtschaft. Die beiden steil aus dem Karibischen Meer aufragenden Vulkankegel der Pitons, der befahrbare Krater bei Soufrière und Regenwälder sind ikonische Wahrzeichen.",
+      "overview_hr": "Vulkanski otok Malih Antila u kolonijalno je doba četrnaest puta mijenjao vlast između Francuske i Britanije prije stjecanja neovisnosti 1979. S Arthurom Lewisom i Derekom Walcottom ova mala država iznjedrila je čak dva nobelovca. Turizam, uzgoj banana i kakaa te usluge nose gospodarstvo. Dva strma vulkanska vrha Pitons nad Karipskim morem i tropske šume prepoznatljivi su simboli otoka.",
+      "overview_en": "This volcanic Lesser Antilles island changed hands fourteen times between France and Britain before gaining independence in 1979. Remarkably, the small nation has produced two Nobel laureates, Arthur Lewis and Derek Walcott. Tourism, bananas, cocoa and services drive the economy. The twin volcanic spires of the Pitons rising out of the sea, geothermal springs at Soufrière and lush rainforests are iconic landmarks.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch",
+        "Kwéyòl"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/lc.svg"
+    },
+    {
+      "id": "grenada",
+      "name": "Grenada",
+      "official_name": "Grenada",
+      "capital": "St. George’s",
+      "region": "Karibik",
+      "state_form": "Parlamentarische konstitutionelle Monarchie",
+      "population": "126.183",
+      "area_km2": "344 km2",
+      "currency": "Ostkaribischer Dollar (XCD)",
+      "language": "Englisch",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+1-473",
+      "internet_tld": ".gd",
+      "landlocked": "Nein",
+      "overview": "Als „Gewürzinsel“ der südlichen Karibik umfasst der Staat neben der Hauptinsel auch Carriacou und Petite Martinique und wurde 1974 von Großbritannien unabhängig. Muskatnuss, Muskatblüte, Kakao und Zimt prägen Landschaft und Küche. Hochschulbildung, Tourismus, Gewürzexporte und Fischerei tragen die Wirtschaft. Die hufeisenförmige Bucht von St. George’s, der Grand-Etang-Kratersee und der weltberühmte Unterwasser-Skulpturenpark von Molinere prägen das Bild.",
+      "overview_hr": "Poznata kao „Otok začina“ na jugu Kariba, Grenada uz glavni otok obuhvaća Carriacou i Petite Martinique, a neovisna je od Britanije od 1974. Muškatni oraščić, kakao i cimet obilježavaju krajolik i kuhinju. Sveučilišno obrazovanje, turizam, izvoz začina i ribarstvo nose gospodarstvo. Potkovasti zaljev grada St. George's, kratersko jezero Grand Etang i podvodni park skulptura glavne su atrakcije.",
+      "overview_en": "Known as the 'Spice Isle' of the southern Caribbean, Grenada encompasses Carriacou and Petite Martinique and gained independence from Britain in 1974. Nutmeg, mace, fine cocoa and cinnamon scent its hills and cuisine. Medical education, tourism, spice exports and fisheries support the economy. St. George's horseshoe harbour, Grand Etang crater lake and the Molinere Underwater Sculpture Park define the island.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/gd.svg"
+    },
+    {
+      "id": "st-vincent-und-die-grenadinen",
+      "name": "St. Vincent und die Grenadinen",
+      "official_name": "St. Vincent und die Grenadinen",
+      "capital": "Kingstown",
+      "region": "Karibik",
+      "state_form": "Parlamentarische konstitutionelle Monarchie",
+      "population": "103.698",
+      "area_km2": "389 km2",
+      "currency": "Ostkaribischer Dollar (XCD)",
+      "language": "Englisch",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+1-784",
+      "internet_tld": ".vc",
+      "landlocked": "Nein",
+      "overview": "Zwischen der vulkanischen Hauptinsel St. Vincent und der Inselperlenkette der Grenadinen gelegen, wurde der Inselstaat 1979 unabhängig. Die Garifuna- und Kalinago-Traditionen blieben auf St. Vincent besonders lebendig. Segel- und Inseltourismus auf Bequia, Mustique und den Tobago Cays sowie Bananen, Pfeilwurz und Fischerei bestimmen die Wirtschaft. Der Vulkan La Soufrière, üppige Regenwaldtäler und türkisblaue Korallenlagunen prägen den Archipel.",
+      "overview_hr": "Između vulkanskog glavnog otoka Svetog Vincenta i niza otočića Grenadina, ova je država stekla neovisnost 1979. Tradicije naroda Garifuna i Kalinago ostale su snažno očuvane. Nautički i otočni turizam na Bequiji, Mustiqueu i Tobago Caysu uz banane, korijen arrowroot i ribarstvo nose gospodarstvo. Vulkan La Soufrière i tirkizne koraljne lagune obilježavaju otočje.",
+      "overview_en": "Combining volcanic Saint Vincent with the island chain of the Grenadines, this nation gained independence from Britain in 1979. Indigenous Kalinago and Garifuna heritage remains deeply rooted on the main island. Sailing and island tourism across Bequia, Mustique and the Tobago Cays alongside bananas, arrowroot and fishing sustain the economy. La Soufrière volcano and turquoise coral lagoons define the archipelago.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/vc.svg"
+    },
+    {
+      "id": "antigua-und-barbuda",
+      "name": "Antigua und Barbuda",
+      "official_name": "Antigua und Barbuda",
+      "capital": "St. John’s",
+      "region": "Karibik",
+      "state_form": "Parlamentarische konstitutionelle Monarchie",
+      "population": "94.298",
+      "area_km2": "442 km2",
+      "currency": "Ostkaribischer Dollar (XCD)",
+      "language": "Englisch",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+1-268",
+      "internet_tld": ".ag",
+      "landlocked": "Nein",
+      "overview": "In den Inseln über dem Winde gelegen, erlangten die Zwillingsinseln Antigua und Barbuda 1981 die Unabhängigkeit von Großbritannien. Bekannt für den Spruch eines Strandes für jeden Tag des Jahres, bildet die Seefahrtstradition seit der Zeit von Nelson's Dockyard einen Kern der Identität. Segel- und Strandtourismus, Yachting und Finanzdienste tragen die weitgehend dienstleistungsorientierte Wirtschaft. Der historische Marinehafen English Harbour und das Vogelschutzgebiet für Fregattvögel auf Barbuda sind herausragende Ziele.",
+      "overview_hr": "Smješteno na Zavjetrinskim otocima, dvojno otočje Antigve i Barbude steklo je neovisnost od Britanije 1981. Poznato po izreci o jednoj plaži za svaki dan u godini, čuva bogatu pomorsku tradiciju iz doba luke Nelson's Dockyard. Nautički i obalni turizam te usluge čine okosnicu gospodarstva. Povijesna luka English Harbour i utočište ptica fregata na Barbudi ističu se ljepotom.",
+      "overview_en": "Located in the Leeward Islands, the twin-island nation of Antigua and Barbuda became independent from Britain in 1981. Famous for boasting a beach for every day of the year, its maritime heritage centres on historic Nelson's Dockyard. Sailing, coastal tourism, yachting services and banking power the service-driven economy. Georgian-era English Harbour and Barbuda's frigate bird sanctuary are signature highlights.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/ag.svg"
+    },
+    {
+      "id": "dominica",
+      "name": "Dominica",
+      "official_name": "Commonwealth Dominica",
+      "capital": "Roseau",
+      "region": "Karibik",
+      "state_form": "Parlamentarische Republik",
+      "population": "73.040",
+      "area_km2": "751 km2",
+      "currency": "Ostkaribischer Dollar (XCD)",
+      "language": "Englisch",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+1-767",
+      "internet_tld": ".dm",
+      "landlocked": "Nein",
+      "overview": "Als „Naturinsel“ der Karibik trägt Dominica neun aktive Vulkane, dichten Bergregenwald und beherbergt die einzige größere verbliebene Kalinago-Gemeinschaft der Kleinen Antillen. Seit der Unabhängigkeit 1978 zählt die parlamentarische Republik Geothermie, Ökotourismus und Landwirtschaft mit Zitrusfrüchten und Bananen zu ihren Schwerpunkten. Der kochende See Boiling Lake im Nationalpark Morne Trois Pitons, heiße Quellen und das weltweit erste Schutzgebiet für Pottwale vor der Küste sind einzigartig.",
+      "overview_hr": "Poznata kao „Prirodni otok“ Kariba, Dominika ima devet vulkana, guste planinske prašume i najveću preostalu zajednicu autohtonog naroda Kalinago na Malim Antilima. Od neovisnosti 1978. fokusira se na geotermalnu energiju, ekoturizam i poljoprivredu. Vruće jezero Boiling Lake u Nacionalnom parku Morne Trois Pitons, termalni izvori i utočište za kitove uz obalu jedinstveni su u svijetu.",
+      "overview_en": "Known as the 'Nature Island' of the Caribbean, Dominica hosts nine volcanic peaks, dense rainforest and the Lesser Antilles' largest Kalinago Indigenous territory. Independent since 1978, the parliamentary republic focuses on geothermal energy, ecotourism and citrus and banana farming. Boiling Lake in Morne Trois Pitons National Park, hot springs and a pioneering sperm whale reserve define the island.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch",
+        "Kwéyòl"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/dm.svg"
+    },
+    {
+      "id": "st-kitts-und-nevis",
+      "name": "St. Kitts und Nevis",
+      "official_name": "Föderation St. Kitts und Nevis",
+      "capital": "Basseterre",
+      "region": "Karibik",
+      "state_form": "Föderale konstitutionelle Monarchie",
+      "population": "47.755",
+      "area_km2": "261 km2",
+      "currency": "Ostkaribischer Dollar (XCD)",
+      "language": "Englisch",
+      "time_zone": "UTC-04:00",
+      "calling_code": "+1-869",
+      "internet_tld": ".kn",
+      "landlocked": "Nein",
+      "overview": "Gemessen an Fläche und Einwohnerzahl bildet der Zweinselstaat in den Kleinen Antillen den kleinsten souveränen Staat der Amerikas. Seit 1983 unabhängig, löste sich die Wirtschaft von der jahrhundertealten Zuckerrohrplantage hin zu modernen Dienstleistungen. Tourismus, Hochschulen, Finanzdienstleistungen und Staatsbürgerschafts-Investitionsprogramme tragen heute den Haushalt. Die mächtige Festung Brimstone Hill, der nebelverhangene Mount Liamuiga und die ruhigen Strände von Nevis prägen die Inseln.",
+      "overview_hr": "Površinom i brojem stanovnika ova dvočlana otočna federacija na Malim Antilima najmanja je suverena država na američkom kontinentu. Neovisna od 1983., uspješno je prešla s nekadašnje proizvodnje šećera na suvremene usluge. Turizam, međunarodna sveučilišta i financijske usluge danas nose gospodarstvo. Impresivna tvrđava Brimstone Hill, vulkan Liamuiga i mirne plaže otoka Nevis glavne su znamenitosti.",
+      "overview_en": "By both area and population, this two-island federation in the Leeward Islands is the smallest sovereign nation in the Americas. Independent since 1983, it successfully transitioned away from centuries-old sugar estates into modern services. Tourism, international veterinary and medical universities and financial services sustain the economy. Brimstone Hill Fortress, Mount Liamuiga's crater and Nevis's tranquil beaches stand out.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC-04:00"
+      ],
+      "flag_image": "https://flagcdn.com/kn.svg"
     }
   ]
 }

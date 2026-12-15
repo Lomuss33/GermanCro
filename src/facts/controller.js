@@ -141,7 +141,14 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   // its list is open); two are compared side by side. Tapping a pick again
   // removes it; a third pick replaces the older one.
   const factsPicks = [];
+  let factsPickerToolbarEl = null;
   let factsPickerHintEl = null;
+  let factsPickerSearchWrapEl = null;
+  let factsPickerSearchInputEl = null;
+  let factsPickerSearchClearEl = null;
+  let factsPickerEmptyEl = null;
+  let pickerFilterQuery = "";
+  let lastPickerMode = "";
   
   let factsQuizOn = readFlag(QUIZ_STORAGE_KEY);
   let factsCompareOn = readFlag(COMPARE_STORAGE_KEY) && !factsQuizOn;
@@ -371,6 +378,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     }
     return (getCollection(pickerMode)?.countries || []).map((country) => ({
       id: country.id,
+      rawName: country.name || "",
       label: getLocalizedCountryNameById(country.id, country.name),
       flagSrc: country.flag_image || "",
       ariaLabel: t("facts.picker.countryButton", {
@@ -433,24 +441,124 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     return pick.list === "germany" ? getStateFlagPath(entry.id) : entry.flag_image || "";
   }
 
-  function updateFactsPickerHint() {
-    if (!factsPickerHintEl && statePickerWrap) {
+  function foldSearchTerm(value) {
+    return String(value ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  function ensurePickerChrome() {
+    if (!statePickerWrap) {
+      return;
+    }
+    if (!factsPickerToolbarEl) {
+      factsPickerToolbarEl = document.createElement("div");
+      factsPickerToolbarEl.className = "state-picker-toolbar";
+
       factsPickerHintEl = document.createElement("p");
       factsPickerHintEl.className = "state-picker-hint";
       factsPickerHintEl.setAttribute("aria-live", "polite");
-      statePickerWrap.prepend(factsPickerHintEl);
+
+      factsPickerSearchWrapEl = document.createElement("div");
+      factsPickerSearchWrapEl.className = "state-picker-search";
+      factsPickerSearchWrapEl.hidden = true;
+
+      factsPickerSearchInputEl = document.createElement("input");
+      factsPickerSearchInputEl.type = "search";
+      factsPickerSearchInputEl.className = "state-picker-search-input";
+      factsPickerSearchInputEl.autocomplete = "off";
+      factsPickerSearchInputEl.spellcheck = false;
+      factsPickerSearchInputEl.addEventListener("input", () => {
+        pickerFilterQuery = factsPickerSearchInputEl.value;
+        applyPickerFilter();
+      });
+
+      factsPickerSearchClearEl = document.createElement("button");
+      factsPickerSearchClearEl.type = "button";
+      factsPickerSearchClearEl.className = "state-picker-search-clear";
+      factsPickerSearchClearEl.textContent = "×";
+      factsPickerSearchClearEl.hidden = true;
+      factsPickerSearchClearEl.addEventListener("click", () => {
+        pickerFilterQuery = "";
+        factsPickerSearchInputEl.value = "";
+        applyPickerFilter();
+        factsPickerSearchInputEl.focus({ preventScroll: true });
+      });
+
+      factsPickerSearchWrapEl.append(factsPickerSearchInputEl, factsPickerSearchClearEl);
+      factsPickerToolbarEl.append(factsPickerHintEl, factsPickerSearchWrapEl);
+      statePickerWrap.prepend(factsPickerToolbarEl);
     }
+    if (!factsPickerEmptyEl) {
+      factsPickerEmptyEl = document.createElement("p");
+      factsPickerEmptyEl.className = "state-picker-empty";
+      factsPickerEmptyEl.hidden = true;
+      statePickerWrap.append(factsPickerEmptyEl);
+    }
+  }
+
+  function applyPickerFilter() {
+    const query = foldSearchTerm(pickerFilterQuery);
+    let visibleCount = 0;
+    factsPickerButtons.forEach((button) => {
+      const terms = button.dataset.filterTerms || "";
+      const matches = !query || terms.includes(query);
+      button.hidden = !matches;
+      if (matches) {
+        visibleCount += 1;
+      }
+    });
+    if (factsPickerSearchClearEl) {
+      factsPickerSearchClearEl.hidden = !pickerFilterQuery;
+    }
+    if (factsPickerEmptyEl) {
+      factsPickerEmptyEl.textContent = t("facts.picker.searchEmpty");
+      factsPickerEmptyEl.hidden = visibleCount > 0 || factsPickerButtons.size === 0;
+    }
+  }
+
+  function syncPickerSearchChrome(pickerMode, itemCount) {
+    ensurePickerChrome();
+    if (!factsPickerSearchWrapEl || !factsPickerSearchInputEl) {
+      return;
+    }
+    const showSearch = itemCount > 16;
+    factsPickerSearchWrapEl.hidden = !showSearch;
+    factsPickerSearchInputEl.placeholder = t("facts.picker.searchPlaceholder");
+    factsPickerSearchInputEl.setAttribute("aria-label", t("facts.picker.searchPlaceholder"));
+    factsPickerSearchClearEl?.setAttribute("aria-label", t("facts.picker.searchClear"));
+    if (!showSearch && pickerFilterQuery) {
+      pickerFilterQuery = "";
+      factsPickerSearchInputEl.value = "";
+    }
+    if (factsPickerToolbarEl) {
+      factsPickerToolbarEl.classList.toggle("has-search", showSearch);
+    }
+    applyPickerFilter();
+  }
+
+  function updateFactsPickerHint(pickerMode = getFactsPickerMode()) {
+    ensurePickerChrome();
     if (!factsPickerHintEl) {
       return;
     }
     const count = factsPicks.length;
+    const itemCount = factsPickerButtons.size;
     factsPickerHintEl.dataset.count = String(count);
     if (factsBlindOn && count < 2) {
       factsPickerHintEl.textContent = t("facts.modes.blindPick");
       return;
     }
     if (!factsCompareOn) {
-      factsPickerHintEl.textContent = t("facts.compare.hintSingle");
+      factsPickerHintEl.textContent = pickerMode === "world"
+        ? t("facts.compare.hintWorld", { count: itemCount, total: allWorldCountries.length || itemCount })
+        : t("facts.compare.hintSingle", { count: itemCount });
+      return;
+    }
+    if (pickerMode === "world" && count === 1) {
+      factsPickerHintEl.textContent = t("facts.compare.hintWorldCompare", { count: itemCount });
       return;
     }
     factsPickerHintEl.textContent = t(["facts.compare.hintNone", "facts.compare.hintOne", "facts.compare.hintTwo"][count]);
@@ -481,6 +589,13 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
 
   function buildFactsPicker() {
     const pickerMode = getFactsPickerMode();
+    if (pickerMode !== lastPickerMode) {
+      lastPickerMode = pickerMode;
+      pickerFilterQuery = "";
+      if (factsPickerSearchInputEl) {
+        factsPickerSearchInputEl.value = "";
+      }
+    }
     const items = getFactsPickerItems();
     const pickerKey = `${pickerMode}|${getTargetLanguage()}|${items.map((item) => item.id).join(",")}`;
 
@@ -492,6 +607,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
 
     if (factsPickerRenderKey === pickerKey && factsPickerButtons.size === items.length) {
       updateFactsPickerSelection();
+      syncPickerSearchChrome(pickerMode, items.length);
       return;
     }
 
@@ -503,6 +619,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       const button = document.createElement("button");
       button.type = "button";
       button.className = "state-picker-btn";
+      button.dataset.filterTerms = foldSearchTerm(`${item.label} ${item.rawName || ""} ${item.id}`);
       // --i staggers the entrance; --flag-url feeds the selected-state wash.
       button.style.setProperty("--i", String(Math.min(index, 40)));
       if (item.flagSrc) {
@@ -554,6 +671,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     });
 
     updateFactsPickerSelection();
+    syncPickerSearchChrome(pickerMode, items.length);
     requestAnimationFrame(fitFactsPickerLabels);
   }
 

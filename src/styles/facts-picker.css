@@ -492,3 +492,107 @@ body .facts-panel.is-blind #factsContent.is-revealed :is(.facts-view-name, .fact
   from { filter: blur(7px); opacity: .55; }
   to { filter: none; opacity: 1; }
 }
+
+/* ── Picker toolbar (hint + quick filter on large continent lists) ────── */
+body .facts-panel .state-picker-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  margin: 2px 0 8px;
+}
+
+body .facts-panel .state-picker-toolbar.has-search {
+  justify-content: space-between;
+}
+
+body .facts-panel .state-picker-toolbar .state-picker-hint:not(#_) {
+  margin: 0 !important;
+}
+
+body .facts-panel .state-picker-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 220px;
+  min-width: 150px;
+}
+
+body .facts-panel .state-picker-search[hidden] {
+  display: none !important;
+}
+
+body .facts-panel .state-picker-search-input:not(#_) {
+  box-sizing: border-box;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  padding: 0 26px 0 10px;
+  border: 1px solid rgba(255, 255, 255, .2) !important;
+  border-radius: 0 !important;
+  background: #05070b !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  outline: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+body .facts-panel .state-picker-search-input:not(#_)::placeholder {
+  color: rgba(234, 240, 252, .45);
+}
+
+body .facts-panel .state-picker-search-input:not(#_):focus {
+  border-color: var(--v-accent, #ffce00) !important;
+  background: #0b101b !important;
+}
+
+body .facts-panel .state-picker-search-clear:not(#_) {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(234, 240, 252, .65) !important;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body .facts-panel .state-picker-search-clear[hidden] {
+  display: none !important;
+}
+
+body .facts-panel #statePicker .state-picker-btn[hidden] {
+  display: none !important;
+}
+
+body .facts-panel .state-picker-empty {
+  margin: 10px 0 4px;
+  color: rgba(234, 240, 252, .55);
+  font-size: 12.5px;
+  font-weight: 650;
+  text-align: center;
+}
+
+@media (max-width: 620px) {
+  body .facts-panel .state-picker-toolbar.has-search {
+    justify-content: center;
+  }
+
+  body .facts-panel .state-picker-search {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}

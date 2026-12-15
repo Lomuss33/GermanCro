@@ -179,6 +179,322 @@
       "flag_image": "https://flagcdn.com/fj.svg"
     },
     {
+      "id": "salomonen",
+      "name": "Salomonen",
+      "official_name": "Salomonen",
+      "capital": "Honiara",
+      "region": "Ozeanien",
+      "state_form": "Parlamentarische konstitutionelle Monarchie",
+      "population": "740.424",
+      "area_km2": "28.896 km2",
+      "currency": "Salomonen-Dollar (SBD)",
+      "language": "Englisch",
+      "time_zone": "UTC+11:00",
+      "calling_code": "+677",
+      "internet_tld": ".sb",
+      "landlocked": "Nein",
+      "overview": "Der melanesische Archipel im Südpazifik umfasst über neunhundert Inseln und Atolle östlich von Papua-Neuguinea. Nach britischer Verwaltung und bedeutenden Kämpfen im Zweiten Weltkrieg auf Guadalcanal erlangten die Salomonen 1978 die Unabhängigkeit. Tropenholz, Thunfischerei, Palmöl, Kopra und Goldabbau prägen die Wirtschaft. Die Marovo-Lagune als eine der größten Salzwasserlagunen der Welt und unberührte Tauchreviere zeichnen die Inseln aus.",
+      "overview_hr": "Melanezijsko otočje u južnom Pacifiku obuhvaća više od devetsto otoka i atola istočno od Papue Nove Gvineje. Nakon britanske uprave i poznatih bitaka Drugog svjetskog rata na Guadalcanalu, zemlja je stekla neovisnost 1978. Drvna industrija, ribolov tune, palmino ulje i zlato nose gospodarstvo. Laguna Marovo, jedna od najvećih slanovodnih laguna na svijetu, i netaknuti koraljni grebeni krase otočje.",
+      "overview_en": "This Melanesian archipelago in the South Pacific spans over nine hundred islands east of Papua New Guinea. Following British rule and pivotal Second World War campaigns on Guadalcanal, the Solomon Islands gained independence in 1978. Timber, tuna fisheries, palm oil, copra and gold mining drive the economy. Marovo Lagoon—one of the world's largest saltwater lagoons—and pristine reefs define the islands.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch",
+        "Pijin"
+      ],
+      "timezones_list": [
+        "UTC+11:00"
+      ],
+      "flag_image": "https://flagcdn.com/sb.svg"
+    },
+    {
+      "id": "vanuatu",
+      "name": "Vanuatu",
+      "official_name": "Republik Vanuatu",
+      "capital": "Port Vila",
+      "region": "Ozeanien",
+      "state_form": "Parlamentarische Republik",
+      "population": "334.506",
+      "area_km2": "12.189 km2",
+      "currency": "Vatu (VUV)",
+      "language": "Bislama, Englisch, Französisch",
+      "time_zone": "UTC+11:00",
+      "calling_code": "+678",
+      "internet_tld": ".vu",
+      "landlocked": "Nein",
+      "overview": "Die Y-förmige Kette aus über achtzig Vulkaninseln im Südpazifik wurde vor rund dreitausend Jahren besiedelt und vor der Unabhängigkeit 1980 gemeinsam von Großbritannien und Frankreich verwaltet. Bis heute vereint der Inselstaat über hundert indigene Sprachen mit der gemeinsamen Amtssprache Bislama. Tourismus, Kopra, Kava, Kakao, Rinderzucht und Offshore-Finanzdienste tragen die Wirtschaft. Der dauerhaft aktive Vulkan Mount Yasur auf Tanna, blaue Süßwasserlagunen auf Espiritu Santo und das traditionelle Landdiving auf Pentecost faszinieren Besucher.",
+      "overview_hr": "Lanac u obliku slova Y od više od osamdeset vulkanskih otoka u južnom Pacifiku bio je pod zajedničkom britansko-francuskom upravom do neovisnosti 1980. I danas spaja preko stotinu autohtonih jezika sa zajedničkim jezikom bislama. Turizam, kopra, kava, kakao, stočarstvo i financijske usluge nose gospodarstvo. Aktivni vulkan Yasur na otoku Tanna, plave lagune Espiritu Santa i tradicionalni skokovi na otoku Pentecost privlače posjetitelje.",
+      "overview_en": "A Y-shaped chain of over eighty volcanic islands in the South Pacific, Vanuatu was jointly administered by Britain and France until independence in 1980. Today it unites more than a hundred Indigenous languages alongside national language Bislama. Tourism, copra, kava, cocoa, beef and financial services support the economy. Accessible active volcano Mount Yasur on Tanna and Espiritu Santo's blue holes amaze travellers.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Bislama",
+        "Englisch",
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+11:00"
+      ],
+      "flag_image": "https://flagcdn.com/vu.svg"
+    },
+    {
+      "id": "samoa",
+      "name": "Samoa",
+      "official_name": "Unabhängiger Staat Samoa",
+      "capital": "Apia",
+      "region": "Ozeanien",
+      "state_form": "Parlamentarische Republik",
+      "population": "225.681",
+      "area_km2": "2.831 km2",
+      "currency": "Tala (WST)",
+      "language": "Samoanisch, Englisch",
+      "time_zone": "UTC+13:00",
+      "calling_code": "+685",
+      "internet_tld": ".ws",
+      "landlocked": "Nein",
+      "overview": "Im Herzen Polynesiens gelegen, gilt Samoa als kulturelle Wiege der polynesischen Seefahrertradition („Fa’a Samoa“). Nach deutscher Kolonialzeit und neuseeländischer Treuhandverwaltung wurde Samoa 1962 der erste unabhängige Inselstaat des modernen Ozeaniens. Tourismus, Fischerei, Kokosprodukte, Noni-Export und Überweisungen der Diaspora in Neuseeland und Australien tragen die Wirtschaft. Der natürliche Felspool To Sua Ocean Trench, Wasserfälle auf Upolu und die Lavafelder von Savai’i prägen die Inseln.",
+      "overview_hr": "Smještena u srcu Polinezije, Samoa slovi kao kulturna kolijevka polinezijske pomorske tradicije („Fa'a Samoa“). Nakon njemačke kolonijalne uprave i novozelandskog skrbništva, 1962. postala je prva neovisna otočna država suvremene Oceanije. Turizam, ribarstvo, proizvodi od kokosa i doznake dijaspore nose gospodarstvo. Prirodni morski bazen To Sua Ocean Trench, slapovi otoka Upolu i polja lave na Savai'iju krase otočje.",
+      "overview_en": "In the heart of Polynesia, Samoa is revered as a cradle of Polynesian seafaring and traditional culture ('Fa'a Samoa'). Following German rule and New Zealand trusteeship, Samoa became the first modern Pacific island nation to gain independence in 1962. Tourism, fisheries, coconut products and remittances sustain livelihoods. The To Sua Ocean Trench swimming hole, Upolu waterfalls and Savai'i lava fields highlight its beauty.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Samoanisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+13:00"
+      ],
+      "flag_image": "https://flagcdn.com/ws.svg"
+    },
+    {
+      "id": "tonga",
+      "name": "Tonga",
+      "official_name": "Königreich Tonga",
+      "capital": "Nuku’alofa",
+      "region": "Ozeanien",
+      "state_form": "Konstitutionelle Monarchie",
+      "population": "107.773",
+      "area_km2": "747 km2",
+      "currency": "Paʻanga (TOP)",
+      "language": "Tongaisch, Englisch",
+      "time_zone": "UTC+13:00",
+      "calling_code": "+676",
+      "internet_tld": ".to",
+      "landlocked": "Nein",
+      "overview": "Das polynesische Königreich aus über hundertsiebzig Inseln wurde im 10. Jahrhundert Zentrum des Tu'i-Tonga-Seereichs und blieb als einzige pazifische Nation dauerhaft unter eigener Souveränität (britisches Protektorat endete 1970). Als letzte verbliebene einheimische Monarchie Ozeaniens pflegt Tonga tief verwurzelte Traditionen. Kürbis- und Vanilleexporte, Fischerei, Tourismus – besonders das Schwimmen mit Buckelwalen in Vava’u – und Überweisungen prägen die Wirtschaft. Korallenriffe, der Megalithbogen Ha'amonga 'a Maui und vulkanische Inseln zeichnen das „Königreich der Freundlichen Inseln“ aus.",
+      "overview_hr": "Polinezijsko kraljevstvo s više od sto sedamdeset otoka bilo je središte pomorskog carstva Tu'i Tonga od 10. stoljeća i jedino u Pacifiku nikad nije izgubilo domaću suverenost. Kao jedina preostala autohtona monarhija Oceanije, Tonga čuva duboko ukorijenjene tradicije. Izvoz tikvi i vanilije, ribarstvo, turizam s promatranjem grbavih kitova u Vava'uu i doznake nose gospodarstvo. Koraljni grebeni i drevni kameni luk Ha'amonga 'a Maui obilježavaju „Prijateljske otoke“.",
+      "overview_en": "A Polynesian kingdom of over one hundred seventy islands, Tonga centred the medieval Tu'i Tonga maritime realm and uniquely retained continuous Indigenous sovereignty through a British protectorate that ended in 1970. As Oceania's sole remaining native monarchy, traditions run deep. Squash and vanilla exports, fishing, whale-watching tourism in Vava'u and remittances sustain the economy. Ha'amonga 'a Maui trilithon and coral atolls stand out.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Tongaisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+13:00"
+      ],
+      "flag_image": "https://flagcdn.com/to.svg"
+    },
+    {
+      "id": "mikronesien",
+      "name": "Mikronesien",
+      "official_name": "Föderierte Staaten von Mikronesien",
+      "capital": "Palikir",
+      "region": "Ozeanien",
+      "state_form": "Föderale Republik",
+      "population": "115.224",
+      "area_km2": "702 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Englisch",
+      "time_zone": "UTC+10:00 bis UTC+11:00",
+      "calling_code": "+691",
+      "internet_tld": ".fm",
+      "landlocked": "Nein",
+      "overview": "Über mehr als zweitausendsiebenhundert Kilometer im westlichen Pazifik verteilen sich vier Bundesstaaten – Yap, Chuuk, Pohnpei und Kosrae – mit über sechshundert Inseln. Nach spanischer, deutscher, japanischer und US-amerikanischer Treuhandverwaltung wurden die Föderierten Staaten von Mikronesien 1986 im freien Assoziierungsvertrag unabhängig. Fischereilizenzen im riesigen Pazifik-Seegebiet, Subsistenzlandwirtschaft, Tourismus und internationale Partnerschaftszahlungen tragen den Haushalt. Die geheimnisvolle Basaltstadt Nan Madol auf Pohnpei, die Steingeldscheiben von Yap und die Wracks der Chuuk-Lagune sind weltweit berühmt.",
+      "overview_hr": "Na više od dvije tisuće sedamsto kilometara zapadnog Pacifika prostiru se četiri savezne države – Yap, Chuuk, Pohnpei i Kosrae – s preko šesto otoka. Nakon španjolske, njemačke, japanske i američke uprave, Savezne Države Mikronezije stekle su neovisnost 1986. u slobodnom udruženju sa SAD-om. Ribolovne dozvole u golemom moru, poljoprivreda i ronilački turizam nose gospodarstvo. Drevni bazaltni grad Nan Madol na Pohnpeiju i kameni novac Yapa svjetski su poznati.",
+      "overview_en": "Spanning over twenty-seven hundred kilometres across the western Pacific, four states—Yap, Chuuk, Pohnpei and Kosrae—encompass more than six hundred islands. Independent since 1986 under a Compact of Free Association with the United States, the federation preserves rich Micronesian cultures. Tuna fishing licences, subsistence farming, diving tourism and compact funding sustain the economy. Nan Madol's basalt ruins, Yap's stone money and Chuuk Lagoon wrecks stand out.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Englisch",
+        "Pohnpeianisch",
+        "Chuukesisch"
+      ],
+      "timezones_list": [
+        "UTC+10:00",
+        "UTC+11:00"
+      ],
+      "flag_image": "https://flagcdn.com/fm.svg"
+    },
+    {
+      "id": "kiribati",
+      "name": "Kiribati",
+      "official_name": "Republik Kiribati",
+      "capital": "South Tarawa",
+      "region": "Ozeanien",
+      "state_form": "Präsidentielle Republik",
+      "population": "133.515",
+      "area_km2": "811 km2",
+      "currency": "Kiribati-Dollar / Australischer Dollar (AUD)",
+      "language": "Gilbertesisch, Englisch",
+      "time_zone": "UTC+12:00 bis UTC+14:00",
+      "calling_code": "+686",
+      "internet_tld": ".ki",
+      "landlocked": "Nein",
+      "overview": "Als einziges Land der Erde erstreckt sich der Atollstaat Kiribati über alle vier Erdhalbkugeln zugleich – rund um Äquator und Datumsgrenze – und begrüßt in den Linieninseln als erstes Land jedes neue Jahr. Nach britischer Kolonialzeit wurde die Republik 1979 unabhängig. Lizenzen für den Thunfischfang in der gewaltigen Ausschließlichen Wirtschaftszone, Kopra, Seetang und ein Staatsfonds aus früherem Phosphatabbau bilden die Basis der Wirtschaft. Niedrige Korallenatolle wie das riesige Kiritimati und eines der größten Meeresschutzgebiete der Welt stehen stark im Fokus des Klimaschutzes.",
+      "overview_hr": "Kao jedina država na svijetu koja se proteže preko sve četiri Zemljine polutke – uz ekvator i datumsku granicu – Kiribati na Linijskim otocima prvi dočekuje svaku Novu godinu. Nakon britanske uprave republika je postala neovisna 1979. Dozvole za lov tune u golemom oceanskom pojasu, kopra i državni fond čine temelj gospodarstva. Niski koraljni atoli poput Kiritimatija i veliko morsko zaštićeno područje u središtu su borbe za očuvanje klime.",
+      "overview_en": "Uniquely spanning all four hemispheres across the equator and International Date Line, Kiribati's Line Islands are the first places on Earth to welcome each new year. Independent from Britain since 1979, its thirty-three coral atolls span vast ocean distances. Tuna fishing access fees across its enormous maritime zone, copra and a sovereign trust fund anchor the economy. Kiritimati Atoll and marine conservation define the nation.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Gilbertesisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+12:00",
+        "UTC+13:00",
+        "UTC+14:00"
+      ],
+      "flag_image": "https://flagcdn.com/ki.svg"
+    },
+    {
+      "id": "marshallinseln",
+      "name": "Marshallinseln",
+      "official_name": "Republik Marshallinseln",
+      "capital": "Majuro",
+      "region": "Ozeanien",
+      "state_form": "Parlamentarische Republik",
+      "population": "41.996",
+      "area_km2": "181 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Marshallesisch, Englisch",
+      "time_zone": "UTC+12:00",
+      "calling_code": "+692",
+      "internet_tld": ".mh",
+      "landlocked": "Nein",
+      "overview": "Aus neunundzwanzig Korallenatollen und fünf Einzelinseln in zwei parallelen Inselketten bestehend, liegt der Staat im zentralen Pazifik nördlich des Äquators. Seit 1986 unabhängig und über einen Assoziierungsvertrag mit den USA verbunden, blickt das Land auch auf eine traditionelle Stabkarten-Navigationskunst zurück. Thunfischerei, eines der größten internationalen Schiffsregister der Welt, Kokosprodukte und US-Vertragsmittel stützen die Wirtschaft. Das geschützte Bikini-Atoll, das Arno-Atoll und weite türkisfarbene Lagunen prägen das Inselreich.",
+      "overview_hr": "Sastavljeni od dvadeset devet koraljnih atola i pet otoka u dva paralelna niza, Maršalovi Otoci leže u središnjem Pacifiku sjeverno od ekvatora. Neovisni od 1986. i povezani ugovorom sa SAD-om, baštine drevnu vještinu navigacije pomoću štapnih karata valova. Ribarstvo tune, jedan od najvećih svjetskih brodskih registara i kokos nose gospodarstvo. Zaštićeni atol Bikini, atol Arno i prostrane lagune obilježavaju otočje.",
+      "overview_en": "Comprising twenty-nine coral atolls and five isolated islands in two parallel chains, the Marshall Islands lie in the central Pacific north of the equator. Independent since 1986 under a Compact of Free Association with the US, islanders pioneered stick-chart wave navigation. Tuna fisheries, a top global ship registry and copra support the economy. Bikini Atoll's lagoon and outer coral reefs highlight its maritime landscape.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Marshallesisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+12:00"
+      ],
+      "flag_image": "https://flagcdn.com/mh.svg"
+    },
+    {
+      "id": "palau",
+      "name": "Palau",
+      "official_name": "Republik Palau",
+      "capital": "Ngerulmud",
+      "region": "Ozeanien",
+      "state_form": "Präsidentielle Republik",
+      "population": "18.058",
+      "area_km2": "459 km2",
+      "currency": "US-Dollar (USD)",
+      "language": "Palauisch, Englisch",
+      "time_zone": "UTC+09:00",
+      "calling_code": "+680",
+      "internet_tld": ".pw",
+      "landlocked": "Nein",
+      "overview": "Am westlichen Rand Mikronesiens gelegen, umfasst der Archipel über dreihundert Kalkstein- und Vulkaninseln östlich der Philippinen. Seit 1994 souverän, errichtete Palau eines der ersten landesweiten Haischutzgebiete der Welt und verlangt von Besuchern ein Naturschutzversprechen bei der Einreise. Öko- und Tauchtourismus, nachhaltige Fischerei und US-Partnerschaftshilfe tragen die Wirtschaft. Die pilzförmigen Rock Islands mit ihrer smaragdgrünen Lagune und der berühmte Quallensee gelten als Naturwunder des Pazifiks.",
+      "overview_hr": "Na zapadnom rubu Mikronezije, otočje obuhvaća više od tristo vapnenačkih i vulkanskih otoka istočno od Filipina. Suveren od 1994., Palau je uspostavio jedno od prvih nacionalnih utočišta za morske pse na svijetu i uveo ekološku prisegu za posjetitelje. Eko i ronilački turizam te ribarstvo nose gospodarstvo. Smaragdna laguna vapnenačkih otočića Rock Islands i jezero meduza ubrajaju se među prirodna čuda Pacifika.",
+      "overview_en": "At the western edge of Micronesia east of the Philippines, Palau gathers over three hundred limestone and volcanic islands. Sovereign since 1994, it pioneered one of the world's first national shark sanctuaries and introduced a visitor eco-pledge upon arrival. Dive and eco-tourism alongside sustainable fishing anchor the economy. The mushroom-shaped Rock Islands Southern Lagoon and Jellyfish Lake rank among the Pacific's wonders.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Palauisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+09:00"
+      ],
+      "flag_image": "https://flagcdn.com/pw.svg"
+    },
+    {
+      "id": "nauru",
+      "name": "Nauru",
+      "official_name": "Republik Nauru",
+      "capital": "Yaren",
+      "region": "Ozeanien",
+      "state_form": "Parlamentarische Republik",
+      "population": "12.780",
+      "area_km2": "21 km2",
+      "currency": "Australischer Dollar (AUD)",
+      "language": "Nauruisch, Englisch",
+      "time_zone": "UTC+12:00",
+      "calling_code": "+674",
+      "internet_tld": ".nr",
+      "landlocked": "Nein",
+      "overview": "Nur etwa vierzig Kilometer südlich des Äquators gelegen, ist die ovale Koralleninsel der flächenkleinste Inselstaat und die kleinste Republik der Erde ohne formelle Hauptstadt (Regierungssitz ist Yaren). Nach der Unabhängigkeit 1968 erlebte Nauru durch hochreine Phosphatreserven kurzzeitig einen enormen Rohstoffboom. Heute stammen Einnahmen vor allem aus Fischereilizenzen im Pazifik, Phosphatrestabbau, regionalen Dienstleistungsabkommen und internationaler Hilfe. Die zerklüftete Kalksteinkarstlandschaft „Topside“ im Inselinneren und die Bucht von Anibare prägen die kleine Insel.",
+      "overview_hr": "Smješten tek četrdesetak kilometara južno od ekvatora, ovalni koraljni otok Nauru najmanja je otočna država i najmanja republika na svijetu, bez formalnog glavnog grada (sjedište vlade je Yaren). Nakon neovisnosti 1968., bogate zalihe fosfata donijele su kratkotrajan gospodarski procvat. Danas prihodi dolaze od ribolovnih dozvola, preostalih fosfata i regionalnih ugovora. Krševita unutrašnjost i zaljev Anibare obilježavaju otok.",
+      "overview_en": "Sitting just south of the equator, this oval coral island is Earth's smallest island nation and smallest republic, with no formal capital (government sits in Yaren). After independence in 1968, rich phosphate deposits briefly brought extraordinary per-capita wealth. Today revenue comes mainly from Pacific tuna fishing licences, remaining phosphate mining and regional service agreements. Limestone pinnacles inland and Anibare Bay define the island.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Nauruisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+12:00"
+      ],
+      "flag_image": "https://flagcdn.com/nr.svg"
+    },
+    {
+      "id": "tuvalu",
+      "name": "Tuvalu",
+      "official_name": "Tuvalu",
+      "capital": "Funafuti",
+      "region": "Ozeanien",
+      "state_form": "Parlamentarische konstitutionelle Monarchie",
+      "population": "11.396",
+      "area_km2": "26 km2",
+      "currency": "Tuvaluischer Dollar / Australischer Dollar (AUD)",
+      "language": "Tuvaluisch, Englisch",
+      "time_zone": "UTC+12:00",
+      "calling_code": "+688",
+      "internet_tld": ".tv",
+      "landlocked": "Nein",
+      "overview": "Zwischen Hawaii und Australien verteilen sich neun schmale Koralleninseln und Atolle kaum wenige Meter über dem Pazifik. Seit der Unabhängigkeit von Großbritannien 1978 zählt das kleine polynesische Land zu den eindringlichsten Stimmen weltweit für Klimaschutz und den Erhalt bedrohter Inselstaaten. Eine wichtige und weltweit bekannte Einnahmequelle ist die begehrte Internet-Domain .tv neben Fischereilizenzen, einem Staatsfonds und Briefmarken. Die weite Lagune des Atolls Funafuti und gemeinschaftliche Versammlungshäuser prägen das Leben.",
+      "overview_hr": "Između Havaja i Australije prostire se devet uskih koraljnih otoka i atola tek nekoliko metara iznad razine Tihog oceana. Od neovisnosti od Britanije 1978., ova mala polinezijska zemlja jedna je od najglasnijih zagovornica borbe protiv klimatskih promjena. Značajan izvor prihoda čini poznata internetska domena .tv uz ribolovne dozvole i državni fond. Široka laguna atola Funafuti i tradicionalne zajedničke kuće obilježavaju svakodnevicu.",
+      "overview_en": "Set midway between Hawaii and Australia, nine low-lying coral islands and atolls rise only a few metres above the Pacific. Independent from Britain since 1978, this small Polynesian nation is one of the world's leading advocates for climate resilience and digital preservation. Licensing its sought-after .tv internet domain alongside tuna fishing fees and a trust fund supports the budget. Funafuti's broad lagoon anchors island life.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Tuvaluisch",
+        "Englisch"
+      ],
+      "timezones_list": [
+        "UTC+12:00"
+      ],
+      "flag_image": "https://flagcdn.com/tv.svg"
+    },
+    {
+      "id": "groenland",
+      "name": "Grönland",
+      "official_name": "Grönland (Kalaallit Nunaat)",
+      "capital": "Nuuk",
+      "region": "Nordatlantik und Arktis",
+      "state_form": "Autonomes Gebiet (Königreich Dänemark)",
+      "population": "56.865",
+      "area_km2": "2.166.086 km2",
+      "currency": "Dänische Krone (DKK)",
+      "language": "Grönländisch",
+      "time_zone": "UTC-04:00 bis UTC+00:00",
+      "calling_code": "+299",
+      "internet_tld": ".gl",
+      "landlocked": "Nein",
+      "overview": "Als größte Insel der Erde zwischen Nordatlantik und Arktischem Ozean bildet Grönland (Kalaallit Nunaat) ein weitgehend selbstverwaltetes Gebiet im Königreich Dänemark. Rund achtzig Prozent der Landfläche sind von einem mächtigen Inlandeis-Panzer bedeckt, während die Bevölkerung überwiegend in bunten Küstenorten im Südwesten lebt. Hochseefischerei nach Garnelen und Heilbutt, erneuerbare Wasserkraft, wachsender Expeditionstourismus und seltene Erden bestimmen Wirtschaft und Zukunft. Der Ilulissat-Eisfjord, Nordlichter und tiefe Fjorde rund um Nuuk machen die Arktisinsel einzigartig.",
+      "overview_hr": "Kao najveći otok na Zemlji između sjevernog Atlantika i Arktičkog oceana, Grenland (Kalaallit Nunaat) je samoupravno područje unutar Kraljevine Danske. Oko osamdeset posto površine prekriva golemi ledeni pokrov, dok stanovništvo živi uglavnom u obalnim gradovima na jugozapadu. Dubokomorski ribolov kozica i ribe, hidroenergija, ekspedicijski turizam i mineralna bogatstva određuju gospodarstvo. Ledeni fjord Ilulissat, polarna svjetlost i fjordovi oko Nuuka jedinstveni su na svijetu.",
+      "overview_en": "Earth's largest island, spanning the North Atlantic and Arctic oceans, Greenland (Kalaallit Nunaat) is an autonomous territory within the Kingdom of Denmark. About eighty percent of its landmass lies beneath a vast ice sheet while residents live mainly along colourful southwestern coastal fjords. Cold-water shrimp and halibut fisheries, hydropower, expedition tourism and critical minerals shape the economy. Ilulissat Icefjord and northern lights stand out.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Grönländisch",
+        "Dänisch"
+      ],
+      "timezones_list": [
+        "UTC-04:00",
+        "UTC-03:00",
+        "UTC-02:00",
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/gl.svg"
+    },
+    {
       "id": "antarktika",
       "name": "Antarktika",
       "official_name": "Antarktika",

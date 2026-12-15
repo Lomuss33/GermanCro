@@ -1523,6 +1523,64 @@
         "UTC+01:00"
       ],
       "flag_image": "https://flagcdn.com/xk.svg"
+    },
+    {
+      "id": "monaco",
+      "name": "Monaco",
+      "official_name": "Fürstentum Monaco",
+      "capital": "Monaco",
+      "region": "Westeuropa",
+      "state_form": "Konstitutionelle Monarchie",
+      "population": "38.367",
+      "area_km2": "2,08 km2",
+      "currency": "Euro (EUR)",
+      "language": "Französisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+377",
+      "internet_tld": ".mc",
+      "landlocked": "Nein",
+      "overview": "Das kleine Fürstentum an der Côte d'Azur wird seit über siebenhundert Jahren von der Familie Grimaldi regiert und liegt vollständig vom französischen Festland sowie dem Mittelmeer umgeben. Mit über achtzehntausend Einwohnern pro Quadratkilometer ist Monaco der am dichtesten besiedelte souveräne Staat der Erde. Finanzdienstleistungen, Immobilien, Luxustourismus, Yachtbau und Meeresforschung tragen den hohen Wohlstand ohne Einkommensteuer für Einwohner. Der Fürstenpalast, das Ozeanographische Museum und der berühmte Formel-1-Stadtkurs prägen Monte Carlo und Monaco-Ville.",
+      "overview_hr": "Mala kneževina na Azurnoj obali pod vlašću je dinastije Grimaldi više od sedamsto godina, u cijelosti okružena Francuskom i Sredozemnim morem. S više od osamnaest tisuća stanovnika po četvornom kilometru, Monako je najgušće naseljena suverena država na Zemlji. Financijske usluge, nekretnine, luksuzni turizam, jahting i oceanografija nose visoko gospodarstvo. Kneževa palača, Oceanografski muzej i slavna gradska staza Formule 1 obilježavaju Monte Carlo.",
+      "overview_en": "Set on the French Riviera, this tiny principality has been ruled by the Grimaldi dynasty for over seven centuries and borders France and the Mediterranean. With over eighteen thousand residents per square kilometre, Monaco is Earth's most densely populated sovereign state. Banking, real estate, luxury tourism, yachting and marine science power its economy. The Prince's Palace, Oceanographic Museum and famed Formula 1 street circuit define Monte Carlo.",
+      "neighboring_countries": [
+        "Frankreich"
+      ],
+      "languages_list": [
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/mc.svg"
+    },
+    {
+      "id": "san-marino",
+      "name": "San Marino",
+      "official_name": "Republik San Marino",
+      "capital": "San Marino",
+      "region": "Südeuropa",
+      "state_form": "Parlamentarische Republik",
+      "population": "33.909",
+      "area_km2": "61 km2",
+      "currency": "Euro (EUR)",
+      "language": "Italienisch",
+      "time_zone": "UTC+01:00",
+      "calling_code": "+378",
+      "internet_tld": ".sm",
+      "landlocked": "Ja",
+      "overview": "Auf den Hängen des Monte Titano im Apennin gelegen und vollständig von Italien umschlossen, gilt San Marino als die älteste bestehende Republik der Welt, traditionell auf das Jahr 301 datiert. Zwei alle sechs Monate wechselnde Capitani Reggenti teilen sich seit dem Mittelalter das Amt des Staatsoberhaupts. Spezialmaschinenbau, Keramik, Banken, Briefmarken- und Münzsammler sowie Tagestourismus prägen die Wirtschaft. Die drei mittelalterlichen Wehrtürme Guaita, Cesta und Montale bieten weite Blicke über die Emilia-Romagna bis zur Adria.",
+      "overview_hr": "Smješten na padinama planine Monte Titano u Apeninima i potpuno okružen Italijom, San Marino slovi kao najstarija postojeća republika na svijetu, tradicionalno osnovana 301. godine. Dva kapetana regenta svakih šest mjeseci od srednjeg vijeka dijele dužnost državnog poglavara. Specijalizirana industrija, keramika, bankarstvo, filatelija i turizam nose gospodarstvo. Tri srednjovjekovne utvrde Guaita, Cesta i Montale pružaju pogled sve do Jadranskog mora.",
+      "overview_en": "Perched on Mount Titano in the Apennines and completely enclaved by Italy, San Marino claims to be the world's oldest surviving republic, traditionally founded in 301 CE. Two Captains Regent elected every six months have shared head-of-state duties since the Middle Ages. Precision manufacturing, ceramics, banking, collectable stamps and tourism sustain the economy. Its three medieval fortress towers overlook the Adriatic coast.",
+      "neighboring_countries": [
+        "Italien"
+      ],
+      "languages_list": [
+        "Italienisch"
+      ],
+      "timezones_list": [
+        "UTC+01:00"
+      ],
+      "flag_image": "https://flagcdn.com/sm.svg"
     }
   ]
 }

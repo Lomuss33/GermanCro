@@ -565,6 +565,18 @@ assert(
     && factsControllerJs.includes("allWorldCountries"),
   "facts controller must load continent datasets and supply all countries to the Welt quiz",
 );
+assert(
+  factsControllerJs.includes("state-picker-search")
+    && factsControllerJs.includes("facts.compare.hintWorld")
+    && factsPickerCss.includes(".state-picker-search")
+    && factsPickerCss.includes(".state-picker-btn[hidden]")
+    && ["de", "en", "hr"].every((lang) => (
+      typeof localesJson[lang].facts?.picker?.searchPlaceholder === "string"
+        && typeof localesJson[lang].facts?.compare?.hintWorld === "string"
+        && typeof localesJson[lang].facts?.compare?.hintWorldCompare === "string"
+    )),
+  "facts picker must include localized search filter for large lists and rest-of-world hints",
+);
 
 const installGuideCss = await readText("src/styles/install-guide.css");
 const installGuideJs = await readText("src/ui/install-guide.js");

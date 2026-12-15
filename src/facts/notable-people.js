@@ -104,4 +104,9 @@ export const COUNTRY_NOTABLE_PEOPLE = Object.freeze({
   bolivien: { science: ["Jaime Escalante", "Carlos Ponce Sanginés"], politics: ["Túpac Katari", "Evo Morales", "Víctor Paz Estenssoro"], art: ["Marina Núñez del Prado", "Alcides Arguedas", "Luzmila Carpio"], engineering: ["Jaime Escalante", "Carlos Villegas"] },
   uruguay: { science: ["Clemente Estable", "Gonzalo Tancredi"], politics: ["José Artigas", "José Mujica", "Tabaré Vázquez"], art: ["Eduardo Galeano", "Mario Benedetti", "Joaquín Torres-García"], engineering: ["Eladio Dieste", "Rafael Guarga"] },
   "papua-neuguinea": { science: ["Thomas Vinit", "Gideon Aopi"], politics: ["Michael Somare", "Julius Chan", "James Marape"], art: ["Vincent Eri", "Mathias Kauage", "George Telek"], engineering: ["Francis Koaba", "William Duma"] },
+  monaco: { science: ["Albert I. von Monaco", "Patrick Rampal"], politics: ["Rainier III.", "Albert II.", "Pierre Dartout"], art: ["Léo Ferré", "Armand Gatti"], engineering: ["Louis Notari", "Henri Crovetto"] },
+  "san-marino": { science: ["Matteo Valli", "Giuliano Giardi"], politics: ["Marinus", "Gian Franco Terenzi"], art: ["Little Tony", "Valentina Monetta"], engineering: ["Giovanni Battista Belluzzi", "Federico Gozi"] },
+  barbados: { science: ["Arthur Lewis", "Keith Nurse"], politics: ["Errol Barrow", "Mia Mottley", "Grantley Adams"], art: ["Rihanna", "George Lamming", "Kamau Brathwaite"], engineering: ["Cardinal Warde", "Hugh Springer"] },
+  "st-lucia": { science: ["Arthur Lewis", "Earl Long"], politics: ["John Compton", "Kenny Anthony"], art: ["Derek Walcott", "Dunstan St. Omer"], engineering: ["Julien Alfred", "George Charles"] },
+  groenland: { science: ["Minik Rosing", "Knud Rasmussen"], politics: ["Jonathan Motzfeldt", "Múte Bourup Egede", "Aleqa Hammond"], art: ["Niviaq Korneliussen", "Aron von Kangeq", "Julie Berthelsen"], engineering: ["Henrik Kauffmann", "Jens Rosing"] },
 });

@@ -5,7 +5,7 @@
     "largest_city": "Kairo",
     "population": "ca. 1,49 Mrd.",
     "area_km2": "ca. 30.370.000 km2",
-    "states_count": "53",
+    "states_count": "55",
     "language": "Arabisch, Swahili, Französisch, Englisch, Portugiesisch u. a.",
     "time_zone": "UTC-01:00 bis UTC+04:00",
     "state_form": "Kontinentales Staatengebiet",
@@ -1787,6 +1787,63 @@
         "UTC+04:00"
       ],
       "flag_image": "https://flagcdn.com/mu.svg"
+    },
+    {
+      "id": "sao-tome-und-principe",
+      "name": "São Tomé und Príncipe",
+      "official_name": "Demokratische Republik São Tomé und Príncipe",
+      "capital": "São Tomé",
+      "region": "Zentralafrika",
+      "state_form": "Semipräsidentielle Republik",
+      "population": "231.856",
+      "area_km2": "964 km2",
+      "currency": "Dobra (STN)",
+      "language": "Portugiesisch",
+      "time_zone": "UTC+00:00",
+      "calling_code": "+239",
+      "internet_tld": ".st",
+      "landlocked": "Nein",
+      "overview": "Nahe dem Äquator im Golf von Guinea gelegen, besteht der zweitkleinste Staat Afrikas aus zwei vulkanischen Hauptinseln, die im 15. Jahrhundert von Portugal besiedelt wurden. Seit der Unabhängigkeit 1975 zählt das Land zu den friedlichen Mehrparteiendemokratien Afrikas. Feiner Bio-Kakao („Schokoladeninseln“), Kaffee, Kokosnüsse, Fischerei und wachsender Ökotourismus bilden die wirtschaftliche Basis. Die markante Vulkanfelsspitze Pico Cão Grande, Regenwälder im Obô-Nationalpark und ruhige Buchten prägen den Archipel.",
+      "overview_hr": "Smješten blizu ekvatora u Gvinejskom zaljevu, druga najmanja afrička država sastoji se od dva vulkanska glavna otoka koja je Portugal naselio u 15. stoljeću. Od neovisnosti 1975. zemlja je mirna višestranačka demokracija. Vrhunski organski kakao, kava, kokos, ribarstvo i rastući ekoturizam čine gospodarsku osnovu. Impresivni vulkanski šiljak Pico Cão Grande, prašume parka Obô i mirni zaljevi krase otočje.",
+      "overview_en": "Near the equator in the Gulf of Guinea, Africa's second-smallest nation comprises two volcanic main islands settled by Portugal in the 15th century. Independent since 1975, it maintains peaceful multiparty democracy. Fine organic cocoa—earning it the nickname 'Chocolate Islands'—alongside coffee, coconut, fisheries and ecotourism underpins the economy. The needle-shaped Pico Cão Grande peak and Obô National Park rainforests stand out.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Portugiesisch",
+        "Forro"
+      ],
+      "timezones_list": [
+        "UTC+00:00"
+      ],
+      "flag_image": "https://flagcdn.com/st.svg"
+    },
+    {
+      "id": "seychellen",
+      "name": "Seychellen",
+      "official_name": "Republik Seychellen",
+      "capital": "Victoria",
+      "region": "Ostafrika",
+      "state_form": "Präsidentielle Republik",
+      "population": "119.773",
+      "area_km2": "459 km2",
+      "currency": "Seychellen-Rupie (SCR)",
+      "language": "Seychellenkreol, Englisch, Französisch",
+      "time_zone": "UTC+04:00",
+      "calling_code": "+248",
+      "internet_tld": ".sc",
+      "landlocked": "Nein",
+      "overview": "Der aus hundertfünfzehn Granit- und Koralleninseln im Indischen Ozean bestehende Archipel wurde im 18. Jahrhundert besiedelt und 1976 von Großbritannien unabhängig. Gemessen am Pro-Kopf-Einkommen gehören die Seychellen zu den wohlhabendsten Staaten Afrikas. Nachhaltiger Luxustourismus, Thunfischfang und -verarbeitung in Victoria sowie Finanzdienstleistungen prägen die Wirtschaft. Die berühmten Granitfelsen von Anse Source d'Argent auf La Digue, die Coco-de-Mer-Palme im Vallée de Mai und das Aldabra-Atoll sind einzigartig.",
+      "overview_hr": "Otočje od sto petnaest granitnih i koraljnih otoka u Indijskom oceanu naseljeno je u 18. stoljeću i steklo neovisnost od Britanije 1976. Po dohotku po stanovniku Sejšeli spadaju među najbogatije države Afrike. Održivi turizam, prerada tune u luci Victoria i financijske usluge nose gospodarstvo. Slavne granitne stijene plaže Anse Source d'Argent, palma coco de mer u dolini Vallée de Mai i atol Aldabra jedinstveni su na svijetu.",
+      "overview_en": "Comprising one hundred fifteen granite and coral islands in the Indian Ocean, the archipelago was settled in the 18th century and gained independence from Britain in 1976. By income per capita, Seychelles ranks among Africa's most prosperous nations. Sustainable luxury tourism, tuna canning in Victoria and financial services anchor the economy. La Digue's granite boulders, Vallée de Mai's coco de mer palms and Aldabra Atoll are extraordinary.",
+      "neighboring_countries": [],
+      "languages_list": [
+        "Seychellenkreol",
+        "Englisch",
+        "Französisch"
+      ],
+      "timezones_list": [
+        "UTC+04:00"
+      ],
+      "flag_image": "https://flagcdn.com/sc.svg"
     }
   ]
 }
