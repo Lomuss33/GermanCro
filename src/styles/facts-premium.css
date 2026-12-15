@@ -63,8 +63,8 @@ body .facts-panel #factsContent .facts-view > .facts-grid:not(#_) {
 body .facts-panel #factsContent .facts-grid > .facts-card:not(#_):not(#_) {
   display: flex !important;
   flex-direction: column;
-  align-items: flex-start !important;
-  justify-content: flex-start !important;
+  align-items: center !important;
+  justify-content: center !important;
   gap: 5px;
   min-width: 0;
   margin: 0 !important;
@@ -74,21 +74,23 @@ body .facts-panel #factsContent .facts-grid > .facts-card:not(#_):not(#_) {
     linear-gradient(180deg, rgba(255, 255, 255, .035), transparent 60%),
     var(--fp-tile) !important;
   box-shadow: inset 0 -2px 0 rgba(var(--v-accent-rgb), .0) !important;
-  text-align: left !important;
+  text-align: center !important;
   transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-label:not(#_) {
   display: flex !important;
   align-items: center;
+  justify-content: center !important;
   gap: 7px;
+  max-width: 100%;
   margin: 0 !important;
   color: var(--fp-soft) !important;
   font-size: 11.5px !important;
   font-weight: 800 !important;
   letter-spacing: .07em !important;
   line-height: 1.25 !important;
-  text-align: left !important;
+  text-align: center !important;
   text-transform: uppercase !important;
   overflow-wrap: normal !important;
   word-break: normal !important;
@@ -102,15 +104,17 @@ body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-label .fac
 }
 
 body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-value:not(#_) {
-  display: block !important;
+  display: flex !important;
   flex: 0 0 auto !important;
-  align-self: auto !important;
-  justify-content: flex-start !important;
+  align-self: stretch !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100%;
   color: #fff !important;
   font-size: clamp(15.5px, 2vw, 18px) !important;
   font-weight: 800 !important;
   line-height: 1.25 !important;
-  text-align: left !important;
+  text-align: center !important;
   overflow-wrap: anywhere;
 }
 
