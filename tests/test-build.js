@@ -32,6 +32,7 @@ const assetLinks=JSON.parse(await fs.readFile(path.join(root,".well-known/assetl
 assert.ok(Array.isArray(assetLinks));
 assert.deepEqual(assetLinks,JSON.parse(await fs.readFile(path.join(repoRoot,".well-known/assetlinks.json"),"utf8")));
 const pagesWorkflow=await fs.readFile(path.join(repoRoot,".github/workflows/pages.yml"),"utf8");
+assert.match(pagesWorkflow,/actions\/upload-pages-artifact@v5/);
 assert.match(pagesWorkflow,/include-hidden-files:\s*true/);
 const staticCapabilities=JSON.parse(await fs.readFile(path.join(root,"api","capabilities"),"utf8"));
 assert.equal(staticCapabilities.persistentSave,false);
