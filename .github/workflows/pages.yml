@@ -39,6 +39,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build
+          include-hidden-files: true
 
   deploy:
     needs: build

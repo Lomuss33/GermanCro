@@ -52,10 +52,11 @@ const html = (await fs.readFile(path.join(repoRoot, "index.html"), "utf8"))
   .replace("</head>", `<link rel="stylesheet" href="${relative(css)}">\n</head>`)
   .replace(/(<script type="module" src=")[^"]+(" ><\/script>|"><\/script>)/, `$1${relative(script)}$2`);
 await fs.writeFile(path.join(outputRoot, "index.html"), html);
-for (const file of ["cards.json", "cards.user.json", "locales.json", "germany-facts.json", "europe-facts.json", "asia-facts.json", "africa-facts.json", "americas-facts.json", "world-facts.json", "logo.svg", "CNAME"]) {
+for (const file of ["cards.json", "cards.user.json", "locales.json", "germany-facts.json", "europe-facts.json", "asia-facts.json", "africa-facts.json", "americas-facts.json", "world-facts.json", "logo.svg", "manifest.webmanifest", "sw.js", "CNAME"]) {
   await fs.copyFile(path.join(repoRoot, file), path.join(outputRoot, file));
 }
 await fs.cp(path.join(repoRoot, "assets"), path.join(outputRoot, "assets"), { recursive: true });
+await fs.cp(path.join(repoRoot, ".well-known"), path.join(outputRoot, ".well-known"), { recursive: true });
 await fs.cp(path.join(repoRoot, "api"), path.join(outputRoot, "api"), { recursive: true });
 await fs.writeFile(path.join(outputRoot, "meta.json"), JSON.stringify(result.metafile, null, 2));
 for (const file of [script, css]) {
