@@ -19,8 +19,8 @@
     "check": "npm run validate:cards && npm run validate:facts && npm run validate:locales && npm test && npm run check:modules && npm run smoke && npm run build && npm run test:build && npm run smoke:browser"
   },
   "devDependencies": {
-    "acorn": "^8.18.0",
+    "acorn": "^8.19.2",
     "esbuild": "^0.28.2",
-    "eslint-scope": "^9.1.2"
+    "eslint-scope": "^9.1.3"
   }
 }
