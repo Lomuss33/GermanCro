@@ -7,6 +7,7 @@ const fill = (template, params = {}) => String(template).replace(/\{(\w+)\}/g, (
 const COPY = {
   de: {
     title: "Lesen mit echten Texten!",
+    source: "Texte aus Wikipedia",
     intro: "Einleitung",
     openAll: "Alle aufklappen",
     closeAll: "Alle zuklappen",
@@ -123,6 +124,7 @@ const COPY = {
   },
   hr: {
     title: "Čitaj prave tekstove!",
+    source: "Tekstovi s Wikipedije",
     intro: "Uvod",
     openAll: "Otvori sve",
     closeAll: "Zatvori sve",
@@ -217,6 +219,7 @@ const COPY = {
   },
   en: {
     title: "Read real texts!",
+    source: "Texts from Simple English Wikipedia",
     intro: "Introduction",
     openAll: "Open all",
     closeAll: "Close all",

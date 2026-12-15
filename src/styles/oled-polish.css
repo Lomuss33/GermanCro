@@ -634,17 +634,78 @@ body #readingPanel .reading-intro:not(#_) {
 }
 
 body #readingPanel .reading-intro:not(#_)::after,
-body #searchPanel .grammar-reference-intro .grammar-reference-title:not(#_)::after {
+body #searchPanel .grammar-reference-intro .grammar-reference-title:not(#_)::after,
+body .facts-panel .facts-intro-title:not(#_):not(#_)::after,
+body #catPanel .cat-panel-title:not(#_):not(#_)::after {
   content: none;
 }
 
 body #readingPanel .reading-title:not(#_),
+body .facts-panel .facts-intro-title:not(#_):not(#_),
 body #searchPanel .grammar-reference-intro .grammar-reference-title:not(#_) {
   color: rgba(255, 255, 255, .93);
   font-size: clamp(17px, 3vw, 20px);
   font-weight: 700;
   letter-spacing: .005em;
   text-shadow: none;
+}
+
+/* The settings title follows the same calm voice. */
+body #catPanel .cat-panel-title:not(#_):not(#_) {
+  color: rgba(255, 255, 255, .93) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, .93);
+  font-size: clamp(17px, 3vw, 20px) !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+/* Source line under the reading title: Wikipedia's serif W on a white
+   square, then a short quiet line. Brightens on hover. */
+body #readingPanel .reading-intro:not(#_) {
+  justify-items: center;
+}
+
+body #readingPanel .reading-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  padding: 3px 2px;
+  color: rgba(255, 255, 255, .55);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+body #readingPanel .reading-source-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, .9);
+  color: #000;
+  font-family: "Linux Libertine", "Hoefler Text", Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+  transition: background-color .2s ease;
+}
+
+@media (hover: hover) {
+  body #readingPanel .reading-source:hover {
+    color: rgba(255, 255, 255, .9);
+  }
+
+  body #readingPanel .reading-source:hover .reading-source-mark {
+    background: #fff;
+  }
+}
+
+body #readingPanel .reading-source:focus-visible {
+  outline: 2px solid var(--v-focus, #fff);
+  outline-offset: 2px;
 }
 
 body #readingPanel .reading-search:not(#_):not(#_) {

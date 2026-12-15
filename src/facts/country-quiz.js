@@ -33,6 +33,19 @@ const BURST_RIGHT = ["✨", "⭐", "💫", "🌟", "✨", "⭐", "💫", "✨"];
 const BURST_BIG = ["🎉", "✨", "⭐", "🎊", "🌟", "💫", "🎉", "✨", "🥳", "⭐"];
 const BURST_WRONG = ["❌", "💢", "😬", "❌", "💦"];
 
+// "Skip to the end": two arrowheads and a bar, drawn in currentColor.
+function createSkipGlyph() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "fq-skip-glyph");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", "M2 3.5 7.5 8 2 12.5Z M7.5 3.5 13 8l-5.5 4.5Z M13 3.5h1.6v9H13Z");
+  svg.appendChild(path);
+  return svg;
+}
+
 function node(tagName, className = "", text = null) {
   const element = document.createElement(tagName);
   if (className) {
@@ -633,11 +646,9 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const skip = node("button", "fq-skip");
     skip.type = "button";
     skip.setAttribute("aria-keyshortcuts", "S");
-    const skipIcon = node("span", "fq-btn-icon", "⏭️");
     const skipKey = node("kbd", "fq-key", "S");
-    skipIcon.setAttribute("aria-hidden", "true");
     skipKey.setAttribute("aria-hidden", "true");
-    skip.append(skipIcon, node("span", "", t("facts.quiz.skip")), skipKey);
+    skip.append(node("span", "fq-skip-label", t("facts.quiz.skip")), createSkipGlyph(), skipKey);
     skip.addEventListener("click", (event) => {
       answerEvent = event;
       skipQuestion();

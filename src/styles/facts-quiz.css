@@ -793,40 +793,89 @@ body #factsContent .facts-quiz .fq-tip-cover:active {
   padding-top: 6px;
 }
 
+/* Skip: a quiet text control, no box. The label, a drawn "skip to end"
+   glyph and, with a keyboard, a faint S. Hover brightens it and nudges the
+   glyph forward. */
 body #factsContent .facts-quiz .fq-skip {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-height: 36px;
-  margin: 0;
-  padding: 4px 10px;
-  border: 1px solid rgba(255, 255, 255, .28);
+  margin: 0 0 0 -2px;
+  padding: 0 4px;
+  border: 0;
   border-radius: 0;
-  background: #000;
-  color: rgba(255, 255, 255, .85);
+  background: none;
+  box-shadow: none;
+  color: rgba(255, 255, 255, .6);
   font: inherit;
   font-size: 13px;
-  font-weight: 850;
+  font-weight: 800;
+  letter-spacing: .02em;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+  transition: color 160ms ease;
 }
 
 body #factsContent .facts-quiz .fq-skip[hidden] {
   display: none;
 }
 
+.facts-quiz .fq-skip-glyph {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+  transition: translate 200ms cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Underline that draws in from the left on hover, like the footer links. */
+body #factsContent .facts-quiz .fq-skip::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 6px;
+  height: 1px;
+  background: var(--q-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(.2, .8, .2, 1);
+}
+
 @media (hover: hover) {
   body #factsContent .facts-quiz .fq-skip:hover {
-    border-color: var(--q-accent);
-    background: color-mix(in srgb, var(--q-accent) 12%, transparent);
+    background: none;
+    color: #fff;
+  }
+
+  body #factsContent .facts-quiz .fq-skip:hover::after {
+    transform: scaleX(1);
+  }
+
+  body #factsContent .facts-quiz .fq-skip:hover .fq-skip-glyph {
+    translate: 2px 0;
+    color: var(--q-accent);
   }
 }
 
 body #factsContent .facts-quiz .fq-skip:active {
-  transform: translateY(1px);
+  color: #fff;
 }
 
-.facts-quiz .fq-skip .fq-key,
+/* The key: a small hairline square, not a keycap. */
+body #factsContent .facts-quiz .fq-skip .fq-key {
+  min-width: 18px;
+  height: 18px;
+  margin-left: 2px;
+  padding: 0 4px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: none;
+  box-shadow: none;
+  color: rgba(255, 255, 255, .55);
+  font-size: 10.5px;
+  font-weight: 850;
+}
+
 .facts-quiz .fq-tip-cover .fq-key {
   min-width: 22px;
   height: 22px;
@@ -1252,7 +1301,7 @@ body #factsContent .facts-quiz .fq-again:active { transform: translateY(2px); }
   .facts-quiz .fq-option-flag { height: 32px; }
   .facts-quiz .fq-option-mark { top: 50%; right: 14px; transform: translateY(-50%); }
 
-  body #factsContent .facts-quiz .fq-skip { min-height: 38px; }
+  body #factsContent .facts-quiz .fq-skip { min-height: 40px; }
 
   .facts-quiz .fq-ask { font-size: 12.5px; letter-spacing: .06em; }
   .facts-quiz .fq-keys { display: none; }

@@ -8,7 +8,7 @@ import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js";
 import { analyzeSentence, describeWord, notesForRange, splitCompound } from "./grammar.js";
 import { createLexicon } from "./lexicon.js";
-import { fetchArticle, lookupWiktionary, searchWikipedia, translateText } from "./sources.js";
+import { fetchArticle, lookupWiktionary, searchWikipedia, translateText, wikipediaHost } from "./sources.js";
 import { rateParagraph, rateSentence, splitParagraphs, splitSentences, tokenize } from "./text.js";
 
 const SPEECH_LANG = { de: "de-DE", hr: "hr-HR", en: "en-GB" };
@@ -87,7 +87,16 @@ export function createReadingController({ getLocale, getCards }) {
     const intro = node("header", "reading-intro");
     const title = node("h2", "reading-title", copy().title);
     title.id = "readingTitle";
-    intro.append(title);
+    // Where the texts come from: Wikipedia's serif "W" and one short line,
+    // linking to the Wikipedia that is read in this language.
+    const source = node("a", "reading-source");
+    source.href = `https://${wikipediaHost(language)}/`;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    const mark = node("span", "reading-source-mark", "W");
+    mark.setAttribute("aria-hidden", "true");
+    source.append(mark, node("span", "reading-source-text", copy().source));
+    intro.append(title, source);
     return intro;
   }
 

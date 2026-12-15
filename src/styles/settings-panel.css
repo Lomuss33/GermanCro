@@ -360,59 +360,46 @@ body #catPanel .cat-panel-meta .cat-count:not(#_):focus-visible {
   .round-lock > .round-lock-shackle { transition: none; }
 }
 
-/* ── Word type & topics: folded behind one big toggle ───────────────────
-   Closed by default. Full width, square, lit in the language accent with
-   a bright action block so it reads as "open me" at a glance; the line
-   under the title always says what is picked. */
+/* ── Word type & topics: folded behind one quiet toggle ─────────────────
+   Closed by default. A hairline row: the four word-type colours, the title
+   with what is picked under it, and a plain accent "choose ⌄" on the right.
+   Opening it extends the same frame downward, so the toggle and the
+   pickers read as one drawer instead of a button with a box under it. */
+body #catPanel {
+  --cat-frame: rgba(255, 255, 255, .16);
+  --cat-frame-open: rgba(var(--v-accent-rgb, 255, 206, 0), .42);
+}
+
 body #catPanel .cat-select-toggle:not(#_) {
   position: relative;
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) auto;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 58px;
+  min-height: 56px;
   margin: 6px 0 2px;
-  padding: 8px 8px 8px 14px;
+  padding: 7px 4px 7px 14px;
   overflow: hidden;
-  border: 1px solid rgba(var(--v-accent-rgb, 255, 206, 0), .6) !important;
-  border-left: 4px solid var(--v-accent, #ffce00) !important;
+  border: 1px solid var(--cat-frame) !important;
   border-radius: 0 !important;
   background:
-    linear-gradient(90deg, rgba(var(--v-accent-rgb, 255, 206, 0), .16), rgba(var(--v-accent-rgb, 255, 206, 0), .03) 60%),
+    linear-gradient(90deg, rgba(var(--v-accent-rgb, 255, 206, 0), .07), transparent 55%),
     #000 !important;
-  box-shadow: 0 0 24px rgba(var(--v-accent-rgb, 255, 206, 0), .2), inset 0 1px 0 rgba(255, 255, 255, .06) !important;
+  box-shadow: none !important;
   color: #fff !important;
   text-align: left;
   cursor: pointer;
-  transition: box-shadow 160ms ease, background-color 160ms ease;
-}
-
-/* A light sweep crosses the closed toggle now and then. */
-body #catPanel .cat-select-toggle:not(#_)::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -40%;
-  width: 30%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .16), transparent);
-  pointer-events: none;
-  animation: catToggleSweep 5.5s ease-in-out 1s infinite;
-}
-
-body #catPanel .cat-select-toggle[aria-expanded="true"]:not(#_)::after {
-  display: none;
-}
-
-@keyframes catToggleSweep {
-  0%, 70% { transform: translateX(0); }
-  100% { transform: translateX(560%); }
+  transition: border-color 200ms ease, background-color 200ms ease, margin 200ms ease;
 }
 
 @media (hover: hover) {
   body #catPanel .cat-select-toggle:not(#_):hover {
-    box-shadow: 0 0 34px rgba(var(--v-accent-rgb, 255, 206, 0), .38), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+    border-color: var(--cat-frame-open) !important;
+  }
+
+  body #catPanel .cat-select-toggle:not(#_):hover .cat-select-toggle-chevron {
+    translate: 0 0;
   }
 }
 
@@ -421,16 +408,27 @@ body #catPanel .cat-select-toggle:not(#_):focus-visible {
   outline-offset: 2px;
 }
 
-/* Four squares in the word-type colours. */
+/* Open: the toggle becomes the drawer's head. Same frame on three sides,
+   a faint seam below, no gap to the pickers. */
+body #catPanel .cat-select-toggle[aria-expanded="true"]:not(#_) {
+  margin-bottom: 0;
+  border-color: var(--cat-frame-open) !important;
+  border-bottom-color: rgba(255, 255, 255, .08) !important;
+  background:
+    linear-gradient(90deg, rgba(var(--v-accent-rgb, 255, 206, 0), .1), rgba(var(--v-accent-rgb, 255, 206, 0), .03) 70%),
+    #000 !important;
+}
+
+/* Four small squares in the word-type colours. */
 body #catPanel .cat-select-toggle-grid {
   display: grid;
-  grid-template-columns: repeat(2, 12px);
-  gap: 4px;
+  grid-template-columns: repeat(2, 9px);
+  gap: 3px;
 }
 
 body #catPanel .cat-select-toggle-grid > span {
-  width: 12px;
-  height: 12px;
+  width: 9px;
+  height: 9px;
   background: #47a6ff;
 }
 
@@ -440,21 +438,22 @@ body #catPanel .cat-select-toggle-grid > span:nth-child(4) { background: #ff4fd8
 
 body #catPanel .cat-select-toggle-copy {
   display: grid;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 
 body #catPanel .cat-select-toggle-title {
+  color: rgba(255, 255, 255, .95);
   font-size: 15px;
-  font-weight: 900;
+  font-weight: 850;
   line-height: 1.2;
 }
 
 body #catPanel .cat-select-toggle-summary {
   overflow: hidden;
-  color: rgba(236, 241, 250, .7);
+  color: rgba(236, 241, 250, .58);
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 650;
   line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -464,36 +463,30 @@ body #catPanel .cat-select-toggle-summary:empty {
   display: none;
 }
 
+/* The action: accent text and a chevron, set off by a hairline. */
 body #catPanel .cat-select-toggle-action {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  height: 40px;
-  padding: 0 14px;
-  background: var(--v-accent, #ffce00);
-  color: #000;
+  height: 36px;
+  padding: 0 12px 0 14px;
+  border-left: 1px solid rgba(255, 255, 255, .12);
+  color: var(--v-accent-text, #ffd84a);
   font-size: 12px;
-  font-weight: 950;
-  letter-spacing: .1em;
+  font-weight: 900;
+  letter-spacing: .09em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 body #catPanel .cat-select-toggle-chevron {
-  width: 8px;
-  height: 8px;
-  border-right: 2.5px solid currentColor;
-  border-bottom: 2.5px solid currentColor;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
   rotate: 45deg;
   translate: 0 -2px;
-  transition: rotate 200ms ease, translate 200ms ease;
-}
-
-/* Open: the action turns into a quiet "done". */
-body #catPanel .cat-select-toggle[aria-expanded="true"] .cat-select-toggle-action {
-  border: 1px solid rgba(var(--v-accent-rgb, 255, 206, 0), .7);
-  background: #000;
-  color: var(--v-accent-text, #ffd84a);
+  transition: rotate 260ms cubic-bezier(.2, .8, .2, 1), translate 260ms cubic-bezier(.2, .8, .2, 1);
 }
 
 body #catPanel .cat-select-toggle[aria-expanded="true"] .cat-select-toggle-chevron {
@@ -501,50 +494,73 @@ body #catPanel .cat-select-toggle[aria-expanded="true"] .cat-select-toggle-chevr
   translate: 0 2px;
 }
 
+/* The drawer: continues the toggle's frame, no top edge, no gap. */
+body #catPanel .category-selection:not(#_):not(#_) {
+  margin-top: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--cat-frame-open) !important;
+  border-top: 0 !important;
+  background: linear-gradient(180deg, rgba(var(--v-accent-rgb, 255, 206, 0), .03), transparent 120px) !important;
+  transform-origin: top;
+}
+
+/* Word types come first inside the drawer; the toggle's seam already
+   separates them, so they drop their own top rule. */
+body #catPanel .category-selection:not(#_) .subcategory-filter:not(#_) {
+  padding-top: 0;
+  border-top: 0;
+}
+
 body #catPanel .category-selection[hidden] {
   display: none !important;
 }
 
+/* It unrolls from under the toggle rather than popping in. */
 body #catPanel .category-selection.is-opening {
-  animation: catSelectionIn 260ms cubic-bezier(.2, .8, .2, 1);
+  animation: catSelectionIn 340ms cubic-bezier(.2, .8, .2, 1);
 }
 
 @keyframes catSelectionIn {
-  from { opacity: 0; translate: 0 -8px; }
-  to { opacity: 1; translate: 0 0; }
+  from { clip-path: inset(0 0 100% 0); opacity: .2; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
 }
 
 @media (max-width: 480px) {
   body #catPanel .cat-select-toggle:not(#_) {
-    grid-template-columns: 26px minmax(0, 1fr) auto;
+    grid-template-columns: 19px minmax(0, 1fr) auto;
     gap: 10px;
-    padding-left: 10px;
+    padding-left: 11px;
   }
 
   body #catPanel .cat-select-toggle-grid {
-    grid-template-columns: repeat(2, 10px);
-    gap: 3px;
+    grid-template-columns: repeat(2, 8px);
   }
 
   body #catPanel .cat-select-toggle-grid > span {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
   }
 
   body #catPanel .cat-select-toggle-action {
-    padding: 0 10px;
-    letter-spacing: .06em;
+    padding: 0 10px 0 11px;
+    letter-spacing: .05em;
+  }
+
+  body #catPanel .category-selection:not(#_):not(#_) {
+    padding: 8px 8px 10px;
   }
 }
 
-html[data-effects="reduced"] body #catPanel .cat-select-toggle::after,
 html[data-effects="reduced"] body #catPanel .category-selection.is-opening {
   animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body #catPanel .cat-select-toggle::after,
   body #catPanel .category-selection.is-opening {
     animation: none;
+  }
+
+  body #catPanel .cat-select-toggle-chevron {
+    transition: none;
   }
 }
