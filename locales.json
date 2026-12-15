@@ -398,8 +398,9 @@
         "selection": "Deine Auswahl",
         "sizeTitle": "Fläche im Maßstab",
         "hintNone": "Eine Flagge wählen – oder zwei zum Vergleichen, auch aus verschiedenen Listen",
-        "hintOne": "Noch eine wählen zum Vergleichen – auch aus Deutschland, Europa oder Welt",
-        "hintTwo": "Vergleich · erneut tippen zum Abwählen, eine dritte ersetzt die ältere"
+        "hintOne": "Noch eine wählen zum Vergleichen – auch aus anderen Listen",
+        "hintTwo": "Vergleich · erneut tippen zum Abwählen, eine dritte ersetzt die ältere",
+        "hintSingle": "Eine Flagge wählen"
       },
       "panelTitle": "Länder entdecken, Sprache lernen!",
       "panelSubtitle": "Flaggen, Fakten & Vergleiche – in drei Sprachen.",
@@ -768,7 +769,9 @@
         "randomNext": "Nächstes Land",
         "randomHint": "Flagge & Fakten sind die Hinweise – wer ist es?",
         "revealBtn": "Auflösen",
-        "revealed": "Aufgelöst"
+        "revealed": "Aufgelöst",
+        "compare": "Vergleich",
+        "compareHint": "2 Orte gegeneinander"
       },
       "quiz": {
         "title": "Länder-Quiz",
@@ -1311,8 +1314,9 @@
         "selection": "Tvoj odabir",
         "sizeTitle": "Površina u mjerilu",
         "hintNone": "Odaberi zastavu – ili dvije za usporedbu, i iz različitih popisa",
-        "hintOne": "Odaberi još jednu za usporedbu – i iz Njemačke, Europe ili svijeta",
-        "hintTwo": "Usporedba · ponovno dodirni za poništavanje, treća zamjenjuje stariju"
+        "hintOne": "Odaberi još jednu za usporedbu – i iz drugih popisa",
+        "hintTwo": "Usporedba · ponovno dodirni za poništavanje, treća zamjenjuje stariju",
+        "hintSingle": "Odaberi zastavu"
       },
       "panelTitle": "Otkrij zemlje, uči jezik!",
       "panelSubtitle": "Zastave, činjenice i usporedbe – na tri jezika.",
@@ -1681,7 +1685,9 @@
         "randomNext": "Sljedeća zemlja",
         "randomHint": "Zastava i činjenice su tragovi – koja je to zemlja?",
         "revealBtn": "Otkrij",
-        "revealed": "Otkriveno"
+        "revealed": "Otkriveno",
+        "compare": "Usporedba",
+        "compareHint": "2 mjesta jedno uz drugo"
       },
       "quiz": {
         "title": "Kviz o zemljama",
@@ -2228,8 +2234,9 @@
         "selection": "Your selection",
         "sizeTitle": "Area to scale",
         "hintNone": "Pick a flag – or two to compare, even from different lists",
-        "hintOne": "Pick one more to compare – from Germany, Europe or the world",
-        "hintTwo": "Comparing · tap again to deselect, a third replaces the older one"
+        "hintOne": "Pick one more to compare – even from other lists",
+        "hintTwo": "Comparing · tap again to deselect, a third replaces the older one",
+        "hintSingle": "Pick a flag"
       },
       "panelTitle": "Discover countries, learn the language!",
       "panelSubtitle": "Flags, facts & comparisons – in three languages.",
@@ -2598,7 +2605,9 @@
         "randomNext": "Next country",
         "randomHint": "The flag and facts are your clues – which one is it?",
         "revealBtn": "Reveal",
-        "revealed": "Revealed"
+        "revealed": "Revealed",
+        "compare": "Compare",
+        "compareHint": "2 places side by side"
       },
       "quiz": {
         "title": "Country quiz",

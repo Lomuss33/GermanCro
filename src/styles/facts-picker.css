@@ -292,9 +292,9 @@ body .facts-panel .facts-intro-description:not(#_) {
 }
 
 body .facts-panel .facts-intro-modes {
-  display: flex;
-  justify-content: space-between;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
   gap: 12px;
   margin-top: 10px;
   padding: 10px 0;
@@ -307,7 +307,6 @@ body .facts-panel .facts-mode-toggle:not(#_) {
   align-items: center;
   gap: 11px;
   min-width: 0;
-  max-width: 50%;
   margin: 0;
   padding: 4px 2px;
   border: 0 !important;
@@ -320,8 +319,18 @@ body .facts-panel .facts-mode-toggle:not(#_) {
   cursor: pointer;
 }
 
+body .facts-panel .facts-mode-toggle.is-quiz:not(#_) {
+  justify-self: start;
+}
+
+body .facts-panel .facts-mode-toggle.is-compare:not(#_) {
+  --toggle-rgb: 255, 206, 0;
+  justify-self: center;
+}
+
 body .facts-panel .facts-mode-toggle.is-blind:not(#_) {
   --toggle-rgb: 71, 166, 255;
+  justify-self: end;
   text-align: right;
 }
 
@@ -392,9 +401,34 @@ body .facts-panel .facts-mode-toggle:focus-visible {
   outline-offset: 3px;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 620px) {
+  body .facts-panel .facts-intro-modes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 6px;
+  }
+
+  body .facts-panel .facts-mode-toggle:not(#_) {
+    flex-direction: column;
+    justify-self: stretch;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+
+  body .facts-panel .facts-mode-toggle.is-blind:not(#_) {
+    flex-direction: column-reverse;
+    justify-self: stretch;
+    text-align: center;
+  }
+
+  .facts-mode-toggle-title {
+    font-size: 11px;
+    letter-spacing: .1em;
+  }
+
   .facts-mode-toggle-hint {
-    font-size: 10.5px;
+    font-size: 10px;
   }
 }
 

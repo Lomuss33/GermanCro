@@ -3,6 +3,7 @@ import {
   factsAmericasBtn,
   factsAsiaBtn,
   factsBlindToggle,
+  factsCompareToggle,
   factsContentEl,
   factsCountryBtn,
   factsPanelEl,
@@ -18,7 +19,6 @@ import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js";
 import { createFactsComparisonRenderer } from "./compare-view.js";
-import { createFactsPickBar } from "./pick-bar.js";
 import { createCountryQuiz } from "./country-quiz.js";
 import { STATE_NAMES } from "./compare-geo.js";
 
@@ -55,10 +55,13 @@ function fitPickerLabel(label, minSize = 7) {
 }
 
 // Panel modes from the header switches, remembered between visits (one at a
-// time). Quiz: rounds of five questions about the open list (country-quiz.js).
+// time). Quiz: rounds of questions about the open list (country-quiz.js).
+// Compare: pick two places (even across lists) for side-by-side comparison;
+// off by default so tapping a flag always shows just that one place.
 // Blind: names and other giveaways are hidden until tapped, so the flag and
 // the facts are the clues.
 const QUIZ_STORAGE_KEY = "germancro.factsCompareQuiz";
+const COMPARE_STORAGE_KEY = "germancro.factsCompareMode";
 const BLIND_STORAGE_KEY = "germancro.factsBlind";
 const BLIND_TARGETS = [
   ".facts-view-name",
@@ -141,7 +144,8 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   let factsPickerHintEl = null;
   
   let factsQuizOn = readFlag(QUIZ_STORAGE_KEY);
-  let factsBlindOn = readFlag(BLIND_STORAGE_KEY) && !factsQuizOn;
+  let factsCompareOn = readFlag(COMPARE_STORAGE_KEY) && !factsQuizOn;
+  let factsBlindOn = readFlag(BLIND_STORAGE_KEY) && !factsQuizOn && !factsCompareOn;
 
   let factsPickerRenderKey = "";
   const factsPickerButtons = new Map();
@@ -155,8 +159,6 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     getLocaleBundle,
     translator,
   });
-
-  const pickBar = createFactsPickBar({ t, contentEl: factsContentEl, pickerWrap: statePickerWrap, prefersReducedEffects });
 
   const countryQuiz = createCountryQuiz({
     t,
@@ -386,6 +388,8 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     const index = findPickIndex(list, id);
     if (index >= 0) {
       factsPicks.splice(index, 1);
+    } else if (!factsCompareOn) {
+      factsPicks.splice(0, factsPicks.length, { list, id });
     } else {
       factsPicks.push({ list, id });
       if (factsPicks.length > 2) {
@@ -393,9 +397,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       }
     }
     renderFactsSelection();
-    // One pick stays put (the bar shows it, a second may follow); a full
-    // pair goes straight to the comparison.
-    if (factsPicks.length === 2) {
+    if (factsCompareOn && factsPicks.length === 2) {
       scrollToFactsResult();
     }
   }
@@ -404,7 +406,8 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     requestAnimationFrame(() => {
       const top = factsContentEl?.getBoundingClientRect().top ?? 0;
       if (top > window.innerHeight * 0.3 || top < 0) {
-        pickBar.scrollToElement(factsContentEl);
+        const targetTop = Math.max(0, window.scrollY + top - 12);
+        window.scrollTo({ top: targetTop, behavior: prefersReducedEffects() ? "instant" : "smooth" });
       }
     });
   }
@@ -430,22 +433,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     return pick.list === "germany" ? getStateFlagPath(entry.id) : entry.flag_image || "";
   }
 
-  // Picks live in the sticky pick bar (any list, flag + name, tap removes).
-  function syncPickBar() {
-    pickBar.render({
-      hidden: factsBlindOn || factsQuizOn,
-      picks: factsPicks
-        .map((pick) => {
-          const entry = getPickEntry(pick);
-          return entry
-            ? { label: getPickLabel(pick, entry), flag: getPickFlag(pick, entry), onRemove: () => toggleFactsPick(pick.list, pick.id) }
-            : null;
-        })
-        .filter(Boolean),
-    });
-  }
-
-  function updateFactsPickerHint(pickerMode) {
+  function updateFactsPickerHint() {
     if (!factsPickerHintEl && statePickerWrap) {
       factsPickerHintEl = document.createElement("p");
       factsPickerHintEl.className = "state-picker-hint";
@@ -457,10 +445,15 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     }
     const count = factsPicks.length;
     factsPickerHintEl.dataset.count = String(count);
-    factsPickerHintEl.textContent = factsBlindOn && count < 2
-      ? t("facts.modes.blindPick")
-      : t(["facts.compare.hintNone", "facts.compare.hintOne", "facts.compare.hintTwo"][count]);
-    syncPickBar();
+    if (factsBlindOn && count < 2) {
+      factsPickerHintEl.textContent = t("facts.modes.blindPick");
+      return;
+    }
+    if (!factsCompareOn) {
+      factsPickerHintEl.textContent = t("facts.compare.hintSingle");
+      return;
+    }
+    factsPickerHintEl.textContent = t(["facts.compare.hintNone", "facts.compare.hintOne", "facts.compare.hintTwo"][count]);
   }
 
   function updateFactsPickerSelection() {
@@ -771,8 +764,10 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
 
   function syncFactsModeToggles() {
     factsQuizToggle?.setAttribute("aria-pressed", String(factsQuizOn));
+    factsCompareToggle?.setAttribute("aria-pressed", String(factsCompareOn));
     factsBlindToggle?.setAttribute("aria-pressed", String(factsBlindOn));
     factsPanelEl?.classList.toggle("is-blind", factsBlindOn);
+    factsPanelEl?.classList.toggle("is-compare", factsCompareOn);
     factsPanelEl?.classList.toggle("is-quiz", factsQuizOn);
     factsContentEl?.setAttribute("data-reveal-hint", t("facts.modes.reveal"));
     syncBlindDeck();
@@ -887,9 +882,15 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     factsQuizToggle?.addEventListener("click", () => {
       factsQuizOn = !factsQuizOn;
       writeFlag(QUIZ_STORAGE_KEY, factsQuizOn);
-      if (factsQuizOn && factsBlindOn) {
-        factsBlindOn = false;
-        writeFlag(BLIND_STORAGE_KEY, false);
+      if (factsQuizOn) {
+        if (factsBlindOn) {
+          factsBlindOn = false;
+          writeFlag(BLIND_STORAGE_KEY, false);
+        }
+        if (factsCompareOn) {
+          factsCompareOn = false;
+          writeFlag(COMPARE_STORAGE_KEY, false);
+        }
       }
       syncFactsModeToggles();
       renderFactsSelection();
@@ -897,12 +898,36 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
         scrollFactsContentIntoView();
       }
     });
+    factsCompareToggle?.addEventListener("click", () => {
+      factsCompareOn = !factsCompareOn;
+      writeFlag(COMPARE_STORAGE_KEY, factsCompareOn);
+      if (factsCompareOn) {
+        if (factsQuizOn) {
+          factsQuizOn = false;
+          writeFlag(QUIZ_STORAGE_KEY, false);
+        }
+        if (factsBlindOn) {
+          factsBlindOn = false;
+          writeFlag(BLIND_STORAGE_KEY, false);
+        }
+      } else if (factsPicks.length > 1) {
+        factsPicks.splice(0, factsPicks.length - 1);
+      }
+      syncFactsModeToggles();
+      renderFactsSelection();
+    });
     factsBlindToggle?.addEventListener("click", () => {
       factsBlindOn = !factsBlindOn;
       writeFlag(BLIND_STORAGE_KEY, factsBlindOn);
-      if (factsBlindOn && factsQuizOn) {
-        factsQuizOn = false;
-        writeFlag(QUIZ_STORAGE_KEY, false);
+      if (factsBlindOn) {
+        if (factsQuizOn) {
+          factsQuizOn = false;
+          writeFlag(QUIZ_STORAGE_KEY, false);
+        }
+        if (factsCompareOn) {
+          factsCompareOn = false;
+          writeFlag(COMPARE_STORAGE_KEY, false);
+        }
       }
       syncFactsModeToggles();
       if (factsBlindOn) {

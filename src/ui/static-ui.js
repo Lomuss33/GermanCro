@@ -31,6 +31,7 @@ import {
   enterHintLabelEl,
   enterKeyBtnEl,
   factsBlindToggle,
+  factsCompareToggle,
   factsCountryBtn,
   factsQuizToggle,
   factsPanelSubtitleEl,
@@ -366,6 +367,8 @@ export function renderStaticLabels({
   setLocalizedText(factsPanelSubtitleEl, "facts.panelSubtitle");
   setLocalizedText(factsQuizToggle?.querySelector(".facts-mode-toggle-title"), "facts.modes.quiz");
   setLocalizedText(factsQuizToggle?.querySelector(".facts-mode-toggle-hint"), "facts.modes.quizHint");
+  setLocalizedText(factsCompareToggle?.querySelector(".facts-mode-toggle-title"), "facts.modes.compare");
+  setLocalizedText(factsCompareToggle?.querySelector(".facts-mode-toggle-hint"), "facts.modes.compareHint");
   setLocalizedText(factsBlindToggle?.querySelector(".facts-mode-toggle-title"), "facts.modes.blind");
   setLocalizedText(factsBlindToggle?.querySelector(".facts-mode-toggle-hint"), "facts.modes.blindHint");
   setLocalizedText(factsCountryBtn?.querySelector(".facts-switch-btn-label"), "facts.tabs.germany");

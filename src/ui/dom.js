@@ -208,6 +208,8 @@ export const factsPanelSubtitleEl = document.getElementById("factsPanelSubtitle"
 
 export const factsQuizToggle = document.getElementById("factsQuizToggle");
 
+export const factsCompareToggle = document.getElementById("factsCompareToggle");
+
 export const factsBlindToggle = document.getElementById("factsBlindToggle");
 
 export const factsCountryBtn = document.getElementById("factsCountryBtn");
