@@ -3,7 +3,6 @@
    a pure accent; buttons are solid black (or solid accent when chosen). */
 
 /* ── Bottom navigation ─────────────────────────────────────────────── */
-body .page-dock:not(#_)::before { content: none !important; }
 body .page-dock:not(#_) button {
   border: 1px solid var(--page-accent) !important;
   border-radius: 0 !important;

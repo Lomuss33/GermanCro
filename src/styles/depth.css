@@ -1,0 +1,143 @@
+/* Depth: a vortex under the bottom docks and shadow boxes on every page.
+
+   Shadow boxes come in stages. The bigger the box, the more of the flag
+   behind it shows through; the smaller, the more solid it is. Controls that
+   belong together sit on one plate and share its shadow. Plates are painted
+   with a spread shadow, so nothing in the layout moves. */
+
+:root {
+  --plate-l: rgba(0, 0, 0, .3);
+  --plate-m: rgba(0, 0, 0, .52);
+  --plate-s: rgba(0, 0, 0, .74);
+  --drop-l: 0 30px 64px -20px rgba(0, 0, 0, .78);
+  --drop-m: 0 18px 38px -14px rgba(0, 0, 0, .82);
+  --drop-s: 0 10px 22px -8px rgba(0, 0, 0, .86);
+  --rim: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+/* ── Bottom vortex ─────────────────────────────────────────────────── */
+/* An upside-down cone: a black hole at the bottom middle, a narrow core,
+   a wider tilted spray and slowly turning spiral arms. It fades from the
+   bottom up and ends at the top edge of the page buttons. */
+body .page-dock-vortex {
+  --vx-floor: 14px;
+  --vx-hole-x: 24%;
+  --vx-hole-y: 110%;
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 0;
+  bottom: calc(-1 * var(--vx-floor));
+  width: min(100vw, 600px);
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateX(-50%);
+  background: conic-gradient(from -30deg at 50% 100%,
+    transparent 0deg, rgba(0, 0, 0, .82) 12deg, #000 30deg, rgba(0, 0, 0, .82) 48deg, transparent 60deg);
+  -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 100%, #000 0 55%, rgba(0, 0, 0, .78) 80%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 100% at 50% 100%, #000 0 55%, rgba(0, 0, 0, .78) 80%, transparent 100%);
+}
+/* The wider, tilted spray. */
+body .page-dock-vortex > b {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from -68deg at 50% 100%,
+    transparent 0deg, rgba(0, 0, 0, .5) 28deg, rgba(0, 0, 0, .8) 68deg, rgba(0, 0, 0, .5) 108deg, transparent 136deg);
+  transform: skewX(-12deg);
+  transform-origin: 50% 100%;
+}
+/* Spiral arms, turning around the bottom middle. */
+body .page-dock-vortex > i {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 64%;
+  aspect-ratio: 1;
+  background: url("../../assets/effects/vortex.svg") center / contain no-repeat;
+  opacity: .5;
+  filter: blur(2px);
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: dockVortex 28s linear infinite;
+  will-change: transform;
+}
+/* The hole itself, with a faint rim in the language colour. */
+body .page-dock-vortex::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse var(--vx-hole-x) var(--vx-hole-y) at 50% 100%, transparent 0 58%, color-mix(in srgb, var(--page-accent, #fff) 30%, transparent) 70%, transparent 84%),
+    radial-gradient(ellipse var(--vx-hole-x) var(--vx-hole-y) at 50% 100%, #000 0 40%, rgba(0, 0, 0, .8) 64%, transparent 100%);
+}
+/* On wide screens lift the page buttons a little, so the spray has a floor
+   to land on below them. */
+@media (min-width: 701px) {
+  body .page-dock:not(#_) { bottom: max(24px, env(safe-area-inset-bottom)); }
+  body .page-dock-vortex { --vx-floor: max(24px, env(safe-area-inset-bottom)); }
+}
+@keyframes dockVortex {
+  to { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+@media (max-width: 700px) {
+  /* The page buttons float above the flags, so the cone reaches down past
+     them to the screen's bottom edge. */
+  body .page-dock-vortex {
+    --vx-floor: calc(max(4px, env(safe-area-inset-bottom)) + 61px + env(keyboard-inset-height, 0px));
+    width: min(150vw, 620px);
+    --vx-hole-x: 26%;
+    --vx-hole-y: 66%;
+  }
+  body .page-dock-vortex > i { width: 120%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .page-dock-vortex > i { animation: none; }
+}
+html[data-effects="reduced"] body .page-dock-vortex > i { animation: none; }
+
+/* ── Stage 1: whole sections ───────────────────────────────────────── */
+body :is(#mainCard, #searchToolsPanel, #catPanel, #readingPanel, #searchPanel, .facts-panel):not(#_):not(#_):not(#_) {
+  background: var(--plate-l) !important;
+  box-shadow: var(--drop-l), var(--rim) !important;
+}
+
+/* ── Stage 2: areas inside a section ───────────────────────────────── */
+body #mainCard #gameArea:not(#_):not(#_),
+body #catPanel :is(.cat-panel-toolbar, .cat-panel-bottom-actions):not(#_):not(#_),
+body #readingPanel .reading-ideas:not(#_):not(#_),
+body #factsContent :is(.facts-grid, .facts-list-section, .facts-notable-people):not(#_):not(#_) {
+  background: var(--plate-m) !important;
+  box-shadow: 0 0 0 8px var(--plate-m), var(--drop-m) !important;
+}
+body #factsContent > :is(.facts-quiz, .fq-settings):not(#_):not(#_) {
+  background: var(--plate-m) !important;
+  box-shadow: var(--drop-m), var(--rim) !important;
+}
+
+/* ── Stage 3: controls that belong together ────────────────────────── */
+body #mainCard .card-topbar:not(#_):not(#_),
+body #heroStage .stats-bar:not(#_):not(#_),
+body #searchToolsPanel #searchLinks:not(#_):not(#_),
+body #catPanel :is(.difficulty-panel, .new-game-row):not(#_):not(#_),
+body #readingPanel .reading-idea-row:not(#_):not(#_),
+body #searchPanel .grammar-reference-filters:not(#_):not(#_),
+body .facts-panel .facts-intro-modes:not(#_):not(#_),
+body #factsContent .facts-context-strip:not(#_):not(#_),
+body #factsContent .facts-quiz .fq-stats:not(#_):not(#_),
+body #factsContent .fq-settings :is(.fq-set-levels, .fq-set-field):not(#_):not(#_) {
+  background: var(--plate-s) !important;
+  box-shadow: 0 0 0 5px var(--plate-s), var(--drop-s) !important;
+}
+
+/* ── Stage 4: single boxes are solid and cast a close shadow ───────── */
+body .facts-panel .facts-controls:not(#_):not(#_),
+body #factsContent .facts-quiz :is(.fq-clues, .fq-options):not(#_):not(#_),
+body #factsContent .fq-settings .fq-set-switches:not(#_):not(#_),
+body #catPanel #catSelectToggle:not(#_):not(#_),
+body #readingPanel .reading-search:not(#_):not(#_) {
+  box-shadow: var(--drop-s), var(--rim) !important;
+}
+/* Long text reads best on near-solid black. */
+body #searchPanel .grammar-card:not(#_):not(#_):not(#_) {
+  background: rgba(0, 0, 0, .88) !important;
+  box-shadow: var(--drop-m), var(--rim) !important;
+}

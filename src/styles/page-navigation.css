@@ -101,13 +101,6 @@ body #heroStage > .site-title-row > .site-title:not(#onboardingTitle) .site-titl
   body .page-dock { bottom: calc(max(4px, env(safe-area-inset-bottom)) + 61px + env(keyboard-inset-height, 0px)); gap: 6px; }
   body .page-dock button { min-width: 0; min-height: 44px; padding: 0 12px; font-size: 11px; }
   body .page-dock svg { width: 17px; height: 17px; }
-  body .page-dock::before {
-    content: ""; position: absolute; z-index: -1; pointer-events: none; left: 50%; top: 0; bottom: -62px; width: min(120vw, 480px);
-    transform: translateX(-50%) skewX(-5deg);
-    background: conic-gradient(from 330deg at 50% 100%, transparent 0deg, rgba(0,0,0,.62) 19deg, rgba(0,0,0,.97) 30deg, rgba(0,0,0,.62) 41deg, transparent 60deg);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.32) 28%, #000 65%);
-    mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.32) 28%, #000 65%);
-  }
   body #languageDock:not(#_) {
     z-index: 16;
     left: 50%; right: auto;
