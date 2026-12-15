@@ -241,42 +241,85 @@ body #mainCard .input-shell.fx-error::after {
   100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(-150px * var(--d))) scale(1); }
 }
 
+/* No tile: the count stands free in 3D. A gradient face over seven darker
+   copies set back in depth; a black shadow and a coloured glow keep it
+   readable over anything. It flies in from far behind, overshoots toward
+   you with a tilt, settles, then rushes past and fades. */
+#gameArea > .combo-pop.animate {
+  perspective: 640px;
+}
+
+#gameArea > .combo-pop .combo-rings {
+  transform: rotateX(64deg);
+  transform-style: preserve-3d;
+}
+
+/* No tile, only a soft shadow that fades into the card, so the count
+   reads over text without a box around it. */
+#gameArea > .combo-pop .combo-core::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 300px;
+  height: 190px;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .9), rgba(0, 0, 0, .68) 50%, transparent);
+  transform: translate(-50%, -50%) translateZ(-30px);
+  pointer-events: none;
+}
+
 #gameArea > .combo-pop .combo-core {
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 5px;
-  padding: 10px 24px 12px;
-  border: 2px solid transparent;
-  background:
-    linear-gradient(#000, #000) padding-box,
-    linear-gradient(115deg, var(--combo-1), var(--combo-2), var(--combo-3)) border-box;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), 0 0 42px rgba(var(--combo-glow), .45), 0 18px 40px rgba(0, 0, 0, .55);
-  animation: fxComboCore 1500ms var(--fx-ease-out) both;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  transform-style: preserve-3d;
+  animation: fxCombo3d 1550ms cubic-bezier(.2, .8, .25, 1) both;
 }
 
-@keyframes fxComboCore {
-  0% { opacity: 0; transform: scale(.3) rotate(-10deg); filter: blur(8px); }
-  14% { opacity: 1; transform: scale(1.14) rotate(2deg); filter: blur(0); }
-  24% { transform: scale(1) rotate(0); }
-  74% { opacity: 1; transform: scale(1); filter: blur(0); }
-  100% { opacity: 0; transform: scale(1.35); filter: blur(6px); }
+@keyframes fxCombo3d {
+  0% { opacity: 0; transform: translateZ(-700px) rotateX(40deg) rotateY(-50deg); }
+  14% { opacity: 1; transform: translateZ(110px) rotateX(-10deg) rotateY(16deg); }
+  28% { transform: translateZ(-10px) rotateX(5deg) rotateY(-8deg); }
+  42% { transform: translateZ(8px) rotateX(-2deg) rotateY(4deg); }
+  56%, 72% { opacity: 1; transform: translateZ(0) rotateX(0) rotateY(0); }
+  100% { opacity: 0; transform: translateZ(420px) rotateX(-6deg) rotateY(0); }
 }
 
 #gameArea > .combo-pop .combo-count {
-  background: linear-gradient(100deg, var(--combo-1), var(--combo-2) 55%, var(--combo-3));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 14px rgba(var(--combo-glow), .55));
-  font-size: calc(46px * var(--type-scale-body, 1));
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  font-size: calc(68px * var(--type-scale-body, 1));
   font-weight: 950;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.03em;
   line-height: .95;
 }
 
-#gameArea > .combo-pop[data-tier="3"] .combo-count {
+#gameArea > .combo-pop :is(.combo-face, .combo-depth) {
+  grid-area: 1 / 1;
+}
+
+#gameArea > .combo-pop .combo-depth {
+  color: color-mix(in srgb, var(--combo-2) calc(46% - var(--z) * 4%), #000);
+  transform: translateZ(calc(var(--z) * -2.2px));
+}
+
+#gameArea > .combo-pop .combo-face {
+  background: linear-gradient(100deg, var(--combo-1), var(--combo-2) 55%, var(--combo-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, .9)) drop-shadow(0 0 22px rgba(var(--combo-glow), .6));
+}
+
+#gameArea > .combo-pop[data-tier="3"] .combo-face {
   background-image: var(--fx-spectrum);
   background-size: 200% 100%;
   animation: fxSpectrumSlide 1.2s linear both;
@@ -291,11 +334,16 @@ body #mainCard .input-shell.fx-error::after {
 #gameArea > .combo-pop .combo-label {
   display: flex;
   color: #fff;
-  font-size: calc(13px * var(--type-scale-body, 1));
-  font-weight: 900;
-  letter-spacing: .14em;
-  text-shadow: 0 0 12px rgba(var(--combo-glow), .7);
+  font-size: calc(14px * var(--type-scale-body, 1));
+  font-weight: 950;
+  letter-spacing: .16em;
+  text-shadow:
+    0 1px 0 #000,
+    0 0 6px #000,
+    0 0 14px rgba(0, 0, 0, .9),
+    0 0 22px rgba(var(--combo-glow), .8);
   text-transform: uppercase;
+  transform: translateZ(18px);
 }
 
 #gameArea > .combo-pop .combo-letter {

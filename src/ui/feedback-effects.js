@@ -199,6 +199,7 @@ export function showEnterTimeBurst({ currentCardShownAt, getElapsedMs }) {
 // Streak burst: centred over the card, square rings expand, shards fan
 // out, and the count lands in the middle with one line of praise.
 const COMBO_SHARDS = { 1: 10, 2: 14, 3: 20 };
+const COMBO_DEPTH = 7;
 
 export function showCombo(streak, translate, message = null) {
   if (streak < 3 || !comboPop) {
@@ -234,9 +235,20 @@ export function showCombo(streak, translate, message = null) {
     shards.append(shard);
   }
 
+  // The count is solid in 3D: a gradient face over a stack of darker
+  // copies, each a little further back, so turning it shows its depth.
   const core = span("combo-core");
   const count = span("combo-count");
-  count.append(span("combo-times", "\u00D7"), document.createTextNode(String(streak)));
+  const face = span("combo-face");
+  face.append(span("combo-times", "\u00D7"), document.createTextNode(String(streak)));
+  for (let depth = COMBO_DEPTH; depth >= 1; depth -= 1) {
+    const layer = span("combo-depth");
+    layer.append(span("combo-times", "\u00D7"), document.createTextNode(String(streak)));
+    layer.style.setProperty("--z", String(depth));
+    layer.setAttribute("aria-hidden", "true");
+    count.append(layer);
+  }
+  count.append(face);
   core.append(count);
   if (label) {
     const text = span("combo-label");

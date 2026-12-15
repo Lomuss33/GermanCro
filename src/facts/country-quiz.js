@@ -11,6 +11,15 @@ import { COUNTRY_NOTABLE_PEOPLE } from "./notable-people.js";
 import { STATE_NOTABLE_PEOPLE } from "./config.js";
 import { isNonEmptyFactValue } from "./localization.js";
 import { holdScroll } from "../ui/scroll-floor.js";
+import {
+  PLAYER_COLORS,
+  SPEED_SECONDS,
+  isRoundRule,
+  readQuizSettings,
+  renderQuizSettings,
+  sameRoundRules,
+  writeQuizSettings,
+} from "./quiz-settings.js";
 
 export const QUIZ_ROUND_LENGTH = 5;
 const OPTION_COUNT = 3;
@@ -27,6 +36,8 @@ const CONTINUE_GUARD_MS = 280;
 const BEST_STORAGE_PREFIX = "germancro.factsQuizBest.";
 const WORD_LANGUAGES = [["de", "de"], ["hr", "hr"], ["en", "gb"]];
 const OPTION_LETTERS = ["A", "B", "C"];
+// Auto-next: a right answer moves on sooner than one to read up on.
+const AUTO_NEXT_MS = { right: 1500, other: 2600 };
 
 const PEOPLE_GROUPS = [["science", "🔬"], ["engineering", "⚙️"], ["art", "🎨"], ["politics", "🗳️"]];
 const BURST_RIGHT = ["✨", "⭐", "💫", "🌟", "✨", "⭐", "💫", "✨"];
@@ -69,6 +80,19 @@ function fitText(element) {
 
 function fitAll(root) {
   root?.querySelectorAll(FIT_SELECTOR).forEach(fitText);
+}
+
+// A circular arrow: "this one again".
+function createRetryGlyph() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "fq-retry-glyph");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", "M13 8a5 5 0 1 1-1.6-3.7M13 2.5v3.2H9.8");
+  svg.appendChild(path);
+  return svg;
 }
 
 function node(tagName, className = "", text = null) {
@@ -146,12 +170,21 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
 
   let round = null;
   let streak = 0;
+  let settings = readQuizSettings();
+  let autoTimer = 0;
+  let settingsEl = null;
+  // One record per list and kind of round; the classic round (medium,
+  // five questions) keeps the record it always had.
   const bests = new Map();
+  function bestKey(list, rules = round?.rules || settings) {
+    return rules.level === "medium" && rules.length === 5 ? list : `${list}.${rules.level}.${rules.length}`;
+  }
   function bestOf(list) {
-    if (!bests.has(list)) {
-      bests.set(list, readBest(list));
+    const key = bestKey(list);
+    if (!bests.has(key)) {
+      bests.set(key, readBest(key));
     }
-    return bests.get(list);
+    return bests.get(key);
   }
   const recent = [];
   let rootEl = null;
@@ -325,20 +358,34 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     return fold(spec.value(list, other)) !== fold(spec.value(list, answer));
   }
 
-  function buildQuestion(list, answer, entries) {
-    const clues = candidateClues(list, answer);
+  // The level picks the clues and the wrong answers: easy shows the most
+  // telling fact and takes wrong answers from elsewhere; hard shows the
+  // driest numbers and takes neighbours.
+  function buildQuestion(list, answer, entries, level = "medium") {
+    let clues = candidateClues(list, answer);
+    if (level === "easy") {
+      clues = [...clues].sort((a, b) => b.ease - a.ease);
+    } else if (level === "hard") {
+      clues = [...clues].sort((a, b) => a.ease - b.ease);
+    }
     const others = shuffle(entries.filter((entry) => entry.id !== answer.id));
     for (let i = 0; i < clues.length; i += 1) {
       for (let j = 0; j < clues.length; j += 1) {
         if (i === j || clues[i].kind === clues[j].kind) {
           continue;
         }
-        const [shown, tip] = clues[i].ease <= clues[j].ease ? [clues[i], clues[j]] : [clues[j], clues[i]];
+        const easierFirst = level === "easy" ? clues[i].ease >= clues[j].ease : clues[i].ease <= clues[j].ease;
+        const [shown, tip] = easierFirst ? [clues[i], clues[j]] : [clues[j], clues[i]];
         const fits = others.filter((other) => distinct(list, answer, other, shown) && distinct(list, answer, other, tip));
         if (fits.length >= OPTION_COUNT - 1) {
-          // One neighbour from the same region keeps it a real choice.
-          const near = fits.find((other) => other.region && other.region === answer.region);
-          const picks = near ? [near, ...fits.filter((other) => other !== near)] : fits;
+          // Medium: one neighbour from the same region keeps it a real choice.
+          const near = fits.filter((other) => other.region && other.region === answer.region);
+          const far = fits.filter((other) => !near.includes(other));
+          const picks = level === "easy"
+            ? [...far, ...near]
+            : level === "hard"
+              ? [...near, ...far]
+              : near.length ? [near[0], ...fits.filter((other) => other !== near[0])] : fits;
           return {
             answerId: answer.id,
             optionIds: shuffle([answer.id, ...picks.slice(0, OPTION_COUNT - 1).map((entry) => entry.id)]),
@@ -354,6 +401,9 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   }
 
   function startRound(list) {
+    clearTimeout(autoTimer);
+    const rules = { ...settings };
+    const needed = rules.length * rules.players;
     const entries = getEntries(list).filter((entry) => entry?.id);
     if (entries.length < OPTION_COUNT) {
       round = null;
@@ -367,31 +417,80 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       ...shuffle(entries.filter((entry) => !isRetry(entry) && !recent.includes(entry.id))),
       ...shuffle(entries.filter((entry) => !isRetry(entry) && recent.includes(entry.id))),
     ];
+    // Long rounds (or many players) on a short list go round the list
+    // again, never the same place twice in a row.
     const questions = [];
-    for (const answer of order) {
-      if (questions.length >= QUIZ_ROUND_LENGTH) {
-        break;
+    let pool = order;
+    for (let pass = 0; pass < 6 && questions.length < needed; pass += 1) {
+      for (const answer of pool) {
+        if (questions.length >= needed) {
+          break;
+        }
+        if (questions.some((question) => question.answerId === answer.id) && pass === 0) {
+          continue;
+        }
+        if (questions.at(-1)?.answerId === answer.id) {
+          continue;
+        }
+        const question = buildQuestion(list, answer, entries, rules.level);
+        if (question) {
+          question.retry = pass === 0 && isRetry(answer);
+          questions.push(question);
+          recent.push(answer.id);
+        }
       }
-      const question = buildQuestion(list, answer, entries);
-      if (question) {
-        question.retry = isRetry(answer);
-        questions.push(question);
-        recent.push(answer.id);
-      }
+      pool = shuffle(entries);
     }
-    while (recent.length > Math.min(RECENT_LIMIT, entries.length - QUIZ_ROUND_LENGTH)) {
+    while (recent.length > Math.max(0, Math.min(RECENT_LIMIT, entries.length - needed))) {
       recent.shift();
     }
+    // Retries mixed in, not always first; then the turns go round.
+    const dealt = shuffle(questions);
+    dealt.forEach((question, index) => {
+      question.player = index % rules.players;
+    });
     round = {
       list,
-      // Retries mixed in, not always first.
-      questions: shuffle(questions),
+      rules,
+      questions: dealt,
       index: 0,
       startedAt: performance.now(),
       endedAt: 0,
       bestStreak: 0,
+      streaks: rules.players > 1 ? Array(rules.players).fill(0) : null,
       newBest: false,
     };
+  }
+
+  // ── Players ──────────────────────────────────────────────────────────
+  function isMulti() {
+    return (round?.rules.players || 1) > 1;
+  }
+
+  function playerOf(question) {
+    return question?.player || 0;
+  }
+
+  function playerName(index) {
+    return t("facts.quiz.player", { n: index + 1 });
+  }
+
+  function streakOf(question) {
+    return isMulti() ? round.streaks[playerOf(question)] : streak;
+  }
+
+  function setStreak(question, value) {
+    if (isMulti()) {
+      round.streaks[playerOf(question)] = value;
+    } else {
+      streak = value;
+    }
+  }
+
+  function pointsOf(player) {
+    return round.questions
+      .filter((question) => playerOf(question) === player)
+      .reduce((sum, question) => sum + pointsFor(question), 0);
   }
 
   // Wrong or skipped: the place comes back; right: it is learnt.
@@ -455,7 +554,16 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       }
       right.appendChild(stat);
     }
-    stats.append(left, right);
+    // Several players: one chip each with their points, the one whose turn
+    // it is lit in their colour.
+    const players = node("div", "fq-players");
+    for (let index = 0; index < (round?.rules.players || 1); index += 1) {
+      const chip = node("span", "fq-player");
+      chip.style.setProperty("--pc", PLAYER_COLORS[index]);
+      chip.append(node("span", "fq-player-name", playerName(index)), node("b", "fq-player-points", "0"));
+      players.appendChild(chip);
+    }
+    stats.append(left, right, players);
     return stats;
   }
 
@@ -481,7 +589,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     };
     set(".is-question", t("facts.quiz.question"), done ? round.questions.length : round.index + 1, `/${round.questions.length}`);
     set(".is-points", t("facts.quiz.points"), totalPoints());
-    set(".is-streak", t("facts.quiz.streak"), streak);
+    set(".is-streak", t("facts.quiz.streak"), streakOf(current()));
     set(".is-best", t("facts.quiz.best"), bestOf(round.list));
 
     rootEl.querySelectorAll(".fq-seg").forEach((segment, index) => {
@@ -490,7 +598,25 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
         ? resultOf(question)
         : index === round.index && !done ? "current" : "";
     });
+    const turn = done ? -1 : playerOf(current());
+    rootEl.classList.toggle("is-multi", isMulti());
+    rootEl.dataset.players = String(round.rules.players);
+    if (isMulti()) {
+      rootEl.style.setProperty("--player", PLAYER_COLORS[Math.max(0, turn)]);
+      rootEl.querySelectorAll(".fq-player").forEach((chip, index) => {
+        chip.classList.toggle("is-turn", index === turn);
+        const value = chip.querySelector(".fq-player-points");
+        const points = String(pointsOf(index));
+        if (value.textContent !== points) {
+          value.classList.remove("is-bumped");
+          void value.offsetWidth;
+          value.classList.add("is-bumped");
+        }
+        value.textContent = points;
+      });
+    }
     const track = rootEl.querySelector(".fq-progress");
+    track.style.setProperty("--segs", String(round.questions.length));
     const answered = round.questions.filter(isAnswered).length;
     track.setAttribute("aria-valuenow", String(answered));
     track.setAttribute("aria-valuemax", String(round.questions.length));
@@ -504,6 +630,9 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     round.questions.forEach((question, index) => {
       const segment = node("span", "fq-seg");
       segment.style.setProperty("--i", String(index));
+      if (round.rules.players > 1) {
+        segment.style.setProperty("--pc", PLAYER_COLORS[playerOf(question)]);
+      }
       track.appendChild(segment);
     });
     return track;
@@ -515,7 +644,19 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const head = node("div", "fq-clues-head");
     const timer = node("span", "fq-timer", formatClock(performance.now() - round.startedAt));
     timer.setAttribute("aria-hidden", "true");
-    head.append(node("span", "fq-ask"), timer);
+    // A place missed in an earlier round comes back marked: a small
+    // orange "↻ again" beside the question, never cut off by it.
+    const retry = node("span", "fq-retry");
+    retry.hidden = true;
+    retry.append(createRetryGlyph(), node("span", "fq-retry-text", t("facts.quiz.retry")));
+    head.append(node("span", "fq-ask"), retry, timer);
+    // Speed mode: a bar under the head drains over the question's seconds.
+    if (round.rules.speed) {
+      const bar = node("span", "fq-speedbar");
+      bar.setAttribute("aria-hidden", "true");
+      bar.appendChild(node("span", "fq-speedbar-fill"));
+      head.appendChild(bar);
+    }
     return head;
   }
 
@@ -523,17 +664,37 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const ask = rootEl?.querySelector(".fq-ask");
     if (ask && round) {
       ask.textContent = round.list === "germany" ? t("facts.quiz.askState") : t("facts.quiz.askCountry");
-      if (!isDone() && current()?.retry) {
-        ask.appendChild(node("span", "fq-retry", `🔁 ${t("facts.quiz.retry")}`));
+      const retry = ask.parentElement.querySelector(".fq-retry");
+      if (retry) {
+        retry.hidden = isDone() || !current()?.retry;
+        retry.title = t("facts.quiz.retry");
+        retry.querySelector(".fq-retry-text").textContent = t("facts.quiz.retry");
       }
     }
   }
 
+  function speedSeconds() {
+    return SPEED_SECONDS[round?.rules.level] || SPEED_SECONDS.medium;
+  }
+
+  // The clock shows the round's time, or in speed mode the seconds left
+  // for this question; at zero the question counts as missed.
   function syncTimer() {
     const timer = rootEl?.querySelector(".fq-timer");
     if (!timer || !round) {
       return;
     }
+    const question = current();
+    if (round.rules.speed && !isDone() && question && !isAnswered(question) && question.deadline) {
+      const left = Math.max(0, question.deadline - performance.now());
+      timer.textContent = `⏱ ${Math.ceil(left / 1000)}`;
+      timer.classList.toggle("is-urgent", left <= 3000);
+      if (left <= 0) {
+        timeOut();
+      }
+      return;
+    }
+    timer.classList.remove("is-urgent");
     timer.textContent = formatClock((round.endedAt || performance.now()) - round.startedAt);
   }
 
@@ -552,7 +713,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
         return;
       }
       syncTimer();
-    }, 1000);
+    }, round.rules.speed ? 200 : 1000);
   }
 
   function createClue(entry, clue, modifier) {
@@ -594,7 +755,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const key = node("kbd", "fq-key", OPTION_LETTERS[index] || String(index + 1));
     key.setAttribute("aria-hidden", "true");
     button.appendChild(key);
-    const flag = createFlag(round.list, entry, "fq-option-flag");
+    const flag = settings.flags ? createFlag(round.list, entry, "fq-option-flag") : null;
     if (flag) {
       button.appendChild(flag);
     }
@@ -617,13 +778,26 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const cover = node("button", "fq-tip-cover");
     cover.type = "button";
     cover.setAttribute("aria-keyshortcuts", "T");
-    const icon = node("span", "fq-tip-icon", "💡");
+    // Tips off: the slot stays (the card keeps its size) and opens with
+    // the answer; until then it says so and does nothing.
+    const tipsOn = round.rules.tips;
+    const icon = node("span", "fq-tip-icon", tipsOn ? "💡" : "🔒");
     const copy = node("span", "fq-tip-copy");
-    copy.append(node("b", "", t("facts.quiz.tipShow")), node("small", "", t("facts.quiz.tipNote")));
-    const key = node("kbd", "fq-key", "T");
+    if (tipsOn) {
+      copy.append(node("b", "", t("facts.quiz.tipShow")), node("small", "", t("facts.quiz.tipNote")));
+    } else {
+      copy.append(node("small", "", t("facts.quiz.tipOff")));
+      cover.classList.add("is-off");
+      cover.setAttribute("aria-disabled", "true");
+      cover.tabIndex = -1;
+    }
     icon.setAttribute("aria-hidden", "true");
-    key.setAttribute("aria-hidden", "true");
-    cover.append(icon, copy, key);
+    cover.append(icon, copy);
+    if (tipsOn) {
+      const key = node("kbd", "fq-key", "T");
+      key.setAttribute("aria-hidden", "true");
+      cover.appendChild(key);
+    }
     cover.addEventListener("click", useTip);
     row.appendChild(cover);
     return row;
@@ -708,7 +882,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
         right: `✓ ${t("facts.quiz.right")}`,
         tip: `✓ ${t("facts.quiz.rightTip")}`,
         wrong: `✗ ${t("facts.quiz.wrong")}`,
-        skip: `⏭ ${t("facts.quiz.skipped")}`,
+        skip: question.timedOut ? `⏱ ${t("facts.quiz.timeUp")}` : `⏭ ${t("facts.quiz.skipped")}`,
       }[result]
       : `🔒 ${t("facts.quiz.locked")}`;
     const points = result ? pointsFor(question) : 0;
@@ -821,6 +995,14 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     if (isAnswered(question)) {
       paintOptions(question);
     }
+    if (round.rules.speed) {
+      question.deadline ??= performance.now() + speedSeconds() * 1000;
+      const fill = card.querySelector(".fq-speedbar-fill");
+      const total = speedSeconds() * 1000;
+      fill?.style.setProperty("--total", `${total}ms`);
+      fill?.style.setProperty("--elapsed", `${Math.min(total, total - (question.deadline - performance.now()))}ms`);
+    }
+    rootEl.classList.toggle("is-noflags", !settings.flags);
     syncTip();
     syncReveal();
     fitAll(card);
@@ -858,20 +1040,37 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     card.classList.remove("is-leaving");
     card.classList.toggle("is-static", !animate);
     card.dataset.result = "";
-    const points = totalPoints();
-    const max = round.questions.length * POINTS_CLEAN;
+    // Several players: graded by the leader, scored per player.
+    const multi = isMulti();
+    const board = multi
+      ? Array.from({ length: round.rules.players }, (_, player) => ({
+        player,
+        points: pointsOf(player),
+        right: round.questions.filter((question) => playerOf(question) === player && question.pickedId === question.answerId).length,
+        total: round.questions.filter((question) => playerOf(question) === player).length,
+      })).sort((a, b) => b.points - a.points || b.right - a.right || a.player - b.player)
+      : null;
+    const points = multi ? board[0].points : totalPoints();
+    const max = (multi ? board[0].total : round.questions.length) * POINTS_CLEAN;
     const right = round.questions.filter((question) => question.pickedId === question.answerId).length;
     const grade = points === max ? "perfect" : points * 2 >= max ? "good" : "low";
 
     const result = node("div", "fq-result");
     result.dataset.grade = grade;
     result.setAttribute("tabindex", "-1");
-    const emoji = node("div", "fq-result-emoji", { perfect: "🏆", good: "🌟", low: "📚" }[grade]);
+    const emoji = node("div", "fq-result-emoji", multi ? "🏁" : { perfect: "🏆", good: "🌟", low: "📚" }[grade]);
     emoji.setAttribute("aria-hidden", "true");
     const score = node("div", "fq-result-score");
     const scoreValue = node("b", "", animate && !prefersReducedEffects() ? "0" : String(points));
     score.append(scoreValue, node("small", "", `/${max}`));
-    const title = node("div", "fq-result-title", t(`facts.quiz.${grade}`));
+    const draw = multi && board.length > 1 && board[0].points === board[1].points && board[0].right === board[1].right;
+    const title = node("div", "fq-result-title", multi
+      ? draw ? t("facts.quiz.draw") : t("facts.quiz.wins", { name: playerName(board[0].player) })
+      : t(`facts.quiz.${grade}`));
+    if (multi && !draw) {
+      result.style.setProperty("--player", PLAYER_COLORS[board[0].player]);
+      result.classList.add("has-winner");
+    }
     result.append(emoji, score, title);
     if (round.newBest) {
       result.appendChild(node("div", "fq-result-best", `🏆 ${t("facts.quiz.newBest")}`));
@@ -890,9 +1089,29 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       metric.append(node("span", "", label), node("strong", "", value));
       metrics.appendChild(metric);
     });
-    result.appendChild(metrics);
+    if (multi) {
+      // The scoreboard instead of the round's numbers.
+      const table = node("ol", "fq-board");
+      board.forEach((row, rank) => {
+        const item = node("li", "fq-board-row");
+        item.style.setProperty("--pc", PLAYER_COLORS[row.player]);
+        item.style.setProperty("--i", String(rank));
+        item.append(
+          node("span", "fq-board-rank", rank === 0 && !draw ? "👑" : String(rank + 1)),
+          node("span", "fq-board-name", playerName(row.player)),
+          node("span", "fq-board-right", `✓ ${row.right}/${row.total}`),
+          node("b", "fq-board-points", String(row.points)),
+        );
+        table.appendChild(item);
+      });
+      result.appendChild(table);
+    } else {
+      result.appendChild(metrics);
+    }
 
+    // Five places as cards; longer rounds as a strip of flags.
     const recap = node("ol", "fq-recap");
+    recap.classList.toggle("is-compact", round.questions.length > 5);
     round.questions.forEach((question, index) => {
       const entry = entryOf(question.answerId);
       if (!entry) {
@@ -901,6 +1120,10 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       const item = node("li", "fq-recap-item");
       item.dataset.result = resultOf(question);
       item.style.setProperty("--i", String(index));
+      item.title = getLabel(round.list, entry);
+      if (multi) {
+        item.style.setProperty("--pc", PLAYER_COLORS[playerOf(question)]);
+      }
       const flag = createFlag(round.list, entry, "fq-recap-flag");
       if (flag) {
         item.appendChild(flag);
@@ -965,8 +1188,13 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     rootEl.dataset.list = round.list;
     rootEl.setAttribute("aria-label", t("facts.quiz.title"));
     rootEl.append(createStats(), createProgress(), node("div", "fq-card"));
-    contentEl.replaceChildren(rootEl);
+    settingsEl = createSettings();
+    contentEl.replaceChildren(rootEl, settingsEl);
     watchWidth();
+    // Back on the quiz in speed mode: the open question gets its full time.
+    if (round.rules.speed && !isDone() && current() && !isAnswered(current())) {
+      current().deadline = undefined;
+    }
     if (isDone()) {
       renderResult({ animate });
     } else {
@@ -975,6 +1203,67 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     syncStats();
     syncAsk();
     runTimer();
+    if (animate && isMulti() && !isDone() && round.index === 0) {
+      turnPop(0);
+    }
+  }
+
+  // ── Settings ─────────────────────────────────────────────────────────
+  function createSettings() {
+    return renderQuizSettings({
+      t,
+      settings,
+      pending: Boolean(round) && !isDone() && !sameRoundRules(round.rules, settings),
+      onChange: changeSetting,
+      onRestart: restartRound,
+    });
+  }
+
+  function refreshSettings() {
+    if (!settingsEl?.isConnected) {
+      return;
+    }
+    const fresh = createSettings();
+    settingsEl.replaceWith(fresh);
+    settingsEl = fresh;
+  }
+
+  function restartRound() {
+    if (!round) {
+      return;
+    }
+    startRound(round.list);
+    holdScroll(() => render({ animate: true }));
+  }
+
+  // A round rule deals a new round at once when nothing is lost (no answer
+  // yet, or the round is over); mid-round it waits, with a restart offer.
+  // Flags and auto-next are only view and apply now.
+  function changeSetting(key, value) {
+    if (settings[key] === value) {
+      return;
+    }
+    const hadFocus = Boolean(document.activeElement?.closest?.(".fq-settings"));
+    settings = { ...settings, [key]: value };
+    writeQuizSettings(settings);
+    if (!round) {
+      return;
+    }
+    if (isRoundRule(key)) {
+      const untouched = !round.questions.some(isAnswered);
+      if (untouched || isDone()) {
+        restartRound();
+      } else {
+        refreshSettings();
+      }
+    } else {
+      holdScroll(() => render({ animate: false }));
+    }
+    // Keep the keyboard where it was: on the control just chosen.
+    if (hadFocus) {
+      const target = ["level", "length", "players"].includes(key) ? `${key}:${value}` : key;
+      settingsEl?.querySelector(`[data-focus="${target}"]`)?.focus({ preventScroll: true });
+    }
   }
 
   // ── Effects ──────────────────────────────────────────────────────────
@@ -1029,11 +1318,38 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       ring.style.setProperty("--i", String(i));
       rings.appendChild(ring);
     }
+    // The number is solid in 3D: a face over darker copies set further back.
     const core = node("span", "fq-combo-core");
-    core.append(node("span", "fq-combo-count", `🔥 ${count}`), node("span", "fq-combo-label", t("facts.quiz.streak")));
+    const number = node("span", "fq-combo-count");
+    for (let depth = 7; depth >= 1; depth -= 1) {
+      const layer = node("span", "fq-combo-depth", String(count));
+      layer.style.setProperty("--z", String(depth));
+      number.appendChild(layer);
+    }
+    number.appendChild(node("span", "fq-combo-face", String(count)));
+    const fire = node("span", "fq-combo-fire", "🔥");
+    const head = node("span", "fq-combo-head");
+    head.append(fire, number);
+    head.setAttribute("aria-hidden", "true");
+    core.append(head, node("span", "fq-combo-label", t("facts.quiz.streak")));
     pop.append(rings, core);
     fx.appendChild(pop);
     setTimeout(() => pop.remove(), 1600);
+  }
+
+  // Whose turn: the player's name flies in, in their colour, and away.
+  function turnPop(player) {
+    const fx = rootEl?.querySelector(".fq-fx");
+    if (!fx) {
+      return;
+    }
+    fx.querySelector(".fq-turn")?.remove();
+    const pop = node("div", "fq-turn");
+    pop.style.setProperty("--pc", PLAYER_COLORS[player]);
+    pop.setAttribute("role", "status");
+    pop.append(node("span", "fq-turn-text", t("facts.quiz.turn", { name: playerName(player) })));
+    fx.appendChild(pop);
+    setTimeout(() => pop.remove(), prefersReducedEffects() ? 900 : 1300);
   }
 
   // ── Actions ──────────────────────────────────────────────────────────
@@ -1044,14 +1360,15 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     }
     question.pickedId = id;
     const right = id === question.answerId;
-    streak = right ? streak + 1 : 0;
-    round.bestStreak = Math.max(round.bestStreak, streak);
+    const run = right ? streakOf(question) + 1 : 0;
+    setStreak(question, run);
+    round.bestStreak = Math.max(round.bestStreak, run);
     settle(question);
     const picked = rootEl.querySelector(`.fq-option[data-id="${cssQuote(id)}"]`);
     if (right) {
-      burstFrom(picked, streak >= 3 ? BURST_BIG : BURST_RIGHT, false);
-      if (streak >= 3) {
-        streakPop(streak);
+      burstFrom(picked, run >= 3 ? BURST_BIG : BURST_RIGHT, false);
+      if (run >= 3) {
+        streakPop(run);
       }
     } else {
       burstFrom(picked, BURST_WRONG, true);
@@ -1064,8 +1381,36 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       return;
     }
     question.skipped = true;
-    streak = 0;
+    setStreak(question, 0);
     settle(question);
+  }
+
+  // Speed mode ran out: the question counts as missed.
+  function timeOut() {
+    const question = current();
+    if (!question || isAnswered(question)) {
+      return;
+    }
+    question.timedOut = true;
+    answerEvent = null;
+    skipQuestion();
+  }
+
+  // Auto-next: after an answer the quiz moves on by itself; a tap or key
+  // before that just gets there sooner.
+  function scheduleAuto(question) {
+    clearTimeout(autoTimer);
+    if (!settings.auto) {
+      return;
+    }
+    const wait = resultOf(question) === "right" ? AUTO_NEXT_MS.right : AUTO_NEXT_MS.other;
+    rootEl.querySelector(".fq-reveal")?.style.setProperty("--auto-ms", `${wait}ms`);
+    rootEl.classList.add("is-auto");
+    autoTimer = setTimeout(() => {
+      if (rootEl?.isConnected && current() === question && !isDone()) {
+        next();
+      }
+    }, wait);
   }
 
   // After an answer: mark the options and lift both covers (the second
@@ -1083,11 +1428,15 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       rootEl.focus({ preventScroll: true });
     }
     keepInView(card.querySelector(".fq-reveal"));
+    scheduleAuto(question);
   }
 
   function useTip() {
     const question = current();
     if (!question || isAnswered(question) || question.tipUsed) {
+      return;
+    }
+    if (!round.rules.tips) {
       return;
     }
     question.tipUsed = true;
@@ -1104,6 +1453,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     if (!question || !isAnswered(question) || leaving) {
       return;
     }
+    clearTimeout(autoTimer);
+    rootEl.classList.remove("is-auto");
     const card = rootEl.querySelector(".fq-card");
     const hadFocus = rootEl.contains(document.activeElement);
     const go = () => {
@@ -1120,6 +1471,9 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
           rootEl.querySelector(".fq-option")?.focus({ preventScroll: true });
         }
         keepInView(rootEl.querySelector(".fq-reveal"));
+        if (isMulti()) {
+          turnPop(playerOf(current()));
+        }
         return;
       }
       finish();
@@ -1137,11 +1491,11 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     round.endedAt = performance.now();
     const points = totalPoints();
     const best = bestOf(round.list);
-    if (points > best) {
+    if (!isMulti() && points > best) {
       // The first round only sets the mark; beating it is the news.
       round.newBest = best > 0;
-      bests.set(round.list, points);
-      writeBest(round.list, points);
+      bests.set(bestKey(round.list), points);
+      writeBest(bestKey(round.list), points);
     }
     rootEl.classList.remove("is-answered");
     holdScroll(() => renderResult({ animate: true }));
@@ -1309,6 +1663,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
 
   function stop() {
     clearInterval(timerId);
+    clearTimeout(autoTimer);
     timerId = 0;
     widthObserver?.disconnect();
     rootEl = null;
