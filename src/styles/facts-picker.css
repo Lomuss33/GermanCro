@@ -40,32 +40,32 @@ body .facts-panel :is(.facts-mode-switch .facts-switch-btn, #statePicker .state-
   transition: box-shadow 220ms ease;
 }
 
-/* Blurred flag wash, hidden until hover/selection. */
+/* Rich flag bleed, off at rest so buttons stay crisp; returns on hover and selection. */
 body .facts-panel :is(.facts-mode-switch .facts-switch-btn, #statePicker .state-picker-btn):not(#_)::before {
   content: "";
   position: absolute;
   inset: -12px;
   z-index: 0;
   background:
-    linear-gradient(rgba(10, 12, 18, .5), rgba(10, 12, 18, .5)),
+    linear-gradient(rgba(4, 6, 10, .62), rgba(4, 6, 10, .62)),
     var(--flag-url, none) center / cover no-repeat;
-  filter: blur(14px) saturate(1.35);
+  filter: blur(9px) saturate(1.6) contrast(1.1);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 360ms ease;
+  transition: opacity 280ms ease;
 }
 
-/* At rest the wash only glows out from behind the flag. */
+/* Stay crisp and dark at rest (no muddy wash smeared across resting buttons). */
 body .facts-panel #statePicker .state-picker-btn.has-flag:not(#_)::before {
-  -webkit-mask-image: linear-gradient(90deg, #000 10%, transparent 62%);
-  mask-image: linear-gradient(90deg, #000 10%, transparent 62%);
-  opacity: .5;
+  -webkit-mask-image: linear-gradient(90deg, #000 12%, transparent 64%);
+  mask-image: linear-gradient(90deg, #000 12%, transparent 64%);
+  opacity: 0;
 }
 
 body .facts-panel .facts-mode-switch .facts-switch-btn:not(#_)::before {
-  -webkit-mask-image: linear-gradient(270deg, #000 10%, transparent 62%);
-  mask-image: linear-gradient(270deg, #000 10%, transparent 62%);
-  opacity: .5;
+  -webkit-mask-image: linear-gradient(270deg, #000 12%, transparent 64%);
+  mask-image: linear-gradient(270deg, #000 12%, transparent 64%);
+  opacity: 0;
 }
 
 /* ── State / country buttons: whole flag, full height, square left edge ── */
@@ -157,21 +157,21 @@ body .facts-panel .facts-mode-switch .facts-switch-btn .facts-switch-btn-label:n
   text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
 }
 
-/* ── Hover: lift, flag opens a little, faint wash ───────────────────────── */
+/* ── Hover: lift, flag opens a little, faint saturated bleed ────────────── */
 @media (hover: hover) {
   body .facts-panel :is(.facts-mode-switch .facts-switch-btn, #statePicker .state-picker-btn):not(.active):not(#_):hover {
-    background: #151b28 !important;
+    background: #0b101a !important;
     color: #fff !important;
     translate: 0 -1px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, .4) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .5) !important;
   }
 
   body .facts-panel :is(.facts-mode-switch .facts-switch-btn, #statePicker .state-picker-btn):not(.active):not(#_):hover::before {
-    opacity: .35;
+    opacity: .42;
   }
 
   body .facts-panel :is(.facts-mode-switch .facts-switch-btn, #statePicker .state-picker-btn):not(.active):not(#_):hover::after {
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
   }
 }
 
@@ -184,19 +184,20 @@ body .facts-panel :is(.facts-mode-switch .facts-switch-btn, #statePicker .state-
   outline-offset: 2px;
 }
 
-/* ── Selected: the flag floods the button, accent ring, bold label ──────── */
+/* ── Selected: rich jewel-toned flag bleed, sharp accent ring, bold label ─ */
 body .facts-panel :is(.facts-mode-switch .facts-switch-btn, #statePicker .state-picker-btn).active:not(#_) {
-  background: #121722 !important;
+  background: #05070c !important;
   color: #fff !important;
   box-shadow:
-    0 0 0 1px rgba(var(--v-accent-rgb, 255, 206, 0), .35),
-    0 8px 22px rgba(0, 0, 0, .45),
-    0 0 22px rgba(var(--v-accent-rgb, 255, 206, 0), .22) !important;
+    0 0 0 1px rgba(var(--v-accent-rgb, 255, 206, 0), .42),
+    0 8px 20px rgba(0, 0, 0, .55),
+    0 0 18px rgba(var(--v-accent-rgb, 255, 206, 0), .24) !important;
   animation: factsPickRing 620ms cubic-bezier(.2, .8, .2, 1);
 }
 
 body .facts-panel :is(.facts-mode-switch .facts-switch-btn, #statePicker .state-picker-btn).active:not(#_)::before {
-  opacity: 1;
+  opacity: .92;
+  filter: blur(10px) saturate(1.7) contrast(1.12);
 }
 
 body .facts-panel :is(.facts-mode-switch .facts-switch-btn, #statePicker .state-picker-btn).active:not(#_)::after {

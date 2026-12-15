@@ -45,10 +45,22 @@ body .facts-panel #factsContent .facts-context-chip:not(#_) {
   flex: 0 0 auto !important;
   width: auto !important;
   padding: 4px 10px !important;
-  border: 1px solid rgba(125, 211, 252, .35) !important;
-  background: rgba(125, 211, 252, .08) !important;
+  border: 1px solid color-mix(in srgb, var(--context-accent, #7dd3fc) 48%, transparent) !important;
+  background: #04060a !important;
+  color: color-mix(in srgb, var(--context-accent, #7dd3fc) 84%, #fff) !important;
   font-size: 12.5px !important;
   font-weight: 800 !important;
+  letter-spacing: .02em;
+  text-shadow: none !important;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+@media (hover: hover) {
+  body .facts-panel #factsContent a.facts-context-chip:not(#_):hover {
+    border-color: var(--context-accent, #7dd3fc) !important;
+    background: #0a0f18 !important;
+    color: #fff !important;
+  }
 }
 
 /* ── Fact grid: tiles with icon + label, big value ─────────────────────── */
@@ -159,11 +171,9 @@ body .facts-panel #factsContent .facts-grid > .facts-card.facts-card--very-dense
 
 @media (hover: hover) {
   body .facts-panel #factsContent .facts-grid > a.facts-card:not(#_):not(#_):hover {
-    border-color: rgba(var(--v-accent-rgb), .6) !important;
-    background:
-      linear-gradient(180deg, rgba(var(--v-accent-rgb), .14), transparent 75%),
-      var(--fp-tile-hover) !important;
-    box-shadow: inset 0 -2px 0 rgb(var(--v-accent-rgb)), 0 0 20px rgba(var(--v-accent-rgb), .16) !important;
+    border-color: color-mix(in srgb, var(--tile, rgb(var(--v-accent-rgb))) 62%, transparent) !important;
+    background: #0a0e16 !important;
+    box-shadow: inset 0 -2px 0 var(--tile, rgb(var(--v-accent-rgb))), 0 8px 20px rgba(0, 0, 0, .45) !important;
     transform: translateY(-1px);
   }
 }
@@ -237,11 +247,9 @@ body .facts-panel #factsContent .facts-list-section .facts-chip:not(#_):not(#_) 
   min-height: 36px;
   margin: 0 !important;
   padding: 6px 12px 6px 11px !important;
-  border: 1px solid color-mix(in srgb, var(--kind) 38%, transparent) !important;
+  border: 1px solid rgba(255, 255, 255, .1) !important;
   border-left: 3px solid var(--kind) !important;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--kind) 16%, transparent), color-mix(in srgb, var(--kind) 4%, transparent)),
-    #05070b !important;
+  background: #05070c !important;
   color: #fff !important;
   font-size: 15px !important;
   font-weight: 750 !important;
@@ -268,11 +276,10 @@ body .facts-panel #factsContent .facts-list-section .facts-chip:not(#_):not(#_):
 
 @media (hover: hover) {
   body .facts-panel #factsContent .facts-list-section .facts-chip:not(#_):not(#_):hover {
-    border-color: var(--kind) !important;
-    background:
-      linear-gradient(90deg, color-mix(in srgb, var(--kind) 30%, transparent), color-mix(in srgb, var(--kind) 8%, transparent)),
-      #05070b !important;
-    box-shadow: 0 0 18px color-mix(in srgb, var(--kind) 28%, transparent) !important;
+    border-color: color-mix(in srgb, var(--kind) 75%, transparent) !important;
+    border-left-color: var(--kind) !important;
+    background: #0b1019 !important;
+    box-shadow: 0 0 12px color-mix(in srgb, var(--kind) 20%, transparent) !important;
     transform: translateY(-1px);
   }
 }
@@ -303,11 +310,24 @@ body .facts-panel #factsContent .facts-notable-people .facts-notable-people-grou
   gap: 8px !important;
   margin: 0 !important;
   padding: 10px 10px 11px !important;
-  border: 1px solid color-mix(in srgb, var(--kind) 30%, transparent) !important;
-  border-top: 3px solid var(--kind) !important;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--kind) 13%, transparent), transparent 70%),
-    #05070b !important;
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+  border-top: 2px solid var(--kind) !important;
+  background: #030407 !important;
+}
+
+body .facts-panel #factsContent .facts-notable-people-group .facts-chip:not(#_):not(#_) {
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+  border-left: 2px solid var(--kind) !important;
+  background: #080b11 !important;
+}
+
+@media (hover: hover) {
+  body .facts-panel #factsContent .facts-notable-people-group .facts-chip:not(#_):not(#_):hover {
+    border-color: color-mix(in srgb, var(--kind) 68%, transparent) !important;
+    border-left-color: var(--kind) !important;
+    background: #0e1420 !important;
+    box-shadow: none !important;
+  }
 }
 
 body .facts-panel #factsContent .facts-notable-people-group .facts-list-title:not(#_) {
@@ -483,12 +503,11 @@ body #factsContent .facts-compare .facts-compare-side:not(#_) {
   padding-bottom: 14px;
 }
 
-/* Tiles cycle through the country palette: coloured label + top edge. */
+/* Tiles cycle through the country palette: crisp coloured top edge on deep obsidian. */
 body .facts-panel #factsContent .facts-grid > .facts-card:not(#_):not(#_) {
-  border-top: 2px solid color-mix(in srgb, var(--tile) 75%, transparent) !important;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--tile) 13%, transparent), transparent 70%),
-    var(--fp-tile) !important;
+  border-color: rgba(255, 255, 255, .09) !important;
+  border-top: 2px solid var(--tile) !important;
+  background: #04060a !important;
 }
 
 body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-label:not(#_) {
