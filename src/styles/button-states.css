@@ -117,8 +117,7 @@ body #mainCard #answerGuide :is(#skipCardBtn, #hintBtn, #enterKeyBtn):disabled {
 
 /* ------------------------------------- muted footer-row controls: hover */
 @media (hover: hover) {
-  body #catPanel :is(.visual-effects-btn, .author-toggle-btn):hover:not(:disabled),
-  body .site-footer a:hover {
+  body #catPanel :is(.visual-effects-btn, .author-toggle-btn):hover:not(:disabled) {
     border-color: rgba(var(--v-accent-rgb), .75) !important;
     background: var(--v-surface-hover) !important;
     color: var(--v-ink) !important;

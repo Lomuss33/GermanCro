@@ -123,8 +123,7 @@ body #catPanel .subcategory-btn:not(.active),
 body :is(#searchPanel, #searchToolsPanel) .search-link,
 body #searchPanel .grammar-reference-filter:not([aria-pressed="true"]),
 body .facts-panel :is(.facts-switch-btn, .state-picker-btn):not(.active),
-body #mainCard :is(.hint-btn, .key-badge),
-body #siteFooter .site-footer-btn {
+body #mainCard :is(.hint-btn, .key-badge) {
   background:
     linear-gradient(90deg, rgba(255, 255, 255, .035), transparent 70%),
     #000 !important;
@@ -136,8 +135,7 @@ body #siteFooter .site-footer-btn {
   body #catPanel .difficulty-panel button:not(.active):hover,
   body :is(#searchPanel, #searchToolsPanel) .search-link:hover,
   body .facts-panel :is(.facts-switch-btn, .state-picker-btn):not(.active):hover,
-  body #mainCard :is(.hint-btn, .key-badge):hover,
-  body #siteFooter .site-footer-btn:hover {
+  body #mainCard :is(.hint-btn, .key-badge):hover {
     background:
       linear-gradient(90deg, rgba(var(--v-accent-rgb), .16), rgba(var(--v-accent-rgb), .03) 60%),
       #000 !important;
@@ -147,8 +145,7 @@ body #siteFooter .site-footer-btn {
 }
 
 body #catPanel :is(.tutorial-replay-btn, .visual-effects-btn, .author-toggle-btn, .cat-count):focus-visible,
-body :is(#searchPanel, #searchToolsPanel) .search-link:focus-visible,
-body #siteFooter .site-footer-btn:focus-visible {
+body :is(#searchPanel, #searchToolsPanel) .search-link:focus-visible {
   border-color: rgba(var(--v-accent-rgb), .6) !important;
   box-shadow: 0 0 22px rgba(var(--v-accent-rgb), .22) !important;
 }
@@ -272,20 +269,6 @@ body .facts-panel .facts-card.featured.facts-head-overview:not(#_) {
   box-shadow: none !important;
 }
 
-body #siteFooter .site-footer-btn:not(#_):not(#_) {
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, .035), transparent 70%),
-    #000 !important;
-}
-
-@media (hover: hover) {
-  body #siteFooter .site-footer-btn:not(#_):not(#_):hover {
-    background:
-      linear-gradient(90deg, rgba(var(--v-accent-rgb), .16), rgba(var(--v-accent-rgb), .03) 60%),
-      #000 !important;
-  }
-}
-
 /* ══ Premium pass: the welcome card's language, everywhere ════════════════
    1. Keys: a coloured 3px bottom edge, a hairline top light and a hard
       drop under the button, so controls read as physical keys; they lift
@@ -299,7 +282,7 @@ body #siteFooter .site-footer-btn:not(#_):not(#_) {
 /* 1 ── Keys ────────────────────────────────────────────────────────────── */
 body :is(#catPanel .difficulty-panel button, #catPanel .tutorial-replay-btn, #catPanel .visual-effects-btn,
   #catPanel .author-toggle-btn, #searchToolsPanel .search-link, #searchPanel .grammar-reference-filter,
-  #siteFooter .site-footer-btn, .facts-panel .facts-title-link):not(#_):not(#_) {
+  .facts-panel .facts-title-link):not(#_):not(#_) {
   --key-edge: rgba(255, 255, 255, .16);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .07),
@@ -321,7 +304,7 @@ body #searchToolsPanel #searchLinks .search-link:not(#_)::after {
 @media (hover: hover) {
   body :is(#catPanel .difficulty-panel button, #catPanel .tutorial-replay-btn, #catPanel .visual-effects-btn,
     #catPanel .author-toggle-btn, #searchToolsPanel .search-link, #searchPanel .grammar-reference-filter,
-    #siteFooter .site-footer-btn, .facts-panel .facts-title-link):not(#_):not(#_):hover {
+    .facts-panel .facts-title-link):not(#_):not(#_):hover {
     transform: translateY(-1px);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, .09),
@@ -333,7 +316,7 @@ body #searchToolsPanel #searchLinks .search-link:not(#_)::after {
 
 body :is(#catPanel .difficulty-panel button, #catPanel .tutorial-replay-btn, #catPanel .visual-effects-btn,
   #catPanel .author-toggle-btn, #searchToolsPanel .search-link, #searchPanel .grammar-reference-filter,
-  #siteFooter .site-footer-btn, .facts-panel .facts-title-link):not(#_):not(#_):active {
+  .facts-panel .facts-title-link):not(#_):not(#_):active {
   transform: translateY(2px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .05),

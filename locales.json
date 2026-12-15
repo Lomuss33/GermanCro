@@ -738,8 +738,8 @@
     "footer": {
       "nav": "Fußzeile",
       "site": "lovro.info",
-      "siteHint": "Über den Autor",
-      "contact": "Kontakt",
+      "siteHint": "Meine Website besuchen",
+      "contact": "Schreib mir",
       "contactHint": "E-Mail schreiben",
       "github": "GitHub",
       "top": "Nach oben"
@@ -1476,8 +1476,8 @@
     "footer": {
       "nav": "Podnožje",
       "site": "lovro.info",
-      "siteHint": "O autoru",
-      "contact": "Kontakt",
+      "siteHint": "Posjeti moju stranicu",
+      "contact": "Piši mi",
       "contactHint": "Pošalji e-poštu",
       "github": "GitHub",
       "top": "Na vrh"
@@ -2218,8 +2218,8 @@
     "footer": {
       "nav": "Footer",
       "site": "lovro.info",
-      "siteHint": "About the author",
-      "contact": "Contact",
+      "siteHint": "Visit my website",
+      "contact": "Email me",
       "contactHint": "Send an email",
       "github": "GitHub",
       "top": "Back to top"

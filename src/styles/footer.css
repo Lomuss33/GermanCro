@@ -26,78 +26,126 @@ body > .site-footer:not(#_)::after {
   content: none;
 }
 
+/* Links: plain text and fine line icons on black, split by hairlines,
+   no boxes. Hover brightens the text and draws an accent line in from the
+   left. Each link keeps a 40px tall hit area. The selectors carry IDs so
+   the site-wide button looks never reach them. */
 body > .site-footer .site-footer-links:not(#_) {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 0;
   margin: 0;
 }
 
-body > .site-footer .site-footer-btn:not(#_) {
+body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_) {
+  position: relative;
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
+  gap: 7px;
   box-sizing: border-box;
   width: auto;
   min-width: 40px;
   height: 40px;
   margin: 0;
-  padding: 0 16px;
-  border: 1px solid var(--v-edge-strong, rgba(255, 255, 255, .17)) !important;
-  border-radius: 10px;
+  padding: 0 14px;
+  border: 0 !important;
+  border-radius: 0 !important;
   clip-path: none;
-  background: var(--v-control, linear-gradient(180deg, #141924, #0d1017)) !important;
+  background: none !important;
   box-shadow: none !important;
-  color: var(--v-ink-soft, #b9c0cc) !important;
+  color: rgba(255, 255, 255, .68) !important;
   -webkit-text-fill-color: currentColor;
   font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .01em;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .015em;
   line-height: 1;
   text-decoration: none;
   text-shadow: none;
   white-space: nowrap;
   cursor: pointer;
   animation: none;
-  transform: none;
+  transform: none !important;
   -webkit-tap-highlight-color: transparent;
-  transition: border-color 160ms ease, color 160ms ease, transform 120ms ease;
+  transition: color .2s ease;
 }
 
-body > .site-footer .site-footer-btn:not(#_)::before,
-body > .site-footer .site-footer-btn:not(#_)::after {
-  content: none;
+/* Hairline between neighbours. */
+body > #siteFooter .site-footer-links > .site-footer-btn + .site-footer-btn:not(#_):not(#_):not(#_)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, .14);
+  transform: translateY(-50%);
 }
 
-body > .site-footer .site-footer-icon-btn:not(#_) {
-  width: 40px;
+/* The accent line under the text, drawn in on hover and focus. */
+body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_)::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 8px;
+  height: 1px;
+  background: rgb(var(--v-accent-rgb, 255, 206, 0));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1);
+}
+
+body > #siteFooter .site-footer-links > .site-footer-icon-btn:not(#_):not(#_):not(#_) {
+  width: 44px;
   padding: 0;
 }
 
-body > .site-footer .site-footer-btn:not(#_) svg {
+body > #siteFooter .site-footer-links > .site-footer-icon-btn:not(#_):not(#_):not(#_)::after {
+  left: 14px;
+  right: 14px;
+}
+
+body > #siteFooter .site-footer-btn:not(#_) svg {
   display: block;
   flex: none;
 }
 
+/* The website's ↗ sits small and a little raised, like a footnote. */
+body > #siteFooter .site-footer-glyph.is-out:not(#_) {
+  margin-left: -2px;
+  opacity: .6;
+  transform: translateY(-3px);
+  transition: transform .2s ease, opacity .2s ease;
+}
+
 @media (hover: hover) {
-  body > .site-footer .site-footer-btn:not(#_):hover {
-    border-color: rgba(var(--v-accent-rgb, 255, 206, 0), .7) !important;
-    background: var(--v-control, linear-gradient(180deg, #141924, #0d1017)) !important;
-    color: var(--v-ink, #f6f7f9) !important;
-    animation: none;
-    transform: none;
+  body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):hover {
+    color: #fff !important;
+  }
+
+  body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):hover::after {
+    transform: scaleX(1);
+  }
+
+  body > #siteFooter .site-footer-btn:not(#_):hover .site-footer-glyph.is-out {
+    opacity: 1;
+    transform: translate(2px, -5px);
   }
 }
 
-body > .site-footer .site-footer-btn:not(#_):active {
-  transform: scale(.96);
+body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):focus-visible {
+  color: #fff !important;
+  outline: 2px solid rgba(var(--v-accent-rgb, 255, 206, 0), .9);
+  outline-offset: -4px;
 }
 
-body > .site-footer .site-footer-btn:not(#_):focus-visible {
-  outline: 2px solid rgba(var(--v-accent-rgb, 255, 206, 0), .9);
-  outline-offset: 2px;
+body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):active {
+  color: rgb(var(--v-accent-rgb, 255, 206, 0)) !important;
 }
 
 /* ------------------------------------------------------------- title */
@@ -203,7 +251,7 @@ body > .site-footer .site-footer-title:not(#_) .site-title-letter:nth-child(9) {
   -webkit-text-stroke: .5px #ffffff;
 }
 
-/* Phones: full-width bar, the four controls share the row, and a strip
+/* Phones: full-width bar, the links centred in one row, and a strip
    below stays free for the language dock. */
 @media (max-width: 700px) {
   body:not(#_) {
@@ -228,17 +276,6 @@ body > .site-footer .site-footer-title:not(#_) .site-title-letter:nth-child(9) {
 
   body > .site-footer .site-footer-title:not(#_) {
     font-size: 30px;
-  }
-
-  body > .site-footer .site-footer-btn:not(#_) {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 0 10px;
-  }
-
-  body > .site-footer .site-footer-icon-btn:not(#_) {
-    flex: 0 0 44px;
-    width: 44px;
   }
 }
 

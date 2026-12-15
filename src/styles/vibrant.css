@@ -241,8 +241,7 @@ body #catPanel .session-slider-wrap input[type="range"] {
 }
 
 /* Bottom row: effects switch and author toggle. */
-body #catPanel :is(.visual-effects-btn, .author-toggle-btn),
-body .site-footer a {
+body #catPanel :is(.visual-effects-btn, .author-toggle-btn) {
   background: var(--v-surface) !important;
   border-color: var(--v-edge-strong) !important;
   color: var(--v-ink-soft) !important;
