@@ -44,6 +44,9 @@ body .facts-panel #factsContent .facts-context-strip:not(#_) {
 body .facts-panel #factsContent .facts-context-chip:not(#_) {
   flex: 0 0 auto !important;
   width: auto !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
   padding: 4px 10px !important;
   border: 1px solid color-mix(in srgb, var(--context-accent, #7dd3fc) 48%, transparent) !important;
   background: #04060a !important;
@@ -53,6 +56,17 @@ body .facts-panel #factsContent .facts-context-chip:not(#_) {
   letter-spacing: .02em;
   text-shadow: none !important;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+body .facts-panel #factsContent .facts-context-chip:not(#_)::before {
+  content: "" !important;
+  display: inline-block !important;
+  position: static !important;
+  width: 5px;
+  height: 5px;
+  flex: none;
+  background: var(--context-accent, #7dd3fc);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--context-accent, #7dd3fc) 65%, transparent);
 }
 
 @media (hover: hover) {
@@ -274,11 +288,66 @@ body .facts-panel #factsContent .facts-list-section .facts-chip:not(#_):not(#_):
   transform: none !important;
 }
 
+/* Distinct personality per list section (zero milky washes). */
+body .facts-panel #factsContent .facts-list-section[data-kind="neighbors"] .facts-chip:not(#_):not(#_) {
+  border-color: rgba(255, 255, 255, .09) !important;
+  border-left: 2px solid var(--kind) !important;
+  border-right: 2px solid var(--kind) !important;
+}
+
+body .facts-panel #factsContent .facts-list-section[data-kind="borders"] .facts-chip:not(#_):not(#_) {
+  border: 1px dashed color-mix(in srgb, var(--kind) 52%, rgba(255, 255, 255, .14)) !important;
+  border-top: 2px solid var(--kind) !important;
+}
+
+body .facts-panel #factsContent .facts-list-section[data-kind="places"] .facts-chip:not(#_):not(#_) {
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+  background:
+    linear-gradient(var(--kind), var(--kind)) top left / 9px 2px no-repeat,
+    linear-gradient(var(--kind), var(--kind)) top left / 2px 9px no-repeat,
+    linear-gradient(var(--kind), var(--kind)) top right / 9px 2px no-repeat,
+    linear-gradient(var(--kind), var(--kind)) top right / 2px 9px no-repeat,
+    linear-gradient(var(--kind), var(--kind)) bottom left / 9px 2px no-repeat,
+    linear-gradient(var(--kind), var(--kind)) bottom left / 2px 9px no-repeat,
+    linear-gradient(var(--kind), var(--kind)) bottom right / 9px 2px no-repeat,
+    linear-gradient(var(--kind), var(--kind)) bottom right / 2px 9px no-repeat,
+    #05070c !important;
+}
+
+body .facts-panel #factsContent .facts-list-section[data-kind="nature"] .facts-chip:not(#_):not(#_) {
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+  border-bottom: 2px solid var(--kind) !important;
+}
+
+body .facts-panel #factsContent .facts-list-section[data-kind="seas"] .facts-chip:not(#_):not(#_) {
+  border: 0 !important;
+  border-top: 1px solid color-mix(in srgb, var(--kind) 42%, transparent) !important;
+  border-bottom: 2px solid var(--kind) !important;
+}
+
+body .facts-panel #factsContent .facts-list-section[data-kind="institutions"] .facts-chip:not(#_):not(#_) {
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+  border-top: 2px solid var(--kind) !important;
+  border-bottom: 2px solid color-mix(in srgb, var(--kind) 60%, transparent) !important;
+}
+
+body .facts-panel #factsContent .facts-list-section[data-kind="languages"] .facts-chip:not(#_):not(#_) {
+  border: 1px solid rgba(255, 255, 255, .09) !important;
+  border-left: 4px solid var(--kind) !important;
+  letter-spacing: .015em !important;
+}
+
+body .facts-panel #factsContent .facts-list-section[data-kind="time"] .facts-chip:not(#_):not(#_) {
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  border-left: 2px solid var(--kind) !important;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (hover: hover) {
   body .facts-panel #factsContent .facts-list-section .facts-chip:not(#_):not(#_):hover {
     border-color: color-mix(in srgb, var(--kind) 75%, transparent) !important;
     border-left-color: var(--kind) !important;
-    background: #0b1019 !important;
+    background-color: #0b1019 !important;
     box-shadow: 0 0 12px color-mix(in srgb, var(--kind) 20%, transparent) !important;
     transform: translateY(-1px);
   }
@@ -321,12 +390,78 @@ body .facts-panel #factsContent .facts-notable-people-group .facts-chip:not(#_):
   background: #080b11 !important;
 }
 
+/* Each notable-people field wears its own crisp architectural motif. */
+body .facts-panel #factsContent .facts-notable-people .facts-notable-people-group[data-kind="science"]:not(#_):not(#_) {
+  border: 1px solid rgba(255, 255, 255, .09) !important;
+  background:
+    linear-gradient(var(--kind), var(--kind)) top left / 16px 2px no-repeat,
+    linear-gradient(var(--kind), var(--kind)) top left / 2px 16px no-repeat,
+    linear-gradient(var(--kind), var(--kind)) bottom right / 16px 2px no-repeat,
+    linear-gradient(var(--kind), var(--kind)) bottom right / 2px 16px no-repeat,
+    #030407 !important;
+}
+
+body .facts-panel #factsContent .facts-notable-people-group[data-kind="science"] .facts-chip:not(#_):not(#_) {
+  border: 0 !important;
+  border-bottom: 1px dotted color-mix(in srgb, var(--kind) 38%, rgba(255, 255, 255, .14)) !important;
+  background: transparent !important;
+  padding-inline: 4px !important;
+}
+
+body .facts-panel #factsContent .facts-notable-people .facts-notable-people-group[data-kind="engineering"]:not(#_):not(#_) {
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
+  border: 1px solid rgba(255, 255, 255, .09) !important;
+  border-top: 2px solid var(--kind) !important;
+  background: #04060a !important;
+}
+
+body .facts-panel #factsContent .facts-notable-people-group[data-kind="engineering"] .facts-chip:not(#_):not(#_) {
+  border: 1px solid rgba(255, 255, 255, .07) !important;
+  border-left: 3px solid var(--kind) !important;
+  background: #080c12 !important;
+}
+
+body .facts-panel #factsContent .facts-notable-people .facts-notable-people-group[data-kind="art"]:not(#_):not(#_) {
+  border: 1px solid color-mix(in srgb, var(--kind) 35%, transparent) !important;
+  outline: 1px solid rgba(255, 255, 255, .06);
+  outline-offset: -4px;
+  background: #050408 !important;
+}
+
+body .facts-panel #factsContent .facts-notable-people-group[data-kind="art"] .facts-chip:not(#_):not(#_) {
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .08) !important;
+  background: transparent !important;
+  padding-inline: 6px !important;
+  font-weight: 700 !important;
+}
+
+body .facts-panel #factsContent .facts-notable-people .facts-notable-people-group[data-kind="politics"]:not(#_):not(#_) {
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+  border-top: 2px solid var(--kind) !important;
+  border-bottom: 2px solid color-mix(in srgb, var(--kind) 55%, transparent) !important;
+  background: #040508 !important;
+}
+
+body .facts-panel #factsContent .facts-notable-people-group[data-kind="politics"] .facts-chip:not(#_):not(#_) {
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+  border-left: 2px solid color-mix(in srgb, var(--kind) 75%, transparent) !important;
+  border-right: 2px solid color-mix(in srgb, var(--kind) 75%, transparent) !important;
+  background: #090b10 !important;
+}
+
 @media (hover: hover) {
   body .facts-panel #factsContent .facts-notable-people-group .facts-chip:not(#_):not(#_):hover {
     border-color: color-mix(in srgb, var(--kind) 68%, transparent) !important;
     border-left-color: var(--kind) !important;
-    background: #0e1420 !important;
+    background-color: #0e1420 !important;
     box-shadow: none !important;
+  }
+
+  body .facts-panel #factsContent .facts-notable-people-group[data-kind="science"] .facts-chip:not(#_):not(#_):hover,
+  body .facts-panel #factsContent .facts-notable-people-group[data-kind="art"] .facts-chip:not(#_):not(#_):hover {
+    border-bottom-color: var(--kind) !important;
+    background-color: rgba(255, 255, 255, .035) !important;
   }
 }
 
@@ -508,6 +643,19 @@ body .facts-panel #factsContent .facts-grid > .facts-card:not(#_):not(#_) {
   border-color: rgba(255, 255, 255, .09) !important;
   border-top: 2px solid var(--tile) !important;
   background: #04060a !important;
+}
+
+body .facts-panel #factsContent .facts-grid > .facts-card.facts-card--wide:not(#_):not(#_) {
+  box-shadow:
+    inset 2px 0 0 color-mix(in srgb, var(--tile) 45%, transparent),
+    inset -2px 0 0 color-mix(in srgb, var(--tile) 45%, transparent) !important;
+}
+
+body .facts-panel #factsContent .facts-grid > .facts-card.facts-card--unavailable:not(#_):not(#_) {
+  border-style: dashed !important;
+  border-top-style: solid !important;
+  border-top-color: color-mix(in srgb, var(--tile) 40%, transparent) !important;
+  opacity: .7;
 }
 
 body .facts-panel #factsContent .facts-grid > .facts-card .facts-card-label:not(#_) {
