@@ -4,6 +4,7 @@
   "name": "GerManCro",
   "launcherName": "GerManCro",
   "display": "standalone",
+  "enableNotifications": false,
   "startUrl": "/",
   "webManifestUrl": "https://germancro.live/manifest.webmanifest",
   "iconUrl": "https://germancro.live/assets/icons/icon-512.png",
