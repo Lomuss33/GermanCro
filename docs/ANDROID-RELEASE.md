@@ -19,7 +19,7 @@ verified until the site and its Digital Asset Links file are published.
 ## Build the Play bundle
 
 The checked-in `android/twa-manifest.json` contains application ID
-`io.github.lomuss33.germancro` and the app settings. It is the Bubblewrap
+`io.github.Lomuss33.germancro` and the app settings. It is the Bubblewrap
 project configuration; do not run `bubblewrap init` interactively. Configure an
 upload key and store its keystore and passwords securely outside the
 repository. Never commit signing keys or passwords. Enable Play App Signing
