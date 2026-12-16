@@ -18,24 +18,19 @@ verified until the site and its Digital Asset Links file are published.
 
 ## Build the Play bundle
 
-Install Node.js and Bubblewrap's supported JDK 17 and Android command-line
-tools, then run from the repository root:
-
-```sh
-npx --yes @bubblewrap/cli@1.28.1 init \
-  --manifest=https://germancro.live/manifest.webmanifest \
-  --directory=android
-```
-
-When prompted, use application ID `nauci.njemacki.besplatno` and confirm
-GerManCro as the app name. Configure an upload key and store its keystore and
-passwords securely outside the repository. Never commit signing keys or
-passwords. Enable Play App Signing when creating the app in Play Console.
+The checked-in `android/twa-manifest.json` contains application ID
+`io.github.lomuss33.germancro` and the app settings. It is the Bubblewrap
+project configuration; do not run `bubblewrap init` interactively. Configure an
+upload key and store its keystore and passwords securely outside the
+repository. Never commit signing keys or passwords. Enable Play App Signing
+when creating the app in Play Console.
 
 Build the signed Android App Bundle:
 
 ```sh
-npx --yes @bubblewrap/cli@1.28.1 build --manifest=android
+cd android
+npx --yes @bubblewrap/cli@1.28.1 update --manifest=. --skipVersionUpgrade
+npx --yes @bubblewrap/cli@1.28.1 build --manifest=.
 ```
 
 Upload `android/app-release-bundle.aab` to the Play Console internal testing
@@ -58,9 +53,21 @@ npx --yes @bubblewrap/cli@1.28.1 fingerprint generateAssetLinks \
 
 Deploy that file and verify
 `https://germancro.live/.well-known/assetlinks.json` before testing the app
-again. The checked-in empty JSON array is only a placeholder; it does not
-verify the Android app. Until the matching app-signing fingerprint is deployed,
-Chrome will show its browser toolbar.
+again. The checked-in `assetlinks.json` uses a placeholder fingerprint and does
+not verify the Android app. Replace it with the matching app-signing
+fingerprint before deployment; until then Chrome will show its browser toolbar.
+
+## Build with GitHub Actions
+
+Run the **build-aab** workflow manually. Add `ANDROID_KEYSTORE_PASSWORD` and
+`ANDROID_KEY_PASSWORD` repository secrets before the first run. If
+`ANDROID_KEYSTORE_BASE64` is not set, the workflow creates a new upload key and
+includes the keystore with the first bundle artifact for one day. Save that
+keystore securely and add its base64-encoded contents as
+`ANDROID_KEYSTORE_BASE64` before subsequent builds (for example, run
+`base64 -w0 android/android.keystore`). The signing key is sensitive: restrict
+access to workflow artifacts and do not leave the generated keystore in the
+repository.
 
 ## Store listing blockers
 
