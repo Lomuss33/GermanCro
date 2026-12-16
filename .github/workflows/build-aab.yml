@@ -28,6 +28,24 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Configure Bubblewrap toolchain
+        run: |
+          set -euo pipefail
+          jdk_path="${JAVA_HOME:-}"
+          android_sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [ -z "$jdk_path" ] || [ -z "$android_sdk" ]; then
+            echo "JAVA_HOME and ANDROID_HOME or ANDROID_SDK_ROOT must be set." >&2
+            exit 1
+          fi
+
+          mkdir -p "$HOME/.bubblewrap"
+          cat > "$HOME/.bubblewrap/config.json" <<EOF
+          {
+            "jdkPath": "$jdk_path",
+            "androidSdkPath": "$android_sdk"
+          }
+          EOF
+
       - name: Configure signing key
         id: keystore
         env:
@@ -56,12 +74,6 @@ jobs:
               -dname "CN=GerManCro, OU=Android, O=GerManCro, L=Unknown, ST=Unknown, C=HR"
             echo "generated=true" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Configure Bubblewrap toolchain
-        run: |
-          npx --yes @bubblewrap/cli@1.28.1 updateConfig \
-            --jdkPath="$JAVA_HOME" \
-            --androidSdkPath="$ANDROID_HOME"
 
       - name: Update Android project
         working-directory: android
