@@ -77,7 +77,7 @@ jobs:
 
       - name: Update Android project
         working-directory: android
-        run: npx --yes @bubblewrap/cli@1.28.1 update --manifest=. --skipVersionUpgrade
+        run: npx --yes @bubblewrap/cli@1.28.1 update --manifest=twa-manifest.json --skipVersionUpgrade
 
       - name: Build signed Android App Bundle
         working-directory: android
