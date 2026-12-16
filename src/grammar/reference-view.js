@@ -18,19 +18,16 @@ export function renderGrammarReference(root, baseCards, language) {
     en: {
       title: "English grammar for everyday use",
       description: "Clear rules, examples, and practice for your English learning goals.",
-      topicsLabel: "Explore grammar topics",
       cardAction: "Rules & examples",
     },
     hr: {
       title: "Hrvatska gramatika za svakodnevnu uporabu",
       description: "Jasna pravila, primjeri i vježbe za sigurniju uporabu hrvatskog jezika.",
-      topicsLabel: "Otvori gramatičke teme",
       cardAction: "Pravila i primjeri",
     },
   }[language] || {
     title: "Grammar for everyday use",
     description: "Clear rules, examples, and practice for your learning goals.",
-    topicsLabel: "Explore grammar topics",
     cardAction: "Rules & examples",
   };
   let filterBar;
@@ -38,9 +35,9 @@ export function renderGrammarReference(root, baseCards, language) {
   let topics;
   root.classList.add("grammar-grid--reference");
   const intro = element("header", "grammar-reference-intro");
-  intro.append(element("h2", "grammar-reference-title", introCopy.title));
-  intro.append(element("p", "grammar-reference-description", introCopy.description));
   if (german) {
+    intro.append(element("h2", "grammar-reference-title", introCopy.title));
+    intro.append(element("p", "grammar-reference-description", introCopy.description));
     filterBar = element("div", "grammar-reference-filters");
     filterBar.setAttribute("role", "group");
     filterBar.setAttribute("aria-label", "Lernschwerpunkt auswählen");
@@ -74,18 +71,24 @@ export function renderGrammarReference(root, baseCards, language) {
     // Keep filter-result announcements for screen readers without repeating the UI.
     intro.append(filterBar, resultStatus);
   } else {
-    const toggle = element("button", "grammar-reference-filter grammar-reference-toggle", introCopy.topicsLabel);
+    const heading = element("h2", "grammar-reference-heading");
+    const toggle = element("button", "grammar-reference-filter grammar-reference-toggle");
+    const description = element("span", "grammar-reference-toggle-description", introCopy.description);
+    description.id = "grammarReferenceDescription";
+    toggle.append(element("span", "grammar-reference-toggle-title", introCopy.title), description);
     toggle.type = "button";
-    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", introCopy.title);
+    toggle.setAttribute("aria-describedby", description.id);
+    toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-controls", "grammarReferenceTopics");
     topics = element("div", "grammar-reference-topics");
     topics.id = "grammarReferenceTopics";
-    topics.hidden = true;
     toggle.addEventListener("click", () => {
       topics.hidden = !topics.hidden;
       toggle.setAttribute("aria-expanded", String(!topics.hidden));
     });
-    intro.append(toggle);
+    heading.append(toggle);
+    intro.append(heading);
   }
   root.append(intro);
   if (topics) root.append(topics);

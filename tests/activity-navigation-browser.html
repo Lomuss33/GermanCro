@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<base href="/">
+<title>Activity scroll browser check</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="color-polish.css">
+<style>
+  body #heroStage { height: auto !important; }
+  body #heroStage > .site-title-row { height: 80px !important; min-height: 80px; }
+  body #heroStage > .stats-bar { height: 20px; min-height: 20px; }
+  body #mainCard { height: 200px !important; min-height: 200px !important; }
+  body #readingPanel { height: 400px; }
+  body #searchPanel { height: 500px; }
+  body #factsPanel { height: 900px; }
+  body #siteFooter { height: 800px; }
+</style>
+<body data-page="typing">
+<div id="appLoader" class="is-hidden"></div><div id="arrowDock"></div><div id="languageDock" class="language-dock"><button class="language-dock-btn">DE</button><button class="language-dock-btn">EN</button><button class="language-dock-btn">HR</button></div>
+<nav class="page-dock"><button data-page-link="typing"><span>Typing</span></button><button data-page-link="reading"><span>Reading</span></button><button data-page-link="quiz"><span>Quiz</span></button></nav><div id="pageNavigationStatus"></div>
+<div id="heroStage"><div class="site-title-row">Header</div><div class="stats-bar">Stats</div><div id="mainCard" class="card"><div class="prompt-row-main">Prompt</div><input id="answer"></div></div>
+<section id="readingPanel">Reading</section><div id="searchPanel">Grammar</div><div id="factsPanel" class="facts-panel"><button id="factsQuizToggle" aria-pressed="false">Quiz</button></div><footer id="siteFooter">Footer</footer>
+<script type="module">
+import { initPageScrollAssist, suspendPageScrollAssist } from "./src/ui/page-scroll-assist.js?v=2026-12-16-scroll1";
+const originalMatchMedia = window.matchMedia.bind(window);
+window.matchMedia = query => query === "(prefers-reduced-motion: reduce)" ? { matches: true } : originalMatchMedia(query);
+window.requestAnimationFrame = callback => setTimeout(() => callback(performance.now()), 0);
+const wait = (time = 40) => new Promise(resolve => setTimeout(resolve, time));
+try {
+  history.replaceState(null, "", "#typing");
+  const header = document.querySelector(".site-title-row");
+  const card = document.getElementById("mainCard");
+  const quizToggle = document.getElementById("factsQuizToggle");
+  if (innerWidth <= 700) {
+    const pageBottom = document.querySelector(".page-dock").getBoundingClientRect().bottom;
+    const languageTop = document.getElementById("languageDock").getBoundingClientRect().top;
+    if (languageTop - pageBottom < 6) throw new Error(`Mobile navigation hit areas overlap: gap ${languageTop - pageBottom}`);
+  }
+  let quietQuizActivation = false;
+  quizToggle.addEventListener("click", () => {
+    quietQuizActivation = quizToggle.dataset.pageActivation === "true";
+    quizToggle.setAttribute("aria-pressed", "true");
+  });
+  initPageScrollAssist({ targets: () => [{ element: document.getElementById("heroStage") }, { element: card }, { element: document.getElementById("readingPanel") }, { element: document.getElementById("factsPanel") }] });
+  await import("./src/ui/page-navigation.js?v=2026-12-16-scroll1");
+  document.querySelector('[data-page-link="reading"]').click();
+  await wait();
+  if (header.getBoundingClientRect().bottom <= 0) throw new Error("An intentionally visible header was hidden on navigation");
+  window.scrollTo({ top: 150, behavior: "instant" });
+  await wait();
+  if (header.getBoundingClientRect().bottom > 1) throw new Error("Header did not start hidden");
+  document.querySelector('[data-page-link="quiz"]').click();
+  if (header.getBoundingClientRect().bottom > 1) throw new Error("Quiz navigation flashed the header");
+  await wait();
+  if (header.getBoundingClientRect().bottom > 1 || !quietQuizActivation) throw new Error("Quiz navigation changed the hidden header or scrolled its contents");
+  document.querySelector('[data-page-link="reading"]').click();
+  await wait();
+  if (header.getBoundingClientRect().bottom > 1) throw new Error("Reading navigation revealed the header");
+  document.querySelector('[data-page-link="typing"]').click();
+  await wait();
+  const cardRect = card.getBoundingClientRect();
+  const dockRect = document.querySelector(".page-dock").getBoundingClientRect();
+  if (header.getBoundingClientRect().bottom > 1 || (cardRect.height <= dockRect.top - 8 && Math.abs(cardRect.top) > 2)) throw new Error(`A fitting card was not aligned to the top: ${cardRect.top}`);
+  suspendPageScrollAssist(0);
+  const boundary = window.scrollY + header.getBoundingClientRect().bottom;
+  window.scrollTo({ top: boundary + 10, behavior: "instant" });
+  await wait();
+  document.dispatchEvent(new WheelEvent("wheel", { deltaY: -15, bubbles: true }));
+  window.scrollTo({ top: boundary - 5, behavior: "instant" });
+  await wait();
+  document.dispatchEvent(new Event("scrollend", { bubbles: true }));
+  await wait(250);
+  if (window.scrollY < boundary - 1) throw new Error("A small upward gesture revealed the header");
+  document.dispatchEvent(new WheelEvent("wheel", { deltaY: -100, bubbles: true }));
+  window.scrollTo({ top: 0, behavior: "instant" });
+  await wait();
+  document.dispatchEvent(new Event("scrollend", { bubbles: true }));
+  await wait(250);
+  if (header.getBoundingClientRect().bottom <= 0) throw new Error("A stronger upward gesture could not reveal the header");
+  document.body.dataset.testViewport = String(window.innerWidth);
+  document.body.dataset.testResult = "pass";
+} catch (error) {
+  document.body.dataset.testResult = `fail: ${error.message}`;
+}
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /* Compatibility entry. */
 @import "./src/styles/theme.css?v=2026-09-26-hover-lock3";
-@import "./src/styles/reference.css";
+@import "./src/styles/reference.css?v=2026-12-16-grammar1";
 @import "./src/styles/welcome.css";
 @import "./src/styles/install-guide.css";
 @import "./src/styles/visual-effects.css?v=2026-09-26-hover-lock3";
@@ -17,7 +17,7 @@
 @import "./src/styles/reading.css";
 @import "./src/styles/oled-polish.css";
 @import "./src/styles/facts-premium.css";
-@import "./src/styles/facts-quiz.css";
+@import "./src/styles/facts-quiz.css?v=2026-12-16-quiznext1";
 @import "./src/styles/country-palette.css";
 
 @import "./src/styles/footer-glass.css";
@@ -27,4 +27,4 @@
 @import "./src/styles/quiz-polish.css";
 
 @import "./src/styles/full-strength.css";
-@import "./src/styles/depth.css";
+@import "./src/styles/depth.css?v=2026-12-16-dim1";

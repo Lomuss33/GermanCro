@@ -15,84 +15,56 @@
   --rim: inset 0 1px 0 rgba(255, 255, 255, .06);
 }
 
-/* ── Bottom vortex ─────────────────────────────────────────────────── */
-/* An upside-down cone: a black hole at the bottom middle, a narrow core,
-   a wider tilted spray and slowly turning spiral arms. It fades from the
-   bottom up and ends at the top edge of the page buttons. */
+/* ── Bottom lift cone ───────────────────────────────────────────────── */
+/* A fixed, soft-edged beam fans out from the bottom center toward the sides
+   of the controls. It stays still while scrolling and never catches input. */
 body .page-dock-vortex {
-  --vx-floor: 14px;
-  --vx-hole-x: 24%;
-  --vx-hole-y: 110%;
+  --vx-floor: 24px;
   position: absolute;
   z-index: -1;
   left: 50%;
   top: 0;
   bottom: calc(-1 * var(--vx-floor));
   width: min(100vw, 600px);
-  overflow: hidden;
   pointer-events: none;
   transform: translateX(-50%);
-  background: conic-gradient(from -30deg at 50% 100%,
-    transparent 0deg, rgba(0, 0, 0, .82) 12deg, #000 30deg, rgba(0, 0, 0, .82) 48deg, transparent 60deg);
-  -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 100%, #000 0 55%, rgba(0, 0, 0, .78) 80%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 100% at 50% 100%, #000 0 55%, rgba(0, 0, 0, .78) 80%, transparent 100%);
+  background:
+    radial-gradient(ellipse 31% 68% at 50% 94%, rgba(0,0,0,.86), rgba(0,0,0,.44) 48%, transparent 100%),
+    conic-gradient(from -64deg at 50% 105%, transparent 0deg, rgba(0,0,0,.08) 14deg, rgba(0,0,0,.38) 38deg, rgba(0,0,0,.78) 64deg, rgba(0,0,0,.38) 90deg, rgba(0,0,0,.08) 114deg, transparent 128deg);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.65) 18%, #000 62%);
+  mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.65) 18%, #000 62%);
 }
-/* The wider, tilted spray. */
 body .page-dock-vortex > b {
   position: absolute;
   inset: 0;
-  background: conic-gradient(from -68deg at 50% 100%,
-    transparent 0deg, rgba(0, 0, 0, .5) 28deg, rgba(0, 0, 0, .8) 68deg, rgba(0, 0, 0, .5) 108deg, transparent 136deg);
-  transform: skewX(-12deg);
-  transform-origin: 50% 100%;
+  background:
+    linear-gradient(66deg, transparent 24%, rgba(128,217,255,.10) 27%, transparent 30%),
+    linear-gradient(-66deg, transparent 24%, rgba(128,217,255,.10) 27%, transparent 30%),
+    radial-gradient(ellipse 38% 36% at 50% 104%, rgba(0,0,0,.9), transparent 100%);
 }
-/* Spiral arms, turning around the bottom middle. */
-body .page-dock-vortex > i {
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  width: 64%;
-  aspect-ratio: 1;
-  background: url("../../assets/effects/vortex.svg") center / contain no-repeat;
-  opacity: .5;
-  filter: blur(2px);
-  transform: translate(-50%, -50%) rotate(0deg);
-  animation: dockVortex 28s linear infinite;
-  will-change: transform;
-}
-/* The hole itself, with a faint rim in the language colour. */
+/* A soft ring at the base suggests depth without a spinning disc. */
 body .page-dock-vortex::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse var(--vx-hole-x) var(--vx-hole-y) at 50% 100%, transparent 0 58%, color-mix(in srgb, var(--page-accent, #fff) 30%, transparent) 70%, transparent 84%),
-    radial-gradient(ellipse var(--vx-hole-x) var(--vx-hole-y) at 50% 100%, #000 0 40%, rgba(0, 0, 0, .8) 64%, transparent 100%);
+  left: 32%;
+  right: 32%;
+  bottom: 0;
+  height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,0,0,.88) 0%, rgba(0,0,0,.45) 42%, transparent 72%);
+  box-shadow: 0 -3px 16px -10px rgba(106,202,255,.35);
 }
-/* On wide screens lift the page buttons a little, so the spray has a floor
-   to land on below them. */
+body .page-dock-vortex > i { display: none; }
 @media (min-width: 701px) {
   body .page-dock:not(#_) { bottom: max(24px, env(safe-area-inset-bottom)); }
   body .page-dock-vortex { --vx-floor: max(24px, env(safe-area-inset-bottom)); }
 }
-@keyframes dockVortex {
-  to { transform: translate(-50%, -50%) rotate(-360deg); }
-}
 @media (max-width: 700px) {
-  /* The page buttons float above the flags, so the cone reaches down past
-     them to the screen's bottom edge. */
   body .page-dock-vortex {
-    --vx-floor: calc(max(4px, env(safe-area-inset-bottom)) + 61px + env(keyboard-inset-height, 0px));
-    width: min(150vw, 620px);
-    --vx-hole-x: 26%;
-    --vx-hole-y: 66%;
+    --vx-floor: calc(max(4px, env(safe-area-inset-bottom)) + 48px + env(keyboard-inset-height, 0px));
+    width: min(135vw, 620px);
   }
-  body .page-dock-vortex > i { width: 120%; }
 }
-@media (prefers-reduced-motion: reduce) {
-  body .page-dock-vortex > i { animation: none; }
-}
-html[data-effects="reduced"] body .page-dock-vortex > i { animation: none; }
 
 /* ── Stage 1: whole sections ───────────────────────────────────────── */
 body :is(#mainCard, #searchToolsPanel, #catPanel, #readingPanel, #searchPanel, .facts-panel):not(#_):not(#_):not(#_) {
@@ -150,3 +122,323 @@ body #readingPanel :is(.reading-article-head, .reading-section):not(#_):not(#_) 
 }
 body #readingPanel .reading-section + .reading-section:not(#_):not(#_) { margin-top: 22px; }
 body #readingPanel .reading-para:not(#_):not(#_) { color: #fff !important; }
+
+/* Small translucent shadows separate lettering from changing flag colors. */
+body #heroStage > .site-title-row > .site-title:not(#onboardingTitle),
+body > #siteFooter .site-footer-title:not(#_) {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .62));
+}
+body #readingPanel :is(.reading-title, .reading-source-text, .reading-article-title, .reading-para):not(#_) {
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .7);
+}
+
+/* The learning sections have no large shadow plates. Connected quiz controls
+   keep a light tint; reading suggestions get their own small contrast backing. */
+body #readingPanel:not(#_):not(#_):not(#_),
+body #factsPanel:not(#_):not(#_):not(#_) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body #readingPanel :is(.reading-ideas, .reading-idea-row):not(#_):not(#_):not(#_) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body #readingPanel .reading-idea-group:not(#_):not(#_):not(#_) {
+  justify-self: start;
+  max-width: 100%;
+  padding: 2px 6px;
+  background: rgba(0,0,0,.62);
+  text-shadow: 0 1px 3px rgba(0,0,0,.65);
+}
+body #readingPanel .reading-idea:not(#_):not(#_):not(#_) {
+  margin: 2px 2px 2px 0;
+  background: rgba(0,0,0,.58) !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,.22) !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,.65);
+}
+body #readingPanel :is(.reading-article-head, .reading-section):not(#_):not(#_) {
+  background: rgba(0,0,0,.48) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2) !important;
+}
+body #factsContent > :is(.facts-quiz, .fq-settings):not(#_):not(#_):not(#_) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body .facts-panel .facts-intro-modes:not(#_):not(#_):not(#_),
+body #factsContent .facts-quiz .fq-stats:not(#_):not(#_):not(#_),
+body #factsContent .fq-settings :is(.fq-set-levels, .fq-set-field):not(#_):not(#_):not(#_) {
+  background: rgba(0,0,0,.28) !important;
+  box-shadow: 0 2px 7px rgba(0,0,0,.18) !important;
+}
+body .facts-panel .facts-controls:not(#_):not(#_):not(#_),
+body #factsContent .facts-quiz :is(.fq-clues, .fq-options):not(#_):not(#_):not(#_),
+body #factsContent .fq-settings .fq-set-switches:not(#_):not(#_):not(#_) {
+  background: rgba(2,8,14,.62) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+body #factsContent .facts-quiz .fq-option:not(.is-answer):not(.is-wrong):not(#_):not(#_):not(#_) {
+  background: rgba(2,6,12,.42) !important;
+}
+
+/* Restore the individual artwork of the real header, including the three
+   gradient-filled letters; the welcome title retains its progress cue. */
+body #heroStage > .site-title-row > .site-title:not(#onboardingTitle) .site-title-letter {
+  color: var(--title-solid) !important;
+  -webkit-text-fill-color: var(--title-solid) !important;
+}
+body #heroStage > .site-title-row > .site-title:not(#onboardingTitle) .site-title-letter:is(:nth-child(4), :nth-child(5), :nth-child(6)) {
+  -webkit-text-fill-color: transparent !important;
+}
+
+
+/* Footer links use the sampled flag color, with no shadow or glow. */
+body > #siteFooter:not(#_) { filter: none !important; box-shadow: none !important; }
+body > #siteFooter .site-footer-title:not(#_),
+body > #siteFooter .site-footer-title:not(#_) .site-title-letter { filter: none !important; text-shadow: none !important; }
+body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):not(#_) {
+  color: var(--footer-ink, #fff) !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+body > #siteFooter .site-footer-links > .site-footer-btn + .site-footer-btn:not(#_):not(#_):not(#_):not(#_) {
+  background: linear-gradient(currentColor, currentColor) left center / 1px 16px no-repeat !important;
+}
+body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):not(#_)::after { background: currentColor; }
+body > #siteFooter .site-footer-links > .site-footer-btn.has-corner-zone:not(#_)::before { background: transparent; }
+body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):focus-visible { outline-color: var(--footer-ink, #fff); }
+body > #siteFooter .site-footer-glyph.is-out:not(#_) { opacity: 1; }
+
+/* The buttons already have their own surfaces: leave their wrapper clear. */
+body #catPanel .cat-panel-bottom-actions:not(#_):not(#_):not(#_) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* The empty search area must not cast a plate while the welcome is open. */
+body[data-page="typing"].has-promoted-onboarding-title #searchToolsPanel:not(#_):not(#_):not(#_),
+body[data-page="typing"]:has(#onboardingDialog.is-card-start.is-welcome[open]) #searchToolsPanel:not(#_):not(#_):not(#_) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* Grid tracks can stretch to match another column. Keep the label's dark
+   backing tied to its own lines rather than the height of that track. */
+body #readingPanel .reading-idea-group:not(#_):not(#_):not(#_) {
+  align-self: start;
+  height: fit-content;
+  box-sizing: border-box;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+/* Small, close-fitting contrast backings preserve white text over the bright
+   flag stripe without turning the whole section back into a dark sheet. */
+body #factsPanel > .facts-intro > :is(#factsPanelTitle, #factsPanelSubtitle),
+body #searchPanel .grammar-reference-intro > :is(.grammar-reference-title, .grammar-reference-description):not(#_):not(#_):not(#_) {
+  justify-self: center;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 2px 7px;
+  background: rgba(0,0,0,.68);
+  text-shadow: 0 1px 3px rgba(0,0,0,.65);
+}
+body #searchPanel .grammar-reference-intro > .grammar-reference-description:not(#_):not(#_):not(#_) {
+  white-space: normal;
+  overflow: visible;
+}
+body #factsPanel .facts-intro-modes:not(#_):not(#_):not(#_),
+body #factsContent .facts-quiz .fq-stats:not(#_):not(#_):not(#_),
+body #factsContent .fq-settings .fq-set-field:not(#_):not(#_):not(#_) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body #factsPanel .facts-mode-toggle:not(#_):not(#_):not(#_) {
+  padding: 5px 6px;
+  background: rgba(0,0,0,.68) !important;
+}
+body #factsContent .facts-quiz .fq-stat:not(#_):not(#_) {
+  background: rgba(0,0,0,.82);
+  box-shadow: 0 0 0 3px rgba(0,0,0,.82);
+}
+body #factsContent .fq-settings :is(.fq-set-title, .fq-set-label, .fq-set-record):not(#_):not(#_) {
+  background: rgba(0,0,0,.82);
+  box-shadow: 0 0 0 3px rgba(0,0,0,.82);
+}
+
+/* Echo the typing card's translucent depth with a finer, closer shadow on
+   the learning pages. Keep the flag visible and the gaps between sections clear. */
+body[data-page="reading"],
+body[data-page="quiz"] {
+  --learning-surface: linear-gradient(160deg, rgba(0, 0, 0, .24), rgba(0, 0, 0, .16));
+  --learning-shadow: 0 6px 16px -10px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+body #readingPanel:not(#_):not(#_):not(#_) {
+  background: var(--learning-surface) !important;
+  box-shadow: var(--learning-shadow) !important;
+  margin-bottom: 24px;
+}
+body[data-page="reading"] > #searchPanel:not(#_):not(#_):not(#_) {
+  background: var(--learning-surface) !important;
+  box-shadow: var(--learning-shadow) !important;
+}
+
+/* Keep quiz sections distinct, with enough clear space around their soft
+   shadows and the existing individual contrast backings intact. */
+body #factsPanel > .facts-intro {
+  margin: 4px 8px 16px;
+  padding-bottom: 8px;
+  background: var(--learning-surface);
+  box-shadow: var(--learning-shadow);
+}
+body #factsContent > .facts-quiz:not(#_):not(#_):not(#_) {
+  padding: 4px 8px 8px;
+  gap: 6px;
+}
+body #factsContent .facts-quiz :is(.fq-stats, .fq-card):not(#_):not(#_):not(#_) {
+  background: var(--learning-surface) !important;
+  box-shadow: var(--learning-shadow) !important;
+}
+body #factsContent > .fq-settings:not(#_):not(#_):not(#_) {
+  margin: 16px 8px 8px;
+  background: var(--learning-surface) !important;
+  box-shadow: var(--learning-shadow) !important;
+}
+
+/* The selected country heading is a separate, compact surface. */
+body #factsPanel .facts-title-bar {
+  box-sizing: border-box;
+  padding: 6px 0 8px;
+  background: var(--learning-surface);
+  box-shadow: var(--learning-shadow);
+}
+body #factsPanel .facts-title-bar .facts-view-name {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .7);
+}
+
+/* One restrained depth system for all three activities. The wash fades at
+   the edges instead of forming a dark rectangle over the flag. */
+body[data-page] {
+  --activity-wash: radial-gradient(ellipse 75% 100% at 50% 45%, rgba(3, 10, 20, .24), rgba(3, 10, 20, .08) 72%, transparent 100%);
+  --activity-shadow: 0 8px 20px -15px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .09);
+  --activity-line: rgba(235, 246, 255, .18);
+  --activity-label: linear-gradient(90deg, transparent, rgba(0, 0, 0, .72) 7px, rgba(0, 0, 0, .72) calc(100% - 7px), transparent);
+}
+body[data-page] :is(#mainCard, #catPanel, #readingPanel, #searchPanel):not(#_):not(#_):not(#_),
+body[data-page] #factsPanel > .facts-intro,
+body[data-page] #factsPanel .facts-title-bar,
+body[data-page] #factsContent .facts-quiz :is(.fq-stats, .fq-card):not(#_):not(#_):not(#_),
+body[data-page] #factsContent > .fq-settings:not(#_):not(#_):not(#_) {
+  background: var(--activity-wash) !important;
+  box-shadow: var(--activity-shadow) !important;
+}
+body[data-page] #mainCard :is(#gameArea, .card-topbar):not(#_):not(#_),
+body[data-page] #catPanel .cat-panel-toolbar:not(#_):not(#_) {
+  background: var(--activity-wash) !important;
+  box-shadow: inset 0 1px 0 var(--activity-line) !important;
+}
+
+/* Close-fitting, feathered contrast for text over the light flag stripes. */
+body[data-page] :is(#factsPanelTitle, #factsPanelSubtitle, .grammar-reference-title, .grammar-reference-description, .reading-idea-group):not(#_):not(#_):not(#_),
+body[data-page] #factsContent :is(.fq-stat, .fq-set-title, .fq-set-label, .fq-set-record):not(#_):not(#_) {
+  background: var(--activity-label) !important;
+  box-shadow: none !important;
+  padding-inline: 8px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .8);
+}
+body[data-page] #readingPanel .reading-idea:not(#_):not(#_):not(#_) {
+  border-radius: 3px;
+  background: linear-gradient(135deg, rgba(3, 10, 20, .58), rgba(3, 10, 20, .38)) !important;
+  box-shadow: 0 3px 8px -5px rgba(0, 0, 0, .45) !important;
+}
+
+/* Hairlines keep rows and columns aligned without another shadow plate. */
+body[data-page] #readingPanel .reading-idea-row {
+  min-width: 0;
+  padding: 8px 8px 6px;
+  border-top: 1px solid var(--activity-line);
+  border-inline-start: 1px solid var(--activity-line);
+}
+body[data-page] #factsPanel .facts-intro-modes,
+body[data-page] #factsContent .fq-settings .fq-set-field {
+  border-top: 1px solid var(--activity-line);
+}
+body[data-page] #factsPanel .facts-mode-toggle + .facts-mode-toggle {
+  border-inline-start: 1px solid var(--activity-line) !important;
+}
+
+/* Reading needs a continuous shade over the flag, like the typing surface,
+   so bright stripes do not shine through between individual controls. */
+body[data-page="reading"] :is(#readingPanel, #searchPanel):not(#_):not(#_):not(#_) {
+  background: linear-gradient(160deg, rgba(3, 10, 20, .62), rgba(3, 10, 20, .55)) !important;
+}
+
+/* Share one inset between the quiz intro, picker, game and settings. */
+body[data-page="quiz"] #factsPanel { --quiz-inset: clamp(10px, 2vw, 16px); }
+body[data-page="quiz"] #factsPanel > .facts-intro {
+  box-sizing: border-box;
+  margin: 0 0 12px;
+  padding: 10px var(--quiz-inset) 8px;
+}
+body[data-page="quiz"] #factsPanel > .facts-controls:not(#_):not(#_):not(#_) {
+  box-sizing: border-box;
+  padding-inline: calc(var(--quiz-inset) - 1px);
+}
+body[data-page="quiz"] #factsContent > .facts-quiz:not(#_):not(#_):not(#_) {
+  padding: 0 0 8px;
+}
+body[data-page="quiz"] #factsContent .facts-quiz .fq-stats {
+  padding-inline: var(--quiz-inset);
+}
+body[data-page="quiz"] #factsContent .facts-quiz .fq-progress {
+  padding-inline: var(--quiz-inset);
+}
+body[data-page="quiz"] #factsContent .facts-quiz .fq-card {
+  padding-inline: var(--quiz-inset);
+}
+body[data-page="quiz"] #factsContent > .fq-settings:not(#_):not(#_):not(#_) {
+  box-sizing: border-box;
+  margin: 16px 0 8px;
+  padding-inline: var(--quiz-inset);
+}
+body[data-page="quiz"] #factsPanel .facts-intro-modes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Contrast belongs behind each connected group, rather than in little boxes
+   behind every label. The flag remains visible through the dark glass. */
+body[data-page="quiz"] #factsPanel > .facts-intro,
+body[data-page="quiz"] #factsContent .facts-quiz .fq-stats:not(#_):not(#_):not(#_),
+body[data-page="quiz"] #factsContent > .fq-settings:not(#_):not(#_):not(#_) {
+  background: linear-gradient(160deg, rgba(3, 9, 17, .75), rgba(3, 9, 17, .68)) !important;
+  box-shadow: var(--activity-shadow) !important;
+}
+body[data-page="quiz"] #factsPanel > .facts-intro > :is(#factsPanelTitle, #factsPanelSubtitle):not(#_):not(#_):not(#_),
+body[data-page="quiz"] #factsPanel .facts-mode-toggle:not(#_):not(#_):not(#_),
+body[data-page="quiz"] #factsContent :is(.fq-stat, .fq-set-title, .fq-set-label, .fq-set-record):not(#_):not(#_) {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding-inline: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+}
+body[data-page="quiz"] #factsContent .fq-settings .fq-set-levels:not(#_):not(#_):not(#_) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body[data-page="quiz"] #factsContent .facts-quiz :is(.fq-stat-value, .fq-ask, .fq-clue-label, .fq-clue-value, .fq-option-name, .fq-verdict, .fq-points, .fq-r-name-text, .fq-r-fact-value, .fq-result-title, .fq-recap-name) {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+}
+
+/* Dim only the flag artwork, leaving controls and text at full contrast. */
+body[data-page] > .de-flag { --flag-brightness: .85; filter: brightness(var(--flag-brightness)); }
+
+/* Each mode occupies an equal column, with breathing room on both sides of
+   its divider and a generous, consistent touch target. */
+body[data-page="quiz"] #factsPanel .facts-intro-modes {
+  gap: 0;
+  align-items: stretch;
+}
+body[data-page="quiz"] #factsPanel .facts-mode-toggle:is(.is-quiz, .is-compare, .is-blind):not(#_) {
+  justify-self: stretch;
+  min-height: 48px;
+  padding: 8px clamp(8px, 1.8vw, 14px) !important;
+  gap: 8px;
+}

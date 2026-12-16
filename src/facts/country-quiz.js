@@ -31,14 +31,14 @@ const RECENT_LIMIT = 10;
 const MISSED_STORAGE_PREFIX = "germancro.factsQuizMissed.";
 const MISSED_LIMIT = 12;
 const RETRIES_PER_ROUND = 2;
-// A tap right after answering is the same gesture, not "next".
-const CONTINUE_GUARD_MS = 280;
+// Give the answer and explanation time to be read before continuing.
+const CONTINUE_GUARD_MS = 2000;
 // One record per list: 16 states are easier than 32 world countries.
 const BEST_STORAGE_PREFIX = "germancro.factsQuizBest.";
 const WORD_LANGUAGES = [["de", "de"], ["hr", "hr"], ["en", "gb"]];
 const OPTION_LETTERS = ["A", "B", "C"];
 // Auto-next: a right answer moves on sooner than one to read up on.
-const AUTO_NEXT_MS = { right: 1500, other: 2600 };
+const AUTO_NEXT_MS = { right: 3000, other: 4000 };
 
 const COUNTRY_LISTS = ["europe", "asia", "africa", "americas", "world"];
 const PEOPLE_GROUPS = [["science", "🔬"], ["engineering", "⚙️"], ["art", "🎨"], ["politics", "🗳️"]];
@@ -174,6 +174,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   let streak = 0;
   let settings = readQuizSettings();
   let autoTimer = 0;
+  let continueTimer = 0;
   let settingsEl = null;
   // One record per list and kind of round; the classic round (medium,
   // five questions) keeps the record it always had.
@@ -404,6 +405,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
 
   function startRound(list) {
     clearTimeout(autoTimer);
+    clearTimeout(continueTimer);
     const rules = { ...settings };
     const needed = rules.length * rules.players;
     const entries = getEntries(list).filter((entry) => entry?.id);
@@ -772,6 +774,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     button.setAttribute("aria-label", t("facts.quiz.option", { n: OPTION_LETTERS[index] || index + 1, name }));
     button.setAttribute("aria-keyshortcuts", `${OPTION_LETTERS[index] || ""} ${index + 1}`.trim());
     button.addEventListener("click", (event) => {
+      if (isAnswered(current())) return;
       answerEvent = event;
       answer(entry.id);
     });
@@ -862,6 +865,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const keys = node("span", "fq-keys", t("facts.quiz.keys"));
     keys.setAttribute("aria-hidden", "true");
     const hint = node("span", "fq-continue");
+    hint.hidden = true;
+    hint.setAttribute("role", "status");
     const arrow = node("span", "fq-continue-arrow");
     arrow.setAttribute("aria-hidden", "true");
     hint.append(
@@ -905,6 +910,29 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const last = round.index >= round.questions.length - 1;
     panel.querySelector(".fq-continue-next").textContent = last ? t("facts.quiz.toResult") : t("facts.quiz.next");
     rootEl.classList.toggle("is-answered", Boolean(result));
+    scheduleContinue(result ? question : null);
+  }
+
+  function scheduleContinue(question) {
+    clearTimeout(continueTimer);
+    rootEl?.classList.remove("is-continuation-ready");
+    const hint = rootEl?.querySelector(".fq-continue");
+    if (!hint || !question) return;
+    const remaining = Math.max(0, CONTINUE_GUARD_MS - (performance.now() - settledAt));
+    if (!remaining) {
+      hint.hidden = false;
+      rootEl.classList.add("is-continuation-ready");
+      return;
+    }
+    continueTimer = setTimeout(() => {
+      if (rootEl?.isConnected && current() === question && isAnswered(question)) {
+        const currentHint = rootEl.querySelector(".fq-continue");
+        if (currentHint) {
+          currentHint.hidden = false;
+          rootEl.classList.add("is-continuation-ready");
+        }
+      }
+    }, remaining);
   }
 
   // The place's name in all three languages, the one being learnt first
@@ -1476,7 +1504,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       return;
     }
     clearTimeout(autoTimer);
-    rootEl.classList.remove("is-auto");
+    clearTimeout(continueTimer);
+    rootEl.classList.remove("is-auto", "is-continuation-ready");
     const card = rootEl.querySelector(".fq-card");
     const hadFocus = rootEl.contains(document.activeElement);
     const go = () => {
@@ -1532,7 +1561,9 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   // Tap anywhere to continue: inside the quiz anything (the locked answers
   // too), elsewhere on the page anything that is not a control of its own.
   function onPageClick(event) {
-    if (!rootEl?.isConnected || isDone() || event.defaultPrevented || event.button !== 0) {
+    if (!rootEl?.isConnected || !rootEl.getClientRects().length ||
+        (document.body.dataset.page && document.body.dataset.page !== "quiz") ||
+        isDone() || event.defaultPrevented || event.button !== 0) {
       return;
     }
     const question = current();
@@ -1546,12 +1577,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     if (!target) {
       return;
     }
-    if (!rootEl.contains(target)
-      && target.closest("a, button, input, select, textarea, label, summary, [contenteditable], [role='button'], [role='switch'], [role='tab'], [role='link'], [role='checkbox']")) {
-      return;
-    }
-    const box = rootEl.getBoundingClientRect();
-    if (box.bottom < 60 || box.top > window.innerHeight - 60) {
+    const control = target.closest("a, button, input, select, textarea, label, summary, [contenteditable], [role='button'], [role='switch'], [role='tab'], [role='link'], [role='checkbox']");
+    if (control && !(rootEl.contains(control) && control.matches(".fq-option"))) {
       return;
     }
     if (window.getSelection && !window.getSelection().isCollapsed) {
@@ -1644,7 +1671,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
         return;
       }
       take(event);
-      next();
+      if (performance.now() - settledAt >= CONTINUE_GUARD_MS) next();
     } else if ((key === "t" || key === "T") && !isAnswered(question)) {
       take(event);
       useTip();
@@ -1690,6 +1717,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   function stop() {
     clearInterval(timerId);
     clearTimeout(autoTimer);
+    clearTimeout(continueTimer);
     timerId = 0;
     widthObserver?.disconnect();
     rootEl = null;

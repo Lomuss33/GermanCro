@@ -928,6 +928,7 @@ body #factsContent .facts-quiz .fq-skip .fq-key {
   display: flex;
   animation: fqRevealIn 360ms var(--q-ease) 320ms both;
 }
+.facts-quiz .fq-reveal .fq-continue[hidden] { display: none; }
 
 @keyframes fqNudge {
   0%, 100% { transform: translateX(0) rotate(45deg); }
@@ -935,8 +936,8 @@ body #factsContent .facts-quiz .fq-skip .fq-key {
 }
 
 /* Answered: the whole quiz is the "next" button. */
-.facts-quiz.is-answered,
-.facts-quiz.is-answered .fq-option.is-locked {
+.facts-quiz.is-continuation-ready,
+.facts-quiz.is-continuation-ready .fq-option.is-locked {
   cursor: pointer;
 }
 

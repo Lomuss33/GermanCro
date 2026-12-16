@@ -40,7 +40,7 @@ import {
   createCardAuthoringController,
   loadSessionAuthoringCards,
 } from "../authoring/card-authoring.js";
-import { createFactsController } from "../facts/controller.js";
+import { createFactsController } from "../facts/controller.js?v=2026-12-16-quiznext1";
 import { createReadingController } from "../reading/controller.js";
 import { createCategoryToggleController } from "../game/category-toggle.js";
 import { renderSiteTitleLineContent } from "../ui/site-title.js";
@@ -68,7 +68,7 @@ import {
   getPromptFitProfile,
   getSiteTitleFitProfile,
   initAnswerGuideResizeObserver,
-} from "../layout/viewport-controller.js";
+} from "../layout/viewport-controller.js?v=2026-12-16-quiznext1";
 import {
   promptEl,
   promptSub,
@@ -107,12 +107,13 @@ import { setLanguageFlagIcon } from "../ui/language-flags.js";
 import { LANGUAGE_SEQUENCE } from "../config/languages.js";
 import { DEFAULT_SUBCATEGORIES } from "../config/categories.js";
 import { createPretextBlockController } from "../layout/pretext.js";
-import { renderGrammarReference } from "../grammar/reference-view.js";
-import { createFirstRunTour } from "../onboarding/first-run-tour.js";
-import { initPageScrollAssist } from "../ui/page-scroll-assist.js";
+import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-16-grammar1";
+import { createFirstRunTour } from "../onboarding/first-run-tour.js?v=2026-12-16-welcome1";
+import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-16-scroll1";
+import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-16-scroll1";
 import { initLanguageDockAutoHide } from "../ui/dock-autohide.js";
 import { initGuideTabGap } from "../ui/guide-tab-gap.js";
-import { initSiteFooter } from "../ui/site-footer.js";
+import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-16-dim1";
 
 import {
   MODE_SCOPE_MAP,
@@ -1119,10 +1120,7 @@ async function startSession(size) {
 
   animateStatsOnStart();
 
-  mainCard.scrollIntoView({
-    behavior: prefersReducedEffects() ? "instant" : "smooth",
-    block: "start",
-  });
+  scrollToActivity("typing");
 }
 
 function loadCard(options = {}) {
@@ -1474,7 +1472,9 @@ async function initApp() {
       { element: searchPanelEl },
       { element: factsPanelEl, requiresLoadedContent: true, isLoaded: () => factsController.isLoaded },
     ],
-    shouldPause: () => onboardingPending || firstRunTour?.isOpen() || Boolean(onboardingDialogEl?.open),
+    shouldPause: () => onboardingPending || Boolean(onboardingDialogEl?.matches(":modal")) ||
+      (document.body.dataset.page === "typing" && Boolean(firstRunTour?.isOpen())) ||
+      document.body.classList.contains("is-keyboard-visible"),
   });
   initLanguageDockAutoHide(document.getElementById("languageDock"), {
     isEnabled: () => !document.querySelector(".page-dock") && document.body.classList.contains("layout-phone-portrait"),

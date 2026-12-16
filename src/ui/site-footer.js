@@ -1,5 +1,21 @@
 import { prefersReducedEffects } from "./effects-preference.js";
 
+// Pick whichever of pure black and white has stronger WCAG contrast.
+export function footerInkForRgb(rgb) {
+  const luminance = rgb.slice(0, 3).map((value) => {
+    const channel = Math.max(0, Math.min(255, value)) / 255;
+    return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+  }).reduce((sum, channel, index) => sum + channel * [.2126, .7152, .0722][index], 0);
+  return luminance > .179 ? "#000" : "#fff";
+}
+
+export function flagStripeColor(language, y, height) {
+  const stripes = language === "hr"
+    ? [[239, 51, 64], [255, 255, 255], [23, 23, 150]]
+    : [[0, 0, 0], [204, 0, 0], [255, 206, 0]];
+  return stripes[Math.max(0, Math.min(2, Math.floor(y / Math.max(1, height) * 3)))];
+}
+
 // Gap kept between a corner zone and the GerManCro title.
 const TITLE_GAP = 12;
 
@@ -13,12 +29,65 @@ const TITLE_GAP = 12;
 // previews), L-shaped so it steps around the title, and measured from the
 // live layout whenever sizes or labels change.
 export function initSiteFooter(footer) {
+  if (!footer) return;
   const topButton = footer?.querySelector("#siteFooterTop");
   topButton?.addEventListener("click", (event) => {
     const scroller = document.scrollingElement || document.documentElement;
     scroller.scrollTo({ top: 0, behavior: prefersReducedEffects() ? "auto" : "smooth" });
     event.currentTarget.blur();
   });
+
+  const flag = document.getElementById("deFlag");
+  const links = [...footer.querySelectorAll(".site-footer-btn")];
+  let flagPixels = null;
+  let inkFrame = 0;
+  // The UK flag has diagonal bands, so sample its same-origin SVG instead of
+  // assuming the whole row has the same color.
+  const flagImage = new window.Image();
+  flagImage.onload = () => {
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = 120;
+      canvas.height = 60;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(flagImage, 0, 0, canvas.width, canvas.height);
+      flagPixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      scheduleInk();
+    } catch { flagPixels = null; }
+  };
+  flagImage.src = new window.URL("assets/flags/gb.svg", document.baseURI).href;
+
+  function updateInk() {
+    inkFrame = 0;
+    const bounds = flag?.getBoundingClientRect();
+    if (!bounds || !bounds.width || !bounds.height) return;
+    const language = document.body.dataset.learningMode || "de";
+    const configuredBrightness = Number.parseFloat(window.getComputedStyle(flag).getPropertyValue("--flag-brightness"));
+    const brightness = Number.isFinite(configuredBrightness) ? Math.max(0, configuredBrightness) : 1;
+    links.forEach((element) => {
+      const rect = element.getBoundingClientRect();
+      const x = rect.left + rect.width / 2 - bounds.left;
+      const y = rect.top + rect.height / 2 - bounds.top;
+      if (x < 0 || y < 0 || x >= bounds.width || y >= bounds.height) return;
+      let rgb;
+      if (language === "en" && flagPixels) {
+        const px = Math.min(119, Math.floor(x / bounds.width * 120));
+        const py = Math.min(59, Math.floor(y / bounds.height * 60));
+        const offset = (py * 120 + px) * 4;
+        rgb = [flagPixels[offset], flagPixels[offset + 1], flagPixels[offset + 2]];
+      } else {
+        rgb = language === "en" ? [1, 33, 105] : flagStripeColor(language, y, bounds.height);
+      }
+      element.style.setProperty("--footer-ink", footerInkForRgb(rgb.map(channel => channel * brightness)));
+    });
+  }
+  function scheduleInk() {
+    if (!inkFrame) inkFrame = requestAnimationFrame(updateInk);
+  }
+  window.addEventListener("scroll", scheduleInk, { passive: true });
+  window.addEventListener("resize", scheduleInk, { passive: true });
+  new window.MutationObserver(scheduleInk).observe(document.body, { attributes: true, attributeFilter: ["data-learning-mode", "data-page"] });
+  scheduleInk();
 
   const siteLink = footer?.querySelector("#siteFooterLink");
   const title = footer?.querySelector(".site-footer-title");
@@ -84,6 +153,7 @@ export function initSiteFooter(footer) {
       frame = requestAnimationFrame(() => {
         frame = 0;
         layoutZones();
+        scheduleInk();
       });
     }
   };

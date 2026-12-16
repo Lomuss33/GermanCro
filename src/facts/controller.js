@@ -20,7 +20,7 @@ import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { lookupFactTerm } from "./fact-terms.js";
 import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js";
 import { createFactsComparisonRenderer } from "./compare-view.js";
-import { createCountryQuiz } from "./country-quiz.js";
+import { createCountryQuiz } from "./country-quiz.js?v=2026-12-16-quiznext1";
 import { STATE_NAMES } from "./compare-geo.js";
 
 // Narrow picker buttons wrap long single-word names. Browsers without a
@@ -1064,7 +1064,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     factsQuizToggle?.addEventListener("click", () => {
       setSubMode("quiz");
       renderFactsSelection();
-      if (factsQuizOn) {
+      if (factsQuizOn && !factsQuizToggle.dataset.pageActivation) {
         scrollFactsContentIntoView();
       }
     });

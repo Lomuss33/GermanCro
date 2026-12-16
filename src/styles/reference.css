@@ -364,6 +364,51 @@
   bottom: 9px;
   transform: rotate(225deg);
 }
+/* The disclosure is itself the section heading, with the description inside
+   its hit area. Keep both lines legible when the language or viewport changes. */
+body #searchPanel .grammar-reference-heading {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+body #searchPanel .grammar-reference-heading > .grammar-reference-toggle {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  margin: 0;
+  padding: 10px 42px 10px 12px;
+  text-align: left;
+  white-space: normal;
+}
+body #searchPanel .grammar-reference-heading .grammar-reference-toggle-title {
+  font-size: clamp(15px, 2.8vw, 18px);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+body #searchPanel .grammar-reference-heading .grammar-reference-toggle-description {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+body #searchPanel .grammar-reference-heading > .grammar-reference-toggle::before { content: none; }
+body #searchPanel .grammar-reference-heading > .grammar-reference-toggle::after {
+  content: "" !important;
+  top: 50%;
+  right: 17px;
+  bottom: auto;
+  width: 9px;
+  height: 9px;
+  border-color: currentColor;
+  transform: translateY(-70%) rotate(45deg);
+}
+body #searchPanel .grammar-reference-heading > .grammar-reference-toggle[aria-expanded="true"]::after {
+  transform: translateY(-25%) rotate(225deg);
+}
 #searchPanel .grammar-reference-topics {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

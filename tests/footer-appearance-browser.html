@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<base href="/">
+<title>Footer appearance browser check</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../color-polish.css">
+<body data-page="reading" data-learning-mode="de">
+<div id="deFlag" class="de-flag"></div>
+<div id="heroStage"><div class="site-title-row"><div class="site-title"><span class="pretext-line pretext-line--hero"><span class="site-title-letter band-1">G</span><span class="site-title-letter band-1">e</span><span class="site-title-letter band-1">r</span><span class="site-title-letter band-2">M</span><span class="site-title-letter band-2">a</span><span class="site-title-letter band-2">n</span><span class="site-title-letter band-3">C</span><span class="site-title-letter band-3">r</span><span class="site-title-letter band-3">o</span></span></div><h2 id="onboardingTitle" class="site-title"><span class="site-title-letter">G</span><span class="site-title-letter">e</span><span class="site-title-letter">r</span></h2></div></div>
+<div id="searchToolsPanel" class="search-panel"><div>Search</div></div>
+<div id="catPanel"><div class="cat-panel-bottom-actions"><button>Effects</button></div></div>
+<section id="readingPanel"><div class="reading-ideas"><div class="reading-idea-row" style="grid-template-rows: 50px auto"><div class="reading-idea-group">Topics</div><button class="reading-idea">Coffee</button></div></div></section>
+<div id="searchPanel"><div class="grammar-reference-intro"><h2 class="grammar-reference-title">Grammar</h2><p class="grammar-reference-description">Practice every day</p></div></div>
+<div id="factsPanel" class="facts-panel"><header class="facts-intro"><h2 id="factsPanelTitle" class="facts-intro-title">Explore</h2><p id="factsPanelSubtitle" class="facts-intro-description">Facts</p><div class="facts-intro-modes"><button class="facts-mode-toggle is-quiz"><span class="facts-mode-toggle-switch"><span></span></span><span>Quiz</span></button><button class="facts-mode-toggle is-compare"><span class="facts-mode-toggle-switch"><span></span></span><span>Compare</span></button><button class="facts-mode-toggle is-blind"><span>Blind</span><span class="facts-mode-toggle-switch"><span></span></span></button></div></header><div class="facts-controls"><div class="facts-mode-switch"><button>Germany</button><button>Europe</button><button>Asia</button></div></div><div id="factsContent"><div class="facts-quiz"><div class="fq-stats"><div class="fq-stat"><span class="fq-stat-label">Pitanje</span><b class="fq-stat-value">1</b><small class="fq-stat-of">/5</small></div><div class="fq-stats-right"><div class="fq-stat"><span class="fq-stat-label">Bodovi</span><b class="fq-stat-value">0</b></div><div class="fq-stat"><span class="fq-stat-label">Niz</span><b class="fq-stat-value">0</b><span class="fq-stat-icon">🔥</span></div><div class="fq-stat is-best"><span class="fq-stat-label">Rekord</span><b class="fq-stat-value">0</b><span class="fq-stat-icon">🏆</span></div></div></div><div class="fq-card"><div class="fq-clues">Clues</div><div class="fq-options">Options</div><div class="fq-reveal">Reveal</div></div></div><section class="fq-settings"><div class="fq-set-head"><h3 class="fq-set-title">Settings</h3></div><div class="fq-set-levels">Levels</div><div class="fq-set-field"><span class="fq-set-label">Questions</span></div></section></div></div>
+<footer id="siteFooter" class="site-footer"><nav class="site-footer-links"><a id="siteFooterLink" class="site-footer-btn" href="#">Site</a><a id="siteFooterContact" class="site-footer-btn" href="#">Contact</a><a id="siteFooterGithub" class="site-footer-btn" href="#">GitHub</a><button id="siteFooterTop" class="site-footer-btn">Top</button></nav><div class="site-footer-title"><span class="site-title-letter">G</span></div></footer>
+<script type="module">
+import { initSiteFooter } from "../src/ui/site-footer.js";
+window.requestAnimationFrame = callback => setTimeout(() => callback(performance.now()), 0);
+const wait = () => new Promise(resolve => setTimeout(resolve, 80));
+try {
+  const flag = document.getElementById("deFlag");
+  flag.getBoundingClientRect = () => ({ left: 0, top: 0, width: 1200, height: 900 });
+  const buttons = [...document.querySelectorAll(".site-footer-btn")];
+  buttons.forEach((element, index) => {
+    element.getBoundingClientRect = () => ({ left: 100 + 100 * index, right: 180 + 100 * index, top: [130, 430, 730, 730][index], bottom: [170, 470, 770, 770][index], width: 80, height: 40 });
+  });
+  initSiteFooter(document.getElementById("siteFooter"));
+  await wait();
+  const inks = () => buttons.slice(0, 3).map(button => getComputedStyle(button).color);
+  if (inks().join("|") !== ["rgb(255, 255, 255)", "rgb(255, 255, 255)", "rgb(0, 0, 0)"].join("|")) throw new Error(`German footer contrast: ${inks()} / ink: ${buttons.map(b=>b.style.getPropertyValue("--footer-ink"))} / sheets: ${[...document.styleSheets].map(s=>`${s.href}: ${s.cssRules.length}`)}`);
+  document.body.dataset.learningMode = "hr";
+  await wait();
+  if (inks().join("|") !== ["rgb(255, 255, 255)", "rgb(0, 0, 0)", "rgb(255, 255, 255)"].join("|")) throw new Error(`Croatian footer contrast: ${inks()} / ink: ${buttons.map(b=>b.style.getPropertyValue("--footer-ink"))} / language: ${document.body.dataset.learningMode}`);
+  const ukPoints = [[240, 30], [180, 195], [600, 150]];
+  buttons.slice(0, 3).forEach((element, index) => {
+    element.getBoundingClientRect = () => ({ left: ukPoints[index][0] - 40, right: ukPoints[index][0] + 40, top: ukPoints[index][1] - 20, bottom: ukPoints[index][1] + 20, width: 80, height: 40 });
+  });
+  document.body.dataset.learningMode = "en";
+  await wait();
+  await wait();
+  if (inks().join("|") !== ["rgb(255, 255, 255)", "rgb(0, 0, 0)", "rgb(255, 255, 255)"].join("|")) throw new Error(`British footer contrast: ${inks()}`);
+  for (const page of ["typing", "reading", "quiz"]) {
+    document.body.dataset.page = page;
+    await wait();
+    if (getComputedStyle(buttons[0]).textShadow !== "none" || getComputedStyle(document.getElementById("siteFooter")).boxShadow !== "none") throw new Error(`${page}: footer has a shadow`);
+  }
+  document.body.dataset.page = "reading";
+  const letters = document.querySelectorAll("#heroStage .site-title-letter");
+  if (getComputedStyle(letters[2]).webkitTextFillColor !== "rgb(255, 23, 79)") throw new Error("Header letter lost its color");
+  if (!getComputedStyle(letters[3]).backgroundImage.includes("gradient")) throw new Error("Header letter lost its gradient");
+  document.body.classList.add("has-promoted-onboarding-title");
+  const welcomeLetter = document.querySelectorAll("#onboardingTitle .site-title-letter")[2];
+  if (getComputedStyle(welcomeLetter).webkitTextFillColor !== "rgba(0, 0, 0, 0)") throw new Error("Welcome header should start outlined");
+  document.body.classList.remove("has-promoted-onboarding-title");
+  if (getComputedStyle(document.querySelector(".reading-ideas")).boxShadow !== "none") throw new Error("Reading suggestions have a large shadow plate");
+  if (getComputedStyle(document.getElementById("factsPanel")).boxShadow !== "none") throw new Error("Quiz page has a large shadow plate");
+  const label = document.querySelector(".reading-idea-group");
+  if (label.getBoundingClientRect().height > 25) throw new Error("Reading label backing stretched to the grid track");
+  for (const selector of [".grammar-reference-title", ".grammar-reference-description"]) {
+    const style = getComputedStyle(document.querySelector(selector));
+    const backing = `${style.backgroundColor} ${style.backgroundImage}`;
+    const blackBacking = [...backing.matchAll(/rgba\(0, 0, 0, ([\d.]+)\)/g)];
+    if (!blackBacking.some(match => Number(match[1]) >= 0.65)) throw new Error(`${selector}: missing readable backing (${backing})`);
+  }
+  document.body.dataset.page = "quiz";
+  await wait();
+  const toggles = [...document.querySelectorAll(".facts-intro-modes .facts-mode-toggle")];
+  const widths = toggles.map(toggle => toggle.getBoundingClientRect().width);
+  if (Math.max(...widths) - Math.min(...widths) > 2) throw new Error(`Quiz mode columns are unequal: ${widths}`);
+  const compare = document.querySelector(".facts-mode-toggle.is-compare");
+  if (compare.querySelector(".facts-mode-toggle-switch").getBoundingClientRect().left - compare.getBoundingClientRect().left < 7) throw new Error("Quiz switch is too close to its divider");
+  const stats = document.querySelector(".fq-stats");
+  if (stats.scrollWidth > stats.clientWidth + 1) throw new Error(`Quiz stats overflow at ${window.innerWidth}px`);
+  for (const selector of ["#factsPanelTitle", "#factsPanelSubtitle", ".fq-stat", ".fq-set-title", ".fq-set-label"]) {
+    const style = getComputedStyle(document.querySelector(selector));
+    if (style.backgroundColor !== "rgba(0, 0, 0, 0)" || style.backgroundImage !== "none") throw new Error(`${selector}: text has an individual backing`);
+  }
+  for (const selector of [".facts-intro", ".fq-stats", ".fq-settings"]) {
+    if (!getComputedStyle(document.querySelector(selector)).backgroundImage.includes("gradient")) throw new Error(`${selector}: missing group backing`);
+  }
+  const edges = [".facts-intro-modes", ".facts-mode-switch", ".fq-clues", ".fq-options", ".fq-reveal", ".fq-set-head", ".fq-set-levels", ".fq-set-field"].map(selector => {
+    const rect = document.querySelector(selector).getBoundingClientRect();
+    return { selector, left: rect.left, right: rect.right };
+  });
+  if (edges.some(edge => Math.abs(edge.left - edges[0].left) > 2 || Math.abs(edge.right - edges[0].right) > 2)) throw new Error(`Quiz content edges differ: ${JSON.stringify(edges)}`);
+  document.body.dataset.page = "typing";
+  document.body.classList.add("has-promoted-onboarding-title");
+  for (const selector of [".cat-panel-bottom-actions", "#searchToolsPanel"]) {
+    const style = getComputedStyle(document.querySelector(selector));
+    if (style.boxShadow !== "none" || style.backgroundColor !== "rgba(0, 0, 0, 0)") throw new Error(`${selector}: unwanted group shadow`);
+  }
+  document.body.dataset.testViewport = String(window.innerWidth);
+  document.body.dataset.testResult = "pass";
+} catch (error) {
+  document.body.dataset.testResult = `fail: ${error.message}`;
+}
+</script>
+</body>
+</html>

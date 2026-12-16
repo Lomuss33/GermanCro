@@ -1,3 +1,5 @@
+import { isActivityHeaderHidden, scrollToActivity } from "./activity-scroll.js?v=2026-12-16-scroll1";
+
 const pages = new Set(["typing", "reading", "quiz"]);
 const buttons = [...document.querySelectorAll("[data-page-link]")];
 const labels = {
@@ -13,13 +15,9 @@ function renderLabels() {
   document.querySelector(".page-dock").setAttribute("aria-label", copy.nav);
   buttons.forEach((button) => { button.querySelector("span").textContent = copy[button.dataset.pageLink]; });
 }
-function scrollToActivity(page) {
-  if (document.querySelector("#onboardingDialog:modal")) return;
-  const target = document.querySelector({ typing: "#mainCard", reading: "#readingPanel", quiz: ".facts-panel" }[page]);
-  target?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-}
-function showPage(page, navigate = false) {
+function showPage(page, navigate = false, preserveHeader = false) {
   if (!pages.has(page)) page = "typing";
+  const keepHeaderHidden = (navigate || preserveHeader) && isActivityHeaderHidden();
   document.body.dataset.page = page;
   buttons.forEach((button) => {
     if (button.dataset.pageLink === page) button.setAttribute("aria-current", "page");
@@ -31,7 +29,10 @@ function showPage(page, navigate = false) {
       if (quizVisited || document.body.dataset.page !== "quiz") return;
       quizVisited = true;
       const toggle = document.getElementById("factsQuizToggle");
-      if (toggle.getAttribute("aria-pressed") !== "true") toggle.click();
+      if (toggle.getAttribute("aria-pressed") !== "true") {
+        toggle.dataset.pageActivation = "true";
+        try { toggle.click(); } finally { delete toggle.dataset.pageActivation; }
+      }
     };
     const loader = document.getElementById("appLoader");
     if (loader.classList.contains("is-hidden")) enableQuiz();
@@ -46,26 +47,33 @@ function showPage(page, navigate = false) {
     const copy = labels[document.body.dataset.learningMode] || labels.de;
     document.getElementById("pageNavigationStatus").textContent = `${copy[page]} ${copy.selected}`;
     window.history.pushState(null, "", `#${page}`);
-    window.requestAnimationFrame(() => scrollToActivity(page));
+  }
+  if (keepHeaderHidden) {
+    // Set the new position before paint so a shorter page cannot flash the header.
+    scrollToActivity(page, { behavior: "instant" });
+    window.requestAnimationFrame(() => {
+      if (document.body.dataset.page === page && !isActivityHeaderHidden()) {
+        scrollToActivity(page, { behavior: "instant" });
+      }
+    });
   }
 }
 buttons.forEach((button) => button.addEventListener("click", () => {
   if (document.body.dataset.page !== button.dataset.pageLink) showPage(button.dataset.pageLink, true);
   else scrollToActivity(button.dataset.pageLink);
 }));
-function enterTyping({ repeatOnPhone = false } = {}) {
+function enterTyping({ fromTap = false } = {}) {
   if (document.body.dataset.page !== "typing" || document.querySelector("#onboardingDialog[open]")) return;
-  const isPhone = window.matchMedia("(max-width: 700px)").matches;
-  if (typingEntered && !(repeatOnPhone && isPhone)) return;
+  if (typingEntered && !fromTap) return;
   typingEntered = true;
   scrollToActivity("typing");
 }
 const answerInput = document.getElementById("answer");
 // Touchstart still fires when the game prevents its default to focus without
 // the browser jumping. Each tap should bring the game back below the header.
-answerInput.addEventListener("touchstart", () => enterTyping({ repeatOnPhone: true }), { passive: true });
+answerInput.addEventListener("touchstart", () => enterTyping({ fromTap: true }), { passive: true });
 answerInput.addEventListener("pointerdown", (event) => {
-  if (event.pointerType !== "touch") enterTyping({ repeatOnPhone: true });
+  if (event.pointerType !== "touch") enterTyping({ fromTap: true });
 });
 answerInput.addEventListener("input", (event) => { if (event.isTrusted) enterTyping(); });
 window.addEventListener("keydown", (event) => {
@@ -74,7 +82,7 @@ window.addEventListener("keydown", (event) => {
 window.addEventListener("germancro:session-start", () => {
   if (document.body.dataset.page !== "typing") showPage("typing", true);
 });
-window.addEventListener("popstate", () => showPage(window.location.hash.slice(1)));
+window.addEventListener("popstate", () => showPage(window.location.hash.slice(1), false, true));
 new window.MutationObserver(renderLabels).observe(document.body, { attributes: true, attributeFilter: ["data-learning-mode"] });
 renderLabels();
 showPage(window.location.hash.slice(1));

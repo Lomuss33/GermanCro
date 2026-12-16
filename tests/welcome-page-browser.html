@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<base href="/">
+<title>Welcome title navigation check</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="onboarding.css">
+<link rel="stylesheet" href="color-polish.css">
+<body data-page="typing">
+<div id="heroStage">
+  <div class="site-title-row"><div class="site-title"><span class="pretext-line pretext-line--hero"><span class="site-title-letter">G</span><span class="site-title-letter">e</span><span class="site-title-letter">r</span></span></div></div>
+  <div id="mainCard" class="card"><dialog id="onboardingDialog" class="onboarding-dialog is-card-start is-welcome" open><section class="onboarding-panel"><h2 id="onboardingTitle" class="site-title"><span class="site-title-letter">G</span><span class="site-title-letter">e</span><span class="site-title-letter">r</span></h2></section></dialog></div>
+</div>
+<script type="module">
+import { createWelcomeCardAnchor } from "./src/onboarding/welcome-card-anchor.js";
+const wait = () => new Promise(resolve => setTimeout(resolve, 20));
+try {
+  const dialog = document.getElementById("onboardingDialog");
+  const cardHost = document.getElementById("mainCard");
+  const title = document.getElementById("onboardingTitle");
+  const titleHome = title.parentElement;
+  const row = document.querySelector(".site-title-row");
+  const realTitle = row.querySelector(".site-title");
+  const letters = title.querySelectorAll(".site-title-letter");
+  let open = true;
+  const anchor = createWelcomeCardAnchor({
+    dialog, cardHost, elements: { title, panel: dialog.querySelector(".onboarding-panel") },
+    isCardStart: () => dialog.parentElement === cardHost,
+    isOpen: () => open,
+    getState: () => "welcome",
+  });
+  anchor.promoteWelcomeTitle();
+  anchor.syncTitleProgress();
+  if (title.parentElement !== row || getComputedStyle(letters[0]).webkitTextFillColor !== "rgba(0, 0, 0, 0)") throw new Error("Typing welcome should show outlined title");
+  window.dispatchEvent(new KeyboardEvent("keydown", { key: "g" }));
+  if (!letters[0].classList.contains("is-title-filled") || letters[1].classList.contains("is-title-filled")) throw new Error("Typing should fill the first letter");
+  document.body.dataset.page = "reading";
+  await wait();
+  if (title.parentElement !== titleHome || document.body.classList.contains("has-promoted-onboarding-title") || getComputedStyle(realTitle).visibility !== "visible") throw new Error("Reading should show the regular header");
+  window.dispatchEvent(new KeyboardEvent("keydown", { key: "e" }));
+  if (letters[1].classList.contains("is-title-filled")) throw new Error("Reading must not advance the welcome title");
+  document.body.dataset.page = "quiz";
+  await wait();
+  if (title.parentElement !== titleHome || getComputedStyle(realTitle).visibility !== "visible") throw new Error("Quiz should show the regular header");
+  document.body.dataset.page = "typing";
+  await wait();
+  if (title.parentElement !== row || !letters[0].classList.contains("is-title-filled") || letters[1].classList.contains("is-title-filled")) throw new Error("Returning to typing should preserve welcome progress");
+  window.dispatchEvent(new KeyboardEvent("keydown", { key: "e" }));
+  if (!letters[1].classList.contains("is-title-filled")) throw new Error("Typing should resume filling the title");
+  open = false;
+  anchor.restoreWelcomeTitle();
+  if (title.parentElement !== titleHome || document.body.classList.contains("has-promoted-onboarding-title")) throw new Error("Closing welcome should restore the normal title");
+  document.body.dataset.page = "reading";
+  await wait();
+  open = true;
+  anchor.promoteWelcomeTitle();
+  if (title.parentElement !== titleHome || document.body.classList.contains("has-promoted-onboarding-title")) throw new Error("A direct reading link must not show the welcome title");
+  document.body.dataset.page = "typing";
+  await wait();
+  if (title.parentElement !== row) throw new Error("Opening typing from a direct reading link should show welcome");
+  open = false;
+  anchor.restoreWelcomeTitle();
+  document.body.dataset.testResult = "pass";
+} catch (error) {
+  document.body.dataset.testResult = `fail: ${error.message}`;
+}
+</script>
+</body>
+</html>

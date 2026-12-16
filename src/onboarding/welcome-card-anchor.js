@@ -117,8 +117,12 @@ export function createWelcomeCardAnchor({
     titleProgress = 0;
   }
 
+  function isTypingPage() {
+    return !document.body.dataset.page || document.body.dataset.page === "typing";
+  }
+
   function promoteWelcomeTitle() {
-    if (!isCardStart() || !elements.title) {
+    if (!isCardStart() || !elements.title || !isTypingPage()) {
       restoreWelcomeTitle();
       return;
     }
@@ -190,9 +194,22 @@ export function createWelcomeCardAnchor({
     document.querySelector("#heroStage > .site-title-row")?.style.removeProperty("--promoted-title-letter-spacing");
   }
 
+  // The welcome card remains open while learners visit the other pages.
+  // Put its animated title away there, then restore its progress on return.
+  new window.MutationObserver(() => {
+    if (!isOpen() || getState() !== "welcome" || !isCardStart()) return;
+    if (isTypingPage()) {
+      promoteWelcomeTitle();
+      syncCardStartHeight();
+    } else {
+      restoreWelcomeTitle();
+    }
+  }).observe(document.body, { attributes: true, attributeFilter: ["data-page"] });
+
   window.addEventListener("keydown", (event) => {
     if (
       !isOpen() ||
+      !isTypingPage() ||
       getState() !== "welcome" ||
       !isCardStart() ||
       event.repeat ||

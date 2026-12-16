@@ -11,7 +11,7 @@ async function readStyles(file) {
   const source = await readText(file);
   const imports = [...source.matchAll(/@import "([^"]+)";/g)];
   if (!imports.length) return source;
-  return (await Promise.all(imports.map(([, specifier]) => readStyles(path.posix.join(path.posix.dirname(file), specifier))))).join("");
+  return (await Promise.all(imports.map(([, specifier]) => readStyles(path.posix.join(path.posix.dirname(file), stripUrlVersion(specifier)))))).join("");
 }
 const css = await readStyles("style.css");
 const normalizedCss = css.replace(/\r\n/g, "\n");

@@ -31,13 +31,14 @@ if (!browser) {
   }
   console.log("Browser smoke skipped: Chrome or Edge not installed.");
 } else {
-  const browserArgs = url => [
+  const browserArgs = (url, extra = []) => [
     "--headless=new",
     "--disable-gpu",
     "--no-first-run",
     "--no-default-browser-check",
     "--virtual-time-budget=5000",
     "--dump-dom",
+    ...extra,
     url,
   ];
   const server = createApplicationServer({
@@ -82,11 +83,45 @@ if (!browser) {
   try {
     await new Promise(resolve => sourceServer.listen(0, "127.0.0.1", resolve));
     const url = `http://127.0.0.1:${sourceServer.address().port}/tests/grammar-reference-browser.html`;
-    const { stdout } = await run(browser, browserArgs(url),
+    for (const [label, args] of [["desktop", []], ["mobile", ["--window-size=375,812"]]]) {
+      const { stdout } = await run(browser, browserArgs(url, args),
+        { timeout: 20000, maxBuffer: 10 * 1024 * 1024 });
+      const result = stdout.match(/data-test-result="([^"]+)"/)?.[1];
+      assert.equal(result, "pass", `${label} English/Croatian grammar disclosure check: ${result || "did not finish"}`);
+    }
+    console.log("Browser smoke passed: English and Croatian grammar lessons expand and close at desktop and mobile widths.");
+    const quizUrl = `http://127.0.0.1:${sourceServer.address().port}/tests/quiz-continue-browser.html`;
+    const quiz = await run(browser, browserArgs(quizUrl, ["--virtual-time-budget=9000"]),
       { timeout: 20000, maxBuffer: 10 * 1024 * 1024 });
-    const result = stdout.match(/data-test-result="([^"]+)"/)?.[1];
-    assert.equal(result, "pass", `English/Croatian grammar disclosure check: ${result || "did not finish"}`);
-    console.log("Browser smoke passed: English and Croatian grammar lessons expand and close.");
+    const quizResult = quiz.stdout.match(/data-test-result="([^"]+)"/)?.[1];
+    assert.equal(quizResult, "pass", `Quiz continuation check: ${quizResult || "did not finish"}`);
+    console.log("Browser smoke passed: delayed quiz continuation and independent controls.");
+    const appearanceUrl = `http://127.0.0.1:${sourceServer.address().port}/tests/footer-appearance-browser.html`;
+    for (const [label, args] of [["desktop", []], ["mobile", ["--window-size=375,812"]]]) {
+      const appearance = await run(browser, browserArgs(appearanceUrl, args),
+        { timeout: 20000, maxBuffer: 10 * 1024 * 1024 });
+      const appearanceResult = appearance.stdout.match(/data-test-result="([^"]+)"/)?.[1];
+      assert.equal(appearanceResult, "pass", `${label} footer and page appearance check: ${appearanceResult || "did not finish"}`);
+      if (label === "mobile") {
+        const width = Number(appearance.stdout.match(/data-test-viewport="(\d+)"/)?.[1]);
+        assert.ok(width > 0 && width <= 620, `Mobile appearance check needs a narrow viewport, got ${width}`);
+      }
+    }
+    console.log("Browser smoke passed: footer contrast and page appearance at desktop and mobile widths.");
+    const welcomeUrl = `http://127.0.0.1:${sourceServer.address().port}/tests/welcome-page-browser.html`;
+    const welcome = await run(browser, browserArgs(welcomeUrl),
+      { timeout: 20000, maxBuffer: 10 * 1024 * 1024 });
+    const welcomeResult = welcome.stdout.match(/data-test-result="([^"]+)"/)?.[1];
+    assert.equal(welcomeResult, "pass", `Welcome title navigation check: ${welcomeResult || "did not finish"}`);
+    console.log("Browser smoke passed: welcome title stays on the typing page.");
+    const navigationUrl = `http://127.0.0.1:${sourceServer.address().port}/tests/activity-navigation-browser.html`;
+    for (const [label, args] of [["desktop", []], ["mobile", ["--window-size=375,812"]]]) {
+      const navigation = await run(browser, browserArgs(navigationUrl, args),
+        { timeout: 20000, maxBuffer: 10 * 1024 * 1024 });
+      const navigationResult = navigation.stdout.match(/data-test-result="([^"]+)"/)?.[1];
+      assert.equal(navigationResult, "pass", `${label} activity navigation check: ${navigationResult || "did not finish"}`);
+    }
+    console.log("Browser smoke passed: activity positions and header resistance at desktop and mobile widths.");
   } finally {
     await new Promise(resolve => sourceServer.close(resolve));
   }

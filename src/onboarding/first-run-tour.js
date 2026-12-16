@@ -14,7 +14,7 @@ import {
   safelyWriteSeenState,
   setupPrimaryButtonContent,
 } from "./tour-copy.js";
-import { createWelcomeCardAnchor } from "./welcome-card-anchor.js";
+import { createWelcomeCardAnchor } from "./welcome-card-anchor.js?v=2026-12-16-welcome1";
 
 export { ONBOARDING_STORAGE_KEY };
 

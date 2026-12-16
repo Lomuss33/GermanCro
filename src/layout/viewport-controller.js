@@ -13,6 +13,7 @@ import {
   getScaledFontPx,
   hasResponsiveTypeProfileChanged,
 } from "./type-profiles.js";
+import { suspendPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-16-scroll1";
 import {
   answerGuideActionRowEl,
   answerGuideBodyEl,
@@ -482,6 +483,7 @@ function revealGameSurfaceForKeyboard() {
   }
 
   const behavior = prefersReducedMotion() ? "auto" : "smooth";
+  suspendPageScrollAssist();
   const remainingDelta = scrollScrollableElementBy(gameArea, delta, behavior);
   if (Math.abs(remainingDelta) < 2) {
     return;

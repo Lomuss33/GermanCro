@@ -3,6 +3,19 @@ import { prefersReducedEffects } from "./effects-preference.js";
 const PANEL_SNAP_FRACTION = 0.2;
 const PANEL_SNAP_MAX_DISTANCE = 180;
 const SCROLL_IDLE_DELAY = 420;
+const HEADER_REVEAL_EFFORT = 64;
+let programmaticScrollUntil = 0;
+
+// Programmatic activity alignment must not be followed by a second snap to a
+// neighbouring panel. User input can always interrupt this short grace period.
+export function suspendPageScrollAssist(duration = 1000) {
+  programmaticScrollUntil = performance.now() + duration;
+}
+
+export function shouldResistHeaderReveal({ startY, scrollY, headerBottom, effort = HEADER_REVEAL_EFFORT }) {
+  return Number.isFinite(startY) && Number.isFinite(scrollY) && Number.isFinite(headerBottom) &&
+    startY >= headerBottom && scrollY < headerBottom && scrollY < startY && startY - scrollY < effort;
+}
 
 export function readPageScrollY(windowRef, documentRef) {
   const root = documentRef.scrollingElement;
@@ -40,6 +53,8 @@ export function initPageScrollAssist({ targets, shouldPause = () => false }) {
   let isSnapping = false;
   let previousScrollY = readPageScrollY(window, document);
   let lastScrollDirection = 0;
+  let gestureStartY = null;
+  let lastGestureAt = 0;
 
   function getTargetPositions() {
     const scrollY = readPageScrollY(window, document);
@@ -60,9 +75,24 @@ export function initPageScrollAssist({ targets, shouldPause = () => false }) {
   }
 
   function settleScrollPosition() {
-    if (isSnapping || shouldPause() || document.hidden) return;
+    if (isSnapping || shouldPause() || document.hidden || performance.now() < programmaticScrollUntil) return;
 
     const scrollY = readPageScrollY(window, document);
+    const header = document.querySelector("#heroStage > .site-title-row");
+    const headerRect = header?.getBoundingClientRect();
+    const headerBottom = headerRect?.height ? scrollY + headerRect.bottom - (window.visualViewport?.offsetTop || 0) : NaN;
+    if (lastScrollDirection < 0 && shouldResistHeaderReveal({ startY: gestureStartY, scrollY, headerBottom })) {
+      gestureStartY = null;
+      isSnapping = true;
+      window.clearTimeout(snapReleaseTimer);
+      snapReleaseTimer = window.setTimeout(() => { isSnapping = false; }, 1000);
+      const options = { top: Math.ceil(headerBottom), behavior: prefersReducedEffects() ? "instant" : "smooth" };
+      const root = document.scrollingElement || document.documentElement;
+      if (root !== document.documentElement && typeof root.scrollTo === "function") root.scrollTo(options);
+      else window.scrollTo(options);
+      return;
+    }
+    gestureStartY = null;
     const target = findPanelSnapTarget(
       getTargetPositions(),
       scrollY,
@@ -100,6 +130,11 @@ export function initPageScrollAssist({ targets, shouldPause = () => false }) {
       event.target !== document.body
     ) return;
     const scrollY = readPageScrollY(window, document);
+    if (performance.now() < programmaticScrollUntil) {
+      gestureStartY = null;
+      previousScrollY = scrollY;
+      return;
+    }
     if (isSnapping) {
       previousScrollY = scrollY;
       return;
@@ -109,6 +144,27 @@ export function initPageScrollAssist({ targets, shouldPause = () => false }) {
     previousScrollY = scrollY;
     scheduleSettle();
   }
+
+  function beginGesture(event) {
+    if (event.target?.closest?.(".page-dock, #languageDock, #answer, #siteFooter")) return;
+    if (event.type === "wheel" && event.deltaY >= 0) {
+      gestureStartY = null;
+      return;
+    }
+    const now = performance.now();
+    if (gestureStartY === null || now - lastGestureAt > SCROLL_IDLE_DELAY) {
+      gestureStartY = readPageScrollY(window, document);
+    }
+    lastGestureAt = now;
+    programmaticScrollUntil = 0;
+    if (isSnapping) {
+      isSnapping = false;
+      window.clearTimeout(snapReleaseTimer);
+    }
+  }
+  document.addEventListener("wheel", beginGesture, { capture: true, passive: true });
+  document.addEventListener("touchstart", beginGesture, { capture: true, passive: true });
+  document.addEventListener("touchmove", () => { lastGestureAt = performance.now(); }, { capture: true, passive: true });
 
   // Capture sees both viewport/document scrolling and a body-root scroll on browsers
   // where body overflow rules create the effective page scroller.

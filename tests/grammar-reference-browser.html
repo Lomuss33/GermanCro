@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grammar reference browser check</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../color-polish.css">
+<style>#searchPanel { width: min(100%, 660px); }</style>
 <div id="searchPanel"><div id="grammarGrid"></div></div>
 <script type="module">
   import { renderGrammarReference } from "../src/grammar/reference-view.js";
@@ -15,14 +19,23 @@
       const toggle = root.querySelector(".grammar-reference-toggle");
       const topics = root.querySelector(".grammar-reference-topics");
       const lessons = [...topics.querySelectorAll("details.grammar-card")];
-      if (!toggle || !topics.hidden || toggle.getAttribute("aria-expanded") !== "false" ||
+      if (!toggle || topics.hidden || toggle.getAttribute("aria-expanded") !== "true" ||
           lessons.length !== locales[language].grammar.cards.length || lessons.some(lesson => lesson.open)) {
-        throw new Error(`${language}: lessons should start inside a closed topic list`);
+        throw new Error(`${language}: topic list should start open with its lessons closed`);
+      }
+      if (!toggle.closest("h2") || root.querySelector(".grammar-reference-intro > .grammar-reference-title") ||
+          !toggle.querySelector(".grammar-reference-toggle-title")?.textContent || !toggle.querySelector(".grammar-reference-toggle-description")?.textContent) {
+        throw new Error(`${language}: title and description should be inside the topic heading`);
+      }
+      if (toggle.scrollWidth > toggle.clientWidth + 1 || toggle.scrollHeight > toggle.clientHeight + 1) {
+        throw new Error(`${language}: topic heading content is clipped (${toggle.clientWidth}x${toggle.clientHeight}, ${toggle.scrollWidth}x${toggle.scrollHeight}, styles ${getComputedStyle(toggle).height}, ${getComputedStyle(toggle).whiteSpace})`);
       }
       toggle.click();
-      if (topics.hidden || toggle.getAttribute("aria-expanded") !== "true") {
-        throw new Error(`${language}: topic button did not open the list`);
+      if (!topics.hidden || toggle.getAttribute("aria-expanded") !== "false") {
+        throw new Error(`${language}: topic button did not close the list`);
       }
+      toggle.click();
+      if (topics.hidden || toggle.getAttribute("aria-expanded") !== "true") throw new Error(`${language}: topic button did not reopen the list`);
       lessons[0].querySelector("summary").click();
       await new Promise(resolve => setTimeout(resolve, 30));
       if (!lessons[0].open || !lessons[0].querySelector(".grammar-slider-mount")?.children.length) {
