@@ -32,9 +32,21 @@ jobs:
         run: |
           set -euo pipefail
           jdk_path="${JAVA_HOME:-}"
-          android_sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          android_sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           if [ -z "$jdk_path" ] || [ -z "$android_sdk" ]; then
             echo "JAVA_HOME and ANDROID_HOME or ANDROID_SDK_ROOT must be set." >&2
+            exit 1
+          fi
+
+          SDK_DIR="$android_sdk"
+          if [ ! -d "$SDK_DIR/cmdline-tools/latest" ]; then
+            LATEST_CT=$(ls -d "$SDK_DIR"/cmdline-tools/* 2>/dev/null | head -n 1 || true)
+            if [ -n "$LATEST_CT" ]; then
+              ln -sfn "$LATEST_CT" "$SDK_DIR/cmdline-tools/latest"
+            fi
+          fi
+          if [ ! -d "$SDK_DIR/cmdline-tools/latest" ]; then
+            echo "Android SDK command-line tools were not found in $SDK_DIR/cmdline-tools." >&2
             exit 1
           fi
 
@@ -84,7 +96,7 @@ jobs:
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: npx --yes @bubblewrap/cli@1.28.1 build --manifest=. --skipPwaValidation --signingKeyPath=./android.keystore --signingKeyAlias=germancro
+        run: npx --yes @bubblewrap/cli@1.28.1 build --manifest=twa-manifest.json --skipPwaValidation --signingKeyPath=./android.keystore --signingKeyAlias=germancro
 
       - name: Upload bundle and first-build keystore
         if: steps.keystore.outputs.generated == 'true'
