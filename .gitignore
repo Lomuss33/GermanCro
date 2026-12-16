@@ -1,4 +1,5 @@
 node_modules/
 build/
 .refactor-baseline/
+android.keystore
 

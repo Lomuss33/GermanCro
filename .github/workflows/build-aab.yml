@@ -1,0 +1,95 @@
+name: build-aab
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
+
+      - name: Configure signing key
+        id: keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
+            echo "ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_PASSWORD secrets are required." >&2
+            exit 1
+          fi
+
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/android.keystore
+            echo "generated=false" >> "$GITHUB_OUTPUT"
+          else
+            keytool -genkeypair -noprompt \
+              -keystore android/android.keystore \
+              -storepass "$ANDROID_KEYSTORE_PASSWORD" \
+              -alias germancro \
+              -keypass "$ANDROID_KEY_PASSWORD" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=GerManCro, OU=Android, O=GerManCro, L=Unknown, ST=Unknown, C=HR"
+            echo "generated=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configure Bubblewrap toolchain
+        run: |
+          npx --yes @bubblewrap/cli@1.28.1 updateConfig \
+            --jdkPath="$JAVA_HOME" \
+            --androidSdkPath="$ANDROID_HOME"
+
+      - name: Update Android project
+        working-directory: android
+        run: npx --yes @bubblewrap/cli@1.28.1 update --manifest=. --skipVersionUpgrade
+
+      - name: Build signed Android App Bundle
+        working-directory: android
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: npx --yes @bubblewrap/cli@1.28.1 build --manifest=. --skipPwaValidation --signingKeyPath=./android.keystore --signingKeyAlias=germancro
+
+      - name: Upload bundle and first-build keystore
+        if: steps.keystore.outputs.generated == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-aab-and-signing-keystore
+          path: |
+            android/app-release-bundle.aab
+            android/android.keystore
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload bundle
+        if: steps.keystore.outputs.generated != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-aab
+          path: android/app-release-bundle.aab
+          if-no-files-found: error
+          retention-days: 7
