@@ -49,6 +49,9 @@ jobs:
             echo "Android SDK command-line tools were not found in $SDK_DIR/cmdline-tools." >&2
             exit 1
           fi
+          if [ ! -e "$SDK_DIR/tools" ] && [ ! -L "$SDK_DIR/tools" ]; then
+            ln -s "$SDK_DIR/cmdline-tools/latest" "$SDK_DIR/tools"
+          fi
 
           mkdir -p "$HOME/.bubblewrap"
           cat > "$HOME/.bubblewrap/config.json" <<EOF
