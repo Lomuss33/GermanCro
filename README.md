@@ -1,4 +1,16 @@
-# GermanCro
+# Germancro
+
+**Learn German by typing it — [try it live at germancro.live](https://germancro.live).**
+
+Germancro shows you a Croatian (or English) prompt, you type the German answer, and you get live character-by-character feedback — so spelling and endings stick, not just recognition.
+
+- **1,059 cards across 15 topics** — from everyday basics to IT network, IT operations, and workplace German
+- **Built for Croatian speakers** who need German for work, school, and daily life in Germany, with English support
+- **Free in the browser**, no account needed; Android version in preparation for Google Play ("Nauci njemacki Germancro")
+
+Built by [Lovro Musić](https://lovro.info), an automation technician and engineering informatics student at THM Gießen working on digital learning systems — Germancro is where that meets language learning.
+
+---
 
 ## Development and production
 
@@ -15,7 +27,7 @@ performance safeguards and deployment. `dist/` is a preserved historical snapsho
 new releases should use the generated `build/` directory. For Android and Google
 Play packaging, see the [release guide](docs/ANDROID-RELEASE.md).
 
-GermanCro is a browser-based German trainer with Croatian and English support. The learner sees two prompt languages, types the German answer, and gets live character-by-character feedback.
+Germancro is a browser-based German trainer with Croatian and English support. The learner sees two prompt languages, types the German answer, and gets live character-by-character feedback.
 
 ## Current card model
 
@@ -172,4 +184,4 @@ If the new taxonomy value does not exist in all three places, cards using it wil
 
 ## Screenshot
 
-![GermanCro full-page screenshot](image.png)
+![Germancro full-page screenshot](image.png)
