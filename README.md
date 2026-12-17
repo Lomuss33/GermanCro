@@ -1,14 +1,14 @@
 # Germancro
 
-**Learn German by typing it — [try it live at germancro.live](https://germancro.live).**
+**Learn German, Croatian and English by typing — [try it live at germancro.live](https://germancro.live).**
 
-Germancro shows you a Croatian (or English) prompt, you type the German answer, and you get live character-by-character feedback — so spelling and endings stick, not just recognition.
+Germancro shows you a prompt in one language, you type the answer in another — German, Croatian and English, in any direction you choose — and you get live character-by-character feedback, so spelling and endings stick, not just recognition.
 
 - **1,059 cards across 15 topics** — from everyday basics to IT network, IT operations, and workplace German
-- **Built for Croatian speakers** who need German for work, school, and daily life in Germany, with English support
+- **Three languages, any direction** — German, Croatian and English, for work, school, and daily life
 - **Free in the browser**, no account needed; Android version in preparation for Google Play ("Nauci njemacki Germancro")
 
-Built by [Lovro Musić](https://lovro.info), an automation technician and engineering informatics student at THM Gießen working on digital learning systems — Germancro is where that meets language learning.
+Built by [Lovro Musić](https://lovro.info).
 
 ---
 
