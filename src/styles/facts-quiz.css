@@ -2615,3 +2615,139 @@ body[data-page="quiz"] .facts-quiz .fq-ask:not(#_):not(#_) {
   font-size: 15px;
   letter-spacing: .12em;
 }
+
+/* ── Compact quiz: tighter buffers for a phone-sized overview ────────── */
+/* The blocks sit closer together and the top/bottom padding lives at the
+   block edges instead of between them, so the whole game fits a screen. */
+body .facts-panel #factsContent > .facts-quiz:not(#_):not(#_):not(#_) {
+  row-gap: 0;
+}
+
+.facts-quiz .fq-stats:not(#_):not(#_):not(#_) {
+  gap: 8px;
+  padding: 6px 12px 4px;
+}
+
+.facts-quiz .fq-stats-right:not(#_):not(#_):not(#_) {
+  gap: 14px;
+}
+
+.facts-quiz .fq-progress:not(#_):not(#_):not(#_) {
+  padding: 0 12px;
+}
+
+.facts-quiz .fq-card:not(#_):not(#_):not(#_) {
+  gap: 8px;
+  padding: 8px 12px 10px;
+}
+
+.facts-quiz .fq-reveal:not(#_):not(#_):not(#_) {
+  gap: 6px;
+  padding: 8px 12px 6px;
+}
+
+body .facts-panel #factsContent > .fq-settings:not(#_):not(#_):not(#_) {
+  gap: 8px;
+}
+
+@media (max-width: 620px) {
+  .facts-quiz .fq-card:not(#_):not(#_):not(#_) {
+    gap: 7px;
+    padding: 7px 9px 9px;
+  }
+
+  .facts-quiz .fq-stats:not(#_):not(#_):not(#_) {
+    padding: 5px 9px 3px;
+  }
+}
+
+/* ── Fused quiz: one continuous block, no buffers between sections ───── */
+body .facts-panel #factsContent > .facts-quiz:not(#_):not(#_):not(#_):not(#_) {
+  border-bottom: 0;
+}
+
+.facts-quiz .fq-stats:not(#_):not(#_):not(#_):not(#_) {
+  padding: 6px 12px 0;
+}
+
+.facts-quiz .fq-card:not(#_):not(#_):not(#_):not(#_) {
+  gap: 4px;
+  padding: 2px 12px 8px;
+}
+
+.facts-quiz .fq-reveal:not(#_):not(#_):not(#_):not(#_) {
+  gap: 4px;
+  padding: 6px 12px 4px;
+}
+
+body .facts-panel #factsContent > .fq-settings:not(#_):not(#_):not(#_) {
+  margin: 0;
+  border-top: 0;
+  gap: 8px;
+}
+
+@media (max-width: 620px) {
+  .facts-quiz .fq-card:not(#_):not(#_):not(#_):not(#_) {
+    gap: 4px;
+    padding: 2px 9px 7px;
+  }
+}
+
+/* ── No right-edge overflow on narrow screens ────────────────────────── */
+/* Single-column grids size to their widest child's min-content; these
+   overrides let every quiz column shrink to the viewport instead. */
+body .facts-panel #factsContent > .facts-quiz:not(#_):not(#_):not(#_):not(#_):not(#_) {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.facts-quiz .fq-stats:not(#_):not(#_):not(#_):not(#_):not(#_),
+.facts-quiz .fq-progress:not(#_):not(#_):not(#_):not(#_):not(#_),
+.facts-quiz .fq-card:not(#_):not(#_):not(#_):not(#_):not(#_),
+body .facts-panel #factsContent > .fq-settings:not(#_):not(#_):not(#_):not(#_):not(#_) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.facts-quiz .fq-stats:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+.facts-quiz .fq-stats-right:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* Nested single-column grids must shrink too, or the question header
+   (ask + timer + retry) forces the whole card wide. */
+.facts-quiz .fq-card:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.facts-quiz .fq-clues:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.facts-quiz .fq-reveal:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.facts-quiz .fq-clues-head:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+  min-width: 0;
+}
+
+.facts-quiz .fq-ask:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 620px) {
+  .facts-quiz .fq-ask:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    font-size: 13.5px;
+    letter-spacing: .08em;
+  }
+}

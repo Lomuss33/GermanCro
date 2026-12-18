@@ -442,3 +442,69 @@ body[data-page="quiz"] #factsPanel .facts-mode-toggle:is(.is-quiz, .is-compare, 
   padding: 8px clamp(8px, 1.8vw, 14px) !important;
   gap: 8px;
 }
+
+/* The quiz is one continuous surface: adjoining sections share their edges
+   and their existing borders serve as separators. */
+body[data-page="quiz"] #factsPanel #factsContent > .facts-quiz:not(#_):not(#_):not(#_),
+body[data-page="quiz"] #factsPanel #factsContent > .fq-settings:not(#_):not(#_):not(#_) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+body[data-page="quiz"] #factsPanel #factsContent > .facts-quiz:not(#_):not(#_):not(#_) {
+  padding: 0;
+  gap: 0;
+}
+body[data-page="quiz"] #factsPanel #factsContent > .fq-settings:not(#_):not(#_):not(#_) {
+  border-top: 1px solid var(--activity-line);
+}
+body[data-page="quiz"] #factsContent .facts-quiz :is(.fq-progress, .fq-card):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0;
+}
+body[data-page="quiz"] #factsContent .facts-quiz .fq-card:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+  gap: 0;
+}
+body[data-page="quiz"] #factsContent .facts-quiz :is(.fq-clues, .fq-options, .fq-reveal):not(#_):not(#_):not(#_) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-shadow: none !important;
+}
+/* Let the statistics and settings grow vertically when translated labels or
+   player controls need another line on small phones. */
+body[data-page="quiz"] #factsContent .facts-quiz .fq-stats:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+  height: auto;
+  min-height: 35px;
+}
+body[data-page="quiz"] #factsContent :is(.fq-settings, .fq-set-field, .fq-set-counts, .fq-set-head, .fq-set-side, .fq-set-switches, .fq-set-segs, .fq-set-name-list, .fq-options, .fq-reveal-body, .fq-r-facts) {
+  min-width: 0;
+}
+@media (max-width: 380px) {
+  body[data-page="quiz"] #factsContent .facts-quiz .fq-clues-head {
+    height: auto;
+    min-height: 30px;
+    gap: 6px;
+  }
+  body[data-page="quiz"] #factsContent .facts-quiz .fq-ask:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    white-space: normal;
+    overflow: visible;
+    line-height: 1.2;
+  }
+  body[data-page="quiz"] #factsContent .fq-set-head {
+    height: auto;
+    min-height: 30px;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  body[data-page="quiz"] #factsContent .fq-set-field { --s-label: 72px; }
+  body[data-page="quiz"] #factsContent :is(.fq-set-label, .fq-set-level-hint, .fq-set-mode-name, .fq-set-switch-name, .fq-set-switch-hint) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+  }
+  body[data-page="quiz"] #factsContent .fq-r-fact { padding-inline: 3px; }
+}

@@ -96,6 +96,12 @@ if (!browser) {
     const quizResult = quiz.stdout.match(/data-test-result="([^"]+)"/)?.[1];
     assert.equal(quizResult, "pass", `Quiz continuation check: ${quizResult || "did not finish"}`);
     console.log("Browser smoke passed: delayed quiz continuation and independent controls.");
+    const layoutUrl = `http://127.0.0.1:${sourceServer.address().port}/tests/quiz-layout-matrix-browser.html`;
+    const layout = await run(browser, browserArgs(layoutUrl),
+      { timeout: 20000, maxBuffer: 10 * 1024 * 1024 });
+    const layoutResult = layout.stdout.match(/data-test-result="([^"]+)"/)?.[1];
+    assert.equal(layoutResult, "pass", `Quiz layout width check: ${layoutResult || "did not finish"}`);
+    console.log("Browser smoke passed: fused quiz layout at narrow and desktop widths in three languages.");
     const appearanceUrl = `http://127.0.0.1:${sourceServer.address().port}/tests/footer-appearance-browser.html`;
     for (const [label, args] of [["desktop", []], ["mobile", ["--window-size=375,812"]]]) {
       const appearance = await run(browser, browserArgs(appearanceUrl, args),

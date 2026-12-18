@@ -858,7 +858,7 @@ body .facts-panel .facts-blind-deck .facts-reveal-btn.is-done:not(#_):not(#_) {
 }
 
 /* Hidden names: a solid striped bar, not a blur you can half read. */
-body .facts-panel.is-blind #factsContent:not(.is-revealed) :is(.facts-view-name, .facts-card[data-blind] .facts-card-value,
+body .facts-panel.is-blind #factsContent:not(.is-revealed) :is(.facts-view-name, .facts-card[data-blind]:not(.is-clue) .facts-card-value,
   .facts-compare-name, .facts-compare-capital, .facts-compare-scale-name):not(#_) {
   filter: none !important;
   opacity: 1 !important;
@@ -871,7 +871,7 @@ body .facts-panel.is-blind #factsContent:not(.is-revealed) :is(.facts-view-name,
   background-clip: border-box !important;
 }
 
-body .facts-panel.is-blind #factsContent:not(.is-revealed) :is(.facts-view-name, .facts-card[data-blind] .facts-card-value):not(#_) * {
+body .facts-panel.is-blind #factsContent:not(.is-revealed) :is(.facts-view-name, .facts-card[data-blind]:not(.is-clue) .facts-card-value):not(#_) * {
   color: transparent !important;
   -webkit-text-fill-color: transparent;
   text-shadow: none !important;

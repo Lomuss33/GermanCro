@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Quiz layout width checks</title>
+<body>
+<script type="module">
+try {
+  for (const width of [280, 320, 375, 768]) {
+    const frame = document.createElement("iframe");
+    frame.style.cssText = `width:${width}px;height:800px;border:0`;
+    frame.src = "./quiz-layout-browser.html";
+    document.body.append(frame);
+    await new Promise((resolve, reject) => {
+      let attempts = 0;
+      const check = () => {
+        const result = frame.contentDocument?.body?.dataset.testResult;
+        if (result === "pass") return resolve();
+        if (result?.startsWith("fail:")) return reject(new Error(`${width}px: ${result}`));
+        if (++attempts > 100) return reject(new Error(`${width}px: check did not finish`));
+        setTimeout(check, 30);
+      };
+      frame.addEventListener("load", check, { once: true });
+    });
+    frame.remove();
+  }
+  document.body.dataset.testResult = "pass";
+} catch (error) {
+  document.body.dataset.testResult = `fail: ${error.message}`;
+}
+</script>
+</body>

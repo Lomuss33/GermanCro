@@ -18,7 +18,7 @@ import { holdScroll } from "../ui/scroll-floor.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { lookupFactTerm } from "./fact-terms.js";
-import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js";
+import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-18-countries1";
 import { createFactsComparisonRenderer } from "./compare-view.js";
 import { createCountryQuiz } from "./country-quiz.js?v=2026-12-17-pin2";
 import { STATE_NAMES } from "./compare-geo.js";
@@ -1038,7 +1038,24 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     factsPicks.splice(0, factsPicks.length, pick);
     factsMode = pick.list;
     renderFactsSelection();
+    dealBlindClues();
     scrollFactsContentIntoView();
+  }
+
+  // Blind: most values stay hidden; a random few become readable clues each
+  // round, so the flag, the labels and the given facts lead the guess.
+  function dealBlindClues() {
+    if (!factsBlindOn || !factsContentEl) {
+      return;
+    }
+    const cards = [...factsContentEl.querySelectorAll(".facts-card[data-blind]")];
+    cards.forEach((card) => card.classList.remove("is-clue"));
+    if (!cards.length) {
+      return;
+    }
+    const count = 1 + Math.floor(Math.random() * Math.min(3, cards.length));
+    const shuffled = cards.slice().sort(() => Math.random() - 0.5);
+    shuffled.slice(0, count).forEach((card) => card.classList.add("is-clue"));
   }
 
   // Both picks, either order: a reveal holds while they stay on screen.

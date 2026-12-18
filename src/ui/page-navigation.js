@@ -3,9 +3,9 @@ import { isActivityHeaderHidden, scrollToActivity } from "./activity-scroll.js?v
 const pages = new Set(["typing", "reading", "quiz"]);
 const buttons = [...document.querySelectorAll("[data-page-link]")];
 const labels = {
-  de: { typing: "Tippen", reading: "Lesen", quiz: "Quiz", nav: "Bereiche", selected: "ausgewählt" },
-  en: { typing: "Typing", reading: "Reading", quiz: "Quiz", nav: "Activities", selected: "selected" },
-  hr: { typing: "Tipkanje", reading: "Čitanje", quiz: "Kviz", nav: "Aktivnosti", selected: "odabrano" },
+  de: { typing: "Tippen", reading: "Lesen", quiz: "Länder", nav: "Bereiche", selected: "ausgewählt" },
+  en: { typing: "Typing", reading: "Reading", quiz: "Countries", nav: "Activities", selected: "selected" },
+  hr: { typing: "Tipkanje", reading: "Čitanje", quiz: "Zemlje", nav: "Aktivnosti", selected: "odabrano" },
 };
 let quizVisited = false;
 let typingEntered = false;

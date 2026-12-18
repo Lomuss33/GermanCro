@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz layout browser check</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../color-polish.css">
+<style>
+  body { margin: 0; padding: 0; }
+  body #factsPanel { width: 100%; padding-inline: 0; }
+  #factsContent *, #factsContent *::before, #factsContent *::after { animation: none !important; transition: none !important; }
+</style>
+<body data-page="quiz" data-learning-mode="de">
+<div id="factsPanel" class="facts-panel"><div id="factsContent"></div></div>
+<script type="module">
+import { createCountryQuiz } from "../src/facts/country-quiz.js";
+const scalar = v => String(v ?? "");
+const entries = [
+  { id: "one", name: "One", capital: "Alpha", population: "1000", area_km2: "10" },
+  { id: "two", name: "Two", capital: "Beta", population: "2000", area_km2: "20" },
+  { id: "three", name: "Three", capital: "Gamma", population: "3000", area_km2: "30" },
+  { id: "four", name: "Four", capital: "Delta", population: "4000", area_km2: "40" },
+];
+let quiz;
+try {
+  const locales = await (await fetch("../locales.json")).json();
+  for (const language of ["de", "en", "hr"]) {
+    document.body.dataset.learningMode = language;
+    const t = key => key.split(".").reduce((o, part) => o?.[part], locales[language]) ?? key;
+    localStorage.setItem("germancro.factsQuizSettings", JSON.stringify({ players: 4, speed: false, auto: false }));
+    quiz = createCountryQuiz({ t, translator: { translateFactScalar: scalar, translateFactQuantity: scalar, translateFactYear: scalar, translateFactList: v => v }, contentEl: document.getElementById("factsContent"), getEntries: () => entries, getLabel: (_list, e) => e.name, getNameIn: (_lang, _list, e) => e.name, getFlag: () => null, getTargetLanguage: () => language, prefersReducedEffects: () => true });
+    quiz.show("germany");
+    const root = document.getElementById("factsContent");
+    const bounds = root.getBoundingClientRect();
+    const blocks = [".fq-clues", ".fq-options", ".fq-reveal", ".fq-settings"].map(s => root.querySelector(s).getBoundingClientRect());
+    if (blocks.some((b, i) => i && Math.abs(b.top - blocks[i - 1].bottom) > 1)) throw new Error(`${language}: quiz sections have a gap`);
+    const overflowing = [...root.querySelectorAll("button, input, .fq-stats, .fq-players, .fq-ask, .fq-set-field, .fq-set-head, .fq-set-switches")].find(e => {
+      const r = e.getBoundingClientRect();
+      return r.width > 0 && (r.left < bounds.left - 1 || r.right > bounds.right + 1);
+    });
+    if (overflowing) throw new Error(`${language}: ${overflowing.className} overflows at ${innerWidth}px`);
+    const question = root.querySelector(".fq-ask");
+    if (question.scrollWidth > question.clientWidth + 1) throw new Error(`${language}: question text is clipped at ${innerWidth}px`);
+    quiz.stop();
+  }
+  document.body.dataset.testResult = "pass";
+} catch (error) {
+  quiz?.stop();
+  document.body.dataset.testResult = `fail: ${error.message}`;
+}
+</script>
+</body>
+</html>

@@ -79,11 +79,15 @@ try {
   for (const selector of [".facts-intro", ".fq-stats", ".fq-settings"]) {
     if (!getComputedStyle(document.querySelector(selector)).backgroundImage.includes("gradient")) throw new Error(`${selector}: missing group backing`);
   }
-  const edges = [".facts-intro-modes", ".facts-mode-switch", ".fq-clues", ".fq-options", ".fq-reveal", ".fq-set-head", ".fq-set-levels", ".fq-set-field"].map(selector => {
-    const rect = document.querySelector(selector).getBoundingClientRect();
-    return { selector, left: rect.left, right: rect.right };
-  });
-  if (edges.some(edge => Math.abs(edge.left - edges[0].left) > 2 || Math.abs(edge.right - edges[0].right) > 2)) throw new Error(`Quiz content edges differ: ${JSON.stringify(edges)}`);
+  for (const selectors of [[".facts-intro-modes", ".facts-mode-switch", ".fq-set-head", ".fq-set-levels", ".fq-set-field"], [".facts-quiz", ".fq-clues", ".fq-options", ".fq-reveal", ".fq-settings"]]) {
+    const edges = selectors.map(selector => {
+      const rect = document.querySelector(selector).getBoundingClientRect();
+      return { selector, left: rect.left, right: rect.right };
+    });
+    if (edges.some(edge => Math.abs(edge.left - edges[0].left) > 2 || Math.abs(edge.right - edges[0].right) > 2)) throw new Error(`Quiz content edges differ: ${JSON.stringify(edges)}`);
+  }
+  const sections = [".fq-clues", ".fq-options", ".fq-reveal", ".fq-settings"].map(selector => document.querySelector(selector).getBoundingClientRect());
+  if (sections.some((rect, index) => index > 0 && Math.abs(rect.top - sections[index - 1].bottom) > 1)) throw new Error("Quiz sections are not connected");
   document.body.dataset.page = "typing";
   document.body.classList.add("has-promoted-onboarding-title");
   for (const selector of [".cat-panel-bottom-actions", "#searchToolsPanel"]) {
