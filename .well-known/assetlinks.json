@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.Lomuss33.germancro",
+      "sha256_cert_fingerprints":
+        ["2C:8C:31:45:8B:72:78:07:11:4E:13:6C:5F:27:76:0A:4E:DA:EE:E1:A3:75:A8:CE:66:1F:70:3A:F5:50:56:FC"]
+    }
+  }
+]
