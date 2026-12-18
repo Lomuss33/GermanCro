@@ -129,12 +129,18 @@ function radio(className, checked, focusId) {
 // waiting rules. record: the best score for these settings, or null.
 export function renderQuizSettings({ t, settings, pending, record, onChange, onName, onRestart }) {
   const panel = node("section", "fq-settings");
+  panel.dataset.onboardingTarget = "quiz-settings";
   panel.setAttribute("aria-label", t("facts.quiz.settings"));
 
-  // Head: one line, always the same height. Right side: the "next round"
-  // note with a restart, or the record for these settings.
+  // Head: one line, always the same height. Then the tutorial control, and
+  // on the right the "next round" note with a restart, or the record for
+  // these settings.
   const head = node("div", "fq-set-head");
   head.appendChild(node("h3", "fq-set-title", t("facts.quiz.settings")));
+  const tutorial = node("button", "tutorial-replay-btn fq-tutorial-btn", t("facts.quiz.tutorial"));
+  tutorial.type = "button";
+  tutorial.setAttribute("aria-label", t("facts.quiz.tutorialAria"));
+  head.appendChild(tutorial);
   const side = node("div", "fq-set-side");
   if (pending) {
     const note = node("span", "fq-set-note");

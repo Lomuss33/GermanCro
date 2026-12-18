@@ -912,6 +912,8 @@
         "low": "Nächstes Mal! 🍀",
         "newBest": "Neuer Rekord!",
         "correct": "Richtig",
+        "tutorial": "Tutorial",
+        "tutorialAria": "Kurze Einführung in das Quiz öffnen",
         "tips": "Tipps",
         "bestStreak": "Beste Serie",
         "time": "Zeit",
@@ -1004,6 +1006,58 @@
           "body": "Wähle unten Schwierigkeit, Rundengröße und Kategorien. Mit „Neues Spiel“ startest du eine neue Runde."
         }
       },
+      "reading": {
+        "steps": {
+          "search": {
+            "title": "Finde jedes Thema",
+            "body": "Suche in echten Wikipedia-Texten oder starte direkt mit einem Vorschlag aus den Listen darunter."
+          },
+          "results": {
+            "title": "Wähle einen Text",
+            "body": "Vorschläge oder Suchergebnisse – jeder Text ist ein echter Artikel in deiner Lernsprache. Öffne einen – danach tippst du Wörter an, um ihre Bedeutung zu sehen."
+          },
+          "levels": {
+            "title": "Stelle dein Niveau ein",
+            "body": "Leicht zeigt nur einfache Sätze, Mittel mischt, Alle zeigt alles. Mit „Alle aufklappen“ liest du den ganzen Artikel auf einmal."
+          },
+          "sections": {
+            "title": "Ein Artikel, viele Abschnitte",
+            "body": "Jeder Abschnitt zeigt Länge, Lesezeit und Stufen. Tippe auf den Titel, um ihn auf- oder zuzuklappen."
+          },
+          "words": {
+            "title": "Tippe auf ein Wort",
+            "body": "Jedes Wort ist antippbar: Wortart, Formen und Übersetzung erscheinen in einer kleinen Karte – so lernst du beim Lesen."
+          },
+          "grammar": {
+            "title": "Grammatik nachschlagen",
+            "body": "Unter den Texten liegt die Grammatik-Referenz: Filtere nach Stufen, klappe ein Thema auf und lerne Regeln mit Tabellen und Beispielen."
+          }
+        }
+      },
+      "quiz": {
+        "steps": {
+          "modes": {
+            "title": "Drei Spielarten",
+            "body": "Quiz: erst raten, dann mehr erfahren. Vergleich: zwei Orte direkt nebeneinander. Blind: Namen verdeckt – erkennst du das Land anhand der Fakten?"
+          },
+          "lists": {
+            "title": "Wähle die Region",
+            "body": "Deutschland, Europa, Asien, Afrika, Amerika oder Welt – darunter legst du fest, welche Staaten gefragt werden."
+          },
+          "question": {
+            "title": "Eine Frage, drei Antworten",
+            "body": "Hinweise helfen: Der zweite Hinweis kostet einen Punkt (T). Antworte mit A–C oder durch Antippen. Im Tempomodus läuft die Uhr."
+          },
+          "answer": {
+            "title": "Erst lesen, dann weiter",
+            "body": "Nach der Antwort bleibt kurz Zeit zum Lesen – dann tippe oder klicke irgendwo für die nächste Frage. Falsche Antworten zeigen den richtigen Ort mit Fakten. Überspringen mit S."
+          },
+          "settings": {
+            "title": "Stelle deine Runde ein",
+            "body": "Schwierigkeit, Fragenzahl, 1–4 Spieler, Antwortformat (Name & Flagge, nur Name, nur Flagge), Tempo und Auto-Weiter – der Rekord gilt je Einstellung."
+          }
+        }
+      },
       "feedback": {
         "correct": "Richtig",
         "next": "Als Nächstes",
@@ -1017,7 +1071,8 @@
         "skip": "Tour überspringen",
         "start": "Loslegen",
         "replay": "Tutorial",
-        "settings": "Einstellungen öffnen"
+        "settings": "Einstellungen öffnen",
+        "done": "Fertig"
       }
     },
     "footer": {
@@ -1935,6 +1990,8 @@
         "low": "Idući put! 🍀",
         "newBest": "Novi rekord!",
         "correct": "Točno",
+        "tutorial": "Vodič",
+        "tutorialAria": "Otvori vodič kroz kviz",
         "tips": "Savjeti",
         "bestStreak": "Najbolji niz",
         "time": "Vrijeme",
@@ -2027,6 +2084,58 @@
           "body": "U postavkama ispod odaberi težinu, broj kartica i kategorije. Pritisni „Nova igra“ za pokretanje nove runde."
         }
       },
+      "reading": {
+        "steps": {
+          "search": {
+            "title": "Pronađi bilo koju temu",
+            "body": "Pretraži prave tekstove s Wikipedije ili kreni odmah uz prijedlog s popisa ispod."
+          },
+          "results": {
+            "title": "Odaberi tekst",
+            "body": "Prijedlozi ili rezultati pretrage – svaki je tekst pravi članak na jeziku koji učiš. Otvori jedan – a zatim dodirni riječi da vidiš što znače."
+          },
+          "levels": {
+            "title": "Postavi svoju razinu",
+            "body": "Lako prikazuje samo jednostavne rečenice, Srednje miješa, Sve prikazuje sve. „Otvori sve“ razotkriva cijeli članak odjednom."
+          },
+          "sections": {
+            "title": "Jedan članak, više odjeljaka",
+            "body": "Svaki odjeljak pokazuje duljinu, vrijeme čitanja i razine. Dodirni naslov za otvaranje ili zatvaranje."
+          },
+          "words": {
+            "title": "Dodirni bilo koju riječ",
+            "body": "Svaka je riječ dodiriva: mala kartica pokazuje vrstu riječi, oblike i prijevod – učiš dok čitaš."
+          },
+          "grammar": {
+            "title": "Provjeri gramatiku",
+            "body": "Ispod tekstova je gramatički priručnik: filtriraj po razinama, otvori temu i uči pravila uz tablice i primjere."
+          }
+        }
+      },
+      "quiz": {
+        "steps": {
+          "modes": {
+            "title": "Tri načina igre",
+            "body": "Kviz: prvo pogodi, zatim saznaj više. Usporedba: dva mjesta jedan uz drugo. Slijepo: imena skrivena – prepoznaješ li zemlju po činjenicama?"
+          },
+          "lists": {
+            "title": "Odaberi regiju",
+            "body": "Njemačka, Europa, Azija, Afrika, Amerika ili Svijet – ispod odlučuješ koje će se države pitati."
+          },
+          "question": {
+            "title": "Jedno pitanje, tri odgovora",
+            "body": "Savjeti pomažu: drugi savjet košta jedan bod (T). Odgovaraj tipkama A–C ili dodirom. U brzom modu ide vrijeme."
+          },
+          "answer": {
+            "title": "Prvo pročitaj, pa nastavi",
+            "body": "Nakon odgovora imaš trenutak za čitanje – zatim dodirni ili klikni bilo gdje za sljedeće pitanje. Pogrešni odgovori pokazuju točno mjesto s činjenicama. Preskoči sa S."
+          },
+          "settings": {
+            "title": "Postavi svoju rundu",
+            "body": "Težina, broj pitanja, 1–4 igrača, format odgovora (ime i zastava, samo ime, samo zastava), tempo i automatski nastavak – rekord se čuva po postavci."
+          }
+        }
+      },
       "feedback": {
         "correct": "Točno",
         "next": "Sljedeće",
@@ -2040,7 +2149,8 @@
         "skip": "Preskoči vodič",
         "start": "Kreni",
         "replay": "Vodič",
-        "settings": "Otvori postavke"
+        "settings": "Otvori postavke",
+        "done": "Gotovo"
       }
     },
     "footer": {
@@ -2962,6 +3072,8 @@
         "low": "Next time! 🍀",
         "newBest": "New best!",
         "correct": "Correct",
+        "tutorial": "Tutorial",
+        "tutorialAria": "Open the quiz tour",
         "tips": "Tips",
         "bestStreak": "Best streak",
         "time": "Time",
@@ -3054,6 +3166,58 @@
           "body": "Use the settings below to choose the difficulty, round size, and categories. Press New game to start a fresh round."
         }
       },
+      "reading": {
+        "steps": {
+          "search": {
+            "title": "Find any topic",
+            "body": "Search real Wikipedia texts, or start straight from one of the suggestions below."
+          },
+          "results": {
+            "title": "Pick a text",
+            "body": "Suggestions or search results – every text is a real article in your learning language. Open one – then tap words to see what they mean."
+          },
+          "levels": {
+            "title": "Set your level",
+            "body": "Easy shows only simple sentences, Medium mixes, All shows everything. “Open all” unfolds the whole article at once."
+          },
+          "sections": {
+            "title": "One article, many sections",
+            "body": "Each section shows its length, reading time and levels. Tap its title to fold it open or closed."
+          },
+          "words": {
+            "title": "Tap any word",
+            "body": "Every word is tappable: a small card shows the word kind, its forms and the translation – you learn while you read."
+          },
+          "grammar": {
+            "title": "Look up grammar",
+            "body": "Below the texts is the grammar reference: filter by level, open a topic and learn the rules with tables and examples."
+          }
+        }
+      },
+      "quiz": {
+        "steps": {
+          "modes": {
+            "title": "Three ways to play",
+            "body": "Quiz: guess first, then learn more. Compare: two places side by side. Blind: names hidden – can you recognise the country from the facts?"
+          },
+          "lists": {
+            "title": "Pick the region",
+            "body": "Germany, Europe, Asia, Africa, Americas or World – below it, choose which states or countries are asked."
+          },
+          "question": {
+            "title": "One question, three answers",
+            "body": "Clues help: the second hint costs a point (T). Answer with A–C or by tapping. In speed mode the clock is running."
+          },
+          "answer": {
+            "title": "Read first, then continue",
+            "body": "After answering you get a moment to read – then tap or click anywhere for the next question. Wrong answers show the correct place with its facts. Skip with S."
+          },
+          "settings": {
+            "title": "Set up your round",
+            "body": "Difficulty, number of questions, 1–4 players, answer format (name & flag, name only, flag only), tempo and auto-continue – your best score is kept per setting."
+          }
+        }
+      },
       "feedback": {
         "correct": "Correct",
         "next": "Up next",
@@ -3067,7 +3231,8 @@
         "skip": "Skip tour",
         "start": "Start learning",
         "replay": "Tutorial",
-        "settings": "Open settings"
+        "settings": "Open settings",
+        "done": "Got it"
       }
     },
     "footer": {

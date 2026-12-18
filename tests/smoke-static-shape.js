@@ -268,9 +268,9 @@ assert(
   "Keyboard mode must not resize the game: the hero, card, prompt and answer keep their closed-keyboard layout",
 );
 assert(
-  tourSource.includes('else if (reason !== "settings")') &&
+  tourSource.includes('else if (reason !== "settings" && closingActivity === "typing")') &&
     appSource.includes('settingsPanel?.querySelector("button:not(:disabled), input:not(:disabled)")?.focus({ preventScroll: true });'),
-  "Opening settings from onboarding must keep focus in settings rather than returning to the game input",
+  "Opening settings from onboarding must keep focus in settings, and only the typing tour returns to the game input",
 );
 assert(
   normalizedOnboardingCss.includes("pointer-events: auto"),

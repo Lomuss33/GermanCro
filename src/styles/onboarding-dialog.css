@@ -91,6 +91,7 @@ html.has-onboarding-open::-webkit-scrollbar {
   left: 50%;
   top: 50%;
   width: min(430px, calc(100% - 36px));
+  max-height: calc(100vh - 36px);
   max-height: calc(100dvh - 36px);
   padding: 26px;
   overflow: auto;
@@ -144,6 +145,7 @@ html.has-onboarding-open::-webkit-scrollbar {
   position: relative;
   inset: auto;
   width: min(480px, 100%);
+  max-height: calc(100vh - 28px);
   max-height: calc(100dvh - 28px);
   transform: none;
 }

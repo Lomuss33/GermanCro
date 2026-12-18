@@ -7,6 +7,8 @@ const fill = (template, params = {}) => String(template).replace(/\{(\w+)\}/g, (
 const COPY = {
   de: {
     title: "Lesen mit echten Texten!",
+    tutorialLabel: "Tutorial",
+    tutorialAria: "Kurze Einführung in das Lesen öffnen",
     source: "Texte aus Wikipedia",
     intro: "Einleitung",
     openAll: "Alle aufklappen",
@@ -20,6 +22,15 @@ const COPY = {
     searchPlaceholder: "Thema suchen, z. B. Kaffee",
     searchButton: "Suchen",
     suggestions: "Vorschläge",
+    ideasHint: "🎯 Wähle ein Thema – im Text sammelst du neue Wörter wie Karten.",
+    ideaOpens: "Öffnet einen echten Text über {topic}",
+    modeSearchLabel: "Wörter suchen",
+    modeSearchTitle: "Anstatt zu lernen: tippe oder ziehe Wörter im Text, um Texte dazu zu suchen",
+    recommendLabel: "Aus deinen Wörtern",
+    searchWord: "In Texten suchen",
+    modeContrastLabel: "Kontrast",
+    modeContrastTitle: "Den ganzen Bildschirm in einen Schwarz-Weiß-Lesemodus verwandeln",
+    levelTriggerAria: "Schwierigkeit der Texte wählen",
     // Suggested topics in small groups: [group, [[icon, topic], …]].
     topicGroups: [
       ["Essen & Trinken", [["☕", "Kaffee"], ["🍞", "Brot"], ["🍺", "Bier"]]],
@@ -124,6 +135,8 @@ const COPY = {
   },
   hr: {
     title: "Čitaj prave tekstove!",
+    tutorialLabel: "Vodič",
+    tutorialAria: "Otvori vodič kroz čitanje",
     source: "Tekstovi s Wikipedije",
     intro: "Uvod",
     openAll: "Otvori sve",
@@ -137,6 +150,15 @@ const COPY = {
     searchPlaceholder: "Traži temu, npr. kava",
     searchButton: "Traži",
     suggestions: "Prijedlozi",
+    ideasHint: "🎯 Odaberi temu – u tekstu skupljaš nove riječi kao karte.",
+    ideaOpens: "Otvara pravi tekst o {topic}",
+    modeSearchLabel: "Traži riječi",
+    modeSearchTitle: "Um učenja: dodirni ili povuci riječi u tekstu za pretragu tekstova",
+    recommendLabel: "Iz tvojih riječi",
+    searchWord: "Traži u tekstovima",
+    modeContrastLabel: "Kontrast",
+    modeContrastTitle: "Prebaci cijeli ekran u crno-bijeli način čitanja",
+    levelTriggerAria: "Odaberi težinu tekstova",
     // Suggested topics in small groups: [group, [[icon, topic], …]].
     topicGroups: [
       ["Hrana i piće", [["☕", "Kava"], ["🍞", "Kruh"], ["🫒", "Maslina"]]],
@@ -219,6 +241,8 @@ const COPY = {
   },
   en: {
     title: "Read real texts!",
+    tutorialLabel: "Tutorial",
+    tutorialAria: "Open the reading tour",
     source: "Texts from Simple English Wikipedia",
     intro: "Introduction",
     openAll: "Open all",
@@ -232,6 +256,15 @@ const COPY = {
     searchPlaceholder: "Search a topic, e.g. coffee",
     searchButton: "Search",
     suggestions: "Ideas",
+    ideasHint: "🎯 Pick a topic – in the text you collect new words like cards.",
+    ideaOpens: "Opens a real text about {topic}",
+    modeSearchLabel: "Find words",
+    modeSearchTitle: "Instead of learning: tap or drag words in the text to search texts for them",
+    recommendLabel: "From your words",
+    searchWord: "Find in texts",
+    modeContrastLabel: "Contrast",
+    modeContrastTitle: "Turn the whole screen into a black-and-white reading mode",
+    levelTriggerAria: "Choose the text difficulty",
     // Suggested topics in small groups: [group, [[icon, topic], …]].
     topicGroups: [
       ["Food & drink", [["☕", "Coffee"], ["🫖", "Tea"], ["🍞", "Bread"]]],

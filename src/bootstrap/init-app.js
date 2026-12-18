@@ -40,8 +40,8 @@ import {
   createCardAuthoringController,
   loadSessionAuthoringCards,
 } from "../authoring/card-authoring.js";
-import { createFactsController } from "../facts/controller.js?v=2026-12-16-quiznext1";
-import { createReadingController } from "../reading/controller.js";
+import { createFactsController } from "../facts/controller.js?v=2026-12-17-pin2";
+import { createReadingController } from "../reading/controller.js?v=2026-12-17-final4";
 import { createCategoryToggleController } from "../game/category-toggle.js";
 import { renderSiteTitleLineContent } from "../ui/site-title.js";
 import {
@@ -107,8 +107,8 @@ import { setLanguageFlagIcon } from "../ui/language-flags.js";
 import { LANGUAGE_SEQUENCE } from "../config/languages.js";
 import { DEFAULT_SUBCATEGORIES } from "../config/categories.js";
 import { createPretextBlockController } from "../layout/pretext.js";
-import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-16-grammar1";
-import { createFirstRunTour } from "../onboarding/first-run-tour.js?v=2026-12-16-welcome1";
+import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-17-readtour1";
+import { createFirstRunTour } from "../onboarding/first-run-tour.js?v=2026-12-17-pin3";
 import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-16-scroll1";
 import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-16-scroll1";
 import { initLanguageDockAutoHide } from "../ui/dock-autohide.js";
@@ -1315,6 +1315,19 @@ function initFirstRunTour() {
   onboardingPending = Boolean(firstRunTour?.shouldShow());
   tutorialReplayBtnEl?.addEventListener("click", () => {
     firstRunTour?.startTutorial();
+  });
+  // The reading page carries its own Tutorial button in both views (home and
+  // article); delegation keeps working across the controller's re-renders.
+  // The quiz carries the same control in its settings head.
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) {
+      return;
+    }
+    if (event.target.closest(".reading-tutorial-btn")) {
+      firstRunTour?.startTutorial("reading");
+    } else if (event.target.closest(".fq-tutorial-btn")) {
+      firstRunTour?.startTutorial("quiz");
+    }
   });
 }
 

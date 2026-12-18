@@ -49,6 +49,7 @@
 
 body.layout-phone-portrait #mainCard.is-session-ended {
   height: auto;
+  min-height: calc(86vh - 10px);
   min-height: calc(86dvh - 10px);
   flex: 1 1 auto;
 }
@@ -150,6 +151,7 @@ body.layout-phone-portrait #mainCard.is-session-ended {
 
 body.layout-phone-portrait #mainCard.is-session-ended:has(> #onboardingDialog.is-card-start.is-welcome) {
   height: auto;
+  min-height: calc(86vh - 10px);
   min-height: calc(86dvh - 10px);
 }
 

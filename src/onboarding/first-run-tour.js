@@ -1,9 +1,10 @@
-import { expandRect, getUnionRect, placeTourPanel } from "./tour-geometry.js";
+import { expandRect, getUnionRect, placeTourPanel } from "./tour-geometry.js?v=2026-12-17-pin1";
 import { LANGUAGE_TITLES } from "../config/languages.js";
 import { renderSiteTitleLineContent } from "../ui/site-title.js";
 import { normalizeTutorialLanguage, resolveTutorialLanguage } from "./tutorial-language.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import {
+  ACTIVITY_TOURS,
   ONBOARDING_STORAGE_KEY,
   TOUR_STEPS,
   WELCOME_COPY,
@@ -13,7 +14,7 @@ import {
   safelyReadSeenState,
   safelyWriteSeenState,
   setupPrimaryButtonContent,
-} from "./tour-copy.js";
+} from "./tour-copy.js?v=2026-12-17-pin3";
 import { createWelcomeCardAnchor } from "./welcome-card-anchor.js?v=2026-12-16-welcome1";
 
 export { ONBOARDING_STORAGE_KEY };
@@ -120,12 +121,15 @@ export function createFirstRunTour({
   let state = "idle";
   let isLaunchingWelcome = false;
   let stepIndex = -1;
+  // Which activity's step set is on stage: typing (the first-run tour) or an
+  // activity replayed from its own Tutorial button.
+  let activeActivity = "typing";
+  // The steps this run will actually play, resolved once when the tour starts.
+  let activePlan = [];
   let replay = false;
   let layoutFrame = 0;
   let renderToken = 0;
   let observedTargets = [];
-  let openingScrollX = 0;
-  let openingScrollY = 0;
   let previouslyFocusedElement = null;
   const browserStorage = resolveBrowserStorage(storage);
   let sessionSeen = safelyReadSeenState(browserStorage);
@@ -134,6 +138,35 @@ export function createFirstRunTour({
 
   function isOpen() {
     return dialog.open && state !== "idle";
+  }
+
+  function activeSteps() {
+    return activePlan;
+  }
+
+  function isPhoneLayout(viewportWidth) {
+    return document.body.classList.contains("layout-phone-portrait") || viewportWidth <= 700;
+  }
+
+  // A step can be withdrawn for the situation (`when`) or simply have no
+  // visible target right now — both leave the tour before it starts. The
+  // plan is the list of steps that will actually play, so "Step X of Y"
+  // never counts a step the learner will never see.
+  function stepTargets(step, viewportWidth) {
+    if (typeof step.when === "function" && !step.when({ isPhone: isPhoneLayout(viewportWidth) })) {
+      return [];
+    }
+    return resolveStepTargets(step);
+  }
+
+  function planTourSteps() {
+    const viewportWidth = Math.max(
+      0,
+      window.innerWidth || 0,
+      document.documentElement.clientWidth || 0,
+    );
+    const steps = ACTIVITY_TOURS[activeActivity] || TOUR_STEPS;
+    return steps.filter((step) => stepTargets(step, viewportWidth).length);
   }
 
   const {
@@ -168,7 +201,7 @@ export function createFirstRunTour({
     return alwaysShow || !sessionSeen;
   }
 
-  function resolveStepTargets(step = TOUR_STEPS[stepIndex]) {
+  function resolveStepTargets(step = activeSteps()[stepIndex]) {
     if (!step) {
       return [];
     }
@@ -277,8 +310,6 @@ export function createFirstRunTour({
       viewportWidth,
       viewportHeight,
       edge: isPhone ? 12 : 18,
-      gap: isPhone ? 12 : 18,
-      isPhone,
     });
 
     if (placement) {
@@ -428,18 +459,19 @@ export function createFirstRunTour({
   async function renderStep(nextIndex) {
     const token = ++renderToken;
     restoreWelcomeTitle();
+    const steps = activeSteps();
     let resolvedIndex = nextIndex;
     let targets = [];
 
-    while (resolvedIndex < TOUR_STEPS.length) {
-      targets = resolveStepTargets(TOUR_STEPS[resolvedIndex]);
+    while (resolvedIndex < steps.length) {
+      targets = resolveStepTargets(steps[resolvedIndex]);
       if (targets.length) {
         break;
       }
       resolvedIndex += 1;
     }
 
-    if (resolvedIndex >= TOUR_STEPS.length) {
+    if (resolvedIndex >= steps.length) {
       finish("completed");
       return;
     }
@@ -448,7 +480,7 @@ export function createFirstRunTour({
     elements.title?.classList.remove("site-title");
     elements.title?.removeAttribute("aria-label");
     stepIndex = resolvedIndex;
-    const step = TOUR_STEPS[stepIndex];
+    const step = steps[stepIndex];
     dialog.classList.remove("is-welcome");
     dialog.classList.add("is-tour");
     elements.welcomeScrim?.classList.remove("is-visible");
@@ -465,7 +497,7 @@ export function createFirstRunTour({
     if (elements.progress) {
       elements.progress.textContent = tutorialTranslate("onboarding.progress", {
         current: stepIndex + 1,
-        total: TOUR_STEPS.length,
+        total: steps.length,
       });
     }
     if (elements.title) {
@@ -482,9 +514,10 @@ export function createFirstRunTour({
     }
     if (elements.primaryButton) {
       elements.primaryButton.removeAttribute("aria-describedby");
+      const isLastStep = stepIndex === steps.length - 1;
       primaryButtonLabel.textContent = tutorialTranslate(
-        stepIndex === TOUR_STEPS.length - 1
-          ? "onboarding.controls.start"
+        isLastStep
+          ? (activeActivity === "typing" ? "onboarding.controls.start" : "onboarding.controls.done")
           : "onboarding.controls.next"
       );
     }
@@ -575,17 +608,20 @@ export function createFirstRunTour({
     if (elements.panel) {
       delete elements.panel.dataset.placement;
     }
-    if (!isCardStart()) {
-      window.scrollTo({ left: openingScrollX, top: openingScrollY, behavior: "auto" });
-    }
+    // The page keeps the scroll position the tour left it at: snapping back
+    // to the opening offset made the whole page twitch when the panel went
+    // away. Follow-up scrolls (settings, a new round) take over from here.
     if (!isCardStart() && cardHost) {
       cardHost.prepend(dialog);
       dialog.classList.remove("is-global");
     }
     dialog.style.removeProperty("--onboarding-card-height");
     cardHost?.style.removeProperty("--onboarding-card-height");
+    const closingActivity = activeActivity;
+    activeActivity = "typing";
+    activePlan = [];
     clearWelcomeAnchorMetrics();
-    onClose?.({ reason, replay: wasReplay, completedTour });
+    onClose?.({ reason, replay: wasReplay, completedTour, activity: closingActivity });
     if (
       wasReplay &&
       typeof HTMLElement === "function" &&
@@ -593,7 +629,9 @@ export function createFirstRunTour({
       previouslyFocusedElement.isConnected
     ) {
       previouslyFocusedElement.focus({ preventScroll: true });
-    } else if (reason !== "settings") {
+    } else if (reason !== "settings" && closingActivity === "typing") {
+      // Only the typing game has an answer field to return to; the reading
+      // and quiz pages have none (their card is hidden behind the dock).
       focusAnswer?.();
     }
     previouslyFocusedElement = null;
@@ -606,8 +644,6 @@ export function createFirstRunTour({
     replay = Boolean(isReplay);
     resetTitleProgress();
     previouslyFocusedElement = document.activeElement;
-    openingScrollX = window.scrollX;
-    openingScrollY = window.scrollY;
     if (isReplay) {
       promoteToGlobalTour();
     } else {
@@ -628,17 +664,52 @@ export function createFirstRunTour({
     renderWelcome();
   }
 
+  // A tour runs on its plan: the steps that will actually play, resolved
+  // once when the tour starts.
+  function beginTour() {
+    activePlan = planTourSteps();
+    void renderStep(0);
+  }
+
   function startWelcomeTour() {
     if (state !== "welcome") {
       return false;
     }
     restoreWelcomeTitle();
+    activeActivity = "typing";
     promoteToGlobalTour();
-    void renderStep(0);
+    beginTour();
     return true;
   }
 
-  function startTutorial() {
+  // Replaying an activity tour skips the welcome screen: the learner is
+  // already on that page and asked for exactly this tour. A still-open
+  // welcome (the launch gate, possibly parked on the hidden typing card
+  // while this page is open) makes way for it.
+  function startActivityTour(activity) {
+    if (!ACTIVITY_TOURS[activity]?.length) {
+      return false;
+    }
+    if (state === "welcome") {
+      finish("skipped");
+    }
+    if (state !== "idle") {
+      return false;
+    }
+    // Only start where the tour lives; its targets are that page's UI.
+    if (document.body.dataset.page && document.body.dataset.page !== activity) {
+      return false;
+    }
+    activeActivity = activity;
+    open({ isReplay: true });
+    beginTour();
+    return true;
+  }
+
+  function startTutorial(activity = "typing") {
+    if (activity !== "typing") {
+      return startActivityTour(activity);
+    }
     if (state === "welcome") {
       return startWelcomeTour();
     }
@@ -665,7 +736,7 @@ export function createFirstRunTour({
     if (state !== "tour") {
       return;
     }
-    if (stepIndex >= TOUR_STEPS.length - 1) {
+    if (stepIndex >= activeSteps().length - 1) {
       finish("completed");
       return;
     }

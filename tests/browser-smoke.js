@@ -122,6 +122,22 @@ if (!browser) {
       assert.equal(navigationResult, "pass", `${label} activity navigation check: ${navigationResult || "did not finish"}`);
     }
     console.log("Browser smoke passed: activity positions and header resistance at desktop and mobile widths.");
+    const readingTourUrl = `http://127.0.0.1:${sourceServer.address().port}/tests/reading-tour-browser.html`;
+    for (const [label, args] of [["desktop", []], ["mobile", ["--window-size=375,812"]]]) {
+      const readingTour = await run(browser, browserArgs(readingTourUrl, [...args, "--virtual-time-budget=12000"]),
+        { timeout: 30000, maxBuffer: 10 * 1024 * 1024 });
+      const readingTourResult = readingTour.stdout.match(/data-test-result="([^"]+)"/)?.[1];
+      assert.equal(readingTourResult, "pass", `${label} reading tour check: ${readingTourResult || "did not finish"}`);
+    }
+    console.log("Browser smoke passed: reading tour starts from its button, stays pinned and closes calmly.");
+    const quizTourUrl = `http://127.0.0.1:${sourceServer.address().port}/tests/quiz-tour-browser.html`;
+    for (const [label, args] of [["desktop", []], ["mobile", ["--window-size=375,812"]]]) {
+      const quizTour = await run(browser, browserArgs(quizTourUrl, [...args, "--virtual-time-budget=60000"]),
+        { timeout: 45000, maxBuffer: 10 * 1024 * 1024 });
+      const quizTourResult = quizTour.stdout.match(/data-test-result="([^"]+)"/)?.[1];
+      assert.equal(quizTourResult, "pass", `${label} quiz tour check: ${quizTourResult || "did not finish"}`);
+    }
+    console.log("Browser smoke passed: quiz tour starts from its button and pauses the round while open.");
   } finally {
     await new Promise(resolve => sourceServer.close(resolve));
   }

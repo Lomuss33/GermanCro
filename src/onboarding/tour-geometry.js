@@ -64,8 +64,6 @@ export function placeTourPanel({
   viewportWidth,
   viewportHeight,
   edge = 12,
-  gap = 16,
-  isPhone = false,
 } = {}) {
   if (!spotlight) {
     return null;
@@ -73,41 +71,9 @@ export function placeTourPanel({
 
   const safePanelWidth = Math.min(Math.max(0, panelWidth || 0), Math.max(0, viewportWidth - (edge * 2)));
   const safePanelHeight = Math.min(Math.max(0, panelHeight || 0), Math.max(0, viewportHeight - (edge * 2)));
-  const centeredLeft = clamp(
-    spotlight.left + ((spotlight.width - safePanelWidth) / 2),
-    edge,
-    viewportWidth - edge - safePanelWidth,
-  );
-  const topCandidate = spotlight.top - gap - safePanelHeight;
-  const bottomCandidate = spotlight.bottom + gap;
-  const topFits = topCandidate >= edge;
-  const bottomFits = bottomCandidate + safePanelHeight <= viewportHeight - edge;
-
-  if (isPhone) {
-    const sheetLeft = clamp((viewportWidth - safePanelWidth) / 2, edge, viewportWidth - edge - safePanelWidth);
-    const bottomSheetTop = viewportHeight - edge - safePanelHeight;
-    const bottomSheetOverlaps = bottomSheetTop < spotlight.bottom + gap;
-
-    if (!bottomSheetOverlaps) {
-      return { left: sheetLeft, top: bottomSheetTop, placement: "bottom-sheet" };
-    }
-
-    if (topFits) {
-      return { left: sheetLeft, top: edge, placement: "top-sheet" };
-    }
-  }
-
-  if (bottomFits || (!topFits && (viewportHeight - spotlight.bottom) >= spotlight.top)) {
-    return {
-      left: centeredLeft,
-      top: clamp(bottomCandidate, edge, viewportHeight - edge - safePanelHeight),
-      placement: "below",
-    };
-  }
-
-  return {
-    left: centeredLeft,
-    top: clamp(topCandidate, edge, viewportHeight - edge - safePanelHeight),
-    placement: "above",
-  };
+  const sheetLeft = clamp((viewportWidth - safePanelWidth) / 2, edge, viewportWidth - edge - safePanelWidth);
+  // Every guide stays pinned above the bottom edge — phones and desktops
+  // alike — so its buttons sit in one place and never jump between steps.
+  const bottomSheetTop = viewportHeight - edge - safePanelHeight;
+  return { left: sheetLeft, top: bottomSheetTop, placement: "bottom-sheet" };
 }

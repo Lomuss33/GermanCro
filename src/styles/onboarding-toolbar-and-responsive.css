@@ -171,6 +171,7 @@ body.layout-phone-portrait .cat-panel-toolbar > .tutorial-replay-btn {
 @media (max-width: 700px) {
   .onboarding-dialog.is-tour .onboarding-panel {
     width: calc(100% - 24px);
+    max-height: calc(100vh - 24px);
     max-height: calc(100dvh - 24px);
     padding: 12px 19px 17px;
     border-radius: 20px;

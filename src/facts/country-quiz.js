@@ -20,7 +20,7 @@ import {
   renderQuizSettings,
   sameRoundRules,
   writeQuizSettings,
-} from "./quiz-settings.js";
+} from "./quiz-settings.js?v=2026-12-17-quiztour1";
 
 export const QUIZ_ROUND_LENGTH = 5;
 const OPTION_COUNT = 3;
@@ -175,6 +175,10 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   let settings = readQuizSettings();
   let autoTimer = 0;
   let continueTimer = 0;
+  // Speed-mode pause: when the tutorial modal opens mid-question the
+  // countdown stops where it is and resumes with the same remaining time.
+  let pausedSince = 0;
+  let pausedRemaining = 0;
   let settingsEl = null;
   // One record per list and kind of round; the classic round (medium,
   // five questions) keeps the record it always had.
@@ -406,6 +410,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   function startRound(list) {
     clearTimeout(autoTimer);
     clearTimeout(continueTimer);
+    pausedSince = 0;
+    pausedRemaining = 0;
     const rules = { ...settings };
     const needed = rules.length * rules.players;
     const entries = getEntries(list).filter((entry) => entry?.id);
@@ -682,13 +688,37 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   }
 
   // The clock shows the round's time, or in speed mode the seconds left
-  // for this question; at zero the question counts as missed.
+  // for this question; at zero the question counts as missed. While the
+  // tutorial modal is open the whole clock holds — the speed deadline keeps
+  // its remaining time and the round time stops counting: reading the tour
+  // is not play time.
   function syncTimer() {
     const timer = rootEl?.querySelector(".fq-timer");
     if (!timer || !round) {
       return;
     }
     const question = current();
+    if (isModalOpen() && !isDone()) {
+      if (!pausedSince) {
+        pausedSince = performance.now();
+        pausedRemaining = question && !isAnswered(question) && question.deadline
+          ? Math.max(0, question.deadline - pausedSince)
+          : 0;
+      }
+      if (question && !isAnswered(question) && question.deadline) {
+        question.deadline = performance.now() + pausedRemaining;
+      }
+    } else if (pausedSince) {
+      const held = performance.now() - pausedSince;
+      if (!isDone() && question && !isAnswered(question) && question.deadline) {
+        question.deadline = performance.now() + pausedRemaining;
+      }
+      if (!isDone()) {
+        round.startedAt += held;
+      }
+      pausedSince = 0;
+      pausedRemaining = 0;
+    }
     if (round.rules.speed && !isDone() && question && !isAnswered(question) && question.deadline) {
       const left = Math.max(0, question.deadline - performance.now());
       timer.textContent = `⏱ ${Math.ceil(left / 1000)}`;
@@ -699,7 +729,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       return;
     }
     timer.classList.remove("is-urgent");
-    timer.textContent = formatClock((round.endedAt || performance.now()) - round.startedAt);
+    timer.textContent = formatClock((pausedSince || round.endedAt || performance.now()) - round.startedAt);
   }
 
   function runTimer() {
@@ -838,6 +868,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   function createReveal(question) {
     const entry = entryOf(question.answerId);
     const panel = node("div", "fq-reveal");
+    panel.dataset.onboardingTarget = "quiz-reveal";
     const head = node("div", "fq-reveal-head");
     const verdict = node("span", "fq-verdict");
     verdict.setAttribute("role", "status");
@@ -1222,7 +1253,9 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     rootEl.tabIndex = -1;
     rootEl.dataset.list = round.list;
     rootEl.setAttribute("aria-label", t("facts.quiz.title"));
-    rootEl.append(createStats(), createProgress(), node("div", "fq-card"));
+    const cardEl = node("div", "fq-card");
+    cardEl.dataset.onboardingTarget = "quiz-card";
+    rootEl.append(createStats(), createProgress(), cardEl);
     settingsEl = createSettings();
     contentEl.replaceChildren(rootEl, settingsEl);
     watchWidth();
@@ -1447,7 +1480,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   }
 
   // Auto-next: after an answer the quiz moves on by itself; a tap or key
-  // before that just gets there sooner.
+  // before that just gets there sooner. While the tutorial modal is open the
+  // move-on keeps waiting — the round resumes when the tour is closed.
   function scheduleAuto(question) {
     clearTimeout(autoTimer);
     if (!settings.auto) {
@@ -1458,6 +1492,10 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     rootEl.classList.add("is-auto");
     autoTimer = setTimeout(() => {
       if (rootEl?.isConnected && current() === question && !isDone()) {
+        if (isModalOpen()) {
+          scheduleAuto(question);
+          return;
+        }
         next();
       }
     }, wait);
@@ -1719,6 +1757,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     clearTimeout(autoTimer);
     clearTimeout(continueTimer);
     timerId = 0;
+    pausedSince = 0;
+    pausedRemaining = 0;
     widthObserver?.disconnect();
     rootEl = null;
   }

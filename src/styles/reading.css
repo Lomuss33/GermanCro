@@ -403,13 +403,17 @@ body #readingPanel .reading-back:not(#_) {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
+  justify-content: space-between;
   row-gap: 10px;
   margin: 0;
 }
 
 #readingPanel .reading-stat {
   display: grid;
+  flex: 1 1 auto;
   align-content: center;
+  justify-items: center;
+  text-align: center;
   gap: 3px;
   padding: 0 14px;
   border-left: 1px solid var(--rd-line-strong);
@@ -585,6 +589,20 @@ body #readingPanel .reading-back:not(#_) {
   gap: 6px;
 }
 
+/* The Tutorial button: home places it right under the search box; the
+   article toolbar pushes it to the free end of the row. The :not(#_) bump
+   out-weights the panel's button margin reset, which would otherwise pin
+   the button to the left edge. */
+body #readingPanel > .reading-tutorial-btn:not(#_) {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+}
+
+body #readingPanel .reading-toolbar .reading-tutorial-btn:not(#_) {
+  margin: 0 0 0 auto;
+}
+
 #readingPanel .reading-levels {
   display: flex;
   gap: 4px;
@@ -690,7 +708,7 @@ body #readingPanel .reading-toggle-all:not(#_) {
     max-height: calc(100vh - 20px);
     max-height: calc(100dvh - 20px);
     overflow: auto;
-    overscroll-behavior: contain;
+    /* No overscroll hold: when the column ends, the page keeps scrolling. */
     scrollbar-width: thin;
   }
 }

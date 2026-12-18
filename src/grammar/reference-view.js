@@ -39,6 +39,7 @@ export function renderGrammarReference(root, baseCards, language) {
     intro.append(element("h2", "grammar-reference-title", introCopy.title));
     intro.append(element("p", "grammar-reference-description", introCopy.description));
     filterBar = element("div", "grammar-reference-filters");
+    filterBar.dataset.onboardingTarget = "grammar-filters";
     filterBar.setAttribute("role", "group");
     filterBar.setAttribute("aria-label", "Lernschwerpunkt auswählen");
     for (const [band, label] of [["all", "Alle Stufen"], ["A", "A1–A2"], ["B", "B1–B2"], ["C", "C1–C2"]]) {
@@ -82,6 +83,7 @@ export function renderGrammarReference(root, baseCards, language) {
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-controls", "grammarReferenceTopics");
     topics = element("div", "grammar-reference-topics");
+    topics.dataset.onboardingTarget = "grammar-topics";
     topics.id = "grammarReferenceTopics";
     toggle.addEventListener("click", () => {
       topics.hidden = !topics.hidden;

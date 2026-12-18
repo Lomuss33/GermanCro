@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading tour browser check</title>
+<style>
+  body { margin: 0; min-height: 3000px; font-family: "Segoe UI", sans-serif; background: #05070c; }
+  .fixture-target { margin: 12px 16px; padding: 16px; min-height: 60px; border: 1px solid #345; background: #0d141f; color: #dfe7f2; }
+  .page-dock {
+    position: fixed; z-index: 12; bottom: 8px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 4px; padding: 5px; background: #10121a; border: 1px solid #2a2e3c; border-radius: 14px;
+  }
+  .page-dock button { min-height: 40px; padding: 0 14px; color: #b6b8c5; background: transparent; border: 0; }
+  .onboarding-dialog:not([open]) { display: none; }
+  .onboarding-panel {
+    position: fixed; z-index: 2; box-sizing: border-box; left: 50%; top: 50%;
+    width: min(410px, calc(100% - 36px)); max-height: calc(100dvh - 36px);
+    padding: 14px 22px 20px; overflow: auto; transform: translate(-50%, -50%);
+    border: 1px solid #3a4356; background: #0b0e15; color: #f0f0f0;
+  }
+  .onboarding-dialog.is-tour .onboarding-panel { transform: none; }
+  .onboarding-spotlight, .onboarding-scrim { position: fixed; z-index: 0; opacity: 0; pointer-events: none; }
+  .onboarding-spotlight.is-visible, .onboarding-scrim.is-visible { opacity: 1; }
+  .onboarding-scrim.is-visible { background: rgba(0, 0, 0, 0.55); }
+</style>
+<body data-page="reading">
+<div id="mainCard"></div>
+<dialog id="onboardingDialog" class="onboarding-dialog">
+  <span class="onboarding-welcome-scrim"></span>
+  <span class="onboarding-scrim onboarding-scrim--top"></span>
+  <span class="onboarding-scrim onboarding-scrim--left"></span>
+  <span class="onboarding-scrim onboarding-scrim--right"></span>
+  <span class="onboarding-scrim onboarding-scrim--bottom"></span>
+  <span class="onboarding-spotlight"></span>
+  <section class="onboarding-panel">
+    <div class="onboarding-panel-meta"><span id="onboardingProgress"></span><button id="onboardingSkipBtn" type="button">Skip</button></div>
+    <h2 id="onboardingTitle"></h2>
+    <p id="onboardingBody"></p>
+    <div class="onboarding-actions">
+      <button id="onboardingBackBtn" type="button">Back</button>
+      <button id="onboardingPrimaryBtn" type="button"><span class="onboarding-primary-label"></span></button>
+    </div>
+  </section>
+</dialog>
+
+<div class="fixture-target" style="margin-top: 40px;" data-onboarding-target="reading-search">Search form</div>
+<div class="fixture-target" data-onboarding-target="reading-results">Results list</div>
+<div class="fixture-target" style="margin-top: 760px;" data-onboarding-target="reading-levels">Levels toolbar</div>
+<div class="fixture-target" data-onboarding-target="reading-sections">First section</div>
+<div class="fixture-target" style="min-height: 220px;" data-onboarding-target="reading-words">Reading words</div>
+<div class="fixture-target" style="margin-top: 760px;" data-onboarding-target="grammar-topics">Grammar topics</div>
+<nav class="page-dock" aria-label="Activities">
+  <button type="button" data-page-link="typing">Typing</button>
+  <button type="button" data-page-link="reading">Reading</button>
+  <button type="button" data-page-link="quiz">Quiz</button>
+</nav>
+<div style="height: 760px;"></div>
+<div class="fixture-target" data-onboarding-target="prompt-main">Prompt main</div>
+<div class="fixture-target" data-onboarding-target="prompt-secondary">Prompt secondary</div>
+<div class="fixture-target" data-onboarding-target="answer-input">Answer input</div>
+<div class="fixture-target" data-onboarding-target="answer-guide">Answer guide</div>
+<div class="fixture-target" data-onboarding-target="answer-actions">Answer actions</div>
+<div class="fixture-target" style="margin-top: 760px;" data-onboarding-target="round-settings">Round settings</div>
+<div class="fixture-target" data-onboarding-target="category-preview">Category preview</div>
+<div style="height: 1500px;"></div>
+
+<script type="module">
+import { createFirstRunTour } from "../src/onboarding/first-run-tour.js";
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const COPY = {
+  "onboarding.progress": "Step {current} of {total}",
+  "onboarding.controls.back": "Back",
+  "onboarding.controls.next": "Next",
+  "onboarding.controls.skip": "Skip tour",
+  "onboarding.controls.start": "Start learning",
+  "onboarding.controls.done": "Got it",
+  "onboarding.reading.steps.search.title": "Find any topic",
+  "onboarding.reading.steps.search.body": "Search real texts.",
+  "onboarding.reading.steps.results.title": "Pick a text",
+  "onboarding.reading.steps.results.body": "Every card is an article.",
+  "onboarding.reading.steps.levels.title": "Set your level",
+  "onboarding.reading.steps.levels.body": "Easy, Medium or All.",
+  "onboarding.reading.steps.sections.title": "Sections",
+  "onboarding.reading.steps.sections.body": "Fold them open or closed.",
+  "onboarding.reading.steps.words.title": "Tap any word",
+  "onboarding.reading.steps.words.body": "Meaning and forms appear.",
+  "onboarding.reading.steps.grammar.title": "Look up grammar",
+  "onboarding.reading.steps.grammar.body": "Filter by level, open a topic.",
+  "onboarding.reading.steps.dock.title": "Three pages",
+  "onboarding.reading.steps.dock.body": "Switch any time.",
+};
+const translate = (key, params = {}) => {
+  let value = COPY[key] ?? key;
+  for (const [name, replacement] of Object.entries(params)) {
+    value = value.split(`{${name}}`).join(replacement);
+  }
+  return value;
+};
+
+const dialog = document.getElementById("onboardingDialog");
+let lastClose = null;
+const panelPlacement = () => dialog.querySelector(".onboarding-panel")?.dataset.placement;
+const panelGap = () => {
+  const rect = dialog.querySelector(".onboarding-panel")?.getBoundingClientRect();
+  return rect ? Math.round(window.innerHeight - rect.bottom) : null;
+};
+const tour = createFirstRunTour({
+  dialog,
+  translate,
+  preferredLanguages: ["en"],
+  onClose: (info) => { lastClose = info; },
+});
+
+try {
+  // The reading replay skips the welcome screen and lands on its own steps.
+  if (!tour.startTutorial("reading")) throw new Error("reading tour did not start");
+  if (!dialog.open) throw new Error("dialog is not open");
+  if (!dialog.classList.contains("is-tour")) throw new Error("activity tour must skip the welcome screen");
+  await wait(160);
+
+  const isPhone = window.innerWidth <= 700;
+  const expectedGap = isPhone ? 12 : 18; // the sheet pins to the bottom everywhere
+  const progress = document.getElementById("onboardingProgress").textContent;
+  if (!progress.includes(`of 6`)) {
+    throw new Error(`expected 6 steps, got "${progress}"`);
+  }
+
+  const placements = [];
+  for (let index = 0; index < 6; index += 1) {
+    const placement = panelPlacement();
+    if (placement !== "bottom-sheet") throw new Error(`the sheet must stay pinned to the bottom, got ${placement}`);
+    const gap = panelGap();
+    if (gap < expectedGap - 4 || gap > expectedGap + 4) throw new Error(`the sheet gap drifted: ${gap}`);
+    if (!dialog.querySelector(".onboarding-spotlight").classList.contains("is-visible")) {
+      throw new Error("a step rendered without its spotlight");
+    }
+    const primary = document.getElementById("onboardingPrimaryBtn");
+    const primaryLabel = primary.querySelector(".onboarding-primary-label")?.textContent.trim();
+    if (index === 5 && primaryLabel !== "Got it") {
+      throw new Error(`last step label was "${primaryLabel}"`);
+    }
+    const scrollBeforeClose = Math.round(window.scrollY);
+    primary.click();
+    await wait(160);
+    if (index === 5) {
+      if (dialog.open) throw new Error("tour did not close on the last step");
+      if (Math.round(window.scrollY) !== scrollBeforeClose) throw new Error("the page twitched when the panel closed");
+    }
+  }
+
+  if (lastClose?.activity !== "reading" || lastClose.reason !== "completed") {
+    throw new Error(`close reported ${JSON.stringify(lastClose)}`);
+  }
+
+  // The typing replay keeps its own steps, its finish label and its report.
+  if (!tour.startTutorial()) throw new Error("typing replay did not start");
+  if (!dialog.classList.contains("is-tour")) throw new Error("typing replay must open its tour");
+  const typingProgress = document.getElementById("onboardingProgress").textContent;
+  if (!typingProgress.includes("of 4")) throw new Error(`typing tour must keep four steps, got "${typingProgress}"`);
+  for (let index = 0; index < 4; index += 1) {
+    document.getElementById("onboardingPrimaryBtn").click();
+    await wait(140);
+  }
+  if (dialog.open) throw new Error("typing tour did not close");
+  if (lastClose?.activity !== "typing") throw new Error("close did not report the typing activity");
+
+  document.body.dataset.testResult = "pass";
+} catch (error) {
+  document.body.dataset.testResult = `fail: ${error.message}`;
+}
+</script>
+</body>
+</html>

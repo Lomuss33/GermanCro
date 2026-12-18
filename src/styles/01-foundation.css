@@ -5,6 +5,9 @@ html {
   text-size-adjust: 100%;
   scroll-snap-type: none;
   scroll-padding-block-start: 0;
+  /* The gutter stays reserved so hiding the scrollbar while a guide is open
+     never reflows the page. */
+  scrollbar-gutter: stable;
 }
 
 body #answerGuide .answer-guide-trail-flag {

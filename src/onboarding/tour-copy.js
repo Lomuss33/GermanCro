@@ -37,6 +37,102 @@ export const TOUR_STEPS = Object.freeze([
   }),
 ]);
 
+// The reading tour adapts to the page: steps whose targets only exist in one
+// view (search home, open article) are skipped silently, exactly like steps
+// whose element is missing. A step can also carry a `when` predicate
+// (context: { isPhone }) for situational limits.
+export const READING_TOUR_STEPS = Object.freeze([
+  Object.freeze({
+    id: "reading-search",
+    targets: Object.freeze(['[data-onboarding-target="reading-search"]']),
+    titleKey: "onboarding.reading.steps.search.title",
+    bodyKey: "onboarding.reading.steps.search.body",
+  }),
+  Object.freeze({
+    id: "reading-results",
+    targets: Object.freeze([
+      '[data-onboarding-target="reading-results"]',
+      '[data-onboarding-target="reading-ideas"]',
+    ]),
+    titleKey: "onboarding.reading.steps.results.title",
+    bodyKey: "onboarding.reading.steps.results.body",
+  }),
+  Object.freeze({
+    id: "reading-levels",
+    targets: Object.freeze(['[data-onboarding-target="reading-levels"]']),
+    titleKey: "onboarding.reading.steps.levels.title",
+    bodyKey: "onboarding.reading.steps.levels.body",
+  }),
+  Object.freeze({
+    id: "reading-sections",
+    targets: Object.freeze(['[data-onboarding-target="reading-sections"]']),
+    titleKey: "onboarding.reading.steps.sections.title",
+    bodyKey: "onboarding.reading.steps.sections.body",
+  }),
+  Object.freeze({
+    id: "reading-words",
+    targets: Object.freeze(['[data-onboarding-target="reading-words"]']),
+    titleKey: "onboarding.reading.steps.words.title",
+    bodyKey: "onboarding.reading.steps.words.body",
+  }),
+  Object.freeze({
+    id: "reading-grammar",
+    targets: Object.freeze([
+      '[data-onboarding-target="grammar-filters"]',
+      '[data-onboarding-target="grammar-topics"]',
+    ]),
+    titleKey: "onboarding.reading.steps.grammar.title",
+    bodyKey: "onboarding.reading.steps.grammar.body",
+  }),
+]);
+
+// The quiz tour adapts the same way: the mode toggles, region switch and
+// picker always exist, while the question card, reveal and settings only
+// render in quiz mode — in compare or blind mode those steps drop out.
+export const QUIZ_TOUR_STEPS = Object.freeze([
+  Object.freeze({
+    id: "quiz-modes",
+    targets: Object.freeze(['[data-onboarding-target="quiz-modes"]']),
+    titleKey: "onboarding.quiz.steps.modes.title",
+    bodyKey: "onboarding.quiz.steps.modes.body",
+  }),
+  Object.freeze({
+    id: "quiz-lists",
+    targets: Object.freeze([
+      '[data-onboarding-target="quiz-lists"]',
+      '[data-onboarding-target="quiz-picker"]',
+    ]),
+    titleKey: "onboarding.quiz.steps.lists.title",
+    bodyKey: "onboarding.quiz.steps.lists.body",
+  }),
+  Object.freeze({
+    id: "quiz-question",
+    targets: Object.freeze(['[data-onboarding-target="quiz-card"]']),
+    titleKey: "onboarding.quiz.steps.question.title",
+    bodyKey: "onboarding.quiz.steps.question.body",
+  }),
+  Object.freeze({
+    id: "quiz-answer",
+    targets: Object.freeze(['[data-onboarding-target="quiz-reveal"]']),
+    titleKey: "onboarding.quiz.steps.answer.title",
+    bodyKey: "onboarding.quiz.steps.answer.body",
+  }),
+  Object.freeze({
+    id: "quiz-settings",
+    targets: Object.freeze(['[data-onboarding-target="quiz-settings"]']),
+    titleKey: "onboarding.quiz.steps.settings.title",
+    bodyKey: "onboarding.quiz.steps.settings.body",
+  }),
+]);
+
+// One guided tour per activity. "typing" is the original first-run tour;
+// the others start straight from their page's Tutorial button.
+export const ACTIVITY_TOURS = Object.freeze({
+  typing: TOUR_STEPS,
+  reading: READING_TOUR_STEPS,
+  quiz: QUIZ_TOUR_STEPS,
+});
+
 export const WELCOME_COPY = Object.freeze({
   de: Object.freeze({
     body: "",

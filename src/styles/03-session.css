@@ -2,6 +2,7 @@
   display: none;
   width: min(480px, calc(100% - 36px));
   min-width: 0;
+  max-height: calc(100vh - 36px);
   max-height: calc(100dvh - 36px);
   flex: 0 1 auto;
   flex-direction: column;

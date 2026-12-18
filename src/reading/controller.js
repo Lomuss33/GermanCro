@@ -5,15 +5,18 @@
 import { readingPanelEl } from "../ui/dom.js";
 import { LANGUAGE_FLAG_SOURCES } from "../ui/language-flags.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
-import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js";
+import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-17-final3";
 import { analyzeSentence, describeWord, notesForRange, splitCompound } from "./grammar.js";
 import { createLexicon } from "./lexicon.js";
 import { fetchArticle, lookupWiktionary, searchWikipedia, translateText, wikipediaHost } from "./sources.js";
+import { rankSearchResults, recommendTopics } from "./search-rank.js";
 import { rateParagraph, rateSentence, splitParagraphs, splitSentences, tokenize } from "./text.js";
 
 const SPEECH_LANG = { de: "de-DE", hr: "hr-HR", en: "en-GB" };
 const LANGUAGE_NAMES = { de: "Deutsch", hr: "Hrvatski", en: "English" };
 const LEVEL_STORAGE_KEY = "germancro.readingLevel";
+const SEARCH_TAP_KEY = "germancro.readingSearchTap";
+const CONTRAST_KEY = "germancro.readingContrast";
 const WORDS_PER_MINUTE = 140;
 // Colour tones cycled through ideas and results (see reading.css).
 const TONES = 6;
@@ -34,9 +37,27 @@ function button(className, text, onClick) {
 
 function readLevel() {
   try {
-    return window.localStorage?.getItem(LEVEL_STORAGE_KEY) || "all";
+    // Easy or All only: a stored "medium" from older builds migrates to All.
+    const stored = window.localStorage?.getItem(LEVEL_STORAGE_KEY);
+    return stored === "1" ? "1" : "all";
   } catch {
     return "all";
+  }
+}
+
+function readFlag(key) {
+  try {
+    return window.localStorage?.getItem(key) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function writeFlag(key, on) {
+  try {
+    window.localStorage?.setItem(key, on ? "1" : "0");
+  } catch {
+    // Private mode: the switch still works for this visit.
   }
 }
 
@@ -70,8 +91,24 @@ export function createReadingController({ getLocale, getCards }) {
   let asideEl = null;
   // Sections open in the current article: only the first when it loads.
   let openSections = new Set([0]);
+  // The number of sections in the open article, for "open all on level change".
+  let articleSectionCount = 0;
+  // View-transition bookkeeping and vocabulary recommendations.
+  let lastView = null;
+  let recommendations = [];
+  // Word taps either open the learning card or, in search mode, look the
+  // word up in the texts. Plus the black-and-white contrast reading mode.
+  let searchTapMode = readFlag(SEARCH_TAP_KEY);
+  let contrastMode = readFlag(CONTRAST_KEY);
 
   const copy = () => readingCopy(language);
+
+  // The contrast reading mode is a body class: it survives re-renders and
+  // applies on boot from stored state.
+  function applyContrastMode() {
+    document.body.classList.toggle("reading-contrast", contrastMode);
+  }
+  applyContrastMode();
 
   function getLexicon() {
     const cards = getCards?.() || [];
@@ -100,9 +137,83 @@ export function createReadingController({ getLocale, getCards }) {
     return intro;
   }
 
+  // The reading page's Tutorial button — the same control the typing
+  // settings carry. The click is delegated in init-app so both views'
+  // instances work and re-renders never lose the listener.
+  function tutorialButton() {
+    const element = button("tutorial-replay-btn reading-tutorial-btn", copy().tutorialLabel);
+    element.setAttribute("aria-label", copy().tutorialAria);
+    return element;
+  }
+
+  // The level control is a plain toggle like the other two: Easy ⇄ All.
+  // A floating search button for the word card: it looks the word up in the
+  // texts, from the very corner of the inspector.
+  function inspectorSearchButton(word) {
+    const c = copy();
+    const btn = button("reading-inspector-search", "🔍", () => searchFromText(word));
+    btn.setAttribute("aria-label", c.searchWord);
+    btn.title = c.searchWord;
+    return btn;
+  }
+
+  function buildLevelToggle(c) {
+    const toggle = button("reading-mode-toggle is-level", "", () => {
+      level = level === "1" ? "all" : "1";
+      writeLevel(level);
+      closeInspector();
+      // Changing the level opens every section, so the new filter reads
+      // top-to-bottom; the article's default (before any switch) is one.
+      openSections = new Set(Array.from({ length: articleSectionCount }, (_, index) => index));
+      render();
+    });
+    toggle.dataset.level = level;
+    toggle.setAttribute("aria-pressed", String(level === "1"));
+    toggle.title = c.levelTriggerAria;
+    toggle.append(
+      node("span", "reading-level-square", ""),
+      node("span", "reading-mode-label", level === "1" ? c.levelEasy : c.levelAll),
+    );
+    return toggle;
+  }
+
+  // Search mode: word taps and drags look texts up instead of teaching.
+  function buildSearchToggle(c) {
+    const toggle = button("reading-mode-toggle is-search", "", () => {
+      searchTapMode = !searchTapMode;
+      writeFlag(SEARCH_TAP_KEY, searchTapMode);
+      render();
+    });
+    toggle.setAttribute("aria-pressed", String(searchTapMode));
+    toggle.title = c.modeSearchTitle;
+    toggle.append(
+      node("span", "reading-mode-icon", "🔍"),
+      node("span", "reading-mode-label", c.modeSearchLabel),
+    );
+    return toggle;
+  }
+
+  // Contrast mode: the whole screen becomes white paper with black ink.
+  function buildContrastToggle(c) {
+    const toggle = button("reading-mode-toggle is-contrast", "", () => {
+      contrastMode = !contrastMode;
+      writeFlag(CONTRAST_KEY, contrastMode);
+      applyContrastMode();
+      render();
+    });
+    toggle.setAttribute("aria-pressed", String(contrastMode));
+    toggle.title = c.modeContrastTitle;
+    toggle.append(
+      node("span", "reading-mode-icon", "◐"),
+      node("span", "reading-mode-label", c.modeContrastLabel),
+    );
+    return toggle;
+  }
+
   function renderSearch() {
     const form = node("form", "reading-search");
     form.setAttribute("role", "search");
+    form.dataset.onboardingTarget = "reading-search";
     const label = node("label", "visually-hidden", copy().searchLabel);
     label.htmlFor = "readingSearchInput";
     const input = node("input", "reading-search-input");
@@ -121,11 +232,20 @@ export function createReadingController({ getLocale, getCards }) {
       runSearch(input.value);
     });
 
-    // Suggestions as a small table: one row per group (its name, then its
-    // topics), each topic with an icon that says what the word means.
+    // Suggestions as a connected dropdown: the tiles hang off the search
+    // field, and a live hint bar names the hovered topic while hinting at
+    // the word-collecting game.
     const ideas = node("div", "reading-ideas");
+    ideas.dataset.onboardingTarget = "reading-ideas";
     ideas.setAttribute("role", "group");
     ideas.setAttribute("aria-label", copy().suggestions);
+    const hintBar = node("p", "reading-idea-hint");
+    hintBar.setAttribute("role", "status");
+    const defaultHint = fill(copy().ideasHint, {});
+    const setHint = (text) => {
+      hintBar.textContent = text;
+    };
+    setHint(defaultHint);
     copy().topicGroups.forEach(([groupName, topics]) => {
       const row = node("div", "reading-idea-row");
       const list = node("div", "reading-idea-list");
@@ -134,19 +254,45 @@ export function createReadingController({ getLocale, getCards }) {
         const iconEl = node("span", "reading-idea-icon", icon);
         iconEl.setAttribute("aria-hidden", "true");
         idea.append(iconEl, node("span", "reading-idea-word", topic));
+        // Explain what a tile does on hover, on keyboard focus and as a
+        // native tooltip — three ways to the same hint.
+        const hintText = `${icon} ${fill(copy().ideaOpens, { topic })}`;
+        idea.title = hintText;
+        idea.addEventListener("mouseenter", () => setHint(hintText));
+        idea.addEventListener("mouseleave", () => setHint(defaultHint));
+        idea.addEventListener("focus", () => setHint(hintText));
+        idea.addEventListener("blur", () => setHint(defaultHint));
         list.append(idea);
       }
       row.append(node("span", "reading-idea-group", groupName), list);
       ideas.append(row);
     });
-    return [form, ideas];
+    const ideasWrap = node("div", "reading-ideas-wrap");
+    ideasWrap.append(ideas, hintBar);
+    return [form, ideasWrap];
   }
 
   function renderResults() {
     const wrap = node("div", "reading-results-wrap");
+    wrap.dataset.onboardingTarget = "reading-results";
     wrap.setAttribute("aria-live", "polite");
     if (status) {
       wrap.append(node("p", loadingTitle ? "reading-status visually-hidden" : "reading-status", status));
+    }
+    if (recommendations.length) {
+      const rec = node("div", "reading-recommendations");
+      rec.append(node("span", "reading-recommendations-label", copy().recommendLabel));
+      const list = node("div", "reading-recommendations-list");
+      recommendations.forEach((item) => {
+        const chip = button("reading-recommendation", "", () => openArticle(item.topic));
+        chip.append(
+          node("span", "reading-recommendation-word", item.word),
+          node("span", "reading-recommendation-go", "↗"),
+        );
+        list.append(chip);
+      });
+      rec.append(list);
+      wrap.append(rec);
     }
     if (results.length) {
       const list = node("ol", "reading-results");
@@ -175,25 +321,29 @@ export function createReadingController({ getLocale, getCards }) {
     if (query.length < 2) return;
     const token = ++requestToken;
     results = [];
+    // Local, instant: words the learner studies matching the query.
+    recommendations = recommendTopics(query, getCards?.() || []);
     loadingTitle = "";
     status = copy().searching;
     render({ keepFocus: true });
     const found = await searchWikipedia(language, query);
     if (token !== requestToken) return;
-    results = found;
-    status = found.length ? "" : copy().noResults;
+    results = rankSearchResults(query, found);
+    recommendations = recommendTopics(query, getCards?.() || []);
+    status = (results.length || recommendations.length) ? "" : copy().noResults;
     render({ keepFocus: true });
   }
 
-  // ── Article ──────────────────────────────────────────────────────────
-  async function openArticle(title, { scroll = true } = {}) {
+  async function openArticle(title, { scroll = true, from = null, transition = true } = {}) {
     const token = ++requestToken;
     status = copy().loading;
     loadingTitle = results.some((result) => result.title === title) ? title : "";
     view = "home";
     render();
     const loaded = await fetchArticle(language, title);
-    if (token !== requestToken) return;
+    if (token !== requestToken) {
+      return;
+    }
     loadingTitle = "";
     if (!loaded) {
       status = copy().offline;
@@ -211,9 +361,10 @@ export function createReadingController({ getLocale, getCards }) {
 
   // Bring the panel's top into view when it is above the screen (after a
   // long article, or on opening one from the results).
-  function scrollPanelIntoView({ onlyIfAbove = false } = {}) {
+  function scrollPanelIntoView({ onlyIfAbove = false, behavior } = {}) {
     if (onlyIfAbove && panel.getBoundingClientRect().top >= 0) return;
-    panel.scrollIntoView({ block: "start", behavior: prefersReducedEffects() ? "instant" : "smooth" });
+    const instant = behavior === "instant" || prefersReducedEffects();
+    panel.scrollIntoView({ block: "start", behavior: instant ? "instant" : "smooth" });
   }
 
   function prepareSentences() {
@@ -289,6 +440,7 @@ export function createReadingController({ getLocale, getCards }) {
       if (block.text) sectionList[sectionList.length - 1].paragraphs.push(block);
     });
     const sectionsWithText = sectionList.filter((section) => section.paragraphs.length);
+    articleSectionCount = sectionsWithText.length;
 
     // Stats: length, reading time, sections, how much the learner already
     // knows from the cards, and the difficulty mix of the paragraphs.
@@ -362,21 +514,10 @@ export function createReadingController({ getLocale, getCards }) {
     head.append(langs);
     wrap.append(head);
 
-    // Toolbar: how far the difficulty goes; open or close every section.
+    // Toolbar: one level trigger with its dropdown, the search/learn mode,
+    // the contrast reading mode, open/close all, and the tutorial.
     const toolbar = node("div", "reading-toolbar");
-    const levels = node("div", "reading-levels");
-    levels.setAttribute("role", "group");
-    [["1", c.levelEasy], ["2", c.levelMedium], ["all", c.levelAll]].forEach(([value, label]) => {
-      const choice = button("reading-level", label, () => {
-        level = value;
-        writeLevel(level);
-        closeInspector();
-        render();
-      });
-      choice.dataset.level = value;
-      choice.setAttribute("aria-pressed", String(level === value));
-      levels.append(choice);
-    });
+    toolbar.dataset.onboardingTarget = "reading-levels";
     const allOpen = sectionsWithText.every((_, index) => openSections.has(index));
     const toggleAll = button("reading-toggle-all", allOpen ? c.closeAll : c.openAll, () => {
       const open = !sectionsWithText.every((_, index) => openSections.has(index));
@@ -385,12 +526,19 @@ export function createReadingController({ getLocale, getCards }) {
       toggleAll.textContent = open ? c.closeAll : c.openAll;
       if (!open) closeInspector();
     });
-    toolbar.append(levels, toggleAll);
+    toolbar.append(
+      buildLevelToggle(c),
+      buildSearchToggle(c),
+      buildContrastToggle(c),
+      toggleAll,
+      tutorialButton(),
+    );
 
     // Body: the text, and on wide screens a side column for the inspector.
     const body = node("div", "reading-body");
     textEl = node("div", "reading-text");
     textEl.lang = language;
+    textEl.dataset.onboardingTarget = "reading-words";
     let hidden = 0;
     sectionsWithText.forEach((section, index) => {
       const visible = section.paragraphs.filter((block) => block.level <= maxLevel);
@@ -399,6 +547,9 @@ export function createReadingController({ getLocale, getCards }) {
 
       const sectionEl = node("section", "reading-section");
       sectionEl.dataset.index = String(index);
+      if (index === 0) {
+        sectionEl.dataset.onboardingTarget = "reading-sections";
+      }
       const heading = node("h4", "reading-section-head");
       const toggle = button("reading-section-toggle", null, () => {
         const open = toggle.getAttribute("aria-expanded") !== "true";
@@ -518,6 +669,24 @@ export function createReadingController({ getLocale, getCards }) {
 
   const sideColumnActive = () => Boolean(asideEl && asideEl.isConnected && getComputedStyle(asideEl).display !== "none");
 
+  function applyContrastMode() {
+    document.body.classList.toggle("reading-contrast", contrastMode);
+  }
+
+  // Word taps either open the learning card or, in search mode, look the
+  // word up in the texts.
+  function searchFromText(text) {
+    const query = String(text || "").trim();
+    if (!query) return;
+    view = "home";
+    closeInspectorOnly();
+    clearHighlights();
+    render();
+    runSearch(query).then(() => {
+      scrollPanelIntoView({ onlyIfAbove: true });
+    });
+  }
+
   // ── Selection → inspector ────────────────────────────────────────────
   function bindText(container) {
     container.addEventListener("click", (event) => {
@@ -525,6 +694,10 @@ export function createReadingController({ getLocale, getCards }) {
       if (!word) return;
       const selection = window.getSelection?.();
       if (selection && !selection.isCollapsed && selection.toString().trim().includes(" ")) return;
+      if (searchTapMode) {
+        searchFromText(word.textContent, word);
+        return;
+      }
       openWord(Number(word.dataset.s), Number(word.dataset.w));
     });
     container.addEventListener("pointerup", () => {
@@ -550,6 +723,11 @@ export function createReadingController({ getLocale, getCards }) {
     if (!anchor || !textEl.contains(anchor) || inspectorEl?.contains(anchor)) return;
     const picked = [...textEl.querySelectorAll(".reading-para .reading-word")].filter((span) => selection.containsNode(span, true));
     if (!picked.length) return;
+    if (searchTapMode) {
+      // Search mode: the marked words become the query.
+      searchFromText(picked.map((span) => span.textContent.trim()).filter(Boolean).join(" "), picked[0]);
+      return;
+    }
     const ranges = new Map();
     picked.forEach((span) => {
       const s = Number(span.dataset.s);
@@ -698,7 +876,7 @@ export function createReadingController({ getLocale, getCards }) {
     const parts = [inspectorHead(info.word, {
       text: info.word,
       onSentence: () => openSelection([{ s, from: 0, to: sentence.words.length - 1 }]),
-    })];
+    }), inspectorSearchButton(info.word)];
     const body = node("div", "reading-inspector-body");
 
     const kindLine = node("p", "reading-kind");
@@ -979,7 +1157,7 @@ export function createReadingController({ getLocale, getCards }) {
       // The text is in the learning language. Reading an article that
       // exists in the new language carries over to it; otherwise start fresh.
       const carry = view === "article" && article?.links?.[locale]?.readable ? article.links[locale].title : "";
-      if (carry) Promise.resolve().then(() => openArticle(carry, { scroll: false }));
+      if (carry) Promise.resolve().then(() => openArticle(carry, { scroll: false, transition: false }));
       language = locale;
       view = "home";
       article = null;
@@ -1000,9 +1178,24 @@ export function createReadingController({ getLocale, getCards }) {
     if (view === "article" && article) {
       children.push(renderArticle());
     } else {
-      children.push(...renderSearch(), renderResults());
+      const [form, ideasPanel] = renderSearch();
+      // The suggestions hang directly off the field as its dropdown; the
+      // results and recommendations follow, then the contrast switch and the
+      // Tutorial button.
+      children.push(form, ideasPanel, renderResults(), buildContrastToggle(copy()), tutorialButton());
     }
     panel.replaceChildren(...children);
+    // A simple, modern view enter: the new view fades and slides in by a
+    // hair — only when switching between home and article, never on small
+    // re-renders like a level change or a keystroke.
+    if (view !== lastView) {
+      lastView = view;
+      if (!prefersReducedEffects()) {
+        panel.classList.remove("is-view-entering");
+        void panel.offsetWidth;
+        panel.classList.add("is-view-entering");
+      }
+    }
     if (hadFocus) {
       const input = document.getElementById("readingSearchInput");
       input?.focus();

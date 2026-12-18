@@ -1,0 +1,440 @@
+/* ── Reading home: the search field and its suggestion dropdown ──────── */
+/* Loaded last so it can out-specify the theme layers without ladder wars.
+   The suggestions hang off the search field like a connected dropdown: a
+   notch points at the field, an accent edge ties the two boxes together,
+   and a live hint bar names the hovered topic while hinting at the
+   word-collecting game. */
+
+/* The field: accent edge and a soft tint so it reads as the anchor. */
+body #readingPanel .reading-search:not(#_):not(#_):not(#_) {
+  border-color: rgba(var(--rd-accent-rgb, var(--v-accent-rgb, 255, 206, 0)), .42) !important;
+  background:
+    linear-gradient(180deg, rgba(var(--rd-accent-rgb, var(--v-accent-rgb, 255, 206, 0)), .06), transparent 55%),
+    var(--rd-black, #000) !important;
+  box-shadow:
+    0 12px 26px -10px rgba(0, 0, 0, .9),
+    inset 0 1px 0 rgba(255, 255, 255, .07) !important;
+}
+
+body #readingPanel .reading-search:hover:not(#_):not(#_):not(#_) {
+  border-color: rgba(var(--rd-accent-rgb, var(--v-accent-rgb, 255, 206, 0)), .6) !important;
+}
+
+body #readingPanel .reading-search:focus-within:not(#_):not(#_):not(#_) {
+  border-color: var(--rd-accent, #ffce00) !important;
+  box-shadow:
+    0 0 0 1px rgba(var(--rd-accent-rgb, var(--v-accent-rgb, 255, 206, 0)), .4),
+    0 0 26px rgba(var(--rd-accent-rgb, var(--v-accent-rgb, 255, 206, 0)), .2),
+    0 12px 26px -10px rgba(0, 0, 0, .9) !important;
+}
+
+/* The dropdown panel: connected to the field, accent-tinted at the top. */
+body #readingPanel .reading-ideas-wrap:not(#_) {
+  position: relative;
+  margin: 10px var(--rd-pad, 14px) 2px;
+  padding: 4px 10px 4px;
+  border: 1px solid rgba(var(--rd-accent-rgb, var(--v-accent-rgb, 255, 206, 0)), .3);
+  background:
+    linear-gradient(180deg, rgba(var(--rd-accent-rgb, var(--v-accent-rgb, 255, 206, 0)), .07), transparent 46%),
+    rgba(0, 0, 0, .62) !important;
+  box-shadow:
+    0 12px 24px -14px rgba(0, 0, 0, .85),
+    inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+/* The notch: a small diamond bridging the gap up to the field. */
+body #readingPanel .reading-ideas-wrap::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 22px;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: #06080d;
+  border-top: 1px solid rgba(var(--rd-accent-rgb, var(--v-accent-rgb, 255, 206, 0)), .5);
+  border-left: 1px solid rgba(var(--rd-accent-rgb, var(--v-accent-rgb, 255, 206, 0)), .5);
+}
+
+/* The tiles keep their own rhythm inside the panel. */
+body #readingPanel .reading-ideas-wrap .reading-ideas:not(#_):not(#_) {
+  margin: 0;
+  padding: 0;
+}
+
+/* The live hint bar: names the hovered topic, otherwise hints at the game. */
+body #readingPanel .reading-idea-hint:not(#_) {
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+  margin-top: 6px;
+  padding: 3px 8px 2px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  color: rgba(255, 255, 255, .82);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+/* Playful tiles: the icon pops and the word takes the accent on hover. */
+body #readingPanel .reading-idea .reading-idea-icon {
+  transition: transform 160ms ease;
+}
+
+@media (hover: hover) {
+  body #readingPanel .reading-idea:not(#_):not(#_):hover .reading-idea-icon {
+    transform: scale(1.22);
+  }
+
+  body #readingPanel .reading-idea:not(#_):not(#_):hover .reading-idea-word {
+    color: var(--rd-accent-text, #ffd84a);
+  }
+}
+
+@media (max-width: 560px) {
+  body #readingPanel .reading-ideas-wrap:not(#_) {
+    margin-inline: 0;
+    padding-inline: 6px;
+  }
+
+  body #readingPanel .reading-ideas-wrap .reading-ideas:not(#_):not(#_) {
+    padding: 0 4px;
+  }
+
+  body #readingPanel .reading-idea-hint:not(#_) {
+    margin-top: 4px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 700px) {
+  #readingPanel .reading-toolbar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  /* Touch sizes: the mode chips keep a comfortable thumb target on phones. */
+  body #readingPanel .reading-mode-toggle:not(#_):not(#_):not(#_) {
+    height: 34px;
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 11.5px;
+  }
+
+  body #readingPanel .reading-level-trigger:not(#_):not(#_):not(#_) {
+    height: 34px;
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 11.5px;
+  }
+
+  body #readingPanel .reading-toggle-all:not(#_):not(#_):not(#_) {
+    height: 34px;
+    min-height: 34px;
+  }
+
+  body #readingPanel .reading-toolbar .reading-tutorial-btn:not(#_):not(#_) {
+    height: 34px;
+    min-height: 34px;
+  }
+}
+
+/* ── Article toolbar: level dropdown, mode toggles ───────────────────── */
+/* One level trigger instead of three filter buttons: the chip shows the
+   current level and opens a small dropdown to change it. The search/learn
+   and contrast toggles sit beside it as matching chips. */
+body #readingPanel .reading-level-drop:not(#_) {
+  position: relative;
+  display: inline-flex;
+}
+
+body #readingPanel .reading-level-trigger:not(#_) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid rgba(255, 255, 255, .16) !important;
+  background: var(--rd-black) !important;
+  color: var(--rd-soft) !important;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+body #readingPanel .reading-level-trigger:hover:not(#_) {
+  border-color: rgba(var(--rd-accent-rgb, 255, 206, 0), .55) !important;
+  color: #fff !important;
+}
+
+body #readingPanel .reading-level-trigger .reading-level-square {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: var(--rd-accent, #ffce00);
+}
+
+body #readingPanel .reading-level-trigger[data-level="1"] .reading-level-square { background: var(--rd-easy, #3dff9f); }
+body #readingPanel .reading-level-trigger[data-level="2"] .reading-level-square { background: var(--rd-medium, #ffc21a); }
+body #readingPanel .reading-level-trigger[data-level="all"] .reading-level-square {
+  background: linear-gradient(90deg, var(--rd-easy, #3dff9f) 33%, var(--rd-medium, #ffc21a) 33% 66%, var(--rd-hard, #ff4d6d) 66%);
+}
+
+body #readingPanel .reading-level-chevron {
+  font-size: 9px;
+  line-height: 1;
+  translate: 0 1px;
+}
+
+/* The menu hangs off the trigger like the suggestions hang off the search. */
+body #readingPanel .reading-level-menu:not(#_) {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 8;
+  min-width: 168px;
+  padding: 4px;
+  border: 1px solid rgba(var(--rd-accent-rgb, 255, 206, 0), .35);
+  background: rgba(0, 0, 0, .92) !important;
+  box-shadow: 0 14px 26px -12px rgba(0, 0, 0, .9);
+}
+
+body #readingPanel .reading-level-menu[hidden] { display: none !important; }
+
+body #readingPanel .reading-level-menu::before {
+  content: "";
+  position: absolute;
+  top: -4.5px;
+  left: 18px;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: rgba(0, 0, 0, .92);
+  border-top: 1px solid rgba(var(--rd-accent-rgb, 255, 206, 0), .5);
+  border-left: 1px solid rgba(var(--rd-accent-rgb, 255, 206, 0), .5);
+}
+
+body #readingPanel .reading-level-option:not(#_) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--rd-soft) !important;
+  font-size: 12.5px;
+  font-weight: 750;
+  text-align: left;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+body #readingPanel .reading-level-option:hover:not(#_),
+body #readingPanel .reading-level-option[aria-pressed="true"]:not(#_) {
+  background: rgba(var(--rd-accent-rgb, 255, 206, 0), .14) !important;
+  color: #fff !important;
+}
+
+body #readingPanel .reading-level-option .reading-level-square {
+  width: 9px;
+  height: 9px;
+  flex: none;
+}
+
+body #readingPanel .reading-level-option[data-level="1"] .reading-level-square { background: var(--rd-easy, #3dff9f); }
+body #readingPanel .reading-level-option[data-level="2"] .reading-level-square { background: var(--rd-medium, #ffc21a); }
+body #readingPanel .reading-level-option[data-level="all"] .reading-level-square {
+  background: linear-gradient(90deg, var(--rd-easy, #3dff9f) 33%, var(--rd-medium, #ffc21a) 33% 66%, var(--rd-hard, #ff4d6d) 66%);
+}
+
+body #readingPanel .reading-mode-toggle:not(#_) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, .16) !important;
+  background: var(--rd-black) !important;
+  color: var(--rd-soft) !important;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+body #readingPanel .reading-mode-toggle:hover:not(#_) {
+  border-color: rgba(var(--rd-accent-rgb, 255, 206, 0), .55) !important;
+  color: #fff !important;
+}
+
+body #readingPanel .reading-mode-toggle[aria-pressed="true"]:not(#_) {
+  border-color: rgba(var(--rd-accent-rgb, 255, 206, 0), .8) !important;
+  background: rgba(var(--rd-accent-rgb, 255, 206, 0), .16) !important;
+  color: #fff !important;
+}
+
+body #readingPanel .reading-mode-toggle .reading-mode-icon {
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* Every toolbar control shares one height, one type style and one border
+   language; the tutorial chip joins the row instead of floating. */
+body #readingPanel .reading-toolbar .reading-tutorial-btn:not(#_) {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 0;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ── View transition: a simple, modern enter ─────────────────────────── */
+/* Switching between the search home and an article fades the new view in
+   and slides it up a hair. Small re-renders never re-trigger it. */
+body #readingPanel.is-view-entering:not(#_) {
+  animation: readingViewEnter 240ms cubic-bezier(.2, .7, .2, 1) 1;
+}
+
+@keyframes readingViewEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Search recommendations ──────────────────────────────────────────── */
+/* A short strip of words the learner already studies, matching the query. */
+body #readingPanel .reading-recommendations:not(#_) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px var(--rd-pad, 14px) 0;
+}
+
+body #readingPanel .reading-recommendations-label:not(#_) {
+  color: rgba(255, 255, 255, .5);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+body #readingPanel .reading-recommendations-list:not(#_) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+body #readingPanel .reading-recommendation:not(#_) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid rgba(var(--rd-accent-rgb, 255, 206, 0), .32) !important;
+  background: rgba(var(--rd-accent-rgb, 255, 206, 0), .08) !important;
+  color: #fff !important;
+  font-size: 12.5px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+body #readingPanel .reading-recommendation:hover:not(#_) {
+  border-color: rgba(var(--rd-accent-rgb, 255, 206, 0), .65) !important;
+  background: rgba(var(--rd-accent-rgb, 255, 206, 0), .16) !important;
+}
+
+body #readingPanel .reading-recommendation .reading-recommendation-go {
+  font-size: 13px;
+  color: var(--rd-accent, #ffce00);
+}
+
+/* ── Contrast reading mode: the whole screen becomes white paper ─────── */
+/* body.reading-contrast hides the flag backdrop and inverts each chrome
+   piece's own subtree: the OLED dark styling turns into white paper with
+   black ink in one rule — no override wars, every state keeps working. */
+body.reading-contrast {
+  background: #fff !important;
+}
+
+body.reading-contrast::before,
+body.reading-contrast::after {
+  content: none !important;
+}
+
+body.reading-contrast :is(#readingPanel, #searchPanel, #siteFooter, .page-dock, #arrowDock, .language-dock, #heroStage):not(#_) {
+  filter: invert(1) grayscale(1) contrast(1.05) !important;
+}
+
+/* Flags and images inside the inverted pieces return to their natural
+   grayscale look instead of color negatives. */
+body.reading-contrast :is(#readingPanel, #searchPanel, #siteFooter, .page-dock, #arrowDock, .language-dock) :is(img, svg):not(#_) {
+  filter: invert(1) grayscale(1) !important;
+}
+
+/* The flag backdrop is painted by its own element: it goes away entirely. */
+body.reading-contrast .de-flag {
+  display: none !important;
+}
+
+/* ── Article toolbar: a contained section like the typing settings bar ─ */
+/* The whole row of chips gets the same subtle plate: a soft radial tint,
+   a top hairline and even breathing room. */
+body #readingPanel .reading-toolbar:not(#_):not(#_):not(#_) {
+  align-items: center;
+  gap: 8px;
+  margin: 0 var(--rd-pad, 14px) 10px;
+  padding: 10px 12px;
+  background-image: radial-gradient(75% 100% at 50% 45%, rgba(3, 10, 20, .24), rgba(3, 10, 20, .08) 72%, rgba(0, 0, 0, 0) 100%);
+  box-shadow: rgba(235, 246, 255, .18) 0 1px 0 0 inset;
+}
+
+/* The level toggle's little square shows the current level's colour. */
+body #readingPanel .reading-mode-toggle .reading-level-square:not(#_) {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: var(--rd-accent, #ffce00);
+}
+
+body #readingPanel .reading-mode-toggle.is-level[data-level="1"] .reading-level-square:not(#_) { background: var(--rd-easy, #3dff9f); }
+body #readingPanel .reading-mode-toggle.is-level[data-level="all"] .reading-level-square:not(#_) {
+  background: linear-gradient(90deg, var(--rd-easy, #3dff9f) 33%, var(--rd-medium, #ffc21a) 33% 66%, var(--rd-hard, #ff4d6d) 66%);
+}
+
+/* ── Word inspector: a floating search button in the far corner ──────── */
+/* It overlays freely (top layer) and looks the word up in the texts. */
+body #readingPanel .reading-inspector-search:not(#_) {
+  position: absolute;
+  top: 8px;
+  right: 44px;
+  z-index: 5;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(var(--rd-accent-rgb, 255, 206, 0), .45) !important;
+  background: rgba(0, 0, 0, .7) !important;
+  color: var(--rd-accent, #ffce00) !important;
+  font-size: 14px;
+  line-height: 1;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+body #readingPanel .reading-inspector-search:hover:not(#_) {
+  background: rgba(var(--rd-accent-rgb, 255, 206, 0), .16) !important;
+}
+
+/* The quote clears both floating corner buttons. */
+body #readingPanel .reading-inspector-quote:not(#_) {
+  padding-right: 76px;
+}

@@ -743,6 +743,13 @@ body #factsContent .facts-quiz .fq-tip-cover:active {
   user-select: none;
 }
 
+/* Contrast rules elsewhere put a text shadow on names and values; in the
+   closed state that shadow draws the hidden words straight through the
+   transparent color. Nothing may hint at the answer before the reveal. */
+.facts-quiz .fq-reveal[data-state="closed"] :is(.fq-r-name-text, .fq-r-fact-label > span:last-child, .fq-r-fact-value):not(#_) {
+  text-shadow: none;
+}
+
 .facts-quiz .fq-reveal[data-state="closed"] :is(.fq-r-flag, .fq-r-name-flag, .fq-r-fact-icon) {
   visibility: hidden;
 }
@@ -1694,6 +1701,34 @@ body .facts-panel #factsContent > .fq-settings {
   min-width: 0;
 }
 
+/* The Tutorial control: the same chip the other pages carry, shrunk to the
+   head row and pushed to the right end next to the record. Square, like
+   everything in the quiz. */
+.fq-settings .fq-set-head .fq-tutorial-btn {
+  flex: none;
+  margin-left: auto;
+  min-height: 22px;
+  padding: 2px 9px;
+  border-radius: 0;
+  font-size: 11px;
+  line-height: 1.1;
+}
+
+/* Touch devices need a real tap target: the head grows a little and the
+   chip gets a comfortable thumb size. */
+@media (pointer: coarse) {
+  .fq-settings .fq-set-head {
+    height: auto;
+    min-height: 40px;
+  }
+
+  .fq-settings .fq-set-head .fq-tutorial-btn {
+    min-height: 34px;
+    padding: 5px 14px;
+    font-size: 12px;
+  }
+}
+
 .fq-settings .fq-set-title {
   flex: none;
   margin: 0;
@@ -2550,4 +2585,33 @@ body #factsContent .facts-quiz .fq-tip-cover.is-off .fq-tip-icon {
   .facts-quiz.is-multi[data-players="3"] .fq-player-name {
     display: none;
   }
+}
+
+/* ── Quiz: a clearer, more welcoming start ───────────────────────────── */
+/* The intro title gets a centred accent bar, and the question reads like a
+   heading — the quiz's own "start screen" in the typing game's style. */
+body[data-page="quiz"] #factsPanel .facts-intro-title:not(#_):not(#_) {
+  position: relative;
+  padding-bottom: 10px;
+  font-size: clamp(20px, 2.6vw, 26px);
+  font-weight: 900;
+  letter-spacing: .01em;
+}
+
+body[data-page="quiz"] #factsPanel .facts-intro-title:not(#_):not(#_)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 3px;
+  background: var(--v-gradient, linear-gradient(115deg, #ff8a3d, #ffce00));
+}
+
+body[data-page="quiz"] .facts-quiz .fq-ask:not(#_):not(#_) {
+  flex: 1;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: .12em;
 }

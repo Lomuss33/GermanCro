@@ -23,19 +23,21 @@ test("expandRect respects viewport edges", () => {
   );
 });
 
-test("desktop panel prefers available space below the spotlight", () => {
+test("desktop panel stays pinned to the bottom like on phones", () => {
   const placement = placeTourPanel({
     spotlight: { left: 300, top: 80, right: 700, bottom: 180, width: 400, height: 100 },
     panelWidth: 400,
     panelHeight: 180,
     viewportWidth: 1000,
     viewportHeight: 800,
+    edge: 18,
   });
-  assert.equal(placement.placement, "below");
-  assert.equal(placement.top, 196);
+  assert.equal(placement.placement, "bottom-sheet");
+  assert.equal(placement.top, 602);
+  assert.equal(placement.left, 300);
 });
 
-test("mobile panel moves to the top when the target occupies the bottom", () => {
+test("mobile panel stays pinned to the bottom even when the target is there", () => {
   const placement = placeTourPanel({
     spotlight: { left: 10, top: 610, right: 380, bottom: 730, width: 370, height: 120 },
     panelWidth: 366,
@@ -44,6 +46,6 @@ test("mobile panel moves to the top when the target occupies the bottom", () => 
     viewportHeight: 844,
     isPhone: true,
   });
-  assert.equal(placement.placement, "top-sheet");
-  assert.equal(placement.top, 12);
+  assert.equal(placement.placement, "bottom-sheet");
+  assert.equal(placement.top, 622);
 });

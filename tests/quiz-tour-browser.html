@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz tour browser check</title>
+<style>
+  body { margin: 0; min-height: 3000px; font-family: "Segoe UI", sans-serif; background: #05070c; }
+  .fixture-target { margin: 12px 16px; padding: 16px; min-height: 60px; border: 1px solid #345; background: #0d141f; color: #dfe7f2; }
+  .page-dock {
+    position: fixed; z-index: 12; bottom: 8px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 4px; padding: 5px; background: #10121a; border: 1px solid #2a2e3c; border-radius: 14px;
+  }
+  .page-dock button { min-height: 40px; padding: 0 14px; color: #b6b8c5; background: transparent; border: 0; }
+  .onboarding-dialog:not([open]) { display: none; }
+  .onboarding-panel {
+    position: fixed; z-index: 2; box-sizing: border-box; left: 50%; top: 50%;
+    width: min(410px, calc(100% - 36px)); max-height: calc(100dvh - 36px);
+    padding: 14px 22px 20px; overflow: auto; transform: translate(-50%, -50%);
+    border: 1px solid #3a4356; background: #0b0e15; color: #f0f0f0;
+  }
+  .onboarding-dialog.is-tour .onboarding-panel { transform: none; }
+  .onboarding-spotlight, .onboarding-scrim { position: fixed; z-index: 0; opacity: 0; pointer-events: none; }
+  .onboarding-spotlight.is-visible, .onboarding-scrim.is-visible { opacity: 1; }
+  .onboarding-scrim.is-visible { background: rgba(0, 0, 0, 0.55); }
+</style>
+<body data-page="quiz">
+<div id="mainCard"></div>
+<dialog id="onboardingDialog" class="onboarding-dialog">
+  <span class="onboarding-welcome-scrim"></span>
+  <span class="onboarding-scrim onboarding-scrim--top"></span>
+  <span class="onboarding-scrim onboarding-scrim--left"></span>
+  <span class="onboarding-scrim onboarding-scrim--right"></span>
+  <span class="onboarding-scrim onboarding-scrim--bottom"></span>
+  <span class="onboarding-spotlight"></span>
+  <section class="onboarding-panel">
+    <div class="onboarding-panel-meta"><span id="onboardingProgress"></span><button id="onboardingSkipBtn" type="button">Skip</button></div>
+    <h2 id="onboardingTitle"></h2>
+    <p id="onboardingBody"></p>
+    <div class="onboarding-actions">
+      <button id="onboardingBackBtn" type="button">Back</button>
+      <button id="onboardingPrimaryBtn" type="button"><span class="onboarding-primary-label"></span></button>
+    </div>
+  </section>
+</dialog>
+
+<div class="fixture-target" style="margin-top: 40px;" data-onboarding-target="quiz-modes">Mode toggles</div>
+<div class="fixture-target" data-onboarding-target="quiz-lists">Region switch</div>
+<div class="fixture-target" id="statePickerWrap" data-onboarding-target="quiz-picker">State picker</div>
+<div id="factsContent"></div>
+<nav class="page-dock" aria-label="Activities">
+  <button type="button" data-page-link="typing">Typing</button>
+  <button type="button" data-page-link="reading">Reading</button>
+  <button type="button" data-page-link="quiz">Quiz</button>
+</nav>
+<div style="height: 1500px;"></div>
+
+<script type="module">
+import { createFirstRunTour } from "../src/onboarding/first-run-tour.js";
+import { createCountryQuiz } from "../src/facts/country-quiz.js";
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+// Speed mode and auto-next on: the tour must hold both while it is open.
+localStorage.setItem("germancro.factsQuizSettings", JSON.stringify({ auto: true, speed: true }));
+
+const TOUR_COPY = {
+  "onboarding.progress": "Step {current} of {total}",
+  "onboarding.controls.back": "Back",
+  "onboarding.controls.next": "Next",
+  "onboarding.controls.skip": "Skip tour",
+  "onboarding.controls.start": "Start learning",
+  "onboarding.controls.done": "Got it",
+  "onboarding.quiz.steps.modes.title": "Three ways to play",
+  "onboarding.quiz.steps.modes.body": "Quiz, Compare, Blind.",
+  "onboarding.quiz.steps.lists.title": "Pick the region",
+  "onboarding.quiz.steps.lists.body": "Germany to World.",
+  "onboarding.quiz.steps.question.title": "One question",
+  "onboarding.quiz.steps.question.body": "Answer with A–C.",
+  "onboarding.quiz.steps.answer.title": "Read first",
+  "onboarding.quiz.steps.answer.body": "Then continue.",
+  "onboarding.quiz.steps.settings.title": "Set up your round",
+  "onboarding.quiz.steps.settings.body": "Difficulty and players.",
+  "onboarding.quiz.steps.dock.title": "Three pages",
+  "onboarding.quiz.steps.dock.body": "Switch any time.",
+};
+const tourTranslate = (key, params = {}) => {
+  let value = TOUR_COPY[key] ?? key;
+  for (const [name, replacement] of Object.entries(params)) {
+    value = value.split(`{${name}}`).join(replacement);
+  }
+  return value;
+};
+
+const scalar = (value) => String(value ?? "");
+const entries = [
+  { id: "one", name: "One", capital: "Alpha", population: "1000", area_km2: "10" },
+  { id: "two", name: "Two", capital: "Beta", population: "2000", area_km2: "20" },
+  { id: "three", name: "Three", capital: "Gamma", population: "3000", area_km2: "30" },
+  { id: "four", name: "Four", capital: "Delta", population: "4000", area_km2: "40" },
+  { id: "five", name: "Five", capital: "Epsilon", population: "5000", area_km2: "50" },
+];
+const quiz = createCountryQuiz({
+  t: (key) => key,
+  translator: { translateFactScalar: scalar, translateFactQuantity: scalar, translateFactYear: scalar, translateFactList: (value) => value },
+  contentEl: document.getElementById("factsContent"),
+  getEntries: () => entries,
+  getLabel: (_list, entry) => entry.name,
+  getNameIn: (_lang, _list, entry) => entry.name,
+  getFlag: () => null,
+  getTargetLanguage: () => "en",
+  prefersReducedEffects: () => true,
+});
+
+const dialog = document.getElementById("onboardingDialog");
+let lastClose = null;
+const tour = createFirstRunTour({
+  dialog,
+  translate: tourTranslate,
+  preferredLanguages: ["en"],
+  onClose: (info) => { lastClose = info; },
+});
+
+const questionNumber = () => document.querySelector(".fq-stats .fq-stat .fq-stat-value")?.textContent?.trim();
+const panelPlacement = () => dialog.querySelector(".onboarding-panel")?.dataset.placement;
+const panelGap = () => {
+  const rect = dialog.querySelector(".onboarding-panel")?.getBoundingClientRect();
+  return rect ? Math.round(window.innerHeight - rect.bottom) : null;
+};
+const openTour = async () => {
+  if (!tour.startTutorial("quiz")) throw new Error("quiz tour did not start");
+  await wait(160);
+  if (!dialog.classList.contains("is-tour")) throw new Error("quiz tour must skip the welcome screen");
+};
+const closeTour = async () => {
+  dialog.dispatchEvent(new Event("cancel", { cancelable: true }));
+  await wait(140);
+  if (dialog.open) throw new Error("tour did not close on cancel");
+};
+
+try {
+  quiz.show("germany");
+  await wait(120);
+  if (!document.querySelector('[data-onboarding-target="quiz-card"]')) throw new Error("quiz card hook missing");
+  if (!document.querySelector('[data-onboarding-target="quiz-reveal"]')) throw new Error("quiz reveal hook missing");
+  if (!document.querySelector(".fq-settings .fq-tutorial-btn")) throw new Error("quiz settings tutorial button missing");
+
+  const isPhone = window.innerWidth <= 700;
+  const expectedGap = isPhone ? 12 : 18; // the sheet pins to the bottom everywhere
+
+  // ── Phase 1: the tour walks, pinned to the bottom on every device ────
+  await openTour();
+  const progress = document.getElementById("onboardingProgress").textContent;
+  if (!progress.includes("of 5")) {
+    throw new Error(`expected 5 steps, got "${progress}"`);
+  }
+  for (let index = 0; index < 5; index += 1) {
+    const placement = panelPlacement();
+    if (placement !== "bottom-sheet") throw new Error(`the sheet must stay pinned to the bottom, got ${placement}`);
+    const gap = panelGap();
+    if (gap < expectedGap - 4 || gap > expectedGap + 4) throw new Error(`the sheet gap drifted: ${gap}`);
+    document.getElementById("onboardingPrimaryBtn").click();
+    await wait(140);
+  }
+  if (dialog.open) throw new Error("tour did not close on the last step");
+  if (lastClose?.activity !== "quiz" || lastClose.reason !== "completed") {
+    throw new Error(`close reported ${JSON.stringify(lastClose)}`);
+  }
+
+  // ── Phase 2: quiz keys are dead while the tour is open ───────────────
+  await openTour();
+  document.dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true }));
+  await wait(80);
+  if (document.querySelector('[data-onboarding-target="quiz-reveal"]')?.dataset.state !== "closed") {
+    throw new Error("a quiz key answered while the tour was open");
+  }
+  await closeTour();
+
+  // ── Phase 3: auto-next holds while the tour is open ──────────────────
+  document.querySelector(".fq-option").click();
+  await wait(80);
+  if (questionNumber() !== "1") throw new Error(`expected question 1, got ${questionNumber()}`);
+  await openTour(); // reopen inside the 3s auto window
+  await wait(4200);
+  if (questionNumber() !== "1") throw new Error("auto-next advanced while the tour was open");
+  await closeTour();
+  await wait(3600);
+  if (questionNumber() !== "2") throw new Error(`auto-next did not resume after the tour, question is ${questionNumber()}`);
+
+  // ── Phase 4: the speed clock holds while the tour is open ────────────
+  await openTour();
+  await wait(30000); // far beyond the speed deadline
+  await closeTour();
+  await wait(300);
+  if (questionNumber() !== "2") throw new Error(`the speed clock ran during the tour, question is ${questionNumber()}`);
+  document.querySelector(".fq-option").click();
+  await wait(120);
+  if (document.querySelector('[data-onboarding-target="quiz-reveal"]')?.dataset.state !== "open") {
+    throw new Error("the question could not be answered after the held clock");
+  }
+
+  document.body.dataset.testResult = "pass";
+  quiz.stop();
+} catch (error) {
+  quiz.stop();
+  document.body.dataset.testResult = `fail: ${error.message}`;
+}
+</script>
+</body>
+</html>
