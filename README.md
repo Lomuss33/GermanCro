@@ -184,4 +184,4 @@ If the new taxonomy value does not exist in all three places, cards using it wil
 
 ## Screenshot
 
-![Germancro full-page screenshot](image.png)
+![Germancro training screen](image.png)
