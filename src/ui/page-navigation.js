@@ -1,5 +1,5 @@
 import { isActivityHeaderHidden, scrollToActivity } from "./activity-scroll.js?v=2026-12-16-scroll1";
-import { afterPaint, createPlaceMemory, fadeInPage, initRail, initRailProgress, tick } from "./nav-rail.js?v=2026-12-22-rail3";
+import { afterPaint, createPlaceMemory, fadeInPage, initRail, initRailProgress, tick } from "./nav-rail.js?v=2026-12-22-rail4";
 import { readPageScrollY, suspendPageScrollAssist } from "./page-scroll-assist.js?v=2026-12-16-scroll1";
 
 const pages = new Set(["typing", "reading", "quiz"]);
@@ -86,10 +86,8 @@ buttons.forEach((button) => button.addEventListener("click", (event) => {
     rail.showPage(page);
     afterPaint(() => {
       if (nextPage !== page || document.body.dataset.page === page) return;
-      const order = [...pages];
-      const from = order.indexOf(page) > order.indexOf(document.body.dataset.page) ? 18 : -18;
       showPage(page, true);
-      fadeInPage({ from });
+      fadeInPage();
     });
   } else if (document.body.dataset.page === page) scrollToActivity(page);
 }));

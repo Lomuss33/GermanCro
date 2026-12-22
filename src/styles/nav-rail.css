@@ -27,9 +27,13 @@ body[data-learning-mode="en"] #languageDock { --flag: 1; }
 body[data-learning-mode="hr"] #languageDock { --flag: 2; }
 
 /* ── Colours ───────────────────────────────────────────────────────── */
-.page-dock :is([data-page-link="typing"], [data-cell="typing"]) { --c1: #ffc52e; --c2: #ff5630; --hi: #fff0b0; }
-.page-dock :is([data-page-link="reading"], [data-cell="reading"]) { --c1: #2ff0d0; --c2: #2f86ff; --hi: #d2fff4; }
-.page-dock :is([data-page-link="quiz"], [data-cell="quiz"]) { --c1: #ff6cc4; --c2: #9068ff; --hi: #ffd9f2; }
+.page-dock :is([data-page-link="typing"], [data-cell="typing"]) { --c1: #ffc52e; --c2: #ff5630; }
+.page-dock :is([data-page-link="reading"], [data-cell="reading"]) { --c1: #2ff0d0; --c2: #2f86ff; }
+.page-dock :is([data-page-link="quiz"], [data-cell="quiz"]) { --c1: #ff6cc4; --c2: #9068ff; }
+/* The chosen tab uses light tones only, so black stands out on all of it. */
+.page-dock .rail-lens [data-cell="typing"] { --l1: #ffe98a; --l2: #ffb938; }
+.page-dock .rail-lens [data-cell="reading"] { --l1: #b8fff0; --l2: #62d2ff; }
+.page-dock .rail-lens [data-cell="quiz"] { --l1: #ffd3ef; --l2: #d4a8ff; }
 #languageDock [data-cell="de"] { --c1: #ffb000; }
 #languageDock [data-cell="en"] { --c1: #4a86ff; }
 #languageDock [data-cell="hr"] { --c1: #ff4a63; }
@@ -104,8 +108,8 @@ body .rail-lens-cell:not(#_) {
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(90% 80% at 22% 0, var(--hi), transparent 70%),
-    linear-gradient(135deg, var(--c1) 12%, var(--c2) 92%);
+    radial-gradient(90% 80% at 22% 0, rgba(255, 255, 255, .75), transparent 70%),
+    linear-gradient(135deg, var(--l1) 10%, var(--l2) 95%);
   color: #000;
 }
 
@@ -124,12 +128,12 @@ body .page-dock .rail-art:not(#_):not(#_) svg {
   width: 92px;
   height: 92px;
   margin-top: -42px;
-  color: rgba(0, 0, 0, .2);
+  color: rgba(0, 0, 0, .13);
   stroke-width: .8;
   rotate: -14deg;
 }
 
-/* The edge of the key: light from above, shade below. */
+/* The edge of the key: light from above. */
 body .rail-lens:not(#_)::before {
   content: "";
   position: absolute;
@@ -138,8 +142,7 @@ body .rail-lens:not(#_)::before {
   box-shadow:
     inset 0 2px 0 #fff,
     inset 1px 0 0 rgba(255, 255, 255, .4),
-    inset -1px 0 0 rgba(255, 255, 255, .4),
-    inset 0 -10px 14px -10px rgba(0, 0, 0, .5);
+    inset -1px 0 0 rgba(255, 255, 255, .4);
 }
 
 /* The chosen cell lights up the page just above the rail. */
@@ -202,8 +205,10 @@ body .page-dock:not(#_) button {
 
 body .page-dock:not(#_) .rail-lens-cell {
   --line: #000;
-  --track: color-mix(in srgb, var(--c2) 62%, #000);
-  font-weight: 800;
+  --track: color-mix(in srgb, var(--l2) 72%, #000);
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 900;
 }
 
 body .page-dock:not(#_) svg {
@@ -217,7 +222,11 @@ body .page-dock:not(#_) button svg {
   transition: scale .16s var(--rail-ease);
 }
 
-body .page-dock:not(#_) .rail-lens-cell svg { stroke-width: 2.2; }
+body .page-dock:not(#_) .rail-lens-cell > svg {
+  width: 27px;
+  height: 27px;
+  stroke-width: 2.4;
+}
 
 /* How far this activity has come: empty until it was started. */
 body .page-dock:not(#_) :is(button, .rail-lens-cell)::after {
@@ -266,7 +275,13 @@ body #languageDock .language-dock-btn:not(#_) {
 }
 
 /* Behind the chosen flag lies the same flag again, blurred to soft light. */
-body #languageDock .rail-lens-cell:not(#_) { background: #000; }
+body #languageDock .rail-lens-cell:not(#_) {
+  gap: 5px;
+  background: #fff;
+  color: #000;
+  font-size: 12px;
+  font-weight: 900;
+}
 
 body #languageDock .rail-art:not(#_) img {
   position: absolute;
@@ -281,7 +296,7 @@ body #languageDock .rail-art:not(#_)::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, .1) 30%, rgba(0, 0, 0, .82) 82%);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, .1) 20%, #fff 68%);
 }
 
 body #languageDock .language-dock-label:not(#_) {
@@ -304,7 +319,7 @@ body #languageDock .language-dock-flag:not(#_) {
 }
 
 body #languageDock .rail-lens .language-dock-flag:not(#_) {
-  box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px rgba(0, 0, 0, .55), 0 5px 12px 1px rgba(0, 0, 0, .7);
+  box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px rgba(0, 0, 0, .55), 0 4px 9px 1px rgba(0, 0, 0, .45);
 }
 
 /* The arrow keys stand on the same line as the rails. */
@@ -397,6 +412,15 @@ body #languageDock .language-dock-btn.is-active:not(#_):focus-visible ~ .rail-le
     padding: 0 2px 4px;
     font-size: 11px;
   }
+
+  body .page-dock:not(#_) .rail-lens-cell {
+    gap: 1px;
+    padding-bottom: 9px;
+    font-size: clamp(12px, 3.4vw, 14px);
+    letter-spacing: -.01em;
+  }
+
+  body .page-dock:not(#_) .rail-lens-cell > svg { width: 26px; height: 26px; }
 }
 
 @media (max-width: 350px) {

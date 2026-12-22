@@ -88,12 +88,28 @@ export function afterPaint(work) {
   window.requestAnimationFrame(() => window.requestAnimationFrame(work));
 }
 
-// The new page glides in from the side its tab is on; a new language only
-// fades. Transform and opacity alone, so the scroll position never changes.
-export function fadeInPage({ from = 0, opacity = 0 } = {}) {
+// Everything that would make its own entrance is put in its place at once.
+// Endless effects (a pulse, a flame) keep running.
+function settle(panels) {
+  panels.forEach((panel) => panel.getAnimations({ subtree: true }).forEach((animation) => {
+    if (animation.id !== PAGE_FADE && animation.effect?.getComputedTiming().endTime < Infinity) animation.finish();
+  }));
+}
+
+// A new page or language appears as one sheet: only its opacity changes, and
+// nothing inside it moves while it does.
+const PAGE_FADE = "page-fade";
+export function fadeInPage({ opacity = 0 } = {}) {
+  const panels = [...document.querySelectorAll("#heroStage > :is(.stats-bar, .card), #searchToolsPanel, #catPanel, #authorPanel, #readingPanel, #searchPanel, #factsPanel")]
+    .filter((panel) => panel.getClientRects().length);
+  settle(panels);
+  // Labels fitted in the next frames may start animations of their own.
+  window.requestAnimationFrame(() => {
+    settle(panels);
+    window.requestAnimationFrame(() => settle(panels));
+  });
   if (prefersReducedEffects()) return;
-  document.querySelectorAll("#heroStage > :is(.stats-bar, .card), #searchToolsPanel, #catPanel, #authorPanel, #readingPanel, #searchPanel, #factsPanel")
-    .forEach((panel) => { if (panel.getClientRects().length) panel.animate([{ opacity, transform: `translateX(${from}px)` }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.22, 1, .36, 1)" }); });
+  panels.forEach((panel) => panel.animate([{ opacity }, { opacity: 1 }], { id: PAGE_FADE, duration: 240, easing: "ease-out" }));
 }
 
 const clamp = (value) => Math.min(1, Math.max(0, value || 0));
