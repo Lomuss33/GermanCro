@@ -1,5 +1,5 @@
 import { isActivityHeaderHidden, scrollToActivity } from "./activity-scroll.js?v=2026-12-16-scroll1";
-import { createPlaceMemory, initRailProgress, tick } from "./nav-rail.js?v=2026-12-22-rail1";
+import { afterPaint, createPlaceMemory, fadeInPage, initRail, initRailProgress, tick } from "./nav-rail.js?v=2026-12-22-rail2";
 import { readPageScrollY, suspendPageScrollAssist } from "./page-scroll-assist.js?v=2026-12-16-scroll1";
 
 const pages = new Set(["typing", "reading", "quiz"]);
@@ -10,6 +10,8 @@ const labels = {
   hr: { typing: "Tipkanje", reading: "Čitanje", quiz: "Zemlje", nav: "Aktivnosti", selected: "odabrano" },
 };
 const places = createPlaceMemory();
+const rail = initRail(buttons);
+let nextPage = "";
 let quizVisited = false;
 let typingEntered = false;
 
@@ -17,6 +19,7 @@ function renderLabels() {
   const copy = labels[document.body.dataset.learningMode] || labels.de;
   document.querySelector(".page-dock").setAttribute("aria-label", copy.nav);
   buttons.forEach((button) => { button.querySelector("span").textContent = copy[button.dataset.pageLink]; });
+  rail.setLabels(copy);
 }
 // Return to the place left behind, if it lies below the start of the activity.
 function returnToPlace(page) {
@@ -27,6 +30,8 @@ function returnToPlace(page) {
 }
 function showPage(page, navigate = false, preserveHeader = false) {
   if (!pages.has(page)) page = "typing";
+  nextPage = page;
+  rail.showPage(page);
   const keepHeaderHidden = (navigate || preserveHeader) && isActivityHeaderHidden();
   if (navigate && document.body.dataset.page !== page) places.save(document.body.dataset.page);
   document.body.dataset.page = page;
@@ -73,8 +78,18 @@ function showPage(page, navigate = false, preserveHeader = false) {
 }
 buttons.forEach((button) => button.addEventListener("click", (event) => {
   tick(event);
-  if (document.body.dataset.page !== button.dataset.pageLink) showPage(button.dataset.pageLink, true);
-  else scrollToActivity(button.dataset.pageLink);
+  const page = button.dataset.pageLink;
+  // The key sets off first and the page follows one frame later, so building
+  // a large page never holds up the answer to the tap.
+  if (nextPage !== page) {
+    nextPage = page;
+    rail.showPage(page);
+    afterPaint(() => {
+      if (nextPage !== page || document.body.dataset.page === page) return;
+      showPage(page, true);
+      fadeInPage();
+    });
+  } else if (document.body.dataset.page === page) scrollToActivity(page);
 }));
 function enterTyping({ fromTap = false } = {}) {
   if (document.body.dataset.page !== "typing" || document.querySelector("#onboardingDialog[open]")) return;
@@ -97,7 +112,7 @@ window.addEventListener("germancro:session-start", () => {
   if (document.body.dataset.page !== "typing") showPage("typing", true);
 });
 window.addEventListener("popstate", () => showPage(window.location.hash.slice(1), false, true));
-new window.MutationObserver(() => { places.clear(); renderLabels(); }).observe(document.body, { attributes: true, attributeFilter: ["data-learning-mode"] });
+new window.MutationObserver(() => { places.clear(); rail.syncLanguage(); renderLabels(); }).observe(document.body, { attributes: true, attributeFilter: ["data-learning-mode"] });
 renderLabels();
 showPage(window.location.hash.slice(1));
-initRailProgress(buttons);
+initRailProgress();

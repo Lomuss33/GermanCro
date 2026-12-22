@@ -53,9 +53,18 @@ try {
     quizToggle.setAttribute("aria-pressed", "true");
   });
   initPageScrollAssist({ targets: () => [{ element: document.getElementById("heroStage") }, { element: card }, { element: document.getElementById("readingPanel") }, { element: document.getElementById("factsPanel") }] });
-  await import("./src/ui/page-navigation.js?v=2026-12-22-rail1");
+  await import("./src/ui/page-navigation.js?v=2026-12-22-rail2");
+  const rail = document.querySelector(".page-dock");
+  document.querySelector('[data-page-link="reading"]').click();
+  // The key sets off at once; the page may take a moment longer.
+  if (rail.style.getPropertyValue("--tab") !== "1") throw new Error("The rail waited for the page");
+  await wait();
+  if (document.body.dataset.page !== "reading") throw new Error("The page did not follow the rail");
+  // A quick change of mind leaves the rail and the page on the last tab.
+  document.querySelector('[data-page-link="quiz"]').click();
   document.querySelector('[data-page-link="reading"]').click();
   await wait();
+  if (document.body.dataset.page !== "reading" || rail.style.getPropertyValue("--tab") !== "1") throw new Error("Quick taps left the rail and the page apart");
   if (header.getBoundingClientRect().bottom <= 0) throw new Error("An intentionally visible header was hidden on navigation");
   window.scrollTo({ top: 150, behavior: "instant" });
   await wait();

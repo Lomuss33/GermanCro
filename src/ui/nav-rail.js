@@ -1,6 +1,85 @@
 import { prefersReducedEffects } from "./effects-preference.js";
 import { readPageScrollY } from "./page-scroll-assist.js?v=2026-12-16-scroll1";
 
+const LANGUAGES = ["de", "en", "hr"];
+
+function element(className, ...children) {
+  const span = document.createElement("span");
+  span.className = className;
+  span.append(...children);
+  return span;
+}
+
+// The lens: a sliding window onto a coloured copy of the rail (nav-rail.css).
+function buildLens(rail, buttons, nameOf) {
+  const cells = buttons.map((button) => {
+    const cell = element("rail-lens-cell", ...[...button.children].map((child) => child.cloneNode(true)));
+    cell.dataset.cell = nameOf(button);
+    return cell;
+  });
+  const lens = element("rail-lens", element("rail-lens-strip", ...cells), element("rail-lens-shine"));
+  lens.setAttribute("aria-hidden", "true");
+  rail.append(lens);
+  return { lens, cells };
+}
+
+// Light crosses the key and its picture hops up as it arrives.
+function playArrival({ lens, cells }, index) {
+  if (prefersReducedEffects()) return;
+  lens.querySelector(".rail-lens-shine").animate(
+    [{ transform: "translateX(-110%) skewX(-18deg)", opacity: 1 }, { transform: "translateX(330%) skewX(-18deg)", opacity: 1 }],
+    { duration: 620, delay: 120, easing: "cubic-bezier(.3, .6, .3, 1)" },
+  );
+  cells[index].querySelector("svg, img")?.animate(
+    [{ transform: "translateY(7px) scale(.7)" }, { transform: "translateY(-2px) scale(1.08)", offset: .65 }, { transform: "none" }],
+    { duration: 420, easing: "ease-out" },
+  );
+}
+
+export function initRail(buttons) {
+  const pageRail = document.querySelector(".page-dock");
+  const flagRail = document.getElementById("languageDock");
+  const flagButtons = [...flagRail.querySelectorAll(".language-dock-btn")];
+  const pageLens = buildLens(pageRail, buttons, (button) => button.dataset.pageLink);
+  const flagLens = buildLens(flagRail, flagButtons, (button) => button.dataset.lang);
+  const slide = (rail, name, lens, index) => {
+    if (index < 0 || rail.style.getPropertyValue(name) === String(index)) return;
+    const isFirst = !rail.style.getPropertyValue(name);
+    rail.style.setProperty(name, String(index));
+    if (!isFirst) playArrival(lens, index);
+  };
+  const showPage = (page) => slide(pageRail, "--tab", pageLens, buttons.findIndex((button) => button.dataset.pageLink === page));
+  const showLanguage = (language) => slide(flagRail, "--flag", flagLens, LANGUAGES.indexOf(language));
+  const syncLanguage = () => showLanguage(document.body.dataset.learningMode || "de");
+  // The flag answers the tap itself; the page needs a moment to translate.
+  let settle = 0;
+  flagButtons.forEach((button) => button.addEventListener("click", () => {
+    showLanguage(button.dataset.lang);
+    window.clearTimeout(settle);
+    settle = window.setTimeout(syncLanguage, 600);
+  }));
+  syncLanguage();
+  return {
+    showPage,
+    syncLanguage,
+    setLabels(copy) {
+      pageLens.cells.forEach((cell) => { cell.querySelector("span").textContent = copy[cell.dataset.cell]; });
+    },
+  };
+}
+
+// Run heavy work only once the browser has painted the frame before it.
+export function afterPaint(work) {
+  window.requestAnimationFrame(() => window.requestAnimationFrame(work));
+}
+
+// The new page fades in instead of popping up. Opacity only: nothing moves.
+export function fadeInPage() {
+  if (prefersReducedEffects()) return;
+  document.querySelectorAll("#heroStage > :is(.stats-bar, .card), #searchToolsPanel, #catPanel, #authorPanel, #readingPanel, #searchPanel, #factsPanel")
+    .forEach((panel) => { if (panel.offsetParent) panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" }); });
+}
+
 const clamp = (value) => Math.min(1, Math.max(0, value || 0));
 
 export function shareDone(track) {
@@ -17,15 +96,15 @@ export function shareRead({ top, height, viewHeight }) {
 
 // The thin line in each tab: words of the round, scroll through the article,
 // questions of the quiz. A tab keeps its line while another page is open.
-export function initRailProgress(buttons) {
-  const byPage = Object.fromEntries(buttons.map((button) => [button.dataset.pageLink, button]));
+export function initRailProgress() {
   const typing = document.querySelector(".progress-track");
   const reading = document.getElementById("readingPanel");
   const quiz = document.getElementById("factsPanel");
   const set = (page, share) => {
     const value = share.toFixed(3);
-    const style = byPage[page]?.style;
-    if (style && style.getPropertyValue("--done") !== value) style.setProperty("--done", value);
+    document.querySelectorAll(`.page-dock :is([data-page-link="${page}"], [data-cell="${page}"])`).forEach(({ style }) => {
+      if (style.getPropertyValue("--done") !== value) style.setProperty("--done", value);
+    });
   };
   const syncTyping = () => set("typing", shareDone(typing));
   const syncQuiz = () => set("quiz", shareDone(quiz?.querySelector(".fq-progress")));
