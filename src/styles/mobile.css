@@ -1,0 +1,260 @@
+/* Phones. Loaded last: one place for the narrow-screen layout of all three
+   activities, so the desktop layers above stay untouched. */
+
+@media (max-width: 700px) {
+  /* ── One bottom bar ────────────────────────────────────────────────── */
+  /* Tabs on the left, language flags on the right, on a single solid strip
+     that lifts with the on-screen keyboard. Nothing shows through it. */
+  :root {
+    --bar-h: 52px;
+    --bar-flags: 132px;
+    --bar-safe: env(safe-area-inset-bottom, 0px);
+    --bar-lift: env(keyboard-inset-height, 0px);
+  }
+
+  body .page-dock:not(#_):not(#_) {
+    left: 0;
+    right: 0;
+    bottom: var(--bar-lift);
+    box-sizing: border-box;
+    width: auto;
+    height: calc(var(--bar-h) + var(--bar-safe));
+    gap: 0;
+    padding: 0 calc(var(--bar-flags) + env(safe-area-inset-right, 0px)) var(--bar-safe) env(safe-area-inset-left, 0px);
+    border-top: 1px solid var(--page-accent);
+    background: #000;
+    box-shadow: 0 -10px 24px -8px rgba(0, 0, 0, .8);
+    transform: translate3d(0, 0, 0);
+  }
+
+  body .page-dock-vortex { display: none; }
+
+  body .page-dock:not(#_):not(#_) button {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    padding: 0 4px;
+    gap: 6px;
+    border: 0 !important;
+    border-right: 1px solid rgba(255, 255, 255, .14) !important;
+    box-shadow: none !important;
+    font-size: 12px;
+    transform: none;
+  }
+
+  body .page-dock:not(#_):not(#_) button:focus-visible { outline-offset: -4px; }
+
+  body #languageDock:not(#_):not(#_) {
+    left: auto;
+    right: env(safe-area-inset-right, 0px);
+    bottom: calc(var(--bar-lift) + var(--bar-safe));
+    box-sizing: border-box;
+    width: var(--bar-flags);
+    height: var(--bar-h);
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 0 2px;
+    transform: translate3d(0, 0, 0);
+  }
+
+  body[data-page] #languageDock .language-dock-btn:not(#_):not(#_) {
+    width: 42px;
+    height: 44px;
+  }
+
+  /* The buttons fill the bar, so the old invisible touch bleed would only
+     steal taps from the neighbouring flag or tab. */
+  body #languageDock .language-dock-btn:not(#_)::after { content: none; }
+
+  /* ── Footer: always one row, clear of the bar ──────────────────────── */
+  body > .site-footer:not(#_):not(#_) {
+    padding-bottom: calc(var(--bar-h) + 14px + var(--bar-safe));
+  }
+
+  /* The footer already clears the bar; keep just a sliver of flag below. */
+  body[data-page]:not(#_):not(#_) { padding-bottom: 16px !important; }
+
+  body > #siteFooter .site-footer-links:not(#_):not(#_) { flex-wrap: nowrap; }
+
+  /* ── Reading home ──────────────────────────────────────────────────── */
+  /* The group name and its words start on the same edge. */
+  body[data-page] #readingPanel .reading-idea-row:not(#_) {
+    padding: 8px 0 6px;
+    border-inline-start: 0;
+  }
+
+  body[data-page] #readingPanel .reading-idea-group:not(#_):not(#_):not(#_):not(#_) {
+    padding-inline: 4px;
+    background: none !important;
+  }
+
+  body #readingPanel .reading-idea-list:not(#_) {
+    gap: 4px;
+    margin-left: 0;
+  }
+
+  /* ── Article ───────────────────────────────────────────────────────── */
+  /* The controls fill their rows edge to edge instead of a ragged staircase. */
+  body #readingPanel .reading-toolbar:not(#_):not(#_):not(#_):not(#_) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-inline: 0;
+    padding: 8px 0;
+  }
+
+  body #readingPanel .reading-toolbar > button:not(#_):not(#_):not(#_):not(#_) {
+    flex: 1 1 auto;
+    justify-content: center;
+    height: 40px;
+    min-height: 40px;
+    margin: 0;
+    padding: 0 9px;
+    font-size: 11px;
+    letter-spacing: .03em;
+    text-align: center;
+  }
+
+  /* Contrast and Tutorial close the search home as one pair. */
+  body #readingPanel > :is(.reading-mode-toggle, .reading-tutorial-btn):not(#_):not(#_):not(#_):not(#_) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: calc(50% - 3px);
+    height: 40px;
+    min-height: 40px;
+    margin: 12px 0 0;
+    vertical-align: top;
+  }
+
+  body #readingPanel > .reading-tutorial-btn:not(#_):not(#_):not(#_):not(#_) { margin-left: 6px; }
+
+  /* ── Countries: the game starts near the top ───────────────────────── */
+  body[data-page="quiz"] #factsPanel > .facts-intro:not(#_) {
+    gap: 2px;
+    margin-bottom: 0;
+    padding-block: 8px 0;
+  }
+
+  body[data-page="quiz"] #factsPanel .facts-intro-title:not(#_):not(#_):not(#_) {
+    padding-bottom: 8px;
+    font-size: clamp(16px, 5.1vw, 22px);
+  }
+
+  body[data-page="quiz"] #factsPanel .facts-intro-modes:not(#_) {
+    margin-top: 6px;
+    padding: 0;
+  }
+
+  body[data-page="quiz"] #factsPanel .facts-mode-toggle:is(.is-quiz, .is-compare, .is-blind):not(#_):not(#_):not(#_) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 4px !important;
+    gap: 7px;
+  }
+
+  body[data-page="quiz"] #factsPanel .facts-mode-toggle.is-blind:not(#_):not(#_):not(#_) { flex-direction: row-reverse; }
+
+  body #factsPanel .facts-mode-toggle-title { font-size: 11px; letter-spacing: .05em; }
+
+  /* The one-line explanations stay available to screen readers. */
+  body #factsPanel :is(.facts-intro-description, .facts-mode-toggle-hint):not(#_):not(#_) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Facts sit two to a row; long values keep the full width. */
+  body .facts-panel #factsContent .facts-view > .facts-grid:not(#_):not(#_) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row dense;
+    padding: 8px 8px 4px !important;
+  }
+
+  body .facts-panel #factsContent .facts-grid > .facts-card:not(#_):not(#_):not(#_) {
+    padding: 9px 6px 10px !important;
+  }
+
+  body .facts-panel #factsContent .facts-grid > .facts-card:is(.facts-card--wide, .facts-card--dense, .facts-card--very-dense):not(#_):not(#_) {
+    grid-column: 1 / -1;
+  }
+
+  /* Quiz settings: labels and choices wrap by word and grow their row. */
+  body[data-page="quiz"] #factsContent .fq-settings .fq-set-seg.is-mode:not(#_):not(#_) {
+    height: auto;
+    min-height: 44px;
+    padding: 4px 2px;
+  }
+}
+
+/* Tabs stack icon over label once the row runs out of room. */
+@media (max-width: 520px) {
+  :root { --bar-flags: 116px; }
+
+  body .page-dock:not(#_):not(#_) button {
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+  }
+
+  body[data-page] #languageDock .language-dock-btn:not(#_):not(#_) { width: 37px; }
+
+  body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):not(#_) { padding-inline: 11px; }
+
+  body > #siteFooter .site-footer-links > .site-footer-icon-btn:not(#_):not(#_):not(#_):not(#_) {
+    width: 40px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 430px) {
+  body #readingPanel .reading-stat-label:not(#_) { font-size: 9px; letter-spacing: .02em; }
+}
+
+@media (max-width: 380px) {
+  /* Five stats need smaller labels before they collide. */
+  body #readingPanel .reading-stat:not(#_) { padding-inline: 3px; }
+
+  body #readingPanel .reading-stat-label:not(#_) {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  /* Fact labels step clear of their corner icon. */
+  body .facts-panel #factsContent .facts-grid > .facts-card:not(.facts-card--wide) .facts-card-label:not(#_):not(#_) {
+    padding-left: 13px;
+    font-size: 9.5px !important;
+    letter-spacing: 0 !important;
+  }
+
+  body .facts-panel #factsContent .facts-grid > .facts-card .facts-icon:not(#_) {
+    left: 4px;
+    font-size: 12px;
+  }
+
+  body[data-page="quiz"] #factsPanel .facts-mode-toggle:is(.is-quiz, .is-compare, .is-blind):not(#_):not(#_):not(#_) {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  body[data-page="quiz"] #factsPanel .facts-mode-toggle.is-blind:not(#_):not(#_):not(#_) { flex-direction: column-reverse; }
+
+  body[data-page="quiz"] #factsContent .fq-set-record-label { display: none; }
+
+  body #readingPanel .reading-search-btn:not(#_):not(#_):not(#_):not(#_) { padding-inline: 14px; }
+
+  body[data-page="quiz"] #factsContent .fq-set-field:not(#_) .fq-set-label {
+    font-size: 10.5px;
+    letter-spacing: .02em;
+    overflow-wrap: normal;
+  }
+}

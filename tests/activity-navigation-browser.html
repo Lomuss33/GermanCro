@@ -32,9 +32,14 @@ try {
   const card = document.getElementById("mainCard");
   const quizToggle = document.getElementById("factsQuizToggle");
   if (innerWidth <= 700) {
-    const pageBottom = document.querySelector(".page-dock").getBoundingClientRect().bottom;
-    const languageTop = document.getElementById("languageDock").getBoundingClientRect().top;
-    if (languageTop - pageBottom < 6) throw new Error(`Mobile navigation hit areas overlap: gap ${languageTop - pageBottom}`);
+    // One bottom bar: tabs left, flags right, on the same strip.
+    const tabs = [...document.querySelectorAll(".page-dock button")].map((button) => button.getBoundingClientRect());
+    const flags = [...document.querySelectorAll("#languageDock .language-dock-btn")];
+    const gap = flags[0].getBoundingClientRect().left - tabs.at(-1).right;
+    if (gap < 0) throw new Error(`Mobile navigation hit areas overlap: gap ${gap}`);
+    if (flags.some((flag) => getComputedStyle(flag, "::after").content !== "none")) throw new Error("Flag touch bleed reaches into neighbouring controls");
+    if (flags.at(-1).getBoundingClientRect().right > innerWidth + 1) throw new Error("The flags leave the screen");
+    if (tabs.some((tab) => tab.width < 44 || tab.height < 44)) throw new Error("A navigation tab is too small to tap");
   }
   let quietQuizActivation = false;
   quizToggle.addEventListener("click", () => {
