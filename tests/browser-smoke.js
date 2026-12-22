@@ -102,6 +102,12 @@ if (!browser) {
     const layoutResult = layout.stdout.match(/data-test-result="([^"]+)"/)?.[1];
     assert.equal(layoutResult, "pass", `Quiz layout width check: ${layoutResult || "did not finish"}`);
     console.log("Browser smoke passed: fused quiz layout at narrow and desktop widths in three languages.");
+    const scrollUrl = `http://127.0.0.1:${sourceServer.address().port}/tests/quiz-scroll-browser.html`;
+    const scroll = await run(browser, browserArgs(scrollUrl, ["--virtual-time-budget=40000"]),
+      { timeout: 30000, maxBuffer: 10 * 1024 * 1024 });
+    const scrollResult = scroll.stdout.match(/data-test-result="([^"]+)"/)?.[1];
+    assert.equal(scrollResult, "pass", `Quiz screen position check: ${scrollResult || "did not finish"}`);
+    console.log("Browser smoke passed: the quiz screen stays still through a round and its settings header does not overlap.");
     const appearanceUrl = `http://127.0.0.1:${sourceServer.address().port}/tests/footer-appearance-browser.html`;
     for (const [label, args] of [["desktop", []], ["mobile", ["--window-size=375,812"]]]) {
       const appearance = await run(browser, browserArgs(appearanceUrl, args),

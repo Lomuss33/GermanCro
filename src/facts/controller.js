@@ -20,7 +20,7 @@ import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { lookupFactTerm } from "./fact-terms.js";
 import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-18-countries1";
 import { createFactsComparisonRenderer } from "./compare-view.js";
-import { createCountryQuiz } from "./country-quiz.js?v=2026-12-17-pin2";
+import { createCountryQuiz } from "./country-quiz.js?v=2026-12-22-calm1";
 import { STATE_NAMES } from "./compare-geo.js";
 
 // Narrow picker buttons wrap long single-word names. Browsers without a
@@ -429,7 +429,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     requestAnimationFrame(() => {
       const top = factsContentEl?.getBoundingClientRect().top ?? 0;
       const shouldScroll = onlyIfOffScreen
-        ? top > window.innerHeight - 64 || top < 0
+        ? top > window.innerHeight - 200 || top < 0
         : top > window.innerHeight * 0.3 || top < 0;
       if (shouldScroll) {
         const targetTop = Math.max(0, window.scrollY + top - 12);
@@ -863,10 +863,6 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     );
   }
 
-  function scrollFactsPanelTopIntoView() {
-    scheduleFactsScroll(factsPanelEl);
-  }
-
   function refreshFactsPanelData() {
     const availability = {
       germany: Boolean(germanyFacts),
@@ -1125,8 +1121,8 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     factsCountryBtn?.addEventListener("click", async () => {
       await loadGermanyFacts();
       factsMode = "germany";
-      renderFactsSelection();
-      scrollFactsPanelTopIntoView();
+      // The buttons just tapped are on screen: the page stays where it is.
+      holdScroll(renderFactsSelection);
     });
 
     const countryListLoaders = {
@@ -1145,8 +1141,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
           return;
         }
         factsMode = mode;
-        renderFactsSelection();
-        scrollFactsPanelTopIntoView();
+        holdScroll(renderFactsSelection);
       });
     });
 

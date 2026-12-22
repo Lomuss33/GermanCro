@@ -1,3 +1,22 @@
+/* The answer panel is always in sight: when the card is taller than the
+   screen it slides up over the settled answers, so nothing has to scroll. */
+body[data-page="quiz"] #factsContent .facts-quiz .fq-reveal[data-state="open"]:not(#_) {
+  position: sticky;
+  z-index: 3;
+  bottom: var(--quiz-floor, 80px);
+}
+
+body[data-page="quiz"] #factsContent .fq-result .fq-again:not(#_) {
+  position: sticky;
+  z-index: 3;
+  bottom: calc(var(--quiz-floor, 80px) + 8px);
+  /* A solid edge, so the list does not peek out around the button. */
+  box-shadow: 0 0 0 8px #04060a !important;
+}
+
+/* `clip` cuts the glow like `hidden` did, without trapping sticky parts. */
+body[data-page="quiz"] :is(#factsPanel, .fq-card.is-result .fq-result):not(#_):not(#_) { overflow: clip; }
+
 /* Phones. Loaded last: one place for the narrow-screen layout of all three
    activities, so the desktop layers above stay untouched. */
 
@@ -10,6 +29,7 @@
     --bar-flags: 132px;
     --bar-safe: env(safe-area-inset-bottom, 0px);
     --bar-lift: env(keyboard-inset-height, 0px);
+    --quiz-floor: calc(var(--bar-h) + var(--bar-safe));
   }
 
   body .page-dock:not(#_):not(#_) {
@@ -188,6 +208,62 @@
     grid-column: 1 / -1;
   }
 
+  /* Before an answer there is nothing to show yet: only the Skip row, which
+     brings the settings a whole panel closer. */
+  body[data-page="quiz"] #factsContent .fq-reveal[data-state="closed"]:not(#_) :is(.fq-reveal-head, .fq-reveal-body) { display: none; }
+
+  body[data-page="quiz"] #factsContent .fq-reveal[data-state="closed"]:not(#_):not(#_):not(#_):not(#_) { padding-block: 0 !important; }
+
+  /* Settings head: title and record share the line, the Tutorial button
+     closes it, and the "next round" note takes a row of its own. */
+  body[data-page="quiz"] #factsContent .fq-settings .fq-set-head:not(#_) {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 6px 10px;
+  }
+
+  body[data-page="quiz"] #factsContent .fq-set-head:not(#_) > .fq-set-title {
+    flex: 1 1 0;
+    min-width: min-content;
+    font-size: 11.5px;
+    letter-spacing: .06em;
+  }
+
+  body[data-page="quiz"] #factsContent .fq-set-head:not(#_) > .fq-set-side { flex: none; }
+
+  body[data-page="quiz"] #factsContent .fq-set-head:not(#_) > .fq-tutorial-btn {
+    order: 2;
+    margin: 0;
+    padding-inline: 10px;
+  }
+
+  body[data-page="quiz"] #factsContent .fq-set-head:not(#_) > .fq-set-side:has(.fq-set-note) {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: space-between;
+  }
+
+  body[data-page="quiz"] #factsContent .fq-set-side .fq-set-note { display: block; }
+
+  body[data-page="quiz"] #factsContent :is(.fq-set-level-hint, .fq-set-mode-name, .fq-set-switch-name, .fq-set-switch-hint) {
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-overflow: clip;
+  }
+
+  /* Four player names, two to a row, so each can be read while typing. */
+  body[data-page="quiz"] #factsContent .fq-settings .fq-set-name-list:not(#_) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* All three names show in full, however long. */
+  body[data-page="quiz"] #factsContent .fq-reveal .fq-r-names:not(#_) {
+    height: auto;
+    min-height: var(--fq-names-h);
+    overflow: visible;
+  }
+
   /* Quiz settings: labels and choices wrap by word and grow their row. */
   body[data-page="quiz"] #factsContent .fq-settings .fq-set-seg.is-mode:not(#_):not(#_) {
     height: auto;
@@ -217,6 +293,28 @@
 }
 
 @media (max-width: 430px) {
+  /* The stats keep to one line with two-digit scores too. */
+  body[data-page="quiz"] #factsContent .facts-quiz:not(.is-multi) .fq-stats:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding-inline: 8px;
+  }
+
+  body[data-page="quiz"] #factsContent .facts-quiz:not(.is-multi) .fq-stats-right:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    flex-wrap: nowrap;
+    gap: 9px;
+  }
+
+  body[data-page="quiz"] #factsContent .fq-stat:not(#_):not(#_):not(#_) {
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  body[data-page="quiz"] #factsContent .fq-stat:not(#_) .fq-stat-label {
+    font-size: 9.5px;
+    letter-spacing: 0;
+  }
+
   body #readingPanel .reading-stat-label:not(#_) { font-size: 9px; letter-spacing: .02em; }
 }
 
@@ -247,8 +345,6 @@
   }
 
   body[data-page="quiz"] #factsPanel .facts-mode-toggle.is-blind:not(#_):not(#_):not(#_) { flex-direction: column-reverse; }
-
-  body[data-page="quiz"] #factsContent .fq-set-record-label { display: none; }
 
   body #readingPanel .reading-search-btn:not(#_):not(#_):not(#_):not(#_) { padding-inline: 14px; }
 

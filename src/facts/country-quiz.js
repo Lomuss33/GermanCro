@@ -1212,7 +1212,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       startRound(round.list);
       holdScroll(() => render({ animate: true }));
       rootEl.querySelector(".fq-option")?.focus({ preventScroll: true });
-      keepInView(rootEl.querySelector(".fq-reveal"));
+      settleOnStage(".fq-options");
     });
     result.appendChild(again);
     const fx = node("div", "fq-fx");
@@ -1496,7 +1496,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
           scheduleAuto(question);
           return;
         }
-        next();
+        next({ auto: true });
       }
     }, wait);
   }
@@ -1515,7 +1515,6 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     if (rootEl.contains(document.activeElement)) {
       rootEl.focus({ preventScroll: true });
     }
-    keepInView(card.querySelector(".fq-reveal"));
     scheduleAuto(question);
   }
 
@@ -1536,7 +1535,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   }
 
   // Next question (or the results): the card slides out, the next one in.
-  function next() {
+  function next({ auto = false } = {}) {
     const question = current();
     if (!question || !isAnswered(question) || leaving) {
       return;
@@ -1559,13 +1558,13 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
         if (hadFocus) {
           rootEl.querySelector(".fq-option")?.focus({ preventScroll: true });
         }
-        keepInView(rootEl.querySelector(".fq-reveal"));
+        settleOnStage(".fq-options", { auto });
         if (isMulti()) {
           turnPop(playerOf(current()));
         }
         return;
       }
-      finish();
+      finish({ auto });
     };
     if (prefersReducedEffects() || !card) {
       go();
@@ -1576,7 +1575,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     setTimeout(go, 170);
   }
 
-  function finish() {
+  function finish({ auto = false } = {}) {
     round.endedAt = performance.now();
     const points = totalPoints();
     const best = bestOf(round.list);
@@ -1593,7 +1592,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     runTimer();
     refreshSettings();
     rootEl.querySelector(".fq-again")?.focus({ preventScroll: true });
-    keepInView(rootEl.querySelector(".fq-again"));
+    settleOnStage(".fq-again", { auto });
   }
 
   // Tap anywhere to continue: inside the quiz anything (the locked answers
@@ -1626,26 +1625,30 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   }
   document.addEventListener("click", onPageClick);
 
-  // One scroll rule for the whole round, so the page never pumps up and
-  // down: bring the given element into view, but never push the top of the
-  // quiz (stats and progress) off the screen; if that top is already off,
-  // bring it back. The page keeps room below the footer while it shrinks, so
-  // a shorter next question does not drag the page up either (holdScroll).
-  function keepInView(element) {
+  // One scroll rule for the whole round: answering never moves the page (the
+  // answer panel is sticky, so it is always in sight), and a new question only
+  // moves it when the question or its answers are partly hidden. It then goes
+  // to one fixed spot, the quiz at the top of the screen, and stays there for
+  // the rest of the round. A round that moves on by itself never pulls back a
+  // reader who has scrolled away.
+  function settleOnStage(lastPart, { auto = false } = {}) {
     requestAnimationFrame(() => {
-      if (!rootEl?.isConnected || !element) {
+      const last = rootEl?.isConnected ? rootEl.querySelector(lastPart) : null;
+      if (!last) {
         return;
       }
-      const margin = 10;
-      const top = rootEl.getBoundingClientRect().top;
-      const bottom = element.getBoundingClientRect().bottom;
-      let delta = top < 0 ? top - margin : Math.min(Math.max(0, bottom - window.innerHeight + margin), top - margin);
-      if (top > window.innerHeight * 0.6) {
-        delta = top - margin;
+      const root = rootEl.getBoundingClientRect();
+      const dock = document.querySelector(".page-dock")?.getBoundingClientRect();
+      const floor = dock?.height && dock.top > 0 ? Math.min(window.innerHeight, dock.top) : window.innerHeight;
+      if (auto && (root.bottom < floor * 0.35 || root.top > floor * 0.65)) {
+        return;
       }
-      if (Math.abs(delta) > 2) {
-        window.scrollBy({ top: delta, behavior: prefersReducedEffects() ? "instant" : "smooth" });
+      const start = rootEl.querySelector(".fq-card").getBoundingClientRect().top;
+      const isVisible = start >= 0 && last.getBoundingClientRect().bottom <= floor;
+      if (isVisible || Math.abs(root.top) <= 2) {
+        return;
       }
+      window.scrollTo({ top: window.scrollY + root.top, behavior: prefersReducedEffects() ? "instant" : "smooth" });
     });
   }
 

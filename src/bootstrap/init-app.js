@@ -40,7 +40,7 @@ import {
   createCardAuthoringController,
   loadSessionAuthoringCards,
 } from "../authoring/card-authoring.js";
-import { createFactsController } from "../facts/controller.js?v=2026-12-18-countries1";
+import { createFactsController } from "../facts/controller.js?v=2026-12-22-calm1";
 import { createReadingController } from "../reading/controller.js?v=2026-12-17-final4";
 import { createCategoryToggleController } from "../game/category-toggle.js";
 import { renderSiteTitleLineContent } from "../ui/site-title.js";
@@ -1485,9 +1485,11 @@ async function initApp() {
       { element: searchPanelEl },
       { element: factsPanelEl, requiresLoadedContent: true, isLoaded: () => factsController.isLoaded },
     ],
+    // The quiz places itself; a second snap after its own would fight it.
     shouldPause: () => onboardingPending || Boolean(onboardingDialogEl?.matches(":modal")) ||
       (document.body.dataset.page === "typing" && Boolean(firstRunTour?.isOpen())) ||
-      document.body.classList.contains("is-keyboard-visible"),
+      document.body.classList.contains("is-keyboard-visible") ||
+      document.body.dataset.page === "quiz",
   });
   initLanguageDockAutoHide(document.getElementById("languageDock"), {
     isEnabled: () => !document.querySelector(".page-dock") && document.body.classList.contains("layout-phone-portrait"),
