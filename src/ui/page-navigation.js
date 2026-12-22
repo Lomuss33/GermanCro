@@ -1,4 +1,6 @@
 import { isActivityHeaderHidden, scrollToActivity } from "./activity-scroll.js?v=2026-12-16-scroll1";
+import { createPlaceMemory, initRailProgress, tick } from "./nav-rail.js?v=2026-12-22-rail1";
+import { readPageScrollY, suspendPageScrollAssist } from "./page-scroll-assist.js?v=2026-12-16-scroll1";
 
 const pages = new Set(["typing", "reading", "quiz"]);
 const buttons = [...document.querySelectorAll("[data-page-link]")];
@@ -7,6 +9,7 @@ const labels = {
   en: { typing: "Typing", reading: "Reading", quiz: "Countries", nav: "Activities", selected: "selected" },
   hr: { typing: "Tipkanje", reading: "Čitanje", quiz: "Zemlje", nav: "Aktivnosti", selected: "odabrano" },
 };
+const places = createPlaceMemory();
 let quizVisited = false;
 let typingEntered = false;
 
@@ -15,9 +18,17 @@ function renderLabels() {
   document.querySelector(".page-dock").setAttribute("aria-label", copy.nav);
   buttons.forEach((button) => { button.querySelector("span").textContent = copy[button.dataset.pageLink]; });
 }
+// Return to the place left behind, if it lies below the start of the activity.
+function returnToPlace(page) {
+  const place = places.take(page);
+  if (place <= readPageScrollY(window, document) + 1) return;
+  suspendPageScrollAssist();
+  window.scrollTo({ top: place, behavior: "instant" });
+}
 function showPage(page, navigate = false, preserveHeader = false) {
   if (!pages.has(page)) page = "typing";
   const keepHeaderHidden = (navigate || preserveHeader) && isActivityHeaderHidden();
+  if (navigate && document.body.dataset.page !== page) places.save(document.body.dataset.page);
   document.body.dataset.page = page;
   buttons.forEach((button) => {
     if (button.dataset.pageLink === page) button.setAttribute("aria-current", "page");
@@ -51,14 +62,17 @@ function showPage(page, navigate = false, preserveHeader = false) {
   if (keepHeaderHidden) {
     // Set the new position before paint so a shorter page cannot flash the header.
     scrollToActivity(page, { behavior: "instant" });
+    returnToPlace(page);
     window.requestAnimationFrame(() => {
       if (document.body.dataset.page === page && !isActivityHeaderHidden()) {
         scrollToActivity(page, { behavior: "instant" });
       }
+      if (document.body.dataset.page === page) returnToPlace(page);
     });
   }
 }
-buttons.forEach((button) => button.addEventListener("click", () => {
+buttons.forEach((button) => button.addEventListener("click", (event) => {
+  tick(event);
   if (document.body.dataset.page !== button.dataset.pageLink) showPage(button.dataset.pageLink, true);
   else scrollToActivity(button.dataset.pageLink);
 }));
@@ -83,6 +97,7 @@ window.addEventListener("germancro:session-start", () => {
   if (document.body.dataset.page !== "typing") showPage("typing", true);
 });
 window.addEventListener("popstate", () => showPage(window.location.hash.slice(1), false, true));
-new window.MutationObserver(renderLabels).observe(document.body, { attributes: true, attributeFilter: ["data-learning-mode"] });
+new window.MutationObserver(() => { places.clear(); renderLabels(); }).observe(document.body, { attributes: true, attributeFilter: ["data-learning-mode"] });
 renderLabels();
 showPage(window.location.hash.slice(1));
+initRailProgress(buttons);

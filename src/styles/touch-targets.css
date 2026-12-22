@@ -22,14 +22,6 @@
     inset: 0 -4px -10px;
   }
 
-  /* Language dock: 28px round buttons, about 10px apart. */
-  body .language-dock .language-dock-btn::after {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-  }
-
   /* "New cards" button: 34px tall (compact.css), a few px of slack. */
   body #catPanel #authorToggleBtn::after {
     content: "";

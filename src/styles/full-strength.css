@@ -2,27 +2,6 @@
    nothing on top of it may be see-through: text is pure white, pure black or
    a pure accent; buttons are solid black (or solid accent when chosen). */
 
-/* ── Bottom navigation ─────────────────────────────────────────────── */
-body .page-dock:not(#_) button {
-  border: 1px solid var(--page-accent) !important;
-  border-radius: 0 !important;
-  background: #000 !important;
-  color: #fff !important;
-  text-shadow: none !important;
-  box-shadow: 0 0 0 2px #000, 0 4px 14px rgba(0, 0, 0, .55) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-body .page-dock:not(#_) button::before { content: none !important; }
-body .page-dock:not(#_) button[aria-current="page"] {
-  background: var(--page-accent) !important;
-  color: #000 !important;
-}
-@media (hover: hover) and (pointer: fine) {
-  body .page-dock:not(#_) button:not([aria-current="page"]):hover { background: #111 !important; }
-}
-body .page-dock:not(#_) button:active { box-shadow: 0 0 0 2px #000 !important; }
-
 /* ── Text that was faded with alpha or opacity ─────────────────────── */
 body :is(.stat-label, .category-badge-meta, #legendCorrect, #legendNext, #legendWrong,
   .round-timer-value, #enterHintLabel, #settingsPanelTitleText, #sliderUnitLabel,

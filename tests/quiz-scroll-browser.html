@@ -47,7 +47,7 @@ try {
       doc.querySelector(".fq-option").click();
       await wait(100);
       positions.add(Math.round(win.scrollY));
-      if (doc.querySelector(".fq-options").getBoundingClientRect().bottom > floor() + 1) throw new Error(`${at}: the next answers are hidden`);
+      if (doc.querySelector(".fq-options").getBoundingClientRect().bottom > floor() + 5) throw new Error(`${at}: the next answers are hidden`);
     }
     if (positions.size > 2) throw new Error(`${at}: the page moved more than once in a round: ${[...positions]}`);
     // Mid-round rule change: the head shows its note and restart as well.

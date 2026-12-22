@@ -174,60 +174,6 @@ body #searchPanel .grammar-reference-filter[aria-pressed="true"] {
 }
 
 /* ── Floating pieces ───────────────────────────────────────────────────── */
-/* Language dock: just the three flags, floating as buttons. No tray,
-   no chips, no frames; the learning language stands lit and lifted, the
-   other two wait darker (solid, so nothing shows through). */
-body .language-dock:not(#_) {
-  gap: 10px;
-  padding: 6px;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-}
-
-body .language-dock .language-dock-btn:not(#_) {
-  width: 34px;
-  height: 24px;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-  filter: brightness(.62) saturate(.7);
-  transition: filter .18s ease, transform .18s ease;
-}
-
-body .language-dock .language-dock-btn:not(#_) .language-dock-flag {
-  width: 100%;
-  height: 100%;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, .75);
-}
-
-body .language-dock .language-dock-btn.is-active:not(#_) {
-  filter: none;
-  transform: translateY(-3px) scale(1.08);
-}
-
-body .language-dock .language-dock-btn.is-active:not(#_) .language-dock-flag {
-  box-shadow: 0 8px 18px rgba(0, 0, 0, .8), 0 0 16px rgba(var(--v-accent-rgb), .55);
-}
-
-@media (hover: hover) {
-  body .language-dock .language-dock-btn:not(.is-active):not(#_):hover {
-    filter: none;
-    transform: translateY(-2px);
-  }
-}
-
-@media (max-width: 430px) {
-  body .language-dock .language-dock-btn:not(#_) {
-    width: 30px;
-    height: 21px;
-  }
-}
-
 body .arrow-dock:not(#_),
 body .arrow-dock .arrow-dock-btn:not(#_),
 body .arrow-dock .arrow-dock-btn:not(#_)::before,
@@ -851,35 +797,4 @@ body #searchPanel .grammar-reference-intro > .grammar-reference-description:not(
   text-wrap: balance;
 }
 
-/* The flag dock floats over the page: absorb misclicks around the flags so
-   taps in the gaps or padding never hit elements beneath. A soft corner
-   shadow creeps up gently from the bottom and right edges past the flags. */
-body .language-dock:not(#_) {
-  padding: 8px 10px 8px 10px;
-}
 
-body .language-dock:not(#_)::before {
-  content: "";
-  position: absolute;
-  right: -6px;
-  bottom: -6px;
-  width: calc(100% + 36px);
-  height: calc(100% + 22px);
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 96% 96% at 100% 100%,
-    rgba(0, 0, 0, .92) 0%,
-    rgba(0, 0, 0, .68) 44%,
-    rgba(0, 0, 0, .26) 70%,
-    transparent 100%
-  );
-}
-
-body .language-dock:not(#_):not(.is-scroll-hidden):not(.is-zoom-hidden) {
-  pointer-events: auto;
-}
-
-body .language-dock:not(#_) .language-dock-btn {
-  pointer-events: auto;
-}

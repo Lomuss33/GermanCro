@@ -1,0 +1,317 @@
+/* The navigation rail: three activities in the middle, the learning language
+   on the right. This is the only place that styles either of them.
+
+   Both rails are solid black and square. One solid accent key slides to the
+   chosen activity and one accent frame to the chosen flag; the position comes
+   from the page and language on <body>, so no script moves anything. The thin
+   line in each tab shows how far that activity has come (nav-rail.js).
+
+   Phones and short screens join both into one bar along the bottom edge. */
+
+:root {
+  --bar-h: 54px;
+  --bar-tab: 126px;
+  --bar-flag: 48px;
+  --bar-floor: max(16px, env(safe-area-inset-bottom, 0px));
+  --quiz-floor: calc(var(--bar-h) + var(--bar-floor) + 8px);
+  --rail-ease: cubic-bezier(.32, .72, 0, 1);
+}
+
+body[data-page="reading"] { --tab: 1; }
+body[data-page="quiz"] { --tab: 2; }
+body[data-learning-mode="en"] { --flag: 1; }
+body[data-learning-mode="hr"] { --flag: 2; }
+
+/* ── Shared shell ──────────────────────────────────────────────────── */
+body .page-dock:not(#_),
+body #languageDock:not(#_) {
+  position: fixed;
+  z-index: 15;
+  bottom: var(--bar-floor);
+  box-sizing: border-box;
+  display: flex;
+  gap: 0;
+  height: var(--bar-h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  box-shadow: 0 0 0 1px #2b2f38, 0 0 0 3px #000, 0 14px 34px rgba(0, 0, 0, .7);
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+  isolation: isolate;
+  transition: translate .26s var(--rail-ease), visibility 0s;
+}
+
+body .page-dock:not(#_) {
+  left: 50%;
+  width: calc(var(--bar-tab) * 3);
+  transform: translateX(-50%);
+}
+
+body #languageDock:not(#_) {
+  right: max(16px, env(safe-area-inset-right, 0px));
+  left: auto;
+  width: calc(var(--bar-flag) * 3);
+  transform: none;
+}
+
+/* The language's own gradient along the top edge ties the rail to the page. */
+body .page-dock:not(#_)::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: -2px 0 auto;
+  height: 2px;
+  background: var(--v-gradient);
+  pointer-events: none;
+}
+
+/* ── The sliding key and frame ─────────────────────────────────────── */
+body .page-dock:not(#_)::before,
+body #languageDock:not(#_)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  height: var(--bar-h);
+  pointer-events: none;
+  transition: transform .34s var(--rail-ease), background-color .3s ease, box-shadow .3s ease;
+}
+
+body .page-dock:not(#_)::before {
+  width: var(--bar-tab);
+  background: var(--v-accent);
+  transform: translateX(calc(var(--tab, 0) * 100%));
+}
+
+body #languageDock:not(#_)::before {
+  z-index: 1;
+  width: var(--bar-flag);
+  box-shadow: inset 0 0 0 2px var(--v-accent);
+  transform: translateX(calc(var(--flag, 0) * 100%));
+}
+
+/* ── Activity tabs ─────────────────────────────────────────────────── */
+body .page-dock:not(#_) button {
+  --line: var(--v-accent);
+  --track: #3a3f4a;
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+  height: var(--bar-h);
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff;
+  font: 700 13px/1.1 system-ui, sans-serif;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .16s ease .06s;
+}
+
+body .page-dock:not(#_) button[aria-current="page"] {
+  --line: #000;
+  --track: color-mix(in srgb, var(--v-accent) 68%, #000);
+  color: #000;
+}
+
+body .page-dock:not(#_) svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  transition: scale .16s var(--rail-ease);
+}
+
+body .page-dock:not(#_) button[aria-current="page"] svg {
+  stroke-width: 2.1;
+  animation: rail-arrive .34s var(--rail-ease);
+}
+
+@keyframes rail-arrive {
+  from { transform: translateY(5px) scale(.82); }
+}
+
+/* How far this activity has come: empty until it was started. */
+body .page-dock:not(#_) button::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 5px;
+  height: 2px;
+  background: linear-gradient(var(--line), var(--line)) no-repeat var(--track);
+  background-size: calc(var(--done, 0) * 100%) 100%;
+  opacity: min(1, var(--done, 0) * 1000);
+  transition: background-size .3s var(--rail-ease);
+  pointer-events: none;
+}
+
+
+/* ── Flags ─────────────────────────────────────────────────────────── */
+body #languageDock .language-dock-btn:not(#_) {
+  position: relative;
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  width: auto;
+  min-width: 0;
+  height: var(--bar-h);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body #languageDock .language-dock-btn:not(#_) .language-dock-flag {
+  width: 30px;
+  height: 20px;
+  border: 0;
+  border-radius: 0;
+  /* A hairline keeps the black German stripe visible on the black rail. */
+  box-shadow: 0 0 0 1px #5a606c;
+  filter: brightness(.6) saturate(.8);
+  transition: filter .2s ease, scale .16s var(--rail-ease);
+}
+
+body #languageDock .language-dock-btn.is-active:not(#_) .language-dock-flag { filter: none; }
+
+/* The arrow keys stand on the same line as the rails. */
+body #arrowDock:not(#_) {
+  left: max(16px, env(safe-area-inset-left, 0px));
+  bottom: var(--bar-floor);
+  padding: 0;
+}
+
+/* ── Hover, press, focus ───────────────────────────────────────────── */
+@media (hover: hover) and (pointer: fine) {
+  body .page-dock:not(#_) button:not([aria-current="page"]):hover { background: #1b1e26; }
+  body #languageDock .language-dock-btn:not(.is-active):not(#_):hover { background: #1b1e26; }
+  body #languageDock .language-dock-btn:not(#_):hover .language-dock-flag { filter: none; }
+}
+
+body .page-dock:not(#_) button:active svg,
+body #languageDock .language-dock-btn:not(#_):active .language-dock-flag { scale: .86; }
+
+body #languageDock .language-dock-btn:not(#_):active { scale: none; }
+
+body .page-dock:not(#_) button:focus-visible,
+body #languageDock .language-dock-btn:not(#_):focus-visible {
+  z-index: 3;
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+}
+
+body .page-dock:not(#_) button[aria-current="page"]:focus-visible { outline-color: #000; }
+
+/* Small tablets: narrower cells keep a clear gap between the two rails. */
+@media (max-width: 860px) { :root { --bar-tab: 114px; --bar-flag: 44px; } }
+
+/* ── One bar along the bottom: phones and short screens ────────────── */
+@media (max-width: 700px), (max-height: 500px) {
+  :root {
+    --bar-safe: env(safe-area-inset-bottom, 0px);
+    --bar-left: env(safe-area-inset-left, 0px);
+    --bar-right: env(safe-area-inset-right, 0px);
+    --bar-flag: 44px;
+    --bar-flags: calc(var(--bar-flag) * 3);
+    --bar-tab: calc((100% - var(--bar-flags) - var(--bar-left) - var(--bar-right)) / 3);
+    --bar-floor: 0px;
+    --quiz-floor: calc(var(--bar-h) + var(--bar-safe));
+  }
+
+  body .page-dock:not(#_) {
+    left: 0;
+    right: 0;
+    width: auto;
+    height: calc(var(--bar-h) + var(--bar-safe));
+    padding: 0 calc(var(--bar-flags) + var(--bar-right)) var(--bar-safe) var(--bar-left);
+    box-shadow: 0 -12px 26px -10px rgba(0, 0, 0, .85);
+    transform: none;
+  }
+
+  body .page-dock:not(#_)::before { left: var(--bar-left); }
+  body .page-dock:not(#_)::after { inset: 0 0 auto; }
+
+  body #languageDock:not(#_) {
+    z-index: 16;
+    right: var(--bar-right);
+    bottom: var(--bar-safe);
+    height: calc(var(--bar-h) - 2px);
+    border-left: 1px solid #2b2f38;
+    box-shadow: none;
+  }
+
+  body #languageDock:not(#_)::before,
+  body #languageDock .language-dock-btn:not(#_) { height: calc(var(--bar-h) - 2px); }
+
+  /* The keyboard needs the room: the bar leaves while someone types. */
+  body.is-keyboard-visible :is(.page-dock, #languageDock):not(#_) {
+    visibility: hidden;
+    pointer-events: none;
+    translate: 0 calc(100% + var(--bar-safe));
+    transition: translate .2s var(--rail-ease), visibility 0s .2s;
+  }
+}
+
+@media (max-height: 500px) { :root { --bar-h: 46px; } }
+
+/* Tabs stack icon over label once the row runs out of room. */
+@media (max-width: 520px) {
+  :root { --bar-h: 58px; --bar-flag: 40px; }
+
+  body .page-dock:not(#_) button {
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 2px 3px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 350px) {
+  :root { --bar-flag: 38px; }
+  body #languageDock .language-dock-btn:not(#_) .language-dock-flag { width: 27px; height: 18px; }
+}
+
+/* ── Comfort settings ──────────────────────────────────────────────── */
+@media (prefers-contrast: more) {
+  body :is(.page-dock, #languageDock):not(#_) { outline: 1px solid #fff; }
+  body #languageDock .language-dock-btn:not(#_) .language-dock-flag { filter: none; }
+}
+
+@media (forced-colors: active) {
+  body .page-dock:not(#_) button[aria-current="page"],
+  body #languageDock .language-dock-btn.is-active:not(#_) { outline: 3px solid Highlight; outline-offset: -4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body :is(.page-dock, #languageDock):not(#_),
+  body :is(.page-dock, #languageDock):not(#_)::before,
+  body :is(.page-dock, #languageDock):not(#_) :is(button, svg, img),
+  body .page-dock:not(#_) button::after { transition: none; animation: none; }
+}
+
+:root[data-effects="reduced"] :is(.page-dock, #languageDock):not(#_),
+:root[data-effects="reduced"] :is(.page-dock, #languageDock):not(#_)::before,
+:root[data-effects="reduced"] :is(.page-dock, #languageDock):not(#_) :is(button, svg, img),
+:root[data-effects="reduced"] .page-dock:not(#_) button::after { transition: none; animation: none; }

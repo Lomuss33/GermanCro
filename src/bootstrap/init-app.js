@@ -40,7 +40,7 @@ import {
   createCardAuthoringController,
   loadSessionAuthoringCards,
 } from "../authoring/card-authoring.js";
-import { createFactsController } from "../facts/controller.js?v=2026-12-22-calm1";
+import { createFactsController } from "../facts/controller.js?v=2026-12-22-rail1";
 import { createReadingController } from "../reading/controller.js?v=2026-12-17-final4";
 import { createCategoryToggleController } from "../game/category-toggle.js";
 import { renderSiteTitleLineContent } from "../ui/site-title.js";

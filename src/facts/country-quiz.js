@@ -1644,7 +1644,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
         return;
       }
       const start = rootEl.querySelector(".fq-card").getBoundingClientRect().top;
-      const isVisible = start >= 0 && last.getBoundingClientRect().bottom <= floor;
+      // A sliver of a few pixels is no reason to move the whole screen.
+      const isVisible = start >= -4 && last.getBoundingClientRect().bottom <= floor + 4;
       if (isVisible || Math.abs(root.top) <= 2) {
         return;
       }

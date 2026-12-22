@@ -39,6 +39,12 @@ try {
     if (gap < 0) throw new Error(`Mobile navigation hit areas overlap: gap ${gap}`);
     if (flags.some((flag) => getComputedStyle(flag, "::after").content !== "none")) throw new Error("Flag touch bleed reaches into neighbouring controls");
     if (flags.at(-1).getBoundingClientRect().right > innerWidth + 1) throw new Error("The flags leave the screen");
+    const bar = document.querySelector(".page-dock");
+    bar.style.transition = "none";
+    document.body.classList.add("is-keyboard-visible");
+    if (getComputedStyle(bar).visibility !== "hidden") throw new Error("The bar covers the page while the keyboard is open");
+    document.body.classList.remove("is-keyboard-visible");
+    bar.style.transition = "";
     if (tabs.some((tab) => tab.width < 44 || tab.height < 44)) throw new Error("A navigation tab is too small to tap");
   }
   let quietQuizActivation = false;
@@ -47,7 +53,7 @@ try {
     quizToggle.setAttribute("aria-pressed", "true");
   });
   initPageScrollAssist({ targets: () => [{ element: document.getElementById("heroStage") }, { element: card }, { element: document.getElementById("readingPanel") }, { element: document.getElementById("factsPanel") }] });
-  await import("./src/ui/page-navigation.js?v=2026-12-16-scroll1");
+  await import("./src/ui/page-navigation.js?v=2026-12-22-rail1");
   document.querySelector('[data-page-link="reading"]').click();
   await wait();
   if (header.getBoundingClientRect().bottom <= 0) throw new Error("An intentionally visible header was hidden on navigation");
@@ -61,6 +67,15 @@ try {
   document.querySelector('[data-page-link="reading"]').click();
   await wait();
   if (header.getBoundingClientRect().bottom > 1) throw new Error("Reading navigation revealed the header");
+  // A place further down the page is found again after a visit elsewhere.
+  suspendPageScrollAssist();
+  window.scrollTo({ top: 420, behavior: "instant" });
+  await wait();
+  document.querySelector('[data-page-link="quiz"]').click();
+  await wait();
+  document.querySelector('[data-page-link="reading"]').click();
+  await wait();
+  if (Math.abs(window.scrollY - 420) > 2) throw new Error(`Reading lost its place: ${window.scrollY}`);
   document.querySelector('[data-page-link="typing"]').click();
   await wait();
   const cardRect = card.getBoundingClientRect();

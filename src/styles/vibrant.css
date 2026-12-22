@@ -347,12 +347,6 @@ body #mainCard .progress-track.is-complete {
 }
 
 /* -------------------------------------------------------- floating docks */
-body .language-dock {
-  background: rgba(10, 13, 20, .92) !important;
-  border-color: var(--v-edge-strong) !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .5) !important;
-}
-
 body .arrow-dock-btn {
   background: linear-gradient(180deg, var(--v-surface-raised), var(--v-surface)) !important;
   border-color: var(--v-edge-strong) !important;

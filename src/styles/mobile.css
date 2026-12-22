@@ -21,73 +21,6 @@ body[data-page="quiz"] :is(#factsPanel, .fq-card.is-result .fq-result):not(#_):n
    activities, so the desktop layers above stay untouched. */
 
 @media (max-width: 700px) {
-  /* ── One bottom bar ────────────────────────────────────────────────── */
-  /* Tabs on the left, language flags on the right, on a single solid strip
-     that lifts with the on-screen keyboard. Nothing shows through it. */
-  :root {
-    --bar-h: 52px;
-    --bar-flags: 132px;
-    --bar-safe: env(safe-area-inset-bottom, 0px);
-    --bar-lift: env(keyboard-inset-height, 0px);
-    --quiz-floor: calc(var(--bar-h) + var(--bar-safe));
-  }
-
-  body .page-dock:not(#_):not(#_) {
-    left: 0;
-    right: 0;
-    bottom: var(--bar-lift);
-    box-sizing: border-box;
-    width: auto;
-    height: calc(var(--bar-h) + var(--bar-safe));
-    gap: 0;
-    padding: 0 calc(var(--bar-flags) + env(safe-area-inset-right, 0px)) var(--bar-safe) env(safe-area-inset-left, 0px);
-    border-top: 1px solid var(--page-accent);
-    background: #000;
-    box-shadow: 0 -10px 24px -8px rgba(0, 0, 0, .8);
-    transform: translate3d(0, 0, 0);
-  }
-
-  body .page-dock-vortex { display: none; }
-
-  body .page-dock:not(#_):not(#_) button {
-    flex: 1 1 0;
-    min-width: 0;
-    height: 100%;
-    min-height: 0;
-    padding: 0 4px;
-    gap: 6px;
-    border: 0 !important;
-    border-right: 1px solid rgba(255, 255, 255, .14) !important;
-    box-shadow: none !important;
-    font-size: 12px;
-    transform: none;
-  }
-
-  body .page-dock:not(#_):not(#_) button:focus-visible { outline-offset: -4px; }
-
-  body #languageDock:not(#_):not(#_) {
-    left: auto;
-    right: env(safe-area-inset-right, 0px);
-    bottom: calc(var(--bar-lift) + var(--bar-safe));
-    box-sizing: border-box;
-    width: var(--bar-flags);
-    height: var(--bar-h);
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    padding: 0 2px;
-    transform: translate3d(0, 0, 0);
-  }
-
-  body[data-page] #languageDock .language-dock-btn:not(#_):not(#_) {
-    width: 42px;
-    height: 44px;
-  }
-
-  /* The buttons fill the bar, so the old invisible touch bleed would only
-     steal taps from the neighbouring flag or tab. */
-  body #languageDock .language-dock-btn:not(#_)::after { content: none; }
-
   /* ── Footer: always one row, clear of the bar ──────────────────────── */
   body > .site-footer:not(#_):not(#_) {
     padding-bottom: calc(var(--bar-h) + 14px + var(--bar-safe));
@@ -272,18 +205,7 @@ body[data-page="quiz"] :is(#factsPanel, .fq-card.is-result .fq-result):not(#_):n
   }
 }
 
-/* Tabs stack icon over label once the row runs out of room. */
 @media (max-width: 520px) {
-  :root { --bar-flags: 116px; }
-
-  body .page-dock:not(#_):not(#_) button {
-    flex-direction: column;
-    gap: 3px;
-    font-size: 11px;
-  }
-
-  body[data-page] #languageDock .language-dock-btn:not(#_):not(#_) { width: 37px; }
-
   body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):not(#_) { padding-inline: 11px; }
 
   body > #siteFooter .site-footer-links > .site-footer-icon-btn:not(#_):not(#_):not(#_):not(#_) {

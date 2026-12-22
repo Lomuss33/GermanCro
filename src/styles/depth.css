@@ -1,4 +1,4 @@
-/* Depth: a vortex under the bottom docks and shadow boxes on every page.
+/* Depth: shadow boxes on every page.
 
    Shadow boxes come in stages. The bigger the box, the more of the flag
    behind it shows through; the smaller, the more solid it is. Controls that
@@ -13,57 +13,6 @@
   --drop-m: 0 18px 38px -14px rgba(0, 0, 0, .82);
   --drop-s: 0 10px 22px -8px rgba(0, 0, 0, .86);
   --rim: inset 0 1px 0 rgba(255, 255, 255, .06);
-}
-
-/* ── Bottom lift cone ───────────────────────────────────────────────── */
-/* A fixed, soft-edged beam fans out from the bottom center toward the sides
-   of the controls. It stays still while scrolling and never catches input. */
-body .page-dock-vortex {
-  --vx-floor: 24px;
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 0;
-  bottom: calc(-1 * var(--vx-floor));
-  width: min(100vw, 600px);
-  pointer-events: none;
-  transform: translateX(-50%);
-  background:
-    radial-gradient(ellipse 31% 68% at 50% 94%, rgba(0,0,0,.86), rgba(0,0,0,.44) 48%, transparent 100%),
-    conic-gradient(from -64deg at 50% 105%, transparent 0deg, rgba(0,0,0,.08) 14deg, rgba(0,0,0,.38) 38deg, rgba(0,0,0,.78) 64deg, rgba(0,0,0,.38) 90deg, rgba(0,0,0,.08) 114deg, transparent 128deg);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.65) 18%, #000 62%);
-  mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.65) 18%, #000 62%);
-}
-body .page-dock-vortex > b {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(66deg, transparent 24%, rgba(128,217,255,.10) 27%, transparent 30%),
-    linear-gradient(-66deg, transparent 24%, rgba(128,217,255,.10) 27%, transparent 30%),
-    radial-gradient(ellipse 38% 36% at 50% 104%, rgba(0,0,0,.9), transparent 100%);
-}
-/* A soft ring at the base suggests depth without a spinning disc. */
-body .page-dock-vortex::after {
-  content: "";
-  position: absolute;
-  left: 32%;
-  right: 32%;
-  bottom: 0;
-  height: 24%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(0,0,0,.88) 0%, rgba(0,0,0,.45) 42%, transparent 72%);
-  box-shadow: 0 -3px 16px -10px rgba(106,202,255,.35);
-}
-body .page-dock-vortex > i { display: none; }
-@media (min-width: 701px) {
-  body .page-dock:not(#_) { bottom: max(24px, env(safe-area-inset-bottom)); }
-  body .page-dock-vortex { --vx-floor: max(24px, env(safe-area-inset-bottom)); }
-}
-@media (max-width: 700px) {
-  body .page-dock-vortex {
-    --vx-floor: calc(max(4px, env(safe-area-inset-bottom)) + 48px + env(keyboard-inset-height, 0px));
-    width: min(135vw, 620px);
-  }
 }
 
 /* ── Stage 1: whole sections ───────────────────────────────────────── */

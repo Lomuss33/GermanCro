@@ -259,23 +259,6 @@
 }
 
 @media (max-width: 430px) {
-  .language-dock {
-    right: 4px;
-    bottom: 4px;
-    gap: 5px;
-    padding: 5px;
-  }
-
-  .language-dock-btn {
-    width: 28px;
-    height: 28px;
-  }
-
-  .language-dock-flag {
-    width: 16px;
-    height: 11px;
-  }
-
   .site-title {
     font-size: var(--pretext-font-size, clamp(15px, 4.8vw, 18px));
     line-height: var(--pretext-line-height, 1.05);

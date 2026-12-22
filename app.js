@@ -1,3 +1,3 @@
-import "./src/bootstrap/init-app.js?v=2026-12-22-calm1";
+import "./src/bootstrap/init-app.js?v=2026-12-22-rail1";
 
-import "./src/ui/page-navigation.js?v=2026-12-18-countries1";
+import "./src/ui/page-navigation.js?v=2026-12-22-rail1";
