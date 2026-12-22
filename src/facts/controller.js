@@ -20,7 +20,8 @@ import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { lookupFactTerm } from "./fact-terms.js";
 import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-18-countries1";
 import { createFactsComparisonRenderer } from "./compare-view.js";
-import { createCountryQuiz } from "./country-quiz.js?v=2026-12-22-rail2";
+import { fitTexts } from "../ui/fit-text.js";
+import { createCountryQuiz } from "./country-quiz.js?v=2026-12-22-rail3";
 import { STATE_NAMES } from "./compare-geo.js";
 
 // Narrow picker buttons wrap long single-word names. Browsers without a
@@ -36,23 +37,20 @@ function addPickerLabelBreaks(label) {
   return PICKER_LABEL_BREAKS.get(label) || label;
 }
 
-// Shrink a picker label's font in half-pixel steps until it fits its
-// button (long names next to a full-height flag on narrow phones).
-function fitPickerLabel(label, minSize = 7) {
-  if (!label) {
-    return;
-  }
-  label.style.removeProperty("font-size");
-  const box = label.closest("button");
-  if (!box || !label.clientWidth) {
-    return;
-  }
-  let size = Number.parseFloat(getComputedStyle(label).fontSize) || 10;
-  const overflows = () => label.scrollWidth > label.clientWidth + 0.5 || label.scrollHeight > box.clientHeight + 0.5;
-  while (overflows() && size > minSize) {
-    size -= 0.5;
-    label.style.fontSize = `${size}px`;
-  }
+// Shrink picker labels in half-pixel steps until they fit their buttons
+// (long names next to a full-height flag on narrow phones).
+function fitPickerLabels(labels, min = 7) {
+  labels.forEach((label) => label.style.removeProperty("font-size"));
+  fitTexts(labels
+    .map((label) => ({ label, box: label.closest("button") }))
+    .filter(({ label, box }) => box && label.clientWidth)
+    .map(({ label, box }) => ({
+      element: label,
+      size: Number.parseFloat(getComputedStyle(label).fontSize) || 10,
+      min,
+      step: 0.5,
+      overflows: () => label.scrollWidth > label.clientWidth + 0.5 || label.scrollHeight > box.clientHeight + 0.5,
+    })));
 }
 
 // Panel modes from the header switches, remembered between visits (one at a
@@ -687,7 +685,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
         flag.addEventListener("load", () => {
           if (flag.naturalWidth && flag.naturalHeight) {
             button.style.setProperty("--flag-ar", (flag.naturalWidth / flag.naturalHeight).toFixed(4));
-            fitPickerLabel(button.querySelector(".state-picker-btn-label"));
+            queuePickerFit();
           }
         });
 
@@ -716,21 +714,21 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
 
     updateFactsPickerSelection();
     syncPickerSearchChrome(pickerMode, items.length);
-    requestAnimationFrame(fitFactsPickerLabels);
+    queuePickerFit();
   }
 
   function fitFactsPickerLabels() {
-    document
-      .querySelectorAll(".facts-panel :is(.state-picker-btn-label, .facts-switch-btn-label)")
-      .forEach((label) => fitPickerLabel(label));
+    fitPickerLabels([...document.querySelectorAll(".facts-panel :is(.state-picker-btn-label, .facts-switch-btn-label)")]);
   }
 
+  // Flags load one after another: their new widths are fitted once a frame.
   let factsPickerFitFrame = 0;
+  function queuePickerFit() {
+    cancelAnimationFrame(factsPickerFitFrame);
+    factsPickerFitFrame = requestAnimationFrame(fitFactsPickerLabels);
+  }
   if (typeof ResizeObserver === "function" && statePickerEl) {
-    new ResizeObserver(() => {
-      cancelAnimationFrame(factsPickerFitFrame);
-      factsPickerFitFrame = requestAnimationFrame(fitFactsPickerLabels);
-    }).observe(statePickerEl);
+    new ResizeObserver(queuePickerFit).observe(statePickerEl);
   }
 
   let lastRevealKey = "";

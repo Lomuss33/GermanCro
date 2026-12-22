@@ -40,7 +40,7 @@ import {
   createCardAuthoringController,
   loadSessionAuthoringCards,
 } from "../authoring/card-authoring.js";
-import { createFactsController } from "../facts/controller.js?v=2026-12-22-rail2";
+import { createFactsController } from "../facts/controller.js?v=2026-12-22-rail3";
 import { createReadingController } from "../reading/controller.js?v=2026-12-17-final4";
 import { createCategoryToggleController } from "../game/category-toggle.js";
 import { renderSiteTitleLineContent } from "../ui/site-title.js";
@@ -691,6 +691,33 @@ function renderStaticUi() {
   });
 }
 
+// A new language redraws the open page at once. The two hidden ones follow
+// when the browser is idle, or right before they are opened.
+const hiddenRenders = new Map();
+function renderActivities() {
+  const open = document.body.dataset.page;
+  Object.entries({ quiz: factsController, reading: readingController }).forEach(([page, controller]) => {
+    hiddenRenders.delete(page);
+    if (page === open) controller.render();
+    else hiddenRenders.set(page, () => controller.render());
+  });
+  window.clearTimeout(hiddenRenderTimer);
+  hiddenRenderTimer = window.setTimeout(renderNextHidden, 700);
+}
+let hiddenRenderTimer = 0;
+function renderNextHidden() {
+  const whenIdle = window.requestIdleCallback || ((work) => window.setTimeout(work, 50));
+  const [page] = hiddenRenders.keys();
+  if (page) whenIdle(() => { renderHidden(page); renderNextHidden(); });
+}
+function renderHidden(page) {
+  const render = hiddenRenders.get(page);
+  hiddenRenders.delete(page);
+  render?.();
+}
+new window.MutationObserver(() => renderHidden(document.body.dataset.page))
+  .observe(document.body, { attributes: true, attributeFilter: ["data-page"] });
+
 function switchLearningMode(nextLanguage) {
   if (!LANGUAGE_SEQUENCE.includes(nextLanguage) || nextLanguage === getTargetLanguage()) {
     return;
@@ -722,8 +749,7 @@ function switchLearningMode(nextLanguage) {
     categoryPanelController.buildTopicPanel();
     categoryToggleController.render();
     updateStats();
-    factsController.render();
-    readingController.render();
+    renderActivities();
     if (isRenderableCard(sessionCards[sessionIndex], nextLanguage)) {
       loadCard({ focusInput: false });
     } else {

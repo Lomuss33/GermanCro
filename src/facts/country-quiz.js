@@ -7,6 +7,7 @@
 // back in a later round. It plays like the typing game: stats on top, a
 // five-step track, keycaps 1–3, sparks for right answers, a shake for wrong.
 
+import { fitTexts } from "../ui/fit-text.js";
 import { COUNTRY_NOTABLE_PEOPLE } from "./notable-people.js";
 import { STATE_NOTABLE_PEOPLE } from "./config.js";
 import { isNonEmptyFactValue } from "./localization.js";
@@ -65,23 +66,19 @@ function createSkipGlyph() {
 // values change their size, never the card's.
 const FIT_SELECTOR = ".fq-clue-value, .fq-option-name, .fq-r-names, .fq-r-fact-value, .fq-recap-name";
 
-function fitText(element) {
-  element.style.fontSize = "";
-  if (!element.clientWidth) {
-    return;
-  }
-  const style = getComputedStyle(element);
-  const min = parseFloat(style.getPropertyValue("--fit-min")) || 11;
-  let size = parseFloat(style.fontSize);
-  const overflows = () => element.scrollHeight > element.clientHeight + 1 || element.scrollWidth > element.clientWidth + 1;
-  while (size > min && overflows()) {
-    size -= 1;
-    element.style.fontSize = `${size}px`;
-  }
-}
-
 function fitAll(root) {
-  root?.querySelectorAll(FIT_SELECTOR).forEach(fitText);
+  const elements = [...(root?.querySelectorAll(FIT_SELECTOR) || [])];
+  elements.forEach((element) => { element.style.fontSize = ""; });
+  fitTexts(elements.filter((element) => element.clientWidth).map((element) => {
+    const style = getComputedStyle(element);
+    return {
+      element,
+      size: parseFloat(style.fontSize),
+      min: parseFloat(style.getPropertyValue("--fit-min")) || 11,
+      step: 1,
+      overflows: () => element.scrollHeight > element.clientHeight + 1 || element.scrollWidth > element.clientWidth + 1,
+    };
+  }));
 }
 
 // A circular arrow: "this one again".

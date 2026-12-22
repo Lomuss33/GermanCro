@@ -15,12 +15,21 @@ function buildLens(rail, buttons, nameOf) {
   const cells = buttons.map((button) => {
     const cell = element("rail-lens-cell", ...[...button.children].map((child) => child.cloneNode(true)));
     cell.dataset.cell = nameOf(button);
+    // The same picture again, large and cropped, as the backdrop of the key.
+    const art = cell.querySelector("svg, img")?.cloneNode(true);
+    if (art) cell.append(element("rail-art", art));
     return cell;
+  });
+  const glows = cells.map((cell, index) => {
+    const glow = element("rail-glow");
+    glow.dataset.cell = cell.dataset.cell;
+    glow.style.setProperty("--i", String(index));
+    return glow;
   });
   const lens = element("rail-lens", element("rail-lens-strip", ...cells), element("rail-lens-shine"));
   lens.setAttribute("aria-hidden", "true");
-  rail.append(lens);
-  return { lens, cells };
+  rail.append(...glows, lens);
+  return { lens, cells, glows };
 }
 
 // Light crosses the key and its picture hops up as it arrives.
@@ -28,11 +37,16 @@ function playArrival({ lens, cells }, index) {
   if (prefersReducedEffects()) return;
   lens.querySelector(".rail-lens-shine").animate(
     [{ transform: "translateX(-110%) skewX(-18deg)", opacity: 1 }, { transform: "translateX(330%) skewX(-18deg)", opacity: 1 }],
-    { duration: 620, delay: 120, easing: "cubic-bezier(.3, .6, .3, 1)" },
+    { duration: 900, delay: 160, easing: "cubic-bezier(.3, .3, .2, 1)" },
   );
   cells[index].querySelector("svg, img")?.animate(
-    [{ transform: "translateY(7px) scale(.7)" }, { transform: "translateY(-2px) scale(1.08)", offset: .65 }, { transform: "none" }],
-    { duration: 420, easing: "ease-out" },
+    [{ transform: "translateY(5px) scale(.8)" }, { transform: "none" }],
+    { duration: 520, easing: "cubic-bezier(.2, 1.5, .4, 1)" },
+  );
+  // The backdrop drifts in more slowly than the key: a little depth.
+  cells[index].querySelector(".rail-art")?.animate(
+    [{ transform: "translateX(26px)", opacity: 0 }, { transform: "none", opacity: 1 }],
+    { duration: 760, easing: "cubic-bezier(.22, 1, .36, 1)" },
   );
 }
 
@@ -46,6 +60,7 @@ export function initRail(buttons) {
     if (index < 0 || rail.style.getPropertyValue(name) === String(index)) return;
     const isFirst = !rail.style.getPropertyValue(name);
     rail.style.setProperty(name, String(index));
+    lens.glows.forEach((glow, i) => glow.classList.toggle("is-on", i === index));
     if (!isFirst) playArrival(lens, index);
   };
   const showPage = (page) => slide(pageRail, "--tab", pageLens, buttons.findIndex((button) => button.dataset.pageLink === page));
@@ -73,11 +88,12 @@ export function afterPaint(work) {
   window.requestAnimationFrame(() => window.requestAnimationFrame(work));
 }
 
-// The new page fades in instead of popping up. Opacity only: nothing moves.
-export function fadeInPage() {
+// The new page glides in from the side its tab is on; a new language only
+// fades. Transform and opacity alone, so the scroll position never changes.
+export function fadeInPage({ from = 0, opacity = 0 } = {}) {
   if (prefersReducedEffects()) return;
   document.querySelectorAll("#heroStage > :is(.stats-bar, .card), #searchToolsPanel, #catPanel, #authorPanel, #readingPanel, #searchPanel, #factsPanel")
-    .forEach((panel) => { if (panel.offsetParent) panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" }); });
+    .forEach((panel) => { if (panel.getClientRects().length) panel.animate([{ opacity, transform: `translateX(${from}px)` }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.22, 1, .36, 1)" }); });
 }
 
 const clamp = (value) => Math.min(1, Math.max(0, value || 0));

@@ -17,8 +17,8 @@
   --bar-flag: 52px;
   --bar-floor: max(16px, env(safe-area-inset-bottom, 0px));
   --quiz-floor: calc(var(--bar-h) + var(--bar-floor) + 8px);
-  --rail-ease: cubic-bezier(.3, .8, .2, 1);
-  --rail-time: .38s;
+  --rail-ease: cubic-bezier(.22, 1, .36, 1);
+  --rail-time: .52s;
 }
 
 body[data-page="reading"] .page-dock { --tab: 1; }
@@ -26,35 +26,13 @@ body[data-page="quiz"] .page-dock { --tab: 2; }
 body[data-learning-mode="en"] #languageDock { --flag: 1; }
 body[data-learning-mode="hr"] #languageDock { --flag: 2; }
 
-/* ── Colours and patterns ──────────────────────────────────────────── */
-/* Typing: warm keycaps. */
-.page-dock :is([data-page-link="typing"], [data-cell="typing"]) {
-  --c1: #ffd23d;
-  --c2: #ff5a3c;
-  --art:
-    linear-gradient(rgba(70, 10, 0, .3) 2px, transparent 2px) 0 0 / 13px 13px,
-    linear-gradient(90deg, rgba(70, 10, 0, .3) 2px, transparent 2px) 0 0 / 13px 13px;
-}
-/* Reading: lines of text. */
-.page-dock :is([data-page-link="reading"], [data-cell="reading"]) {
-  --c1: #38f5d4;
-  --c2: #3d92ff;
-  --art:
-    linear-gradient(rgba(0, 20, 80, .32), rgba(0, 20, 80, .32)) 0 8px / 100% 3px no-repeat,
-    linear-gradient(rgba(0, 20, 80, .32), rgba(0, 20, 80, .32)) 0 17px / 70% 3px no-repeat,
-    linear-gradient(rgba(0, 20, 80, .32), rgba(0, 20, 80, .32)) 0 26px / 100% 3px no-repeat,
-    linear-gradient(rgba(0, 20, 80, .32), rgba(0, 20, 80, .32)) 0 35px / 84% 3px no-repeat,
-    linear-gradient(rgba(0, 20, 80, .32), rgba(0, 20, 80, .32)) 0 44px / 100% 3px no-repeat;
-}
-/* Countries: rings of a globe. */
-.page-dock :is([data-page-link="quiz"], [data-cell="quiz"]) {
-  --c1: #ff74c8;
-  --c2: #9d78ff;
-  --art: repeating-radial-gradient(circle at 100% 100%, transparent 0 9px, rgba(50, 0, 90, .32) 9px 11px);
-}
-#languageDock [data-cell="de"] { --fill: linear-gradient(115deg, #a30017, #ec1230 52%, #ff7a00); }
-#languageDock [data-cell="en"] { --fill: linear-gradient(115deg, #0a1f8f, #1f56f0 52%, #e0142f); }
-#languageDock [data-cell="hr"] { --fill: linear-gradient(115deg, #e8112d, #8a2be2 55%, #1450e0); }
+/* ── Colours ───────────────────────────────────────────────────────── */
+.page-dock :is([data-page-link="typing"], [data-cell="typing"]) { --c1: #ffc52e; --c2: #ff5630; --hi: #fff0b0; }
+.page-dock :is([data-page-link="reading"], [data-cell="reading"]) { --c1: #2ff0d0; --c2: #2f86ff; --hi: #d2fff4; }
+.page-dock :is([data-page-link="quiz"], [data-cell="quiz"]) { --c1: #ff6cc4; --c2: #9068ff; --hi: #ffd9f2; }
+#languageDock [data-cell="de"] { --c1: #ffb000; }
+#languageDock [data-cell="en"] { --c1: #4a86ff; }
+#languageDock [data-cell="hr"] { --c1: #ff4a63; }
 
 /* ── Shared shell ──────────────────────────────────────────────────── */
 body .page-dock:not(#_),
@@ -124,30 +102,61 @@ body .rail-lens-cell:not(#_) {
   flex: 1 1 0;
   min-width: 0;
   isolation: isolate;
-  background: linear-gradient(120deg, var(--c1), var(--c2));
+  overflow: hidden;
+  background:
+    radial-gradient(90% 80% at 22% 0, var(--hi), transparent 70%),
+    linear-gradient(135deg, var(--c1) 12%, var(--c2) 92%);
   color: #000;
 }
 
-/* The pattern stays at the sides and leaves the middle clear for the text. */
-body .page-dock .rail-lens-cell:not(#_)::before {
-  content: "";
+/* One large, cropped line drawing instead of a repeating pattern. */
+body .rail-art:not(#_) {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--art);
-  -webkit-mask-image: linear-gradient(90deg, #000, transparent 27% 73%, #000);
-  mask-image: linear-gradient(90deg, #000, transparent 27% 73%, #000);
+  pointer-events: none;
 }
 
-/* A bright top edge makes the key stand out from the rail. */
+body .page-dock .rail-art:not(#_):not(#_) svg {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  width: 92px;
+  height: 92px;
+  margin-top: -42px;
+  color: rgba(0, 0, 0, .2);
+  stroke-width: .8;
+  rotate: -14deg;
+}
+
+/* The edge of the key: light from above, shade below. */
 body .rail-lens:not(#_)::before {
   content: "";
   position: absolute;
   z-index: 1;
-  inset: 0 0 auto;
-  height: 2px;
-  background: #fff;
+  inset: 0;
+  box-shadow:
+    inset 0 2px 0 #fff,
+    inset 1px 0 0 rgba(255, 255, 255, .4),
+    inset -1px 0 0 rgba(255, 255, 255, .4),
+    inset 0 -10px 14px -10px rgba(0, 0, 0, .5);
 }
+
+/* The chosen cell lights up the page just above the rail. */
+body .rail-glow:not(#_) {
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: calc(var(--glow-left, 0px) + var(--cell) * var(--i));
+  width: var(--cell);
+  height: 22px;
+  background: radial-gradient(50% 100% at 50% 100%, var(--c1), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+body .page-dock .rail-glow { --cell: var(--bar-tab); }
+body #languageDock .rail-glow { --cell: var(--bar-flag); }
+body .rail-glow.is-on:not(#_) { opacity: .75; }
 
 /* A band of light crosses the key when it arrives (started by nav-rail.js). */
 body .rail-lens-shine:not(#_) {
@@ -256,11 +265,23 @@ body #languageDock .language-dock-btn:not(#_) {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* The chosen language glows in its flag colours behind a white-framed flag. */
-body #languageDock .rail-lens-cell:not(#_) {
-  background:
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, .11) 0 2px, transparent 2px 9px),
-    var(--fill);
+/* Behind the chosen flag lies the same flag again, blurred to soft light. */
+body #languageDock .rail-lens-cell:not(#_) { background: #000; }
+
+body #languageDock .rail-art:not(#_) img {
+  position: absolute;
+  inset: -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  object-fit: cover;
+  filter: blur(6px) saturate(1.5);
+}
+
+body #languageDock .rail-art:not(#_)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .1) 30%, rgba(0, 0, 0, .82) 82%);
 }
 
 body #languageDock .language-dock-label:not(#_) {
@@ -283,7 +304,7 @@ body #languageDock .language-dock-flag:not(#_) {
 }
 
 body #languageDock .rail-lens .language-dock-flag:not(#_) {
-  box-shadow: 0 0 0 2px #fff, 0 3px 0 2px rgba(0, 0, 0, .45);
+  box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px rgba(0, 0, 0, .55), 0 5px 12px 1px rgba(0, 0, 0, .7);
 }
 
 /* The arrow keys stand on the same line as the rails. */
@@ -342,6 +363,7 @@ body #languageDock .language-dock-btn.is-active:not(#_):focus-visible ~ .rail-le
   }
 
   body .page-dock .rail-lens:not(#_) { left: var(--bar-left); }
+  body .page-dock .rail-glow { --glow-left: var(--bar-left); }
 
   body #languageDock:not(#_) {
     z-index: 16;
