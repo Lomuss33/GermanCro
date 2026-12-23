@@ -74,9 +74,6 @@ body #readingPanel .reading-para:not(#_):not(#_) { color: #fff !important; }
 
 /* Small translucent shadows separate lettering from changing flag colors. */
 body #heroStage > .site-title-row > .site-title:not(#onboardingTitle),
-body > #siteFooter .site-footer-title:not(#_) {
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .62));
-}
 body #readingPanel :is(.reading-title, .reading-source-text, .reading-article-title, .reading-para):not(#_) {
   text-shadow: 0 1px 5px rgba(0, 0, 0, .7);
 }
@@ -141,22 +138,6 @@ body #heroStage > .site-title-row > .site-title:not(#onboardingTitle) .site-titl
 
 
 /* Footer links use the sampled flag color, with no shadow or glow. */
-body > #siteFooter:not(#_) { filter: none !important; box-shadow: none !important; }
-body > #siteFooter .site-footer-title:not(#_),
-body > #siteFooter .site-footer-title:not(#_) .site-title-letter { filter: none !important; text-shadow: none !important; }
-body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):not(#_) {
-  color: var(--footer-ink, #fff) !important;
-  text-shadow: none !important;
-  box-shadow: none !important;
-  transition: none !important;
-}
-body > #siteFooter .site-footer-links > .site-footer-btn + .site-footer-btn:not(#_):not(#_):not(#_):not(#_) {
-  background: linear-gradient(currentColor, currentColor) left center / 1px 16px no-repeat !important;
-}
-body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):not(#_)::after { background: currentColor; }
-body > #siteFooter .site-footer-links > .site-footer-btn.has-corner-zone:not(#_)::before { background: transparent; }
-body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):focus-visible { outline-color: var(--footer-ink, #fff); }
-body > #siteFooter .site-footer-glyph.is-out:not(#_) { opacity: 1; }
 
 /* The buttons already have their own surfaces: leave their wrapper clear. */
 body #catPanel .cat-panel-bottom-actions:not(#_):not(#_):not(#_) {

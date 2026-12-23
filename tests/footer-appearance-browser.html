@@ -27,19 +27,18 @@ try {
   });
   initSiteFooter(document.getElementById("siteFooter"));
   await wait();
-  const inks = () => buttons.slice(0, 3).map(button => getComputedStyle(button).color);
-  if (inks().join("|") !== ["rgb(255, 255, 255)", "rgb(255, 255, 255)", "rgb(0, 0, 0)"].join("|")) throw new Error(`German footer contrast: ${inks()} / ink: ${buttons.map(b=>b.style.getPropertyValue("--footer-ink"))} / sheets: ${[...document.styleSheets].map(s=>`${s.href}: ${s.cssRules.length}`)}`);
-  document.body.dataset.learningMode = "hr";
-  await wait();
-  if (inks().join("|") !== ["rgb(255, 255, 255)", "rgb(0, 0, 0)", "rgb(255, 255, 255)"].join("|")) throw new Error(`Croatian footer contrast: ${inks()} / ink: ${buttons.map(b=>b.style.getPropertyValue("--footer-ink"))} / language: ${document.body.dataset.learningMode}`);
-  const ukPoints = [[240, 30], [180, 195], [600, 150]];
-  buttons.slice(0, 3).forEach((element, index) => {
-    element.getBoundingClientRect = () => ({ left: ukPoints[index][0] - 40, right: ukPoints[index][0] + 40, top: ukPoints[index][1] - 20, bottom: ukPoints[index][1] + 20, width: 80, height: 40 });
-  });
-  document.body.dataset.learningMode = "en";
-  await wait();
-  await wait();
-  if (inks().join("|") !== ["rgb(255, 255, 255)", "rgb(0, 0, 0)", "rgb(255, 255, 255)"].join("|")) throw new Error(`British footer contrast: ${inks()}`);
+  const footerEl = document.getElementById("siteFooter");
+  if (getComputedStyle(footerEl).backgroundColor !== "rgb(0, 0, 0)") throw new Error("The footer lost its black sheet");
+  // White on black over every flag, in cells that never move.
+  for (const language of ["de", "hr", "en"]) {
+    document.body.dataset.learningMode = language;
+    await wait();
+    if (buttons.some(button => getComputedStyle(button).color !== "rgb(255, 255, 255)")) throw new Error(`${language}: footer text is not white`);
+  }
+  const columns = () => getComputedStyle(document.querySelector(".site-footer-links")).gridTemplateColumns;
+  const before = columns();
+  buttons[1].textContent = "Contact in words";
+  if (columns() !== before) throw new Error(`Footer cells move with their labels: ${before} / ${columns()}`);
   for (const page of ["typing", "reading", "quiz"]) {
     document.body.dataset.page = page;
     await wait();

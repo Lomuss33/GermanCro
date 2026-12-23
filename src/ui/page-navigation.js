@@ -1,7 +1,7 @@
 import { isActivityHeaderHidden, scrollToActivity } from "./activity-scroll.js?v=2026-12-16-scroll1";
 import { crossFade } from "./cross-fade.js";
 import { prefersReducedEffects } from "./effects-preference.js";
-import { createPlaceMemory, initRail, initRailProgress, settlePage, SLIDE_MS, tick } from "./nav-rail.js?v=2026-12-23-steady1";
+import { createPlaceMemory, initRail, initRailProgress, settlePage, SLIDE_MS, tick } from "./nav-rail.js?v=2026-12-23-foot1";
 import { readPageScrollY, suspendPageScrollAssist } from "./page-scroll-assist.js?v=2026-12-16-scroll1";
 
 const pages = new Set(["typing", "reading", "quiz"]);

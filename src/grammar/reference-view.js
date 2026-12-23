@@ -1,5 +1,5 @@
 import { createGrammarSliderTable } from "./table.js";
-import { GERMAN_REFERENCE_INTRO, getGermanReferenceCards } from "./german-reference.js";
+import { GERMAN_REFERENCE_INTRO, getGermanReferenceCards } from "./german-reference.js?v=2026-12-23-foot1";
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -17,17 +17,17 @@ export function renderGrammarReference(root, baseCards, language) {
     de: GERMAN_REFERENCE_INTRO,
     en: {
       title: "English grammar for everyday use",
-      description: "Clear rules, examples, and practice for your English learning goals.",
+      description: "Rules, examples and practice",
       cardAction: "Rules & examples",
     },
     hr: {
-      title: "Hrvatska gramatika za svakodnevnu uporabu",
-      description: "Jasna pravila, primjeri i vježbe za sigurniju uporabu hrvatskog jezika.",
+      title: "Hrvatska gramatika za svaki dan",
+      description: "Pravila, primjeri i vježbe",
       cardAction: "Pravila i primjeri",
     },
   }[language] || {
     title: "Grammar for everyday use",
-    description: "Clear rules, examples, and practice for your learning goals.",
+    description: "Rules, examples and practice",
     cardAction: "Rules & examples",
   };
   let filterBar;

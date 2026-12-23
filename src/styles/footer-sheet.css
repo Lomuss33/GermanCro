@@ -1,0 +1,85 @@
+/* The footer closes the page as one calm black sheet: the same thin line on
+   top as every page, four fixed cells like the taskbar, the title below. The
+   cells never move, whatever the language calls them. */
+body > #siteFooter:not(#_):not(#_) {
+  gap: 0;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: #000 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+body > #siteFooter:not(#_):not(#_)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--v-line);
+  opacity: .95;
+}
+
+/* The room below, while content above shrinks, continues the sheet. */
+body > #siteFooter:not(#_):not(#_)::after { background: #000; }
+
+body > #siteFooter .site-footer-links:not(#_):not(#_) {
+  display: grid;
+  grid-template-columns: 1.4fr 1.6fr 1fr 1fr;
+  width: 100%;
+  padding-top: 3px;
+  border-bottom: 1px solid #2b2f38;
+}
+
+body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):not(#_) {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  gap: clamp(5px, 1.8vw, 8px);
+  padding: 0 4px;
+  color: #fff !important;
+  font-size: clamp(12.5px, 3.8vw, 15px);
+  letter-spacing: 0;
+  font-weight: 700;
+  text-shadow: none !important;
+}
+
+body > #siteFooter .site-footer-links > .site-footer-btn + .site-footer-btn:not(#_):not(#_):not(#_):not(#_) {
+  background: linear-gradient(#2b2f38, #2b2f38) left / 1px 100% no-repeat !important;
+}
+
+body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):not(#_) svg {
+  color: var(--v-accent-text, rgb(var(--v-accent-rgb, 255, 206, 0)));
+  opacity: 1;
+}
+
+/* Hover, focus and press speak the accent colour. */
+body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):not(#_)::after {
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: rgb(var(--v-accent-rgb, 255, 206, 0));
+}
+body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):not(#_):is(:focus-visible, :active)::after { transform: scaleX(1); }
+body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):not(#_):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+body > #siteFooter .site-footer-links > .site-footer-btn.has-corner-zone:not(#_)::before { background: transparent; }
+
+body > #siteFooter .site-footer-title:not(#_):not(#_) {
+  padding: 13px 0 15px;
+  font-size: 34px;
+  filter: none !important;
+  text-shadow: none !important;
+}
+body > #siteFooter .site-footer-title:not(#_):not(#_) .site-title-letter { filter: none !important; text-shadow: none !important; }
+/* The first letter had a black outline, which swallows it on black. */
+body > #siteFooter .site-footer-title:not(#_):not(#_) .site-title-letter:nth-child(1) { -webkit-text-stroke: .5px #fff; }
+
+/* Reserve a clear view of the footer above the floating navigation at the end. */
+body[data-page] { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+@media (max-width: 700px) {
+  body[data-page]:not(#_) { padding-bottom: calc(160px + env(safe-area-inset-bottom)) !important; }
+}

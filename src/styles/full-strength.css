@@ -110,10 +110,6 @@ body #searchToolsPanel #searchLinks .search-link:not(#_):not(#_):not(#_) {
 }
 
 /* ── Footer ────────────────────────────────────────────────────────── */
-body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_) { color: #fff !important; }
-body > #siteFooter .site-footer-links > .site-footer-btn + .site-footer-btn:not(#_):not(#_):not(#_) {
-  background: linear-gradient(#fff, #fff) left center / 1px 16px no-repeat !important;
-}
 
 /* Reading: the search key is solid accent. */
 body #readingPanel .reading-search-btn:not(#_):not(#_):not(#_):not(#_) {

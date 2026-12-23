@@ -90,3 +90,52 @@ body #catPanel #catSelectToggleTitle:not(#_) {
 @media (min-width: 351px) and (max-width: 700px) {
   body.layout-phone-portrait:not(.is-keyboard-visible) #answerGuide.answer-guide > .answer-guide-body:not(#_) { min-height: 56px; }
 }
+
+/* ── Grammar: one heading and one kind of topic row in every language ── */
+/* English and Croatian fold their topics away with the heading, which
+   otherwise looks just like the German one. */
+body #searchPanel .grammar-reference-heading > .grammar-reference-toggle:not(#_):not(#_):not(#_):not(#_) {
+  min-height: 0;
+  gap: 4px;
+  padding: 8px 34px;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  justify-items: center;
+  text-align: center;
+}
+body #searchPanel .grammar-reference-heading :is(.grammar-reference-toggle-title, .grammar-reference-toggle-description):not(#_) {
+  padding: 2px 7px;
+  background: rgba(0, 0, 0, .68);
+}
+body #searchPanel .grammar-reference-heading .grammar-reference-toggle-title:not(#_):not(#_) {
+  color: #fff;
+  font-size: clamp(14.5px, 4.4vw, 20px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+body #searchPanel .grammar-reference-heading .grammar-reference-toggle-description:not(#_):not(#_) {
+  color: #fff;
+  font-size: 13.5px;
+}
+body #searchPanel .grammar-reference-heading > .grammar-reference-toggle:not(#_)::after {
+  right: 14px;
+  border-color: rgb(var(--v-accent-rgb)) !important;
+}
+
+/* Title over its note on the left, the plus on the right. */
+body #searchPanel .grammar-lesson--expandable:not(#_) {
+  padding: 10px 14px;
+  border-radius: 0;
+}
+body #searchPanel .grammar-lesson--expandable > .grammar-lesson-summary .grammar-card-title:not(#_):not(#_) {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(15px, 4.2vw, 18px);
+  text-align: left;
+}
+body #searchPanel .grammar-lesson--expandable > .grammar-lesson-summary .grammar-lesson-action:not(#_) {
+  margin-top: 2px;
+  color: #fff;
+}

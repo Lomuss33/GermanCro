@@ -22,14 +22,12 @@ body[data-page="quiz"] :is(#factsPanel, .fq-card.is-result .fq-result):not(#_):n
 
 @media (max-width: 700px) {
   /* ── Footer: always one row, clear of the bar ──────────────────────── */
-  body > .site-footer:not(#_):not(#_) {
-    padding-bottom: calc(var(--bar-h) + 14px + var(--bar-safe));
+  body > #siteFooter:not(#_):not(#_) {
+    padding-bottom: calc(var(--bar-h) + var(--bar-safe));
   }
 
   /* The footer already clears the bar; keep just a sliver of flag below. */
   body[data-page]:not(#_):not(#_) { padding-bottom: 16px !important; }
-
-  body > #siteFooter .site-footer-links:not(#_):not(#_) { flex-wrap: nowrap; }
 
   /* ── Reading home ──────────────────────────────────────────────────── */
   /* The group name and its words start on the same edge. */
@@ -205,14 +203,6 @@ body[data-page="quiz"] :is(#factsPanel, .fq-card.is-result .fq-result):not(#_):n
   }
 }
 
-@media (max-width: 520px) {
-  body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_):not(#_) { padding-inline: 11px; }
-
-  body > #siteFooter .site-footer-links > .site-footer-icon-btn:not(#_):not(#_):not(#_):not(#_) {
-    width: 40px;
-    padding: 0;
-  }
-}
 
 @media (max-width: 430px) {
   /* The stats keep to one line with two-digit scores too. */

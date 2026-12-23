@@ -8,7 +8,7 @@ const slider = {
 
 export const GERMAN_REFERENCE_INTRO = {
   title: "Grammatik, die im Alltag weiterhilft!",
-  description: "Regeln, Beispiele & Übungen – passend zu deinem Lernziel.",
+  description: "Regeln, Beispiele und Übungen",
 };
 
 const additions = {
