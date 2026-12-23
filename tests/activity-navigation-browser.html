@@ -21,7 +21,7 @@
 <div id="heroStage"><div class="site-title-row">Header</div><div class="stats-bar">Stats</div><div id="mainCard" class="card"><div class="prompt-row-main">Prompt</div><input id="answer"></div></div>
 <section id="readingPanel">Reading</section><div id="searchPanel">Grammar</div><div id="factsPanel" class="facts-panel"><button id="factsQuizToggle" aria-pressed="false">Quiz</button></div><footer id="siteFooter">Footer</footer>
 <script type="module">
-import { initPageScrollAssist, suspendPageScrollAssist } from "./src/ui/page-scroll-assist.js?v=2026-12-16-scroll1";
+import { initPageScrollAssist, suspendPageScrollAssist } from "./src/ui/page-scroll-assist.js?v=2026-12-23-still1";
 const originalMatchMedia = window.matchMedia.bind(window);
 window.matchMedia = query => query === "(prefers-reduced-motion: reduce)" ? { matches: true } : originalMatchMedia(query);
 window.requestAnimationFrame = callback => setTimeout(() => callback(performance.now()), 0);
@@ -52,8 +52,8 @@ try {
     quietQuizActivation = quizToggle.dataset.pageActivation === "true";
     quizToggle.setAttribute("aria-pressed", "true");
   });
-  initPageScrollAssist({ targets: () => [{ element: document.getElementById("heroStage") }, { element: card }, { element: document.getElementById("readingPanel") }, { element: document.getElementById("factsPanel") }] });
-  await import("./src/ui/page-navigation.js?v=2026-12-23-foot1");
+  initPageScrollAssist();
+  await import("./src/ui/page-navigation.js?v=2026-12-23-still1");
   const rail = document.querySelector(".page-dock");
   document.querySelector('[data-page-link="reading"]').click();
   // The key sets off at once; the page may take a moment longer.
@@ -85,6 +85,16 @@ try {
   document.querySelector('[data-page-link="reading"]').click();
   await wait();
   if (Math.abs(window.scrollY - 420) > 2) throw new Error(`Reading lost its place: ${window.scrollY}`);
+  // Wherever the reader stops, near the end above all, the page stays put.
+  suspendPageScrollAssist(0);
+  const end = document.documentElement.scrollHeight - innerHeight;
+  for (const distance of [150, 90, 40]) {
+    window.scrollTo({ top: end - distance, behavior: "instant" });
+    await wait();
+    document.dispatchEvent(new Event("scrollend", { bubbles: true }));
+    await wait(600);
+    if (Math.abs(window.scrollY - (end - distance)) > 2) throw new Error(`The page moved by itself ${distance}px above its end: ${window.scrollY - (end - distance)}`);
+  }
   document.querySelector('[data-page-link="typing"]').click();
   await wait();
   const cardRect = card.getBoundingClientRect();
@@ -94,15 +104,20 @@ try {
   const boundary = window.scrollY + header.getBoundingClientRect().bottom;
   window.scrollTo({ top: boundary + 10, behavior: "instant" });
   await wait();
+  document.dispatchEvent(new Event("scroll", { bubbles: true }));
   document.dispatchEvent(new WheelEvent("wheel", { deltaY: -15, bubbles: true }));
   window.scrollTo({ top: boundary - 5, behavior: "instant" });
   await wait();
+  // Virtual time may deliver the browser's own scroll event late.
+  document.dispatchEvent(new Event("scroll", { bubbles: true }));
   document.dispatchEvent(new Event("scrollend", { bubbles: true }));
   await wait(250);
   if (window.scrollY < boundary - 1) throw new Error("A small upward gesture revealed the header");
   document.dispatchEvent(new WheelEvent("wheel", { deltaY: -100, bubbles: true }));
   window.scrollTo({ top: 0, behavior: "instant" });
   await wait();
+  // Virtual time may deliver the browser's own scroll event late.
+  document.dispatchEvent(new Event("scroll", { bubbles: true }));
   document.dispatchEvent(new Event("scrollend", { bubbles: true }));
   await wait(250);
   if (header.getBoundingClientRect().bottom <= 0) throw new Error("A stronger upward gesture could not reveal the header");

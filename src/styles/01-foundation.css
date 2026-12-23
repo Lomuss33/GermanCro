@@ -95,7 +95,9 @@ body {
 
 .de-flag {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
   pointer-events: none;
   z-index: 0;
   opacity: 0.98;

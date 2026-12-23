@@ -118,7 +118,9 @@ export function createScrollFlag(root) {
   function build() {
     resizeFrame = 0;
     const width = document.documentElement.clientWidth;
-    const height = window.innerHeight;
+    // The flag is as tall as the screen without the browser's address bar
+    // (100lvh), so the bar sliding away on the way down changes nothing here.
+    const height = root.clientHeight || window.innerHeight;
     if (width === viewportWidth && height === viewportHeight) return;
     viewportWidth = width;
     viewportHeight = height;

@@ -42,6 +42,7 @@ body > #siteFooter .site-footer-links > .site-footer-btn:not(#_):not(#_):not(#_)
   letter-spacing: 0;
   font-weight: 700;
   text-shadow: none !important;
+  transition: none;
 }
 
 body > #siteFooter .site-footer-links > .site-footer-btn + .site-footer-btn:not(#_):not(#_):not(#_):not(#_) {

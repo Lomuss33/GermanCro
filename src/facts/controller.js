@@ -21,7 +21,7 @@ import { lookupFactTerm } from "./fact-terms.js";
 import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-18-countries1";
 import { createFactsComparisonRenderer } from "./compare-view.js";
 import { fitTexts } from "../ui/fit-text.js";
-import { createCountryQuiz } from "./country-quiz.js?v=2026-12-23-foot1";
+import { createCountryQuiz } from "./country-quiz.js?v=2026-12-23-still1";
 import { STATE_NAMES } from "./compare-geo.js";
 
 // Narrow picker buttons wrap long single-word names. Browsers without a

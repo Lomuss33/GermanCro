@@ -1,13 +1,13 @@
 import { prefersReducedEffects } from "./effects-preference.js";
 
-const PANEL_SNAP_FRACTION = 0.2;
-const PANEL_SNAP_MAX_DISTANCE = 180;
 const SCROLL_IDLE_DELAY = 420;
 const HEADER_REVEAL_EFFORT = 64;
 let programmaticScrollUntil = 0;
 
-// Programmatic activity alignment must not be followed by a second snap to a
-// neighbouring panel. User input can always interrupt this short grace period.
+// The page stays where the reader leaves it: nothing pulls it to a panel or to
+// the end. One thing is held back only: a small upward nudge does not uncover
+// the header. Programmatic alignment is exempt for a short while; user input
+// can always interrupt this grace period.
 export function suspendPageScrollAssist(duration = 1000) {
   programmaticScrollUntil = performance.now() + duration;
 }
@@ -28,26 +28,7 @@ export function readPageScrollY(windowRef, documentRef) {
   );
 }
 
-export function findPanelSnapTarget(targets, scrollY, viewportHeight, direction = 0) {
-  const height = Math.max(1, viewportHeight || 1);
-  const threshold = Math.min(PANEL_SNAP_MAX_DISTANCE, height * PANEL_SNAP_FRACTION);
-  return targets
-    .filter((target) => target?.element && Number.isFinite(target.position))
-    .map((target) => ({
-      ...target,
-      distance: Math.abs(target.position - scrollY),
-      threshold,
-      offset: target.position - scrollY,
-    }))
-    .filter((target) => (
-      target.distance >= 1 &&
-      target.distance <= target.threshold &&
-      (direction === 0 || Math.sign(target.offset) === direction)
-    ))
-    .sort((left, right) => left.distance - right.distance)[0] || null;
-}
-
-export function initPageScrollAssist({ targets, shouldPause = () => false }) {
+export function initPageScrollAssist({ shouldPause = () => false } = {}) {
   let settleTimer = 0;
   let snapReleaseTimer = 0;
   let isSnapping = false;
@@ -55,24 +36,6 @@ export function initPageScrollAssist({ targets, shouldPause = () => false }) {
   let lastScrollDirection = 0;
   let gestureStartY = null;
   let lastGestureAt = 0;
-
-  function getTargetPositions() {
-    const scrollY = readPageScrollY(window, document);
-    const scrollRoot = document.scrollingElement || document.documentElement;
-    const maxScrollY = Math.max(0, scrollRoot.scrollHeight - window.innerHeight);
-    return targets()
-      .filter((target) => target?.element && (!target.requiresLoadedContent || target.isLoaded?.()))
-      .map((target) => {
-        const rect = target.element.getBoundingClientRect();
-        return {
-          element: target.element,
-          isMainCard: target.isMainCard === true,
-          height: rect.height,
-          position: Math.max(0, Math.min(maxScrollY, scrollY + rect.top)),
-        };
-      })
-      .filter((target) => target.height > 0);
-  }
 
   function settleScrollPosition() {
     if (isSnapping || shouldPause() || document.hidden || performance.now() < programmaticScrollUntil) return;
@@ -93,27 +56,6 @@ export function initPageScrollAssist({ targets, shouldPause = () => false }) {
       return;
     }
     gestureStartY = null;
-    const target = findPanelSnapTarget(
-      getTargetPositions(),
-      scrollY,
-      window.innerHeight || document.documentElement.clientHeight,
-      lastScrollDirection,
-    );
-    if (!target) return;
-
-    isSnapping = true;
-    window.clearTimeout(snapReleaseTimer);
-    snapReleaseTimer = window.setTimeout(() => { isSnapping = false; }, 1000);
-    const scrollOptions = {
-      top: target.position,
-      behavior: prefersReducedEffects() ? "instant" : "smooth",
-    };
-    const scrollRoot = document.scrollingElement || document.documentElement;
-    if (scrollRoot !== document.documentElement && typeof scrollRoot.scrollTo === "function") {
-      scrollRoot.scrollTo(scrollOptions);
-    } else {
-      window.scrollTo(scrollOptions);
-    }
   }
 
   function scheduleSettle(delay = SCROLL_IDLE_DELAY) {
@@ -157,6 +99,8 @@ export function initPageScrollAssist({ targets, shouldPause = () => false }) {
     }
     lastGestureAt = now;
     programmaticScrollUntil = 0;
+    // The rest of an earlier scroll must not end this gesture.
+    window.clearTimeout(settleTimer);
     if (isSnapping) {
       isSnapping = false;
       window.clearTimeout(snapReleaseTimer);

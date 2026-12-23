@@ -1,5 +1,5 @@
 import { createGrammarSliderTable } from "./table.js";
-import { GERMAN_REFERENCE_INTRO, getGermanReferenceCards } from "./german-reference.js?v=2026-12-23-foot1";
+import { GERMAN_REFERENCE_INTRO, getGermanReferenceCards } from "./german-reference.js?v=2026-12-23-still1";
 
 function element(tag, className, text) {
   const node = document.createElement(tag);

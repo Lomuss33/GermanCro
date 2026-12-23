@@ -6,7 +6,7 @@ body[data-page]:not([data-page="typing"]) #heroStage > .stats-bar,
 body[data-page]:not([data-page="typing"]) #heroStage > .card { display: none !important; }
 body[data-page]:not([data-page="typing"]) #heroStage { height: auto; }
 body[data-page] { padding-bottom: 125px; }
-body[data-page="quiz"] > .facts-panel { min-height: calc(100vh - 125px); min-height: calc(100dvh - 125px); }
+body[data-page="quiz"] > .facts-panel { min-height: calc(100vh - 125px); min-height: calc(100svh - 125px); }
 body[data-page] #arrowDock { display: none; }
 @media (min-width: 768px) and (min-height: 600px) and (any-pointer: fine) { body[data-page] #arrowDock { display: grid; } }
 @media (min-width: 768px) and (min-height: 600px) { body[data-page].has-hardware-keyboard #arrowDock { display: grid; } }
