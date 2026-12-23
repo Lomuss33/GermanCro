@@ -18,7 +18,7 @@ import { createWeakCardTracker } from "../game/weak-cards.js";
 import { initVisualEffects } from "../ui/visual-effects.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { crossFade } from "../ui/cross-fade.js";
-import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-23-melt1";
+import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-23-steady1";
 import {
   animateStatsOnStart,
   renderRoundProgressBar,
@@ -42,8 +42,8 @@ import {
   createCardAuthoringController,
   loadSessionAuthoringCards,
 } from "../authoring/card-authoring.js";
-import { createFactsController } from "../facts/controller.js?v=2026-12-23-melt1";
-import { createReadingController } from "../reading/controller.js?v=2026-12-17-final4";
+import { createFactsController } from "../facts/controller.js?v=2026-12-23-steady1";
+import { createReadingController } from "../reading/controller.js?v=2026-12-23-steady1";
 import { createCategoryToggleController } from "../game/category-toggle.js";
 import { renderSiteTitleLineContent } from "../ui/site-title.js";
 import {
@@ -789,7 +789,7 @@ function togglePromptOrder() {
 }
 
 async function loadLocales() {
-  return fetchJson("locales.json?v=2026-08-21-onboarding4", null);
+  return fetchJson("locales.json?v=2026-12-23-steady1", null);
 }
 
 function getPool() {

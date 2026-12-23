@@ -1,0 +1,92 @@
+/* Steady across languages. A new language changes words, never the layout:
+   every heading and label below keeps its number of rows in German, English
+   and Croatian. Where room is tight the type follows the width of the screen,
+   by the same amount in all three languages, so nothing is measured and
+   nothing jumps. tests/steady-copy.test.js keeps the copy short enough. */
+
+/* ── The line under the header: one and the same on every page ─────── */
+body #heroStage > #mainCard.card:not(#_)::after,
+body #readingPanel:not(#_):not(#_)::before,
+body[data-page="quiz"] #factsPanel:not(#_)::before {
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--v-line) !important;
+  box-shadow: 0 0 8px rgba(var(--v-glow), .22) !important;
+  opacity: .95;
+}
+
+/* It also sits at the same height: on phones the panels of the other pages
+   move up to the typing card, whose line is 2px into the card. */
+@media (max-width: 700px) {
+  body[data-page]:not([data-page="typing"]) #heroStage:not(#_) {
+    margin-bottom: calc(-4px * var(--type-height-scale));
+  }
+  body #heroStage > #mainCard.card:not(#_):not(#_)::after { top: 2px; }
+}
+
+/* ── Countries ─────────────────────────────────────────────────────── */
+/* One row: the longest title is about 18 times as wide as its type size. */
+body[data-page="quiz"] #factsPanel .facts-intro-title:not(#_):not(#_):not(#_):not(#_) {
+  font-size: clamp(13px, calc((100vw - 20px) / 18.8), 26px);
+  white-space: nowrap;
+}
+
+body[data-page="quiz"] #factsContent .facts-quiz .fq-ask:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),
+body[data-page="quiz"] #factsContent .fq-settings :is(.fq-set-title, .fq-set-level-hint, .fq-set-mode-name, .fq-set-switch-name, .fq-set-switch-hint):not(#_):not(#_) {
+  white-space: nowrap;
+}
+
+@media (max-width: 380px) {
+  body[data-page="quiz"] #factsContent .facts-quiz .fq-ask:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    font-size: clamp(10.5px, 4vw, 13px);
+    letter-spacing: .03em;
+  }
+  body[data-page="quiz"] #factsContent .fq-settings .fq-set-title:not(#_):not(#_) {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+}
+
+/* Title, record and Tutorial button keep to one row. */
+@media (max-width: 350px) {
+  body[data-page="quiz"] #factsContent .fq-settings .fq-set-head:not(#_):not(#_) { column-gap: 6px; }
+  body[data-page="quiz"] #factsContent .fq-settings .fq-set-title:not(#_):not(#_) { font-size: 10px; }
+  body[data-page="quiz"] #factsContent .fq-set-head:not(#_):not(#_) > .fq-tutorial-btn { padding-inline: 6px; }
+}
+
+/* ── Reading ───────────────────────────────────────────────────────── */
+/* The words of a topic share one row; four topics stand in two columns. */
+body #readingPanel .reading-idea-list:not(#_):not(#_) { flex-wrap: nowrap; }
+
+@media (min-width: 760px) {
+  body #readingPanel .reading-ideas-wrap .reading-ideas:not(#_):not(#_):not(#_) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 759px) {
+  body #readingPanel .reading-ideas-wrap .reading-ideas:not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 560px) {
+  body #readingPanel .reading-idea-list:not(#_):not(#_) { gap: clamp(2px, 1vw, 4px); }
+  body #readingPanel .reading-idea:not(#_):not(#_):not(#_):not(#_) {
+    gap: 4px;
+    padding-inline: clamp(3px, 1.3vw, 7px);
+    font-size: clamp(11.5px, 3.7vw, 14.5px);
+    white-space: nowrap;
+  }
+  body #readingPanel .reading-idea .reading-idea-icon:not(#_) { font-size: clamp(12px, 4.1vw, 16px); }
+}
+
+/* ── Typing ────────────────────────────────────────────────────────── */
+body #catPanel #catSelectToggleTitle:not(#_) {
+  font-size: clamp(13px, 4.2vw, 15px);
+  white-space: nowrap;
+}
+
+/* A short answer keeps the room of a two-row one: the same word is often
+   longer in another language. */
+@media (min-width: 351px) and (max-width: 700px) {
+  body.layout-phone-portrait:not(.is-keyboard-visible) #answerGuide.answer-guide > .answer-guide-body:not(#_) { min-height: 56px; }
+}
