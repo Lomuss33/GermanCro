@@ -21,7 +21,7 @@
 <div id="heroStage"><div class="site-title-row">Header</div><div class="stats-bar">Stats</div><div id="mainCard" class="card"><div class="prompt-row-main">Prompt</div><input id="answer"></div></div>
 <section id="readingPanel">Reading</section><div id="searchPanel">Grammar</div><div id="factsPanel" class="facts-panel"><button id="factsQuizToggle" aria-pressed="false">Quiz</button></div><footer id="siteFooter">Footer</footer>
 <script type="module">
-import { initPageScrollAssist, suspendPageScrollAssist } from "./src/ui/page-scroll-assist.js?v=2026-12-23-still1";
+import { initPageScrollAssist, suspendPageScrollAssist } from "./src/ui/page-scroll-assist.js?v=2026-12-23-calm1";
 const originalMatchMedia = window.matchMedia.bind(window);
 window.matchMedia = query => query === "(prefers-reduced-motion: reduce)" ? { matches: true } : originalMatchMedia(query);
 window.requestAnimationFrame = callback => setTimeout(() => callback(performance.now()), 0);
@@ -53,7 +53,7 @@ try {
     quizToggle.setAttribute("aria-pressed", "true");
   });
   initPageScrollAssist();
-  await import("./src/ui/page-navigation.js?v=2026-12-23-still1");
+  await import("./src/ui/page-navigation.js?v=2026-12-23-calm1");
   const rail = document.querySelector(".page-dock");
   document.querySelector('[data-page-link="reading"]').click();
   // The key sets off at once; the page may take a moment longer.

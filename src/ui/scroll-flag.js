@@ -1,3 +1,9 @@
+// The pieces are a treat for a real swipe, not for every small move while
+// reading: one short burst, then a rest.
+const BURST_TRAVEL = 140;
+const BURST_REST_MS = 900;
+const MAX_PIECES = 3;
+
 // A complete, non-overlapping mosaic. Tile geometry changes only on resize.
 export function createFlagMosaic(width, height, random = Math.random) {
   const tiles = [];
@@ -79,6 +85,7 @@ export function createScrollFlag(root) {
   let lastY = window.scrollY;
   let distance = 0;
   let nextBurstAt = 0;
+  let lastScrollAt = 0;
   let viewportWidth = 0;
   let viewportHeight = 0;
   const allowed = () => document.documentElement.dataset.effects !== "reduced"
@@ -140,7 +147,7 @@ export function createScrollFlag(root) {
   function fracture() {
     frame = 0;
     const now = performance.now();
-    if (!allowed() || Math.abs(distance) < 18 || now < nextBurstAt) return;
+    if (Math.abs(distance) < BURST_TRAVEL || now < nextBurstAt || !allowed()) return;
     const direction = Math.sign(distance);
     const intensity = Math.min(1.6, .7 + Math.abs(distance) / 400);
     distance = 0;
@@ -148,9 +155,9 @@ export function createScrollFlag(root) {
     // Most pieces come from the exposed edges, away from reading content.
     const scored = candidates.map(tile => ({ ...tile, rank: Math.random() + (tile.edge ? .65 : 0) }));
     scored.sort((a, b) => b.rank - a.rank);
-    const count = Math.min(6 - active.size, 3 + Math.floor(Math.random() * 2));
+    const count = Math.min(MAX_PIECES - active.size, 2 + Math.floor(Math.random() * 2));
     if (count <= 0) return;
-    nextBurstAt = now + 210 + Math.random() * 120;
+    nextBurstAt = now + BURST_REST_MS + Math.random() * 300;
     const chosen = scored.slice(0, Math.min(2, count)).map(tile => tile.node);
     while (chosen.length < count) {
       const tile = makeTile(createFlagCutout(viewportWidth, viewportHeight), true);
@@ -177,10 +184,13 @@ export function createScrollFlag(root) {
     const nextY = window.scrollY;
     const delta = nextY - lastY;
     lastY = nextY;
-    if (!allowed()) { distance = 0; return; }
+    // Slow scrolling never adds up to a burst.
+    const now = performance.now();
+    if (now - lastScrollAt > 160) distance = 0;
+    lastScrollAt = now;
     if (Math.sign(delta) !== Math.sign(distance)) distance = 0;
     distance += delta;
-    if (!frame) frame = requestAnimationFrame(fracture);
+    if (!frame && Math.abs(distance) >= BURST_TRAVEL && now >= nextBurstAt) frame = requestAnimationFrame(fracture);
   }, { passive: true });
   window.addEventListener("resize", () => {
     if (!resizeFrame) resizeFrame = requestAnimationFrame(build);

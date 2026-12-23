@@ -1,0 +1,72 @@
+/* Calm to read, fun around it. Everything people read or use lies on solid
+   black sheets. The flag stays at full strength where nobody reads: behind
+   the header, as a band between the sheets and on both sides of them.
+   Solid sheets also scroll lighter, as nothing shines through them. */
+
+:root { --sheet: linear-gradient(#000, #000); }
+
+body[data-page] :is(#mainCard, #catPanel, #readingPanel, #searchPanel):not(#_):not(#_):not(#_):not(#_),
+body[data-page]:not(.has-promoted-onboarding-title):not(:has(#onboardingDialog.is-card-start.is-welcome[open])) #searchToolsPanel:not(#_):not(#_):not(#_):not(#_),
+body[data-page] #factsPanel :is(.facts-intro, .facts-controls, .facts-title-bar, #factsContent):not(#_):not(#_):not(#_):not(#_) {
+  background: var(--sheet) !important;
+  box-shadow: none !important;
+}
+
+/* Areas inside a sheet need no shade of their own. */
+body[data-page] #mainCard :is(#gameArea, .card-topbar, .stats-bar):not(#_):not(#_):not(#_),
+body[data-page] #searchToolsPanel #searchLinks:not(#_):not(#_):not(#_),
+body[data-page] #catPanel :is(.cat-panel-toolbar, .difficulty-panel, .new-game-row):not(#_):not(#_):not(#_),
+body[data-page] #readingPanel :is(.reading-ideas, .reading-article-head, .reading-section, .reading-toolbar):not(#_):not(#_):not(#_):not(#_) {
+  background: none !important;
+  box-shadow: none !important;
+}
+body[data-page="quiz"] #factsContent :is(.fq-stats, .fq-card, .fq-settings, .fq-clues, .fq-options, .fq-reveal):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+  background: var(--sheet) !important;
+  box-shadow: none !important;
+}
+
+/* The bands of flag between the sheets. */
+body[data-page="typing"]:not(.has-promoted-onboarding-title) :is(#searchToolsPanel, #catPanel):not(#_) { margin-top: 6px; }
+@media (max-width: 700px) {
+  body[data-page="quiz"] #factsPanel #factsContent:not(#_) { margin-top: 6px; }
+  /* The sheet begins at the line under the header. */
+  body[data-page="quiz"] #factsPanel:not(#_):not(#_):not(#_):not(#_) { background: var(--sheet) top / 100% 12px no-repeat !important; }
+}
+@media (min-width: 701px) {
+  body[data-page="quiz"] #factsPanel:not(#_):not(#_):not(#_):not(#_) { background: var(--sheet) !important; }
+}
+
+/* Tutorial on Reading and Countries: white on black, framed in the accent. */
+body #readingPanel .reading-tutorial-btn:not(#_):not(#_):not(#_):not(#_):not(#_),
+body[data-page="quiz"] #factsContent .fq-set-head > .fq-tutorial-btn:not(#_):not(#_):not(#_) {
+  border: 1px solid rgb(var(--v-accent-rgb)) !important;
+  background: #000 !important;
+  color: #fff !important;
+  text-shadow: none;
+}
+
+/* The flag lies on a layer of its own; a plain shade takes off the glare. */
+body[data-page] > .de-flag:not(#_) {
+  filter: none;
+  opacity: 1;
+  will-change: transform;
+}
+body[data-page] > .de-flag:not(#_)::after { background: rgba(0, 0, 0, .18); }
+
+/* Endless effects rest while the page moves or they are out of view
+   (still-while-moving.js). The footer title does not wave at all, and a
+   streak of zero has no flame to flicker. */
+:root[data-moving] :is(.site-title-letter, .flame),
+:root[data-moving] :is(.wchar, .word-separator, .fq-seg)::before,
+:root[data-moving] :is(.wchar, .word-separator, .fq-seg)::after,
+.is-out-of-view :is(.site-title-letter, .flame),
+.is-out-of-view :is(.wchar, .word-separator)::before,
+.is-out-of-view :is(.wchar, .word-separator)::after { animation-play-state: paused !important; }
+body > #siteFooter .site-title-letter:not(#_):not(#_),
+.stat-streak:not(.is-burning) .flame:not(#_) { animation: none; }
+
+/* The topic of a word keeps its colour, light enough to read on black. */
+body #mainCard #categoryBadge :is(.category-badge-main, .category-badge-meta):not(#_) {
+  color: color-mix(in srgb, var(--category-color, #fff) 55%, #fff) !important;
+}
+body #readingPanel .reading-mode-toggle.is-contrast:not(#_):not(#_):not(#_):not(#_):not(#_) { color: #fff !important; }

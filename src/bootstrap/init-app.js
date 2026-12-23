@@ -18,7 +18,7 @@ import { createWeakCardTracker } from "../game/weak-cards.js";
 import { initVisualEffects } from "../ui/visual-effects.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { crossFade } from "../ui/cross-fade.js";
-import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-23-still1";
+import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-23-calm1";
 import {
   animateStatsOnStart,
   renderRoundProgressBar,
@@ -42,8 +42,8 @@ import {
   createCardAuthoringController,
   loadSessionAuthoringCards,
 } from "../authoring/card-authoring.js";
-import { createFactsController } from "../facts/controller.js?v=2026-12-23-still1";
-import { createReadingController } from "../reading/controller.js?v=2026-12-23-still1";
+import { createFactsController } from "../facts/controller.js?v=2026-12-23-calm1";
+import { createReadingController } from "../reading/controller.js?v=2026-12-23-calm1";
 import { createCategoryToggleController } from "../game/category-toggle.js";
 import { renderSiteTitleLineContent } from "../ui/site-title.js";
 import {
@@ -107,13 +107,14 @@ import { setLanguageFlagIcon } from "../ui/language-flags.js";
 import { LANGUAGE_SEQUENCE } from "../config/languages.js";
 import { DEFAULT_SUBCATEGORIES } from "../config/categories.js";
 import { createPretextBlockController } from "../layout/pretext.js";
-import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-23-still1";
+import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-23-calm1";
 import { createFirstRunTour } from "../onboarding/first-run-tour.js?v=2026-12-17-pin3";
-import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-23-still1";
-import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-23-still1";
+import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-23-calm1";
+import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-23-calm1";
 import { initLanguageDockAutoHide } from "../ui/dock-autohide.js";
 import { initGuideTabGap } from "../ui/guide-tab-gap.js";
-import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-23-still1";
+import { initStillWhileMoving } from "../ui/still-while-moving.js";
+import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-23-calm1";
 
 import {
   MODE_SCOPE_MAP,
@@ -787,7 +788,7 @@ function togglePromptOrder() {
 }
 
 async function loadLocales() {
-  return fetchJson("locales.json?v=2026-12-23-still1", null);
+  return fetchJson("locales.json?v=2026-12-23-calm1", null);
 }
 
 function getPool() {
@@ -1197,6 +1198,7 @@ function updateStats({ event = "update" } = {}) {
     const fireScale = fireStep === 0
       ? 0
       : 0.26 + (Math.sqrt(fireStep / 10) * 1.04);
+    streakStat?.classList.toggle("is-burning", fireStep > 0);
     streakStat?.style.setProperty("--streak-fire-scale", fireScale.toFixed(3));
     streakStat?.style.setProperty("--streak-fire-opacity", fireStep === 0 ? "0" : Math.min(1, 0.25 + fireStep * 0.1).toFixed(2));
     streakStat?.style.setProperty("--streak-fire-gap", fireStep === 0 ? "0px" : "4px");
@@ -1485,6 +1487,7 @@ async function initApp() {
     isEnabled: () => !document.querySelector(".page-dock") && document.body.classList.contains("layout-phone-portrait"),
   });
   initGuideTabGap(document.getElementById("answerGuide"));
+  initStillWhileMoving({ sections: [document.querySelector("#heroStage > .site-title-row"), document.getElementById("mainCard")] });
   initSiteFooter(document.getElementById("siteFooter"));
   // iOS Safari only applies :active (the shared button press styles in
   // button-states.css) once the page listens for touches.
