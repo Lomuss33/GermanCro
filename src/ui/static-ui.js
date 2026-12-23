@@ -169,7 +169,7 @@ export function renderSiteTitle(language, siteTitleController) {
   // The footer repeats the title with its own letter art (footer.css).
   siteFooterTitleEl?.replaceChildren(renderSiteTitleLineContent({ line: { text: title } }));
   if (siteTitleController) {
-    siteTitleController.setText(title, { animate: true });
+    siteTitleController.setText(title);
     return;
   }
 

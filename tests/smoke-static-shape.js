@@ -358,7 +358,7 @@ assert(
 assert(
   appSource.includes("window.clearTimeout(pendingLanguageSwitchTimer);") &&
     appSource.includes("const languageSwitchToken = ++pendingLanguageSwitchToken;") &&
-    appSource.includes("if (languageSwitchToken !== pendingLanguageSwitchToken) {"),
+    appSource.includes("if (languageSwitchToken !== pendingLanguageSwitchToken) return;"),
   "Learning-language switches must cancel stale delayed updates to avoid race conditions",
 );
 assert(

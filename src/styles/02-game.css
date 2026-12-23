@@ -388,13 +388,6 @@
   display: none;
 }
 
-body.is-language-switching .site-title,
-body.is-language-switching #gameArea,
-body.is-language-switching .stats-bar {
-  opacity: 0.78;
-  transition: opacity 90ms ease;
-}
-
 .prompt-row {
   display: grid;
   width: 100%;

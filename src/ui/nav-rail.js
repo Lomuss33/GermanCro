@@ -1,6 +1,10 @@
 import { prefersReducedEffects } from "./effects-preference.js";
 import { readPageScrollY } from "./page-scroll-assist.js?v=2026-12-16-scroll1";
 
+// How long a key takes to slide home (--rail-time in nav-rail.css). The page
+// changes right after that: building it earlier would stop the key midway.
+export const SLIDE_MS = 200;
+
 const LANGUAGES = ["de", "en", "hr"];
 
 function element(className, ...children) {
@@ -32,24 +36,6 @@ function buildLens(rail, buttons, nameOf) {
   return { lens, cells, glows };
 }
 
-// Light crosses the key and its picture hops up as it arrives.
-function playArrival({ lens, cells }, index) {
-  if (prefersReducedEffects()) return;
-  lens.querySelector(".rail-lens-shine").animate(
-    [{ transform: "translateX(-110%) skewX(-18deg)", opacity: 1 }, { transform: "translateX(330%) skewX(-18deg)", opacity: 1 }],
-    { duration: 900, delay: 160, easing: "cubic-bezier(.3, .3, .2, 1)" },
-  );
-  cells[index].querySelector("svg, img")?.animate(
-    [{ transform: "translateY(5px) scale(.8)" }, { transform: "none" }],
-    { duration: 520, easing: "cubic-bezier(.2, 1.5, .4, 1)" },
-  );
-  // The backdrop drifts in more slowly than the key: a little depth.
-  cells[index].querySelector(".rail-art")?.animate(
-    [{ transform: "translateX(26px)", opacity: 0 }, { transform: "none", opacity: 1 }],
-    { duration: 760, easing: "cubic-bezier(.22, 1, .36, 1)" },
-  );
-}
-
 export function initRail(buttons) {
   const pageRail = document.querySelector(".page-dock");
   const flagRail = document.getElementById("languageDock");
@@ -58,15 +44,13 @@ export function initRail(buttons) {
   const flagLens = buildLens(flagRail, flagButtons, (button) => button.dataset.lang);
   const slide = (rail, name, lens, index) => {
     if (index < 0 || rail.style.getPropertyValue(name) === String(index)) return;
-    const isFirst = !rail.style.getPropertyValue(name);
     rail.style.setProperty(name, String(index));
     lens.glows.forEach((glow, i) => glow.classList.toggle("is-on", i === index));
-    if (!isFirst) playArrival(lens, index);
   };
   const showPage = (page) => slide(pageRail, "--tab", pageLens, buttons.findIndex((button) => button.dataset.pageLink === page));
   const showLanguage = (language) => slide(flagRail, "--flag", flagLens, LANGUAGES.indexOf(language));
   const syncLanguage = () => showLanguage(document.body.dataset.learningMode || "de");
-  // The flag answers the tap itself; the page needs a moment to translate.
+  // The flag answers the tap itself; the page follows once it is home.
   let settle = 0;
   flagButtons.forEach((button) => button.addEventListener("click", () => {
     showLanguage(button.dataset.lang);
@@ -77,39 +61,35 @@ export function initRail(buttons) {
   return {
     showPage,
     syncLanguage,
+    // A band of light crosses the chosen tab once its page is there.
+    shine() {
+      if (prefersReducedEffects()) return;
+      pageLens.lens.querySelector(".rail-lens-shine").animate(
+        [{ transform: "translateX(-110%) skewX(-18deg)", opacity: 1 }, { transform: "translateX(330%) skewX(-18deg)", opacity: 1 }],
+        { duration: 700, easing: "cubic-bezier(.3, .3, .2, 1)" },
+      );
+    },
     setLabels(copy) {
       pageLens.cells.forEach((cell) => { cell.querySelector("span").textContent = copy[cell.dataset.cell]; });
     },
   };
 }
 
-// Run heavy work only once the browser has painted the frame before it.
-export function afterPaint(work) {
-  window.requestAnimationFrame(() => window.requestAnimationFrame(work));
-}
-
-// Everything that would make its own entrance is put in its place at once.
-// Endless effects (a pulse, a flame) keep running.
-function settle(panels) {
-  panels.forEach((panel) => panel.getAnimations({ subtree: true }).forEach((animation) => {
-    if (animation.id !== PAGE_FADE && animation.effect?.getComputedTiming().endTime < Infinity) animation.finish();
-  }));
-}
-
-// A new page or language appears as one sheet: only its opacity changes, and
-// nothing inside it moves while it does.
-const PAGE_FADE = "page-fade";
-export function fadeInPage({ opacity = 0 } = {}) {
-  const panels = [...document.querySelectorAll("#heroStage > :is(.stats-bar, .card), #searchToolsPanel, #catPanel, #authorPanel, #readingPanel, #searchPanel, #factsPanel")]
+// Everything that would make its own entrance is put in its place at once: a
+// new page or language is shown as a finished picture (cross-fade.js). Endless
+// effects (a pulse, a flame) keep running.
+export function settlePage() {
+  const panels = [...document.querySelectorAll(".site-title, #heroStage > :is(.stats-bar, .card), #searchToolsPanel, #catPanel, #authorPanel, #readingPanel, #searchPanel, #factsPanel")]
     .filter((panel) => panel.getClientRects().length);
-  settle(panels);
+  const settle = () => panels.forEach((panel) => panel.getAnimations({ subtree: true }).forEach((animation) => {
+    if (animation.effect?.getComputedTiming().endTime < Infinity) animation.finish();
+  }));
+  settle();
   // Labels fitted in the next frames may start animations of their own.
   window.requestAnimationFrame(() => {
-    settle(panels);
-    window.requestAnimationFrame(() => settle(panels));
+    settle();
+    window.requestAnimationFrame(settle);
   });
-  if (prefersReducedEffects()) return;
-  panels.forEach((panel) => panel.animate([{ opacity }, { opacity: 1 }], { id: PAGE_FADE, duration: 240, easing: "ease-out" }));
 }
 
 const clamp = (value) => Math.min(1, Math.max(0, value || 0));

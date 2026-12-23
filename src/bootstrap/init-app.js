@@ -17,6 +17,8 @@ import {
 import { createWeakCardTracker } from "../game/weak-cards.js";
 import { initVisualEffects } from "../ui/visual-effects.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
+import { crossFade } from "../ui/cross-fade.js";
+import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-23-melt1";
 import {
   animateStatsOnStart,
   renderRoundProgressBar,
@@ -40,7 +42,7 @@ import {
   createCardAuthoringController,
   loadSessionAuthoringCards,
 } from "../authoring/card-authoring.js";
-import { createFactsController } from "../facts/controller.js?v=2026-12-22-rail4";
+import { createFactsController } from "../facts/controller.js?v=2026-12-23-melt1";
 import { createReadingController } from "../reading/controller.js?v=2026-12-17-final4";
 import { createCategoryToggleController } from "../game/category-toggle.js";
 import { renderSiteTitleLineContent } from "../ui/site-title.js";
@@ -176,7 +178,6 @@ let hasBootstrappedApp = false;
 let sessionRecoveryNonce = 0;
 let pendingLanguageSwitchTimer = 0;
 let pendingLanguageSwitchToken = 0;
-let languageSwitchCleanupTimer = 0;
 let firstRunTour = null;
 let onboardingPending = false;
 let onboardingOpenedAt = 0;
@@ -719,27 +720,17 @@ new window.MutationObserver(() => renderHidden(document.body.dataset.page))
   .observe(document.body, { attributes: true, attributeFilter: ["data-page"] });
 
 function switchLearningMode(nextLanguage) {
-  if (!LANGUAGE_SEQUENCE.includes(nextLanguage) || nextLanguage === getTargetLanguage()) {
-    return;
-  }
-
+  if (!LANGUAGE_SEQUENCE.includes(nextLanguage)) return;
+  // The latest tap counts, also when it returns to the language still shown.
   window.clearTimeout(pendingLanguageSwitchTimer);
-  cancelPendingCardAdvance();
-  window.clearTimeout(languageSwitchCleanupTimer);
   const languageSwitchToken = ++pendingLanguageSwitchToken;
-  saveCurrentCardState();
-  document.body.classList.add("is-language-switching");
-  document.querySelectorAll(".site-title").forEach((title) => {
-    title.classList.remove("is-changing-in");
-    title.classList.add("is-changing-out");
-  });
+  if (nextLanguage === getTargetLanguage()) return;
 
-  pendingLanguageSwitchTimer = window.setTimeout(async () => {
-    pendingLanguageSwitchTimer = 0;
-    if (languageSwitchToken !== pendingLanguageSwitchToken) {
-      return;
-    }
-
+  cancelPendingCardAdvance();
+  // The flag in the rail arrives first; building the new page would stop it.
+  pendingLanguageSwitchTimer = window.setTimeout(() => crossFade(async () => {
+    if (languageSwitchToken !== pendingLanguageSwitchToken) return;
+    saveCurrentCardState();
     learningMode = nextLanguage;
     saveLearningMode();
     applyLearningTheme();
@@ -754,25 +745,8 @@ function switchLearningMode(nextLanguage) {
       loadCard({ focusInput: false });
     } else {
       await recoverPlayableSession("language-switch", sessionCards.length || SESSION_SIZE);
-      if (languageSwitchToken !== pendingLanguageSwitchToken) {
-        return;
-      }
     }
-
-    document.querySelectorAll(".site-title").forEach((title) => {
-      title.classList.remove("is-changing-out");
-      title.classList.add("is-changing-in");
-      window.setTimeout(() => title.classList.remove("is-changing-in"), 340);
-    });
-
-    languageSwitchCleanupTimer = window.setTimeout(() => {
-      if (languageSwitchToken !== pendingLanguageSwitchToken) {
-        return;
-      }
-      document.body.classList.remove("is-language-switching");
-      languageSwitchCleanupTimer = 0;
-    }, 180);
-  }, 85);
+  }), prefersReducedEffects() ? 0 : SLIDE_MS);
 }
 
 function renderPrompt(card) {

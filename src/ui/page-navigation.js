@@ -1,5 +1,7 @@
 import { isActivityHeaderHidden, scrollToActivity } from "./activity-scroll.js?v=2026-12-16-scroll1";
-import { afterPaint, createPlaceMemory, fadeInPage, initRail, initRailProgress, tick } from "./nav-rail.js?v=2026-12-22-rail4";
+import { crossFade } from "./cross-fade.js";
+import { prefersReducedEffects } from "./effects-preference.js";
+import { createPlaceMemory, initRail, initRailProgress, settlePage, SLIDE_MS, tick } from "./nav-rail.js?v=2026-12-23-melt1";
 import { readPageScrollY, suspendPageScrollAssist } from "./page-scroll-assist.js?v=2026-12-16-scroll1";
 
 const pages = new Set(["typing", "reading", "quiz"]);
@@ -12,6 +14,7 @@ const labels = {
 const places = createPlaceMemory();
 const rail = initRail(buttons);
 let nextPage = "";
+let pageTimer = 0;
 let quizVisited = false;
 let typingEntered = false;
 
@@ -79,16 +82,21 @@ function showPage(page, navigate = false, preserveHeader = false) {
 buttons.forEach((button) => button.addEventListener("click", (event) => {
   tick(event);
   const page = button.dataset.pageLink;
-  // The key sets off first and the page follows one frame later, so building
-  // a large page never holds up the answer to the tap.
+  // The key answers the tap and slides home; then the page changes.
   if (nextPage !== page) {
     nextPage = page;
     rail.showPage(page);
-    afterPaint(() => {
-      if (nextPage !== page || document.body.dataset.page === page) return;
-      showPage(page, true);
-      fadeInPage();
-    });
+    window.clearTimeout(pageTimer);
+    if (document.body.dataset.page === page) return;
+    pageTimer = window.setTimeout(async () => {
+      if (nextPage !== page) return;
+      await crossFade(() => {
+        if (nextPage !== page || document.body.dataset.page === page) return;
+        showPage(page, true);
+        settlePage();
+      });
+      if (nextPage === page) rail.shine();
+    }, prefersReducedEffects() ? 0 : SLIDE_MS);
   } else if (document.body.dataset.page === page) scrollToActivity(page);
 }));
 function enterTyping({ fromTap = false } = {}) {
@@ -112,7 +120,7 @@ window.addEventListener("germancro:session-start", () => {
   if (document.body.dataset.page !== "typing") showPage("typing", true);
 });
 window.addEventListener("popstate", () => showPage(window.location.hash.slice(1), false, true));
-new window.MutationObserver(() => { places.clear(); rail.syncLanguage(); renderLabels(); fadeInPage({ opacity: .35 }); }).observe(document.body, { attributes: true, attributeFilter: ["data-learning-mode"] });
+new window.MutationObserver(() => { places.clear(); rail.syncLanguage(); renderLabels(); settlePage(); }).observe(document.body, { attributes: true, attributeFilter: ["data-learning-mode"] });
 renderLabels();
 showPage(window.location.hash.slice(1));
 initRailProgress();

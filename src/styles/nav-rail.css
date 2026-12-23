@@ -6,7 +6,7 @@
    rail and shows a second, fully coloured copy of the cells underneath. The
    window and its contents move in opposite directions at the same speed, so
    colours and text change exactly at its edge. Both are plain transforms:
-   they keep gliding while a heavy page is being built. nav-rail.js builds the
+   they glide at the full frame rate. nav-rail.js builds the
    lens and sets --tab and --flag.
 
    Phones and short screens join both into one bar along the bottom edge. */
@@ -18,7 +18,7 @@
   --bar-floor: max(16px, env(safe-area-inset-bottom, 0px));
   --quiz-floor: calc(var(--bar-h) + var(--bar-floor) + 8px);
   --rail-ease: cubic-bezier(.22, 1, .36, 1);
-  --rail-time: .52s;
+  --rail-time: .2s;
 }
 
 body[data-page="reading"] .page-dock { --tab: 1; }
@@ -155,7 +155,7 @@ body .rail-glow:not(#_) {
   background: radial-gradient(50% 100% at 50% 100%, var(--c1), transparent);
   opacity: 0;
   pointer-events: none;
-  transition: opacity .4s ease;
+  transition: opacity var(--rail-time) ease;
 }
 body .page-dock .rail-glow { --cell: var(--bar-tab); }
 body #languageDock .rail-glow { --cell: var(--bar-flag); }
@@ -427,6 +427,11 @@ body #languageDock .language-dock-btn.is-active:not(#_):focus-visible ~ .rail-le
   :root { --bar-flag: 38px; }
   body #languageDock .language-dock-flag:not(#_) { width: 27px; height: 18px; }
 }
+
+/* ── New page or language: the old screen melts into the new one ───── */
+::view-transition-group(root) { animation-duration: .24s; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .24s; animation-timing-function: ease; }
 
 /* ── Comfort settings ──────────────────────────────────────────────── */
 @media (prefers-contrast: more) {
