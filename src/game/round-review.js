@@ -1,12 +1,14 @@
 // After a round: the words that were in it. Missed ones come first, each can
 // be heard again, and the missed ones can be practised at once.
+import { createStar, markStar } from "../ui/star-button.js";
+
 export function orderReview(cards, missed) {
   return [...cards.filter((card) => missed.has(card)), ...cards.filter((card) => !missed.has(card))];
 }
 
 const SHOWN = 6;
 
-export function renderRoundReview(root, { cards, missed, language, languages, getValue, canSpeak, speak, translate }) {
+export function renderRoundReview(root, { cards, missed, language, languages, getValue, canSpeak, speak, isSaved, toggleSaved, translate }) {
   const title = root.querySelector(".round-review-title");
   const list = root.querySelector(".round-review-list");
   const more = root.querySelector(".round-review-more");
@@ -49,6 +51,11 @@ export function renderRoundReview(root, { cards, missed, language, languages, ge
       listen.addEventListener("click", () => speak(word));
       item.append(listen);
     }
+    const star = createStar();
+    const showStar = () => markStar(star, isSaved(card), `${translate(`messages.saved.${isSaved(card) ? "remove" : "add"}`)}: ${word}`);
+    star.addEventListener("click", () => { toggleSaved(card); showStar(); });
+    showStar();
+    item.append(star);
     return item;
   }));
   const rest = ordered.length - visible;

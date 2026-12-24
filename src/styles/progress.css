@@ -1,0 +1,297 @@
+/* The three exercises, saved words, and the sheet that shows what has been
+   learned. Loaded after play.css and built from the same black sheets. */
+
+/* ── Kind of exercise ─────────────────────────────────────────────────── */
+#exerciseRow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0 0 8px; border: 1px solid #3a3a3a; }
+#exerciseRow button {
+  display: grid;
+  grid-template: "icon name" auto "icon sub" auto / auto auto;
+  align-content: center;
+  justify-content: center;
+  gap: 3px 9px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 6px;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  font: 800 15px/1.1 var(--font-body, system-ui, sans-serif);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#exerciseRow button[hidden] { display: none; }
+#exerciseRow button + button { border-left: 1px solid #3a3a3a; }
+#exerciseRow button[aria-pressed="true"] { background: var(--v-accent); color: var(--v-on-accent, #000); }
+.exercise-icon { grid-area: icon; align-self: center; font-size: 22px; line-height: 1; }
+.exercise-name { grid-area: name; }
+.exercise-sub { grid-area: sub; font-size: 11.5px; font-weight: 700; }
+@media (max-width: 480px) {
+  #exerciseRow button { grid-template: "icon" auto "name" auto "sub" auto / minmax(0, 1fr); gap: 3px; min-height: 68px; padding: 6px 2px; font-size: 14px; text-align: center; }
+  .exercise-icon { font-size: 19px; }
+}
+/* A Blitz round lasts its minute, whatever the slider says. */
+body #catPanel .new-game-row.is-timed:not(#_) { position: relative; }
+#catPanel .new-game-row.is-timed > * { visibility: hidden; }
+#catPanel .new-game-row.is-timed::after {
+  content: "⏱️ " attr(data-timed);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* ── Listening rounds: two keys where the words would be ──────────────── */
+.hear-btn { display: none; }
+#mainCard[data-exercise="listen"]:not(.is-heard) .prompt-copy > :is(.prompt-text, .prompt-sub) { visibility: hidden; }
+#mainCard[data-exercise="listen"]:not(.is-heard) .prompt-copy { position: relative; }
+#mainCard[data-exercise="listen"]:not(.is-heard) .hear-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, 300px);
+  min-height: 34px;
+  margin: auto;
+  padding: 0 14px;
+  border: 1px solid var(--v-accent);
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  font: 800 16px/1.1 var(--font-body, system-ui, sans-serif);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#mainCard[data-exercise="listen"] .hear-btn.is-slow { min-height: 30px; font-size: 13px; border-color: #3a3a3a; }
+#mainCard .hear-btn.is-speaking { background: var(--v-accent); color: var(--v-on-accent, #000); }
+#mainCard[data-exercise="listen"].is-heard .prompt-copy > :is(.prompt-text, .prompt-sub) { animation: heardIn 220ms ease-out; }
+@keyframes heardIn { from { opacity: 0; translate: 0 6px; } }
+
+/* ── The star ─────────────────────────────────────────────────────────── */
+.star-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.star-btn svg { width: 24px; height: 24px; overflow: visible; }
+.star-btn[aria-pressed="true"] { color: #ffd21f; }
+.star-btn[aria-pressed="true"] path { fill: currentColor; }
+.star-btn:active svg { scale: .8; }
+.star-btn svg { transition: scale 160ms cubic-bezier(.2, .9, .3, 1.6); }
+#mainCard .prompt-row-main { position: relative; }
+#mainCard .prompt-star { position: absolute; top: 50%; right: -4px; translate: 0 -50%; z-index: 3; }
+.round-review-item .listen-btn + .star-btn { margin-left: -8px; }
+.reading-star { margin-left: auto; }
+body #readingPanel .reading-card:has(> .reading-star) { position: relative; padding-right: 48px; }
+body #readingPanel .reading-card > .reading-star { position: absolute; top: 2px; right: 2px; }
+body #readingPanel .reading-translation:has(> .reading-star) { position: relative; padding-right: 48px; }
+body #readingPanel .reading-translation > .reading-star { position: absolute; top: 50%; right: 2px; translate: 0 -50%; }
+
+/* ── Four packs ───────────────────────────────────────────────────────── */
+#wordPacks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 480px) {
+  #wordPacks { gap: 4px; }
+  #wordPacks button { flex-direction: column; gap: 3px; min-height: 54px; padding: 4px 1px; font-size: 12.5px; white-space: nowrap; }
+}
+
+/* ── The line that opens the sheet ────────────────────────────────────── */
+button#todayStrip {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-body, system-ui, sans-serif);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.today-open { width: 9px; height: 9px; margin: 0 3px 0 0; border: solid var(--v-accent); border-width: 3px 3px 0 0; rotate: 45deg; }
+@media (hover: hover) and (pointer: fine) {
+  .today-open { transition: translate 140ms; }
+  button#todayStrip:hover .today-open { translate: 3px 0; }
+}
+@media (max-width: 350px) { .today-open { display: none; } }
+
+/* ── Reading: start again, or anywhere ────────────────────────────────── */
+body #readingPanel .reading-ideas-foot { display: flex; align-items: stretch; border-top: 1px solid #333; }
+body #readingPanel .reading-ideas-foot > .reading-idea-hint:not(#_):not(#_) { flex: 1; min-width: 0; margin: 0; border: 0; align-content: center; }
+body #readingPanel .reading-surprise {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-left: 1px solid #333;
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  font: 800 13px/1.1 var(--font-body, system-ui, sans-serif);
+  cursor: pointer;
+}
+@media (max-width: 700px) {
+  /* The hint explains what lies under the pointer; a finger has none. */
+  body #readingPanel .reading-ideas-foot > .reading-idea-hint:not(#_):not(#_) { display: none; }
+  body #readingPanel .reading-surprise { flex: 1; border-left: 0; font-size: 14px; }
+}
+body #readingPanel .reading-idea-row.is-recent .reading-idea { min-width: 0; flex: 0 1 auto; }
+body #readingPanel .reading-idea-row.is-recent .reading-idea-word { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── Countries: the name aloud, and what is already recognised ────────── */
+body #factsPanel .facts-title-bar { position: relative; }
+.facts-listen { position: absolute; top: 0; right: 0; }
+/* Long names need the full width; beside the links there is room. */
+@media (max-width: 700px) { .facts-listen { top: auto; bottom: 2px; } }
+body .facts-panel.is-blind #factsContent:not(.is-revealed) .facts-listen { display: none; }
+body .facts-panel #statePicker .state-picker-btn.is-known:not([data-pick]) .state-picker-btn-pick {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  background: #3df08a;
+  color: #000;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+body .facts-panel #statePicker .state-picker-btn.is-known:not([data-pick]) .state-picker-btn-pick::before { content: "✓"; }
+
+/* ── Progress sheet ───────────────────────────────────────────────────── */
+dialog.progress-sheet {
+  position: fixed;
+  box-sizing: border-box;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 620px;
+  height: min(760px, calc(100dvh - 40px));
+  max-height: none;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-top: 4px solid var(--v-accent);
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-body, system-ui, sans-serif);
+  overflow: hidden;
+}
+.progress-sheet[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr); animation: sheetIn 320ms cubic-bezier(.2, .9, .25, 1); }
+.progress-sheet::backdrop { background: rgb(0 0 0 / .72); animation: sheetShade 240ms ease-out; }
+.progress-sheet.is-closing::backdrop { opacity: 0; transition: opacity 200ms; }
+@keyframes sheetIn { from { translate: 0 100%; } }
+@keyframes sheetShade { from { opacity: 0; } }
+@media (min-width: 701px) {
+  dialog.progress-sheet { inset: 0; margin: auto; border: 1px solid #3a3a3a; border-top: 4px solid var(--v-accent); }
+  .progress-sheet[open] { animation-name: sheetInWide; }
+  @keyframes sheetInWide { from { translate: 0 28px; opacity: 0; } }
+}
+.progress-head { position: relative; display: flex; align-items: center; min-height: 56px; padding: 6px 4px 0 16px; touch-action: none; }
+.progress-grip { position: absolute; top: 6px; left: 50%; width: 44px; height: 4px; translate: -50% 0; background: #5a5a5a; }
+@media (hover: hover) and (pointer: fine) { .progress-grip { display: none; } }
+.progress-title { flex: 1; margin: 0; color: #fff; font-size: 20px; font-weight: 800; line-height: 1.15; }
+.progress-sheet button { border-radius: 0; font-family: inherit; cursor: pointer; touch-action: manipulation; }
+.progress-close { width: 48px; height: 48px; border: 0; background: none; color: #fff; font-size: 30px; line-height: 1; }
+.progress-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid #3a3a3a; }
+.progress-tab { min-height: 46px; padding: 4px; border: 0; background: #000; color: #fff; font-size: 14px; font-weight: 800; }
+.progress-tab + .progress-tab { border-left: 1px solid #3a3a3a; }
+.progress-tab[aria-selected="true"] { background: var(--v-accent); color: var(--v-on-accent, #000); }
+.progress-body { padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #5a5a5a #000; }
+.progress-heading { margin: 24px 0 10px; color: #fff; font-size: 14px; font-weight: 800; line-height: 1.2; }
+.progress-heading:first-child { margin-top: 0; }
+.progress-sheet :is(button, [tabindex]):focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+
+.progress-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 14px; }
+.progress-figure { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding-left: 12px; border-left: 3px solid var(--v-accent); }
+.progress-figure dd { margin: 0; font-size: 30px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.progress-figure dt { font-size: 12.5px; font-weight: 700; line-height: 1.15; }
+.progress-go { display: block; width: 100%; min-height: 52px; padding: 8px 12px; border: 0; background: #3df08a; color: #000; font-size: 16px; font-weight: 800; line-height: 1.15; }
+
+.progress-readout { margin: 0 0 6px; font-size: 13px; font-weight: 700; line-height: 1.2; }
+.progress-readout strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+.progress-plot { --days: 22px; position: relative; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); height: 150px; }
+.progress-plot::after { content: ""; position: absolute; inset: auto 0 var(--days); height: 1px; background: #6a6a6a; }
+.progress-bar { position: relative; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: #fff; }
+.progress-bar-fill {
+  position: absolute;
+  bottom: var(--days);
+  left: 50%;
+  width: min(60%, 20px);
+  height: calc((100% - var(--days)) * var(--share));
+  translate: -50% 0;
+  background: var(--v-accent);
+}
+.progress-bar-day { position: absolute; inset: auto 0 0; height: calc(var(--days) - 4px); display: grid; place-items: center; font-size: 11.5px; font-weight: 700; line-height: 1; }
+.progress-bar.is-picked .progress-bar-day { background: #fff; color: #000; }
+.progress-bar.is-picked .progress-bar-fill { outline: 2px solid #fff; }
+.progress-goal { position: absolute; right: 0; left: 0; bottom: calc(var(--days) + (100% - var(--days)) * var(--at)); border-top: 1px dashed #8a8a8a; pointer-events: none; }
+.progress-goal > span { position: absolute; bottom: 3px; left: 0; font-size: 11.5px; font-weight: 700; line-height: 1; }
+
+.progress-badges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.progress-badge { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 6px; min-height: 104px; padding: 10px 4px 8px; border: 1px solid #333; text-align: center; }
+.progress-badge-icon { font-size: 26px; line-height: 1; filter: grayscale(1) brightness(.8); }
+.progress-badge-name { font-size: 12px; font-weight: 700; line-height: 1.2; }
+.progress-badge-count { font-size: 12px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.progress-badge.is-won { border-color: #3df08a; }
+.progress-badge.is-won .progress-badge-icon { filter: none; }
+.progress-badge.is-won .progress-badge-count { padding: 2px 6px; background: #3df08a; color: #000; }
+
+.progress-rows { display: grid; gap: 2px 20px; }
+@media (min-width: 701px) { .progress-rows { grid-template-columns: 1fr 1fr; } }
+.progress-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 2px 8px;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-align: left;
+}
+.progress-row-icon { font-size: 19px; line-height: 1; text-align: center; }
+.progress-row-name { font-size: 15px; font-weight: 700; line-height: 1.15; }
+.progress-row-count { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.progress-row-bar { position: absolute; inset: auto 0 2px; height: 5px; background: #2a2a2a; }
+.progress-row-bar::after { content: ""; position: absolute; inset: 0; width: calc(100% * var(--share)); background: var(--v-accent); }
+.progress-empty { display: grid; justify-items: center; gap: 10px; padding: 48px 24px; text-align: center; }
+.progress-empty-star { color: #ffd21f; font-size: 56px; line-height: 1; }
+.progress-empty p { max-width: 30ch; margin: 0; font-size: 16px; font-weight: 700; line-height: 1.35; }
+.progress-words { margin-top: 14px; }
+@media (hover: hover) and (pointer: fine) {
+  .progress-row:hover, .progress-tab[aria-selected="false"]:hover, .progress-close:hover { background: #1c1c1c; }
+  .progress-go:hover { background: #7dffb4; }
+  #exerciseRow button[aria-pressed="false"]:hover { background: #1c1c1c; }
+}
+@media (max-width: 480px) { html:has(.progress-sheet[open]) { overflow: hidden; } }
+html[data-effects="reduced"] :is(.progress-sheet, .progress-sheet::backdrop, .prompt-text, .prompt-sub) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .progress-sheet, .progress-sheet::backdrop { animation: none !important; } }
+
+/* ── Narrowest phones ─────────────────────────────────────────────────── */
+@media (max-width: 350px) {
+  #wordPacks button { font-size: 11px; letter-spacing: -.02em; }
+  #mainCard[data-exercise="listen"]:not(.is-heard) .hear-btn { inset: 0 38px; width: auto; }
+  body #factsPanel .facts-title-bar .facts-title-link-separator { display: none; }
+}

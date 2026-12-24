@@ -1448,7 +1448,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const picked = rootEl.querySelector(`.fq-option[data-id="${cssQuote(id)}"]`);
     buzz(right ? "right" : "wrong");
     if (right) {
-      window.dispatchEvent(new window.Event("germancro:right-answer"));
+      window.dispatchEvent(new CustomEvent("germancro:right-answer", { detail: { id: question.answerId } }));
       burstFrom(picked, run >= 3 ? BURST_BIG : BURST_RIGHT, false);
       if (run >= 3) {
         streakPop(run);

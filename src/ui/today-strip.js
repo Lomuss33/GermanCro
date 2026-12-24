@@ -24,7 +24,7 @@ export function createTodayStrip({ root, translate, getLocaleTag }) {
       const form = new Intl.PluralRules(locale).select(state.row);
       const days = translate(`messages.today.days.${form === "one" || form === "few" ? form : "other"}`);
       rowLabel.textContent = days;
-      root.setAttribute("aria-label", translate("messages.today.aria", { count: state.count, goal: state.goal, row: state.row, days }));
+      root.setAttribute("aria-label", translate("messages.today.aria", { count: state.count, goal: state.goal, row: state.row, days }) + ` ${translate("messages.progress.open")}`);
       const short = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
       week.replaceChildren(...state.week.map((day) => {
         const cell = document.createElement("span");

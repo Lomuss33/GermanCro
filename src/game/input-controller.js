@@ -109,6 +109,7 @@ export function createGameInputController({
   triggerEnterTimeBurst,
   setDifficulty,
   onRoundSizeChange,
+  onHint,
 } = {}) {
   let enterKeyPulseTimer = 0;
 
@@ -409,6 +410,7 @@ export function createGameInputController({
       }
 
       const target = getTargetValue(currentCard);
+      onHint?.();
       const reveal = answerGuideController.getHintRevealValue(target, inputEl.value);
       inputEl.value = reveal;
       inputEl.className = "";

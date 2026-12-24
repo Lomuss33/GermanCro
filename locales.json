@@ -221,7 +221,57 @@
         "everyday": "Alltag",
         "job": "Beruf & IT",
         "all": "Alles",
-        "everydayLong": "Alltagswörter"
+        "everydayLong": "Alltagswörter",
+        "mine": "Meine",
+        "mineLong": "Meine Wörter"
+      },
+      "exercise": {
+        "aria": "Art der Übung",
+        "translate": "Übersetzen",
+        "translateSub": "Wort für Wort",
+        "listen": "Hören",
+        "listenSub": "und schreiben",
+        "blitz": "Blitz",
+        "blitzSub": "60 Sekunden",
+        "blitzRounds": "60 Sekunden, so viele Wörter wie möglich",
+        "again": "Anhören",
+        "slow": "Langsam",
+        "best": "Bestwert: {best}",
+        "record": "Neuer Rekord: {best}!"
+      },
+      "saved": {
+        "add": "Wort merken",
+        "remove": "Nicht mehr merken",
+        "added": "Gemerkt: {word}",
+        "empty": "Tippe bei einem Wort auf den Stern. Dann findest du es hier."
+      },
+      "progress": {
+        "open": "Fortschritt öffnen",
+        "title": "Dein Fortschritt",
+        "close": "Schließen",
+        "tabs": {
+          "overview": "Überblick",
+          "topics": "Themen",
+          "words": "Meine Wörter"
+        },
+        "sure": "sitzen sicher",
+        "seen": "geübt",
+        "row": "Tage-Serie",
+        "review": "Fällige Wörter wiederholen ({count})",
+        "newRound": "Neue Runde starten",
+        "chart": "Richtige Antworten in 14 Tagen",
+        "goal": "Ziel {count}",
+        "badges": "Abzeichen",
+        "badge": {
+          "words": "{need} Wörter sitzen",
+          "days": "{need} Tage in Folge",
+          "places": "{need} Orte erkannt"
+        },
+        "badgeWon": "Neues Abzeichen: {name} {icon}",
+        "topics": "Geübte Wörter je Thema",
+        "startTopic": "Runde starten: {topic}",
+        "places": "Erkannte Orte im Quiz",
+        "practiseSaved": "Meine Wörter üben"
       }
     },
     "grammar": {
@@ -1341,7 +1391,57 @@
         "everyday": "Svakodnevno",
         "job": "Posao i IT",
         "all": "Sve",
-        "everydayLong": "Svakodnevne riječi"
+        "everydayLong": "Svakodnevne riječi",
+        "mine": "Moje",
+        "mineLong": "Moje riječi"
+      },
+      "exercise": {
+        "aria": "Vrsta vježbe",
+        "translate": "Prijevod",
+        "translateSub": "riječ po riječ",
+        "listen": "Slušanje",
+        "listenSub": "i pisanje",
+        "blitz": "Blitz",
+        "blitzSub": "60 sekundi",
+        "blitzRounds": "60 sekundi, što više riječi",
+        "again": "Poslušaj",
+        "slow": "Polako",
+        "best": "Najbolje: {best}",
+        "record": "Novi rekord: {best}!"
+      },
+      "saved": {
+        "add": "Spremi riječ",
+        "remove": "Ukloni spremljenu riječ",
+        "added": "Spremljeno: {word}",
+        "empty": "Dodirni zvjezdicu pokraj riječi. Ovdje ćeš je zatim pronaći."
+      },
+      "progress": {
+        "open": "Otvori napredak",
+        "title": "Tvoj napredak",
+        "close": "Zatvori",
+        "tabs": {
+          "overview": "Pregled",
+          "topics": "Teme",
+          "words": "Moje riječi"
+        },
+        "sure": "dobro naučeno",
+        "seen": "uvježbano",
+        "row": "niz dana",
+        "review": "Ponovi riječi za danas ({count})",
+        "newRound": "Započni novu rundu",
+        "chart": "Točni odgovori u 14 dana",
+        "goal": "Cilj {count}",
+        "badges": "Značke",
+        "badge": {
+          "words": "Naučeno riječi: {need}",
+          "days": "Dana zaredom: {need}",
+          "places": "Prepoznata mjesta: {need}"
+        },
+        "badgeWon": "Nova značka: {name} {icon}",
+        "topics": "Uvježbane riječi po temi",
+        "startTopic": "Započni rundu: {topic}",
+        "places": "Mjesta prepoznata u kvizu",
+        "practiseSaved": "Vježbaj moje riječi"
       }
     },
     "grammar": {
@@ -2453,7 +2553,57 @@
         "everyday": "Everyday",
         "job": "Work & IT",
         "all": "All",
-        "everydayLong": "Everyday words"
+        "everydayLong": "Everyday words",
+        "mine": "Mine",
+        "mineLong": "My words"
+      },
+      "exercise": {
+        "aria": "Kind of exercise",
+        "translate": "Translate",
+        "translateSub": "word by word",
+        "listen": "Listen",
+        "listenSub": "and write",
+        "blitz": "Blitz",
+        "blitzSub": "60 seconds",
+        "blitzRounds": "60 seconds, as many words as you can",
+        "again": "Listen",
+        "slow": "Slowly",
+        "best": "Best: {best}",
+        "record": "New record: {best}!"
+      },
+      "saved": {
+        "add": "Save word",
+        "remove": "Remove saved word",
+        "added": "Saved: {word}",
+        "empty": "Tap the star next to a word. You will then find it here."
+      },
+      "progress": {
+        "open": "Open progress",
+        "title": "Your progress",
+        "close": "Close",
+        "tabs": {
+          "overview": "Overview",
+          "topics": "Topics",
+          "words": "My words"
+        },
+        "sure": "known well",
+        "seen": "practised",
+        "row": "day streak",
+        "review": "Repeat words that are due ({count})",
+        "newRound": "Start a new round",
+        "chart": "Right answers in 14 days",
+        "goal": "Goal {count}",
+        "badges": "Badges",
+        "badge": {
+          "words": "{need} words known",
+          "days": "{need} days in a row",
+          "places": "{need} places found"
+        },
+        "badgeWon": "New badge: {name} {icon}",
+        "topics": "Words practised per topic",
+        "startTopic": "Start a round: {topic}",
+        "places": "Places recognised in the quiz",
+        "practiseSaved": "Practise my words"
       }
     },
     "grammar": {

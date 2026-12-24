@@ -11,6 +11,8 @@ import {
   STATE_NOTABLE_PEOPLE,
 } from "./config.js";
 import { factsContentEl } from "../ui/dom.js";
+import { canSpeak, speak } from "../ui/speech.js";
+import { speakerIcon } from "../game/round-review.js";
 import { STATE_NAMES } from "./compare-geo.js";
 import { isNonEmptyFactValue } from "./localization.js";
 
@@ -436,6 +438,15 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
     accessibleTitleEl.textContent = title;
     nameEl.append(leftTitleEl, flagWrap, rightTitleEl, accessibleTitleEl);
     titleBar.appendChild(nameEl);
+    if (canSpeak(getLocale())) {
+      const listenEl = document.createElement("button");
+      listenEl.type = "button";
+      listenEl.className = "listen-btn facts-listen";
+      listenEl.setAttribute("aria-label", t("messages.actions.listenTo", { word: title }));
+      listenEl.append(speakerIcon());
+      listenEl.addEventListener("click", () => speak(title, getLocale()));
+      titleBar.appendChild(listenEl);
+    }
 
     if (isNonEmptyFactValue(tourismUrl) || isNonEmptyFactValue(officialUrl)) {
       const linksEl = document.createElement("div");

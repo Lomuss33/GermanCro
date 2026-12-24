@@ -19,8 +19,17 @@ import {
 import { createWeakCardTracker } from "../game/weak-cards.js";
 import { initVisualEffects } from "../ui/visual-effects.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
+import { newBadges, readBadges } from "../game/badges.js";
+import {
+  BLITZ_CARDS, blitzSecondsLeft, EXERCISES, fillCards, HEARD_DELAY_MS, playableExercise, SLOW_RATE,
+} from "../game/exercises.js";
+import { createSavedWords } from "../game/saved-words.js";
+import { createWordMemory } from "../game/word-memory.js";
+import { createPlaceCollection } from "../facts/place-memory.js";
+import { createProgressSheet } from "../ui/progress-sheet.js";
+import { markStar } from "../ui/star-button.js";
 import { crossFade } from "../ui/cross-fade.js";
-import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-24-learn1";
+import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-24-more1";
 import {
   animateStatsOnStart,
   renderRoundProgressBar,
@@ -44,8 +53,8 @@ import {
   createCardAuthoringController,
   loadSessionAuthoringCards,
 } from "../authoring/card-authoring.js";
-import { createFactsController } from "../facts/controller.js?v=2026-12-24-learn1";
-import { createReadingController } from "../reading/controller.js?v=2026-12-24-learn1";
+import { createFactsController } from "../facts/controller.js?v=2026-12-24-more1";
+import { createReadingController } from "../reading/controller.js?v=2026-12-24-more1";
 import { createAnswerTray } from "../game/answer-tray.js";
 import { createDailyProgress } from "../game/daily-progress.js";
 import { renderRoundReview } from "../game/round-review.js";
@@ -54,7 +63,7 @@ import { createPrefs } from "../core/prefs.js";
 import { buzz } from "../ui/haptics.js";
 import { canSpeak, onVoicesChanged, speak } from "../ui/speech.js";
 import { createTodayStrip } from "../ui/today-strip.js";
-import { TOPIC_OPTIONS, SUBCATEGORY_OPTIONS } from "../../shared/card-schema.js";
+import { TOPIC_CONFIG, TOPIC_OPTIONS, SUBCATEGORY_OPTIONS } from "../../shared/card-schema.js";
 import { createCategoryToggleController } from "../game/category-toggle.js";
 import { renderSiteTitleLineContent } from "../ui/site-title.js";
 import {
@@ -120,14 +129,14 @@ import { setLanguageFlagIcon } from "../ui/language-flags.js";
 import { LANGUAGE_SEQUENCE } from "../config/languages.js";
 import { DEFAULT_SUBCATEGORIES } from "../config/categories.js";
 import { createPretextBlockController } from "../layout/pretext.js";
-import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-24-learn1";
+import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-24-more1";
 import { createFirstRunTour } from "../onboarding/first-run-tour.js?v=2026-12-17-pin3";
-import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-24-learn1";
-import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-24-learn1";
+import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-24-more1";
+import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-24-more1";
 import { initLanguageDockAutoHide } from "../ui/dock-autohide.js";
 import { initGuideTabGap } from "../ui/guide-tab-gap.js";
 import { initStillWhileMoving } from "../ui/still-while-moving.js";
-import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-24-learn1";
+import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-24-more1";
 
 import {
   MODE_SCOPE_MAP,
@@ -163,6 +172,15 @@ let extendedRoundSize = false;
 let selectedSubcategories = toSet(prefs.get("wordTypes", savedList(DEFAULT_SUBCATEGORIES), isListOf(SUBCATEGORY_OPTIONS)));
 let answerMode = prefs.get("answerMode", "keys", ["keys", "tiles"]);
 let isReadingAloud = prefs.get("readAloud", false, [true, false]);
+let exercise = prefs.get("exercise", "translate", EXERCISES);
+let roundExercise = "translate";
+// Where the words of a round come from: the chosen topics, or "My words".
+let wordSource = prefs.get("wordSource", "topics", ["topics", "mine"]);
+let hintedCards = new WeakSet();
+const wordMemory = createWordMemory();
+const savedWords = createSavedWords({ onChange: () => renderSavedWords() });
+if (!savedWords.size) wordSource = "topics";
+const places = createPlaceCollection();
 let capabilities = { persistentSave: false };
 
 let sessionCards = [];
@@ -228,6 +246,7 @@ function isAnswerFocusBlocked() {
   return Boolean(
     onboardingPending ||
     firstRunTour?.isOpen() ||
+    progressSheet.isOpen() ||
     isSessionEndVisible() ||
     (authorPanelEl && !authorPanelEl.classList.contains("is-hidden"))
   );
@@ -465,8 +484,9 @@ const answerTray = createAnswerTray({
 
 // ── Right answers per day, from the typing round and the quiz ──────────
 const dailyProgress = createDailyProgress();
+const todayStripEl = document.getElementById("todayStrip");
 const todayStrip = createTodayStrip({
-  root: document.getElementById("todayStrip"),
+  root: todayStripEl,
   translate: t,
   getLocaleTag: () => t("meta.htmlLang"),
 });
@@ -474,12 +494,75 @@ const todayStrip = createTodayStrip({
 function countRightAnswer() {
   const state = dailyProgress.add();
   todayStrip.render(state);
-  if (state.reachedGoal) {
-    buzz("goal");
-    showToast(t("messages.today.goal"));
-  }
+  const badge = announceBadges();
+  if (!badge && !state.reachedGoal) return;
+  buzz("goal");
+  showToast(badge || t("messages.today.goal"));
 }
-window.addEventListener("germancro:right-answer", countRightAnswer);
+
+const badgeProgress = () => ({ words: wordMemory.sureCount, days: dailyProgress.snapshot().row, places: places.size });
+const wonBadges = () => prefs.get("badges", [], Array.isArray);
+const badgeName = (badge) => t(`messages.progress.badge.${badge.unit}`, { need: badge.need });
+
+// Several can be won at once; the last one is the largest.
+function announceBadges() {
+  const won = newBadges(badgeProgress(), wonBadges());
+  if (!won.length) return "";
+  prefs.set("badges", [...wonBadges(), ...won.map((badge) => badge.id)]);
+  const badge = won.at(-1);
+  return t("messages.progress.badgeWon", { name: badgeName(badge), icon: badge.icon });
+}
+
+window.addEventListener("germancro:right-answer", (event) => {
+  places.add(event.detail?.id);
+  countRightAnswer();
+});
+
+const progressSheet = createProgressSheet({
+  translate: t,
+  getLocaleTag: () => t("meta.htmlLang"),
+  getModel: () => {
+    const language = getTargetLanguage();
+    const words = wordMemory.summary(getRenderablePool(allCards), language);
+    return {
+      language,
+      canSpeak: canSpeak(language),
+      words,
+      daily: { ...dailyProgress.snapshot(), days: dailyProgress.recent(14) },
+      badges: readBadges(badgeProgress(), wonBadges()).map((badge) => ({ ...badge, name: badgeName(badge) })),
+      topics: TOPIC_OPTIONS.filter((id) => words.topics[id])
+        .map((id) => ({ id, icon: TOPIC_CONFIG[id].icon, name: getTopicLabel(id), ...words.topics[id] })),
+      places: factsController.getPlaceLists(places.has),
+      saved: savedWords.all().reverse().map((card) => ({
+        card,
+        word: getTargetValue(card),
+        meanings: getPromptLanguages().map((code) => ({ language: code, text: getCardValue(card, code) })),
+      })),
+    };
+  },
+  onReview: () => {
+    const due = getRenderablePool(allCards).filter((card) => wordMemory.isDue(card, getTargetLanguage()));
+    if (due.length) startRoundOf(dealFrom(due, Math.min(due.length, 20)));
+    else void startSession(getRequestedSessionSize());
+  },
+  onTopic: (topic) => {
+    wordSource = "topics";
+    prefs.set("wordSource", wordSource);
+    selectedTopics = new Set([topic]);
+    prefs.set("topics", [topic]);
+    categoryPanelController.buildTopicPanel();
+    void startSession(getRequestedSessionSize());
+  },
+  onPlaces: (list) => {
+    window.location.hash = "quiz";
+    void factsController.openQuiz(list);
+  },
+  onPractiseSaved: () => startRoundOf(dealFrom(getRenderablePool(savedWords.all()), getRequestedSessionSize())),
+  onUnsave: (card) => savedWords.toggle(card),
+  onSpeak: (word) => speakWord(word),
+});
+todayStripEl.addEventListener("click", () => progressSheet.open());
+
 // A page left open overnight starts the new day when it is looked at again.
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && hasBootstrappedApp) todayStrip.render(dailyProgress.snapshot());
@@ -502,11 +585,15 @@ function renderListening() {
   readAloudBtnEl.setAttribute("aria-pressed", String(isReadingAloud));
 }
 onVoicesChanged(() => {
-  if (hasBootstrappedApp) renderListening();
+  if (!hasBootstrappedApp) return;
+  renderListening();
+  renderExerciseChoice();
+  // "Listen" was chosen last time and its voice has only now arrived.
+  if (exercise === "listen" && roundExercise !== currentExercise()) redealFreshRound();
 });
 
-function speakWord(word, button) {
-  const utterance = speak(word, getTargetLanguage());
+function speakWord(word, button, options) {
+  const utterance = speak(word, getTargetLanguage(), options);
   if (!utterance || !button) return;
   button.classList.add("is-speaking");
   const stop = () => button.classList.remove("is-speaking");
@@ -524,22 +611,121 @@ readAloudBtnEl.addEventListener("click", () => {
   if (isReadingAloud) speakWord(t(`messages.languageNames.${getTargetLanguage()}`));
 });
 
+// ── Kind of exercise ───────────────────────────────────────────────────
+const exerciseRowEl = document.getElementById("exerciseRow");
+const hearAgainBtnEl = document.getElementById("hearAgainBtn");
+const hearSlowBtnEl = document.getElementById("hearSlowBtn");
+const roundSizeRowEl = document.querySelector("#catPanel .new-game-row");
+
+const currentExercise = () => playableExercise(exercise, canSpeak(getTargetLanguage()));
+
+function renderExerciseChoice() {
+  const chosen = currentExercise();
+  exerciseRowEl.setAttribute("aria-label", t("messages.exercise.aria"));
+  exerciseRowEl.querySelectorAll("[data-exercise]").forEach((button) => {
+    const name = button.dataset.exercise;
+    button.hidden = playableExercise(name, canSpeak(getTargetLanguage())) !== name;
+    button.setAttribute("aria-pressed", String(name === chosen));
+    button.querySelector(".exercise-name").textContent = t(`messages.exercise.${name}`);
+    button.querySelector(".exercise-sub").textContent = t(`messages.exercise.${name}Sub`);
+  });
+  // A language without a voice shows the words of a listening round.
+  roundExercise = playableExercise(roundExercise, canSpeak(getTargetLanguage()));
+  mainCard.dataset.exercise = roundExercise;
+  // The minute decides how long a Blitz round is, not the slider.
+  roundSizeRowEl.classList.toggle("is-timed", chosen === "blitz");
+  roundSizeRowEl.dataset.timed = t("messages.exercise.blitzRounds");
+  for (const [button, label] of [[hearAgainBtnEl, "again"], [hearSlowBtnEl, "slow"]]) {
+    button.querySelector(".hear-label").textContent = t(`messages.exercise.${label}`);
+  }
+}
+exerciseRowEl.addEventListener("click", (event) => {
+  const name = event.target.closest("[data-exercise]")?.dataset.exercise;
+  if (!name || name === currentExercise()) return;
+  exercise = name;
+  prefs.set("exercise", name);
+  buzz("tap");
+  renderExerciseChoice();
+  redealFreshRound();
+});
+
+function speakCard({ button = hearAgainBtnEl, rate } = {}) {
+  if (hasActivePlayableCard()) speakWord(getTargetValue(sessionCards[sessionIndex]), button, rate ? { rate } : undefined);
+}
+hearAgainBtnEl.addEventListener("click", () => {
+  speakCard();
+  focusAnswerInputWithoutScroll();
+});
+hearSlowBtnEl.addEventListener("click", () => {
+  speakCard({ button: hearSlowBtnEl, rate: SLOW_RATE });
+  focusAnswerInputWithoutScroll();
+});
+
+// ── My words ───────────────────────────────────────────────────────────
+const starBtnEl = document.getElementById("starBtn");
+
+const starLabel = (card) => t(`messages.saved.${savedWords.has(card) ? "remove" : "add"}`);
+
+function renderStar() {
+  const card = sessionCards[sessionIndex];
+  if (card) markStar(starBtnEl, savedWords.has(card), starLabel(card));
+}
+
+function toggleSaved(card) {
+  const isSaved = savedWords.toggle(card);
+  buzz("tap");
+  if (isSaved) showToast(t("messages.saved.added", { word: getTargetValue(card) }));
+  return isSaved;
+}
+starBtnEl.addEventListener("click", () => {
+  if (hasActivePlayableCard()) toggleSaved(sessionCards[sessionIndex]);
+});
+
+function renderSavedWords() {
+  if (wordSource === "mine") {
+    if (!savedWords.size) {
+      wordSource = "topics";
+      prefs.set("wordSource", wordSource);
+    }
+    categoryPanelController.buildTopicPanel();
+  } else {
+    renderWordPacks();
+  }
+  renderStar();
+}
+
 // ── Ready-made word packs ──────────────────────────────────────────────
 const wordPacksEl = document.getElementById("wordPacks");
 
 function renderWordPacks() {
-  const active = packOfTopics(selectedTopics);
+  const active = wordSource === "mine" ? "mine" : packOfTopics(selectedTopics);
   wordPacksEl.setAttribute("aria-label", t("messages.packs.aria"));
-  wordPacksEl.dataset.label = active === "everyday" ? t("messages.packs.everydayLong") : active === "job" ? t("messages.packs.job") : "";
+  wordPacksEl.dataset.label = ({
+    everyday: t("messages.packs.everydayLong"), job: t("messages.packs.job"), mine: t("messages.packs.mineLong"),
+  })[active] || "";
+  // Saved words are used whatever kind of word they are.
+  wordPacksEl.dataset.source = wordSource;
   wordPacksEl.querySelectorAll("[data-pack]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.pack === active));
-    button.querySelector(".word-pack-label").textContent = t(`messages.packs.${button.dataset.pack}`);
+    button.querySelector(".word-pack-label").textContent = t(`messages.packs.${button.dataset.pack}`) +
+      (button.dataset.pack === "mine" && savedWords.size ? ` (${savedWords.size})` : "");
   });
 }
 wordPacksEl.addEventListener("click", (event) => {
   const pack = event.target.closest("[data-pack]")?.dataset.pack;
-  if (!pack || pack === packOfTopics(selectedTopics)) return;
+  if (!pack || pack === (wordSource === "mine" ? "mine" : packOfTopics(selectedTopics))) return;
   buzz("tap");
+  if (pack === "mine") {
+    if (!savedWords.size) {
+      showToast(t("messages.saved.empty"));
+      return;
+    }
+    wordSource = "mine";
+    prefs.set("wordSource", wordSource);
+    redealFreshRound();
+    categoryPanelController.buildTopicPanel();
+    return;
+  }
   setTopics(topicsOfPack(pack));
   categoryPanelController.buildTopicPanel();
 });
@@ -547,12 +733,35 @@ wordPacksEl.addEventListener("click", (event) => {
 function setTopics(topics) {
   selectedTopics = topics;
   prefs.set("topics", savedList(topics));
+  wordSource = "topics";
+  prefs.set("wordSource", wordSource);
   redealFreshRound();
 }
 
-function dealCards(pool, count) {
-  return weakCardTracker.selectSessionCards(
-    easeCards(pool, difficulty, count, (card) => getTargetValue(card).length), count);
+// Words that are due come back first, then new ones.
+function dealFrom(pool, count) {
+  const isBlitz = currentExercise() === "blitz";
+  const size = isBlitz ? BLITZ_CARDS : count;
+  const cards = wordMemory.select(easeCards(pool, difficulty, size, (card) => getTargetValue(card).length), size, {
+    language: getTargetLanguage(), trouble: weakCardTracker.getScore,
+  });
+  return isBlitz ? fillCards(cards, size) : cards;
+}
+
+function beginRound(cards, options) {
+  sessionCards = cards;
+  resetSessionProgress();
+  updateStats();
+  loadCard(options);
+}
+
+// A round that was asked for by a button, in view and ready to type.
+function startRoundOf(cards) {
+  if (!cards.length) return;
+  window.dispatchEvent(new window.Event("germancro:session-start"));
+  beginRound(cards);
+  animateStatsOnStart();
+  scrollToActivity("typing");
 }
 
 // Settings belong to the next round. A round nobody has started yet is that
@@ -561,10 +770,7 @@ function redealFreshRound(size = getRequestedSessionSize()) {
   if (!sessionCards.length || sessionIndex > 0 || roundTimerStarted || totalAttempts || skippedCount || isSessionEndVisible()) return;
   const pool = getRenderablePool(getPool());
   if (!pool.length) return;
-  sessionCards = dealCards(pool, size);
-  resetSessionProgress();
-  updateStats();
-  loadCard({ focusInput: false });
+  beginRound(dealFrom(pool, size), { focusInput: false });
 }
 
 const installGuideController = createInstallGuideController({
@@ -583,6 +789,8 @@ const categoryPanelController = createCategoryPanelController({
   setSelectedSubcategories: (nextSubcategories) => {
     selectedSubcategories = nextSubcategories;
     prefs.set("wordTypes", savedList(nextSubcategories));
+    wordSource = "topics";
+    prefs.set("wordSource", wordSource);
     redealFreshRound();
   },
   getExtendedRoundSize: () => extendedRoundSize,
@@ -688,7 +896,8 @@ function scheduleAutoSubmit(target, card) {
     if (sessionCards[sessionIndex] === card && isExactTypedMatch(target, inputEl.value)) {
       submitCurrentAnswer();
     }
-  }, answerMode === "tiles" ? TILES_SUBMIT_DELAY_MS : AUTO_SUBMIT_DELAY_MS);
+    // Nobody waits for the Enter key against the clock or with the word in the ear.
+  }, answerMode === "tiles" || roundExercise !== "translate" ? TILES_SUBMIT_DELAY_MS : AUTO_SUBMIT_DELAY_MS);
 }
 
 function saveCurrentCardState() {
@@ -756,6 +965,7 @@ function skipCurrentCard() {
   missedCards.add(card);
   incrementCardSkipCount(card);
   weakCardTracker.recordMistake(card, 1);
+  if (!scoredCardEvents.has(card)) wordMemory.record(card, getTargetLanguage(), "wrong");
   streak = 0;
   updateStats({ event: "skip" });
 
@@ -847,6 +1057,8 @@ function renderStaticUi() {
   renderWordPacks();
   answerTray.refresh();
   renderListening();
+  renderExerciseChoice();
+  renderStar();
   todayStrip.render(dailyProgress.snapshot());
 }
 
@@ -947,10 +1159,11 @@ function togglePromptOrder() {
 }
 
 async function loadLocales() {
-  return fetchJson("locales.json?v=2026-12-24-learn1", null);
+  return fetchJson("locales.json?v=2026-12-24-more1", null);
 }
 
 function getPool() {
+  if (wordSource === "mine") return savedWords.all();
   return filterCardsBySelection(allCards, {
     topics: selectedTopics,
     subcategories: selectedSubcategories,
@@ -1021,6 +1234,7 @@ function submitCurrentAnswer({ finishNow = false } = {}) {
         totalCorrect += 1;
         streak += 1;
         weakCardTracker.recordMastery(card);
+        wordMemory.record(card, getTargetLanguage(), hintedCards.has(card) ? "helped" : "right");
         if (streak > bestStreak) {
           bestStreak = streak;
         }
@@ -1029,7 +1243,9 @@ function submitCurrentAnswer({ finishNow = false } = {}) {
       }
     }
     buzz("right");
-    if (isReadingAloud) speak(target, getTargetLanguage());
+    const isHeard = roundExercise === "listen";
+    mainCard.classList.toggle("is-heard", isHeard);
+    if (isReadingAloud && !isHeard) speak(target, getTargetLanguage());
     // A clean answer on a running streak gets the full-spectrum burst; a
     // corrected answer still gets a (smaller) green confirmation.
     showFeedbackBurst("success", countsTowardStreak && streak >= 3);
@@ -1057,7 +1273,7 @@ function submitCurrentAnswer({ finishNow = false } = {}) {
       } else {
         navigateToCardIndex(sessionIndex + 1);
       }
-    }, isLastCard ? 5000 : 140);
+    }, isLastCard ? 5000 : isHeard ? HEARD_DELAY_MS : 140);
     return;
   }
 
@@ -1073,6 +1289,7 @@ function recordMistake(card) {
     totalAttempts += 1;
     streak = 0;
     weakCardTracker.recordMistake(card, 2);
+    wordMemory.record(card, getTargetLanguage(), "wrong");
   }
   buzz("wrong");
   forceCorrection = true;
@@ -1086,8 +1303,19 @@ function updateRoundTimer() {
   if (!roundTimerEl || !sessionStart) {
     return;
   }
-  const elapsedSeconds = Math.max(0, Math.floor(((pendingFinishAt || Date.now()) - sessionStart) / 1000));
-  setRoundTimerText(formatRoundTime(elapsedSeconds));
+  const elapsedMs = Math.max(0, (pendingFinishAt || Date.now()) - sessionStart);
+  if (roundExercise !== "blitz") {
+    setRoundTimerText(formatRoundTime(Math.floor(elapsedMs / 1000)));
+    return;
+  }
+  // The minute stands still while the tutorial explains something.
+  if (!roundTimerStarted || firstRunTour?.isOpen()) return;
+  const seconds = blitzSecondsLeft(elapsedMs);
+  setRoundTimerText(formatRoundTime(seconds));
+  document.getElementById("remainingVal").textContent = `${seconds} s`;
+  renderRoundProgress();
+  // Stopping the clock renders it once more; only a running one ends the round.
+  if (!seconds && roundTimerInterval) showSessionEnd();
 }
 
 function getRoundTimerValueEl() {
@@ -1137,7 +1365,7 @@ function startRoundTimer() {
     window.clearInterval(roundTimerInterval);
   }
   updateRoundTimer();
-  roundTimerInterval = window.setInterval(updateRoundTimer, 1000);
+  roundTimerInterval = window.setInterval(updateRoundTimer, roundExercise === "blitz" ? 200 : 1000);
 }
 
 function stopRoundTimer() {
@@ -1148,10 +1376,16 @@ function stopRoundTimer() {
   updateRoundTimer();
 }
 
+const blitzSeconds = () => blitzSecondsLeft(0);
+
 function renderRoundProgress({ reset = false, empty = false } = {}) {
   renderRoundProgressBar({
     sessionCards,
     scoredCardEvents,
+    // In a Blitz round the bar is the minute.
+    timed: roundExercise === "blitz" && !empty
+      ? { completed: blitzSeconds() - blitzSecondsLeft(getSessionTypingElapsedMs()), total: blitzSeconds() }
+      : null,
     translate: t,
     reset,
     empty,
@@ -1171,7 +1405,12 @@ function resetSessionProgress() {
   currentCardShownAt = 0;
   sessionStart = 0;
   roundTimerStarted = false;
-  setRoundTimerText(formatRoundTime(0));
+  roundExercise = currentExercise();
+  mainCard.dataset.exercise = roundExercise;
+  hintedCards = new WeakSet();
+  if (roundTimerInterval) window.clearInterval(roundTimerInterval);
+  roundTimerInterval = 0;
+  setRoundTimerText(formatRoundTime(roundExercise === "blitz" ? blitzSeconds() : 0));
   sessionSkipCounts = new WeakMap();
   sessionSkippedCards = new WeakSet();
   cardStateByCard = new WeakMap();
@@ -1183,6 +1422,7 @@ function resetSessionProgress() {
 
 function clearSessionUi() {
   setGameSurfaceMode(false);
+  mainCard.classList.remove("is-heard");
   inputEl.value = "";
   inputEl.className = "";
   previousTypedValue = "";
@@ -1229,15 +1469,20 @@ async function recoverPlayableSession(reason = "unknown", requestedSize = SESSIO
       return false;
     }
 
-    sessionCards = dealCards(renderablePool, nextSessionSize);
-    resetSessionProgress();
-    updateStats();
-    loadCard({ allowRecovery: false });
+    beginRound(dealFrom(renderablePool, nextSessionSize), { allowRecovery: false });
     return true;
   };
 
   if (rebuildSessionFromCards(getPool())) {
     return true;
+  }
+
+  if (wordSource === "mine") {
+    wordSource = "topics";
+    categoryPanelController.buildTopicPanel();
+    if (rebuildSessionFromCards(getPool())) {
+      return true;
+    }
   }
 
   if (selectedTopics !== null) {
@@ -1265,10 +1510,7 @@ async function recoverPlayableSession(reason = "unknown", requestedSize = SESSIO
     return true;
   }
 
-  sessionCards = [EMERGENCY_FALLBACK_CARD];
-  resetSessionProgress();
-  updateStats();
-  loadCard({ allowRecovery: false });
+  beginRound([EMERGENCY_FALLBACK_CARD], { allowRecovery: false });
   return false;
 }
 
@@ -1278,10 +1520,7 @@ async function startSession(size) {
   const count = resolveSessionSize(size);
 
   if (renderablePool.length) {
-    sessionCards = dealCards(renderablePool, count);
-    resetSessionProgress();
-    updateStats();
-    loadCard();
+    beginRound(dealFrom(renderablePool, count));
   } else {
     await recoverPlayableSession("start-session", count);
   }
@@ -1305,6 +1544,8 @@ function renderReview() {
     getValue: getCardValue,
     canSpeak: canSpeak(getTargetLanguage()),
     speak: (word) => speakWord(word),
+    isSaved: savedWords.has,
+    toggleSaved,
     translate: t,
   });
   practiseMissedBtnEl.hidden = !missedCards.size;
@@ -1313,15 +1554,13 @@ function renderReview() {
 
 // The missed words again, as a round of their own.
 practiseMissedBtnEl.addEventListener("click", () => {
-  const cards = [...missedCards].filter((card) => isRenderableCard(card));
-  if (!cards.length) return;
-  window.dispatchEvent(new window.Event("germancro:session-start"));
-  sessionCards = shuffle(cards);
-  resetSessionProgress();
-  updateStats();
-  loadCard();
-  animateStatsOnStart();
-  scrollToActivity("typing");
+  // Without the clock: these are to be learned, not raced.
+  if (exercise === "blitz") {
+    exercise = "translate";
+    prefs.set("exercise", exercise);
+    renderExerciseChoice();
+  }
+  startRoundOf(shuffle([...missedCards].filter((card) => isRenderableCard(card))));
 });
 
 function loadCard(options = {}) {
@@ -1350,6 +1589,13 @@ function loadCard(options = {}) {
   forceCorrection = Boolean(savedState?.forceCorrection);
   answerGuideController.buildWordGrid(getTargetValue(card), restoredTypedValue);
   updateSearchLinks(card);
+  renderStar();
+  // A browser speaks only after the first tap or key; until then the large
+  // button is the way to hear the word.
+  if (roundExercise === "listen" && !restoredTypedValue && document.body.dataset.page === "typing" &&
+    !onboardingPending && !firstRunTour?.isOpen() && window.navigator.userActivation?.hasBeenActive !== false) {
+    speakCard();
+  }
 
   if (focusInput && !isAnswerFocusBlocked()) {
     focusAnswerInputWithoutScroll();
@@ -1412,6 +1658,7 @@ function updateStats({ event = "update" } = {}) {
     correctEl.textContent = totalCorrect;
   }
   if (remainingEl) {
+    if (roundExercise === "blitz") nextSnapshot.remaining = `${blitzSecondsLeft(getSessionTypingElapsedMs())} s`;
     remainingEl.textContent = nextSnapshot.remaining !== null ? String(nextSnapshot.remaining) : "—";
   }
 
@@ -1436,7 +1683,7 @@ function updateStats({ event = "update" } = {}) {
   if (nextSnapshot.streak !== previous.streak) {
     replayStatsClass(streakStat, nextSnapshot.streak > previous.streak ? "is-rise" : "is-drop");
   }
-  if (nextSnapshot.remaining !== previous.remaining) {
+  if (nextSnapshot.remaining !== previous.remaining && roundExercise !== "blitz") {
     replayStatsClass(remainingStat, "is-count-change");
   }
   if (nextSnapshot.accuracy !== previous.accuracy && nextSnapshot.accuracy !== null) {
@@ -1496,6 +1743,7 @@ function initFirstRunTour() {
       } else {
         sessionStart = Date.now();
       }
+      if (roundExercise === "listen" && document.body.dataset.page === "typing" && !inputEl.value) speakCard();
       if (restoreSessionEndAfterReplay) {
         setGameSurfaceMode(true);
         restoreSessionEndAfterReplay = false;
@@ -1538,11 +1786,25 @@ function getEncouragement(currentStreak) {
   return value === `messages.encouragement.${currentStreak}` ? null : value;
 }
 
+// The best minute per language.
+function describeBlitz() {
+  const name = `blitzBest.${getTargetLanguage()}`;
+  const best = prefs.get(name, 0, Number.isInteger);
+  if (totalCorrect <= best) return best ? t("messages.exercise.best", { best }) : t("messages.session.emojiPractice");
+  prefs.set(name, totalCorrect);
+  return t("messages.exercise.record", { best: totalCorrect });
+}
+
 function showSessionEnd() {
   const finishedAt = pendingFinishAt || Date.now();
   cancelPendingCardAdvance();
   cancelAutoSubmit();
   stopRoundTimer();
+  // Only the words that were reached in the minute belong to a Blitz round.
+  if (roundExercise === "blitz") {
+    sessionCards = sessionCards.filter((card) => scoredCardEvents.has(card));
+    sessionIndex = Math.max(0, sessionCards.length - 1);
+  }
   renderRoundProgress();
   setGameSurfaceMode(true);
   updateSkipCardButtonState();
@@ -1583,6 +1845,7 @@ function showSessionEnd() {
       secs,
     });
   document.getElementById("finalEmoji").textContent =
+    roundExercise === "blitz" ? describeBlitz() :
     pct === 100 ? t("messages.session.emojiPerfect") :
     pct >= 80 ? t("messages.session.emojiStrong") :
     pct >= 60 ? t("messages.session.emojiGood") :
@@ -1602,7 +1865,7 @@ function triggerEnterTimeBurst() {
 
 const gameInputController = createGameInputController({
   canConvenienceFocusAnswerInput,
-  isOnboardingBlocked: () => onboardingPending || firstRunTour?.isOpen(),
+  isOnboardingBlocked: () => onboardingPending || firstRunTour?.isOpen() || progressSheet.isOpen(),
   getFirstRunTour: () => firstRunTour,
   getSessionCards: () => sessionCards,
   getSessionIndex: () => sessionIndex,
@@ -1625,6 +1888,7 @@ const gameInputController = createGameInputController({
   switchLearningMode,
   cycleLearningMode,
   togglePromptOrder,
+  onHint: () => hintedCards.add(sessionCards[sessionIndex]),
   toggleExtendedRoundSize: () => {
     extendedRoundSize = !extendedRoundSize;
     categoryPanelController.updateRoundSizeControl(getPool().length);
@@ -1694,7 +1958,7 @@ async function initApp() {
   hasBootstrappedApp = true;
   initPageScrollAssist({
     // The quiz places itself; a second snap after its own would fight it.
-    shouldPause: () => onboardingPending || Boolean(onboardingDialogEl?.matches(":modal")) ||
+    shouldPause: () => onboardingPending || progressSheet.isOpen() || Boolean(onboardingDialogEl?.matches(":modal")) ||
       (document.body.dataset.page === "typing" && Boolean(firstRunTour?.isOpen())) ||
       document.body.classList.contains("is-keyboard-visible") ||
       document.body.dataset.page === "quiz",
@@ -1714,8 +1978,12 @@ async function initApp() {
   }
 }
 
-const factsController = createFactsController({ t, getLocale, getLocaleBundle, getTargetLanguage });
-const readingController = createReadingController({ getLocale, getCards: () => allCards });
+const factsController = createFactsController({ t, getLocale, getLocaleBundle, getTargetLanguage, isPlaceKnown: places.has });
+const readingController = createReadingController({
+  getLocale,
+  getCards: () => allCards,
+  savedWords: { has: savedWords.has, toggle: toggleSaved, label: starLabel },
+});
 const categoryToggleController = createCategoryToggleController({ translate: t });
 
 window.startSession = startSession;

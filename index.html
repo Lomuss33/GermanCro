@@ -42,9 +42,9 @@
   .app-loader { position: fixed; inset: 0; z-index: 30; background: #000; }
   .app-loader > * { opacity: 0; }
 </style>
-  <link rel="stylesheet" href="style.css?v=2026-12-24-learn1">
+  <link rel="stylesheet" href="style.css?v=2026-12-24-more1">
     <link rel="stylesheet" href="onboarding.css?v=2026-12-17-pin3">
-    <link rel="stylesheet" href="color-polish.css?v=2026-12-24-learn1">
+    <link rel="stylesheet" href="color-polish.css?v=2026-12-24-more1">
     <link rel="stylesheet" href="interaction-lock.css?v=2026-09-26-people-contract2">
 </head>
 <body>
@@ -212,12 +212,15 @@
       <button class="prompt-flag" id="promptPrimaryFlag" type="button"><img class="language-flag-icon language-flag-icon--hr" src="https://flagcdn.com/hr.svg" alt="" decoding="async" aria-hidden="true"></button>
       <div class="prompt-copy">
         <div class="prompt-text" id="promptText"></div>
+        <button class="hear-btn" id="hearAgainBtn" type="button"><span aria-hidden="true">&#128266;</span> <span class="hear-label"></span></button>
       </div>
+      <button class="star-btn prompt-star" id="starBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.6 1.2 6.7L12 17.7l-5.9 3.2 1.2-6.7L2.5 9.6l6.6-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg></button>
     </div>
     <div class="prompt-row prompt-row-sub" data-onboarding-target="prompt-secondary">
       <button class="prompt-flag prompt-flag-sub" id="promptSecondaryFlag" type="button"><img class="language-flag-icon language-flag-icon--en" src="https://flagcdn.com/gb.svg" alt="" decoding="async" aria-hidden="true"></button>
       <div class="prompt-copy">
         <div class="prompt-sub" id="promptSub"></div>
+        <button class="hear-btn is-slow" id="hearSlowBtn" type="button"><span aria-hidden="true">&#128034;</span> <span class="hear-label"></span></button>
       </div>
     </div>
     <div class="input-shell" data-onboarding-target="answer-input">
@@ -297,18 +300,46 @@
 </div>
 
 <div class="cat-panel" id="catPanel">
-  <section class="today-strip" id="todayStrip" role="group">
-    <div class="today-main" aria-hidden="true">
+  <button class="today-strip" id="todayStrip" type="button" aria-haspopup="dialog">
+    <span class="today-main" aria-hidden="true">
       <span class="today-figure"><span class="today-count">0</span><span class="today-goal">/20</span></span>
       <span class="today-label"></span>
-    </div>
-    <div class="today-week" aria-hidden="true"></div>
-    <div class="today-row" aria-hidden="true"><span class="today-flame">&#128293;</span><span class="today-row-count">0</span><span class="today-row-label"></span></div>
-    <div class="today-bar" aria-hidden="true"></div>
-  </section>
+    </span>
+    <span class="today-week" aria-hidden="true"></span>
+    <span class="today-row" aria-hidden="true"><span class="today-flame">&#128293;</span><span class="today-row-count">0</span><span class="today-row-label"></span></span>
+    <span class="today-open" aria-hidden="true"></span>
+    <span class="today-bar" aria-hidden="true"></span>
+  </button>
   <div class="cat-panel-head">
     <div class="cat-panel-title" id="settingsPanelTitle"><span id="settingsPanelTitleText">Settings</span></div>
   </div>
+  <div class="exercise-row" id="exerciseRow" role="group">
+    <button data-exercise="translate" type="button" aria-pressed="true"><span class="exercise-icon" aria-hidden="true">&#128257;</span><span class="exercise-name"></span><span class="exercise-sub"></span></button>
+    <button data-exercise="listen" type="button" aria-pressed="false"><span class="exercise-icon" aria-hidden="true">&#127911;</span><span class="exercise-name"></span><span class="exercise-sub"></span></button>
+    <button data-exercise="blitz" type="button" aria-pressed="false"><span class="exercise-icon" aria-hidden="true">&#9201;&#65039;</span><span class="exercise-name"></span><span class="exercise-sub"></span></button>
+  </div>
+  <div class="word-packs" id="wordPacks" role="group">
+    <button data-pack="everyday" type="button"><span class="word-pack-icon" aria-hidden="true">&#127968;</span><span class="word-pack-label">Alltag</span></button>
+    <button data-pack="job" type="button"><span class="word-pack-icon" aria-hidden="true">&#128188;</span><span class="word-pack-label">Beruf &amp; IT</span></button>
+    <button data-pack="all" type="button"><span class="word-pack-icon" aria-hidden="true">&#127757;</span><span class="word-pack-label">Alles</span></button>
+    <button data-pack="mine" type="button"><span class="word-pack-icon" aria-hidden="true">&#11088;</span><span class="word-pack-label">Meine</span></button>
+  </div>
+  <button class="cat-select-toggle" id="catSelectToggle" type="button" aria-expanded="false" aria-controls="categorySelection" data-onboarding-target="category-preview">
+    <span class="cat-select-toggle-grid" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    <span class="cat-select-toggle-copy">
+      <span class="cat-select-toggle-title" id="catSelectToggleTitle">Wortart &amp; Themen</span>
+      <span class="cat-select-toggle-summary" id="catSelectToggleSummary"></span>
+    </span>
+    <span class="cat-select-toggle-action"><span id="catSelectToggleAction">Auswählen</span><span class="cat-select-toggle-chevron" aria-hidden="true"></span></span>
+  </button>
+  <section class="category-selection" id="categorySelection" aria-labelledby="catButtonsLabel" hidden>
+    <h2 class="cat-buttons-label" id="catButtonsLabel">Kategorien für nächste Runde auswählen</h2>
+    <div class="cat-buttons" id="catButtons"></div>
+    <section class="subcategory-filter" aria-labelledby="subcategoryFilterLabel">
+      <div class="cat-buttons-label subcategory-filter-label" id="subcategoryFilterLabel">Wortart auswählen</div>
+      <div class="subcategory-buttons" id="subcategoryButtons"></div>
+    </section>
+  </section>
   <div class="cat-panel-toolbar" data-onboarding-target="round-settings">
     <div class="difficulty-panel">
       <button data-diff="hard" id="difficultyHardBtn">Schwer</button>
@@ -337,27 +368,6 @@
     </button>
     <button class="tutorial-replay-btn" id="tutorialReplayBtn" type="button">Tutorial</button>
   </div>
-  <div class="word-packs" id="wordPacks" role="group">
-    <button data-pack="everyday" type="button"><span class="word-pack-icon" aria-hidden="true">&#127968;</span><span class="word-pack-label">Alltag</span></button>
-    <button data-pack="job" type="button"><span class="word-pack-icon" aria-hidden="true">&#128188;</span><span class="word-pack-label">Beruf &amp; IT</span></button>
-    <button data-pack="all" type="button"><span class="word-pack-icon" aria-hidden="true">&#127757;</span><span class="word-pack-label">Alles</span></button>
-  </div>
-  <button class="cat-select-toggle" id="catSelectToggle" type="button" aria-expanded="false" aria-controls="categorySelection" data-onboarding-target="category-preview">
-    <span class="cat-select-toggle-grid" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-    <span class="cat-select-toggle-copy">
-      <span class="cat-select-toggle-title" id="catSelectToggleTitle">Wortart &amp; Themen</span>
-      <span class="cat-select-toggle-summary" id="catSelectToggleSummary"></span>
-    </span>
-    <span class="cat-select-toggle-action"><span id="catSelectToggleAction">Auswählen</span><span class="cat-select-toggle-chevron" aria-hidden="true"></span></span>
-  </button>
-  <section class="category-selection" id="categorySelection" aria-labelledby="catButtonsLabel" hidden>
-    <h2 class="cat-buttons-label" id="catButtonsLabel">Kategorien für nächste Runde auswählen</h2>
-    <div class="cat-buttons" id="catButtons"></div>
-    <section class="subcategory-filter" aria-labelledby="subcategoryFilterLabel">
-      <div class="cat-buttons-label subcategory-filter-label" id="subcategoryFilterLabel">Wortart auswählen</div>
-      <div class="subcategory-buttons" id="subcategoryButtons"></div>
-    </section>
-  </section>
   <div class="cat-panel-bottom-actions">
     <button class="visual-effects-btn" id="visualEffectsBtn" type="button" aria-pressed="true">
       <span class="visual-effects-title">Effekte</span>
@@ -464,6 +474,6 @@
   <div class="site-footer-title" id="siteFooterTitle" aria-hidden="true"><span class="site-title-letter band-1" data-letter="G">G</span><span class="site-title-letter band-1" data-letter="e">e</span><span class="site-title-letter band-1" data-letter="r">r</span><span class="site-title-letter band-2" data-letter="M">M</span><span class="site-title-letter band-2" data-letter="a">a</span><span class="site-title-letter band-2" data-letter="n">n</span><span class="site-title-letter band-3" data-letter="C">C</span><span class="site-title-letter band-3" data-letter="r">r</span><span class="site-title-letter band-3" data-letter="o">o</span></div>
 </footer>
 
-  <script type="module" src="app.js?v=2026-12-24-learn1"></script>
+  <script type="module" src="app.js?v=2026-12-24-more1"></script>
 </body>
 </html>

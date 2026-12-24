@@ -56,6 +56,14 @@ export function createDailyProgress({ storage, now = () => new Date() } = {}) {
 
   return {
     snapshot,
+    // The last days up to today, oldest first.
+    recent(count) {
+      const today = now();
+      return Array.from({ length: count }, (_, index) => {
+        const date = shiftDay(today, index - count + 1);
+        return { date, count: days[dayKey(date)] || 0 };
+      });
+    },
     // Returns the new state and whether this answer reached the goal.
     add() {
       read(); // Another tab may have counted in the meantime.

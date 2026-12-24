@@ -13,7 +13,7 @@ import {
   getScaledFontPx,
   hasResponsiveTypeProfileChanged,
 } from "./type-profiles.js";
-import { suspendPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-24-learn1";
+import { suspendPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-24-more1";
 import {
   answerGuideActionRowEl,
   answerGuideBodyEl,

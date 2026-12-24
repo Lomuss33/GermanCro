@@ -23,9 +23,32 @@ The row under the answer guide chooses how to answer. The choice is remembered.
 
 The loudspeaker in the answer field reads the answer aloud with a voice of the device. `Vorlesen` in the settings reads every right answer. Both are hidden when the device has no voice for the language.
 
+## Three exercises
+
+The first row of the settings chooses how the words are practised. The choice is remembered.
+
+- `Übersetzen` / `Translate` / `Prijevod`: write the word that both translations mean.
+- `Hören` / `Listen` / `Slušanje`: the word is spoken, you write it. `Langsam` repeats it slowly. The meaning appears after the right answer. Hidden when the device has no voice for the language.
+- `Blitz`: as many words as possible in 60 seconds. The clock starts with the first letter; the best result per language is kept.
+
+## Words come back
+
+The app remembers every answer per learning language. A word answered right rests for 1, 3, 7, 21 and then 60 days; a mistake brings it back at once. Up to 40 % of a round are words that are due, the rest are preferably new ones. With a hint the word comes back the next day.
+
+## My words
+
+The star next to a word saves it: on the card, in the list after a round, and in the word card of a text. `Meine` in the settings plays only saved words.
+
 ## Today
 
 The line above the settings counts right answers today (typing and countries quiz), marks the days of this week and counts the days in a row. The daily goal is 20. Everything stays on the device.
+
+A tap on this line opens the progress sheet: words that are due, right answers of the last 14 days, badges, practised words per topic (a tap starts a round), places recognised in the quiz, and your saved words.
+
+## Texts and countries
+
+- Reading lists the last three texts opened and opens any text with `Zufallstext` / `Surprise me` / `Iznenadi me`.
+- The loudspeaker beside a state or country reads its name aloud. A green check marks places already recognised in the quiz.
 
 ## After a round
 

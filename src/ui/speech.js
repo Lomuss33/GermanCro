@@ -26,13 +26,13 @@ export function canSpeak(language) {
   return voices.length ? Boolean(pickVoice(voices, language)) : /android/i.test(window.navigator.userAgent);
 }
 
-export function speak(text, language) {
+export function speak(text, language, { rate = 0.9 } = {}) {
   const engine = synth();
   if (!engine || !text) return null;
   engine.cancel();
   const utterance = new window.SpeechSynthesisUtterance(text);
   utterance.lang = SPEECH_LANG[language] || SPEECH_LANG.de;
-  utterance.rate = 0.9;
+  utterance.rate = rate;
   const voice = pickVoice(engine.getVoices?.() || [], language);
   if (voice) utterance.voice = voice;
   engine.speak(utterance);

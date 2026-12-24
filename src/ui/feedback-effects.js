@@ -483,11 +483,11 @@ export function progressSpectrumRgbAt(percent) {
   return PROGRESS_SPECTRUM[PROGRESS_SPECTRUM.length - 1][1];
 }
 
-export function renderRoundProgressBar({ sessionCards, scoredCardEvents, translate, reset = false, empty = false }) {
+export function renderRoundProgressBar({ sessionCards, scoredCardEvents, translate, timed = null, reset = false, empty = false }) {
   const track = progFill?.parentElement;
   if (!track) return;
-  const total = empty ? 0 : sessionCards.length;
-  const completed = empty ? 0 : sessionCards.reduce(
+  const total = empty ? 0 : timed ? timed.total : sessionCards.length;
+  const completed = empty ? 0 : timed ? timed.completed : sessionCards.reduce(
     (count, card) => count + Number(scoredCardEvents.has(card)), 0,
   );
   const percent = total ? Math.min(100, completed / total * 100) : 0;

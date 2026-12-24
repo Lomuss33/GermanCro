@@ -6,10 +6,13 @@ import { readingPanelEl } from "../ui/dom.js";
 import { LANGUAGE_FLAG_SOURCES } from "../ui/language-flags.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { canSpeak, speak } from "../ui/speech.js";
-import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-24-learn1";
+import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-24-more1";
 import { analyzeSentence, describeWord, notesForRange, splitCompound } from "./grammar.js";
 import { createLexicon } from "./lexicon.js";
 import { fetchArticle, lookupWiktionary, searchWikipedia, translateText, wikipediaHost } from "./sources.js";
+import { createRecentArticles } from "./recent-articles.js";
+import { SURPRISE_TOPICS } from "./surprise-topics.js";
+import { createStar, markStar } from "../ui/star-button.js";
 import { rankSearchResults, recommendTopics } from "./search-rank.js";
 import { rateParagraph, rateSentence, splitParagraphs, splitSentences, tokenize } from "./text.js";
 
@@ -18,6 +21,8 @@ const LEVEL_STORAGE_KEY = "germancro.readingLevel";
 const SEARCH_TAP_KEY = "germancro.readingSearchTap";
 const CONTRAST_KEY = "germancro.readingContrast";
 const WORDS_PER_MINUTE = 140;
+// Longer selections are sentences, not words to learn by heart.
+const SAVED_LENGTH = 40;
 // Colour tones cycled through ideas and results (see reading.css).
 const TONES = 6;
 
@@ -69,7 +74,7 @@ function writeLevel(level) {
   }
 }
 
-export function createReadingController({ getLocale, getCards }) {
+export function createReadingController({ getLocale, getCards, savedWords }) {
   const panel = readingPanelEl;
   let language = "";
   let view = "home";
@@ -80,6 +85,7 @@ export function createReadingController({ getLocale, getCards }) {
   // does not jump under the finger.
   let loadingTitle = "";
   let article = null;
+  const recentArticles = createRecentArticles();
   let level = readLevel();
   let sentences = [];
   let lexicon = null;
@@ -259,8 +265,11 @@ export function createReadingController({ getLocale, getCards }) {
       hintBar.textContent = text;
     };
     setHint(defaultHint);
-    copy().topicGroups.forEach(([groupName, topics]) => {
-      const row = node("div", "reading-idea-row");
+    const recent = recentArticles.of(language).map((title) => ["📖", title]);
+    const groups = recent.length ? [[copy().recentLabel, recent], ...copy().topicGroups] : copy().topicGroups;
+    groups.forEach(([groupName, topics]) => {
+      const isRecent = topics === recent;
+      const row = node("div", isRecent ? "reading-idea-row is-recent" : "reading-idea-row");
       const list = node("div", "reading-idea-list");
       for (const [icon, topic] of topics) {
         const idea = button("reading-idea", "", () => openArticle(topic));
@@ -281,7 +290,18 @@ export function createReadingController({ getLocale, getCards }) {
       ideas.append(row);
     });
     const ideasWrap = node("div", "reading-ideas-wrap");
-    ideasWrap.append(ideas, hintBar);
+    const surprise = button("reading-surprise", null, () => {
+      const known = [article?.title, ...recentArticles.of(language)];
+      const fresh = SURPRISE_TOPICS[language].filter((topic) => !known.includes(topic));
+      openArticle(fresh[Math.floor(Math.random() * fresh.length)]);
+    });
+    surprise.title = copy().surpriseTitle;
+    const die = node("span", null, "🎲");
+    die.setAttribute("aria-hidden", "true");
+    surprise.append(die, ` ${copy().surprise}`);
+    const foot = node("div", "reading-ideas-foot");
+    foot.append(hintBar, surprise);
+    ideasWrap.append(ideas, foot);
     return [form, ideasWrap];
   }
 
@@ -365,6 +385,7 @@ export function createReadingController({ getLocale, getCards }) {
     }
     status = "";
     article = { ...loaded, blocks: splitParagraphs(loaded.extract) };
+    recentArticles.add(language, article.title || title);
     prepareSentences();
     openSections = new Set([0]);
     view = "article";
@@ -859,6 +880,23 @@ export function createReadingController({ getLocale, getCards }) {
       row.append(value);
       box.append(row);
     });
+    // A word with both translations can be kept and practised later.
+    if (translated.every(Boolean) && text.length <= SAVED_LENGTH && !getLexicon().lookup(text, language)) {
+      const card = { [language]: text, topic: "basics", subcategory: language === "de" && /^\p{Lu}/u.test(text) ? "Nomen" : "Ausdruck", scope: "all" };
+      targets.forEach((code, index) => { card[code] = translated[index]; });
+      box.append(starFor(card));
+    }
+  }
+
+  function starFor(card) {
+    const star = createStar("reading-star");
+    const show = () => markStar(star, savedWords.has(card), savedWords.label(card));
+    star.addEventListener("click", () => {
+      savedWords.toggle(card);
+      show();
+    });
+    show();
+    return star;
   }
 
   // ── Word card ────────────────────────────────────────────────────────
@@ -913,6 +951,7 @@ export function createReadingController({ getLocale, getCards }) {
         row.append(value);
         card.append(row);
       });
+      card.append(starFor(hit.card));
       body.append(card);
     }
 

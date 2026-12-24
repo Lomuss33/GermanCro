@@ -18,10 +18,10 @@ import { holdScroll } from "../ui/scroll-floor.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { lookupFactTerm } from "./fact-terms.js";
-import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-24-learn1";
+import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-24-more1";
 import { createFactsComparisonRenderer } from "./compare-view.js";
 import { fitTexts } from "../ui/fit-text.js";
-import { createCountryQuiz } from "./country-quiz.js?v=2026-12-24-learn1";
+import { createCountryQuiz } from "./country-quiz.js?v=2026-12-24-more1";
 import { STATE_NAMES } from "./compare-geo.js";
 
 // Narrow picker buttons wrap long single-word names. Browsers without a
@@ -106,7 +106,9 @@ function waitForIdleTurn() {
   });
 }
 
-export function createFactsController({ t, getLocale, getLocaleBundle, getTargetLanguage }) {
+const LIST_ICONS = { germany: "🏰", europe: "🏛️", asia: "🌏", africa: "🌍", americas: "🌎", world: "🌐" };
+
+export function createFactsController({ t, getLocale, getLocaleBundle, getTargetLanguage, isPlaceKnown = () => false }) {
   let germanyFacts = null;
   let europeFacts = null;
   let asiaFacts = null;
@@ -614,6 +616,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       const isActive = pickIndex >= 0;
       button.classList.toggle("active", isActive);
       button.setAttribute("aria-pressed", String(isActive));
+      button.classList.toggle("is-known", isPlaceKnown(id));
       if (isActive && comparing) {
         button.dataset.pick = String(pickIndex + 1);
       } else {
@@ -1155,6 +1158,20 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     init: initFactsPanel,
     render: renderFactsSelection,
     load: loadFactsOnDemand,
+    // For the progress sheet: how many places of each list are recognised.
+    getPlaceLists(isKnown) {
+      if (!factsLoaded) return [];
+      return Object.entries(LIST_ICONS).map(([list, icon]) => {
+        const entries = list === "world" ? allWorldCountries : getListEntries(list);
+        return { id: list, icon, name: t(`facts.tabs.${list}`), total: entries.length, have: entries.filter((entry) => isKnown(entry.id)).length };
+      });
+    },
+    async openQuiz(list) {
+      await loadFactsOnDemand();
+      factsMode = list;
+      if (!factsQuizOn) setSubMode("quiz");
+      renderFactsSelection();
+    },
     get isLoaded() {
       return Boolean(germanyFacts || factsLoaded);
     },
