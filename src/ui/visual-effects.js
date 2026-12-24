@@ -31,8 +31,9 @@ export function initVisualEffects({ button, getLanguage }) {
       if (titleEl) titleEl.textContent = label;
       else button.textContent = label;
       button.title = motion.matches ? systemTitle : reduced ? fullTitle : reduceTitle;
-      button.setAttribute("aria-label", button.title);
-      button.setAttribute("aria-pressed", String(reduced));
+      button.setAttribute("aria-label", label);
+      // The switch is on while the effects are.
+      button.setAttribute("aria-pressed", String(!reduced));
       // System accessibility preferences remain authoritative.
       button.disabled = motion.matches;
     }

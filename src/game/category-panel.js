@@ -192,6 +192,7 @@ export function createCategoryPanelController({
   setSelectedSubcategories,
   getExtendedRoundSize,
   getPool,
+  onBuilt,
 }) {
   let mixedTopicFeedbackTimer = 0;
 
@@ -368,6 +369,7 @@ export function createCategoryPanelController({
     if (newGameBtn) {
       newGameBtn.disabled = pool.length === 0;
     }
+    onBuilt?.();
   }
 
   function initPreviewObserver() {

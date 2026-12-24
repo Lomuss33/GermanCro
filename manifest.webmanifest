@@ -1,11 +1,18 @@
 {
+  "id": "./",
   "name": "Germancro",
   "short_name": "Germancro",
-  "description": "Fast German-Croatian learning practice",
+  "lang": "de",
+  "dir": "ltr",
+  "description": "Deutsch, Kroatisch und Englisch lernen: Wörter tippen oder antippen, echte Texte lesen, Länder raten.",
+  "categories": [
+    "education",
+    "games"
+  ],
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
@@ -20,6 +27,47 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Wörter tippen",
+      "url": "./#typing",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Texte lesen",
+      "url": "./#reading",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Länder-Quiz",
+      "url": "./#quiz",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

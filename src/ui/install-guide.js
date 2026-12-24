@@ -37,6 +37,33 @@ function setInstallGuidePillVisible(element, isVisible) {
 
 export function createInstallGuideController({ translate, siteTitleController, showToast }) {
   let installGuideLayoutFrame = 0;
+  // Chrome and Edge hand over their install dialog; then one button does what
+  // the written menu path only describes.
+  let installPrompt = null;
+
+  function renderInstallButton() {
+    const label = translate("installGuide.buttonShort");
+    let button = installGuideBrowserEl.querySelector(".title-guide-install");
+    if (!button) {
+      button = document.createElement("button");
+      button.type = "button";
+      button.className = "title-guide-install";
+      button.addEventListener("click", async () => {
+        const prompt = installPrompt;
+        if (!prompt) return;
+        // A prompt can be shown once; afterwards the written path returns.
+        installPrompt = null;
+        try {
+          await prompt.prompt();
+        } catch { /* The browser may refuse; the written path still helps. */ }
+        maybeShowInstallGuide();
+      });
+      installGuideBrowserEl.replaceChildren(button);
+    }
+    if (button.textContent !== label) button.textContent = label;
+    button.setAttribute("aria-label", translate("installGuide.button"));
+    button.title = translate("installGuide.button");
+  }
 
   function getInstallGuideContext() {
     return detectInstallGuideContext(navigator.userAgent, {
@@ -63,7 +90,9 @@ export function createInstallGuideController({ translate, siteTitleController, s
     const browserText = `${browserName} ${resolvedPath}`;
     const stepsText = translate("installGuide.cta");
 
-    if (installGuideBrowserEl.textContent !== browserText) {
+    if (installPrompt) {
+      renderInstallButton();
+    } else if (installGuideBrowserEl.textContent !== browserText) {
       // Separate spans let narrow phone headers drop the browser name and keep the actionable path.
       const nameEl = document.createElement("span");
       nameEl.className = "title-guide-browser-name";
@@ -152,7 +181,14 @@ export function createInstallGuideController({ translate, siteTitleController, s
       return;
     }
 
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      maybeShowInstallGuide();
+    });
+
     window.addEventListener("appinstalled", () => {
+      installPrompt = null;
       hideInstallGuide();
       showToast(translate("messages.toasts.install"));
     });

@@ -5,14 +5,14 @@
 import { readingPanelEl } from "../ui/dom.js";
 import { LANGUAGE_FLAG_SOURCES } from "../ui/language-flags.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
-import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-24-phone2";
+import { canSpeak, speak } from "../ui/speech.js";
+import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-24-learn1";
 import { analyzeSentence, describeWord, notesForRange, splitCompound } from "./grammar.js";
 import { createLexicon } from "./lexicon.js";
 import { fetchArticle, lookupWiktionary, searchWikipedia, translateText, wikipediaHost } from "./sources.js";
 import { rankSearchResults, recommendTopics } from "./search-rank.js";
 import { rateParagraph, rateSentence, splitParagraphs, splitSentences, tokenize } from "./text.js";
 
-const SPEECH_LANG = { de: "de-DE", hr: "hr-HR", en: "en-GB" };
 const LANGUAGE_NAMES = { de: "Deutsch", hr: "Hrvatski", en: "English" };
 const LEVEL_STORAGE_KEY = "germancro.readingLevel";
 const SEARCH_TAP_KEY = "germancro.readingSearchTap";
@@ -823,8 +823,8 @@ export function createReadingController({ getLocale, getCards }) {
     q.lang = language;
     const tools = node("div", "reading-inspector-tools");
     if (onSentence) tools.append(button("reading-tool", c.sentence, onSentence));
-    if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
-      tools.append(button("reading-tool", c.listen, () => speak(text)));
+    if (canSpeak(language)) {
+      tools.append(button("reading-tool", c.listen, () => speak(text, language)));
     }
     const translateBtn = button("reading-tool", c.translate, () => showTranslation(text, translateBtn));
     tools.append(translateBtn);
@@ -833,18 +833,6 @@ export function createReadingController({ getLocale, getCards }) {
     tools.append(close);
     head.append(q, tools);
     return head;
-  }
-
-  function speak(text) {
-    const synth = window.speechSynthesis;
-    if (!synth || !window.SpeechSynthesisUtterance) return;
-    synth.cancel();
-    const utterance = new window.SpeechSynthesisUtterance(text);
-    utterance.lang = SPEECH_LANG[language] || "de-DE";
-    utterance.rate = 0.92;
-    const voice = synth.getVoices?.().find((v) => v.lang?.toLowerCase().startsWith(language));
-    if (voice) utterance.voice = voice;
-    synth.speak(utterance);
   }
 
   async function showTranslation(text, trigger) {

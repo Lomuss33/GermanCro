@@ -64,7 +64,7 @@ export function getCharMeta(target, difficulty) {
   return { hints, autofill };
 }
 
-export function createAnswerGuideController({ translate, getDifficulty }) {
+export function createAnswerGuideController({ translate, getDifficulty, onRender }) {
   let answerGuideCompleteTimer = null;
   const renderWordGrid = createWordGridRenderer(wordGrid);
 
@@ -259,6 +259,7 @@ export function createAnswerGuideController({ translate, getDifficulty }) {
     scheduleAnswerGuideMeasure("build-word-grid");
     updateAnswerTerminalStatus(target, typed, terminalHit);
     updateAnswerGuide(target, typed);
+    onRender?.(answerGuideSizingState.target, answerGuideSizingState.typed);
   }
 
   return {

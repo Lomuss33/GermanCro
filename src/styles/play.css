@@ -1,0 +1,336 @@
+/* Ways into a word for everyone: tiles to tap, letters a keyboard lacks,
+   the word read aloud, the words of the round, and the days of the week.
+   Loaded after calm.css; everything here lies on its black sheets. */
+
+/* ── Row under the answer field ───────────────────────────────────────── */
+#answerTray {
+  --cell: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body:not(.layout-phone-portrait) #answerTray { margin-top: 8px; }
+#answerTray.has-letters { grid-template-columns: minmax(0, 1fr) auto; }
+#answerTray [hidden] { display: none !important; }
+
+#answerTray .tray-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 0;
+  border: 1px solid #3a3a3a;
+}
+#answerTray button {
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  font: 700 13px/1 var(--font-body, system-ui, sans-serif);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#answerTray .tray-mode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  height: calc(var(--cell) - 2px);
+  padding: 0 8px;
+  white-space: nowrap;
+}
+#answerTray .tray-mode + .tray-mode { border-left: 1px solid #3a3a3a; }
+#answerTray .tray-mode svg { flex: none; width: 20px; height: 20px; color: var(--v-accent); }
+#answerTray .tray-mode[aria-pressed="true"] { background: var(--v-accent); color: var(--v-on-accent, #000); }
+#answerTray .tray-mode[aria-pressed="true"] svg { color: inherit; }
+
+#answerTray .tray-letters { display: flex; gap: 4px; }
+#answerTray .tray-letter {
+  width: var(--cell);
+  height: var(--cell);
+  border: 1px solid var(--v-accent);
+  font-size: 19px;
+}
+
+#answerTray .tray-tiles {
+  --cell: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: 6px;
+  /* Two rows, whatever the word: nothing below moves from card to card. */
+  height: calc(2 * var(--cell) + 6px);
+}
+#answerTray .tray-tile {
+  width: calc((100% - 36.1px) / 7);
+  height: var(--cell);
+  min-width: 0;
+  padding: 0 2px;
+  border: 1px solid var(--v-accent);
+  border-bottom-width: 4px;
+  font-size: 22px;
+  animation: trayDeal 260ms cubic-bezier(.2, .9, .3, 1.15) backwards;
+  animation-delay: calc(var(--i, 0) * 18ms);
+  transition: background-color 120ms, border-color 120ms, color 120ms;
+}
+#answerTray .tray-tiles.is-words .tray-tile { width: calc((100% - 12.1px) / 3); height: calc(2 * var(--cell) + 6px); font-size: 26px; }
+#answerTray .tray-tile:active:not(:disabled) { border-bottom-width: 1px; translate: 0 3px; background: var(--v-accent); color: var(--v-on-accent, #000); }
+/* Green on purpose: the Croatian accent is as red as a mistake. */
+#answerTray .tray-tile.is-next { border-color: #3df08a; background: #3df08a; color: #000; }
+#answerTray .tray-tile.is-wrong { border-color: #ff3048; background: #ff3048; color: #fff; }
+/* A tile that is in the word leaves its place empty. */
+#answerTray .tray-tile.is-used { border-color: #2a2a2a; border-style: dashed; border-bottom-width: 1px; color: transparent; cursor: default; opacity: 1; }
+@keyframes trayDeal { from { opacity: 0; translate: 0 10px; scale: .9; } }
+
+/* With tiles there is no Enter key to explain. */
+#gameArea:has(#answerTray[data-mode="tiles"]) .enter-hint { visibility: hidden; }
+
+@media (hover: hover) and (pointer: fine) {
+  #answerTray :is(.tray-letter, .tray-tile):hover:not(:disabled) { background: var(--v-accent); color: var(--v-on-accent, #000); }
+  #answerTray .tray-mode[aria-pressed="false"]:hover { background: #1c1c1c; }
+}
+#answerTray button:focus-visible, .listen-btn:focus-visible, .word-packs button:focus-visible,
+.practise-btn:focus-visible, .round-review-more:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (min-width: 701px) {
+  #answerTray .tray-modes { max-width: 340px; }
+  #answerTray:not(.has-letters) .tray-modes { width: 340px; }
+  #answerTray .tray-tiles { max-width: 620px; width: 100%; margin-inline: auto; }
+}
+@media (max-width: 420px) {
+  #answerTray .tray-letter { width: 36px; }
+  #answerTray .tray-mode { gap: 5px; padding: 0 5px; font-size: 12px; }
+}
+/* Beside the extra letters there is room for the word or the symbol, not
+   both. The word is clearer; only the narrowest phones get the symbol. */
+@media (min-width: 351px) and (max-width: 380px) {
+  #answerTray.has-letters .tray-mode svg { display: none; }
+}
+@media (min-width: 351px) and (max-width: 450px) {
+  body[data-learning-mode="hr"] #answerTray.has-letters .tray-mode svg { display: none; }
+  body[data-learning-mode="hr"] #answerTray.has-letters .tray-mode { padding: 0 2px; font-size: 11.5px; }
+}
+@media (max-width: 350px) {
+  #answerTray.has-letters .tray-mode-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #answerTray.has-letters .tray-mode svg { width: 24px; height: 24px; }
+}
+/* Short phones keep Hint and Skip above the keyboard. */
+@media (max-width: 480px) and (max-height: 700px) {
+  #answerTray { --cell: 36px; }
+  #answerTray .tray-tiles { --cell: 44px; }
+}
+
+/* ── Labels large enough to read ──────────────────────────────────────── */
+body #mainCard .stats-bar .stat-label:not(#_):not(#_) { font-size: 11px; line-height: 1.1; }
+body #mainCard .card-legend-item > span:last-child:not(#_):not(#_) { font-size: 11px; line-height: 1.1; }
+body #mainCard #categoryBadge :is(.category-badge-main, .category-badge-meta):not(#_) { font-size: 11.5px; line-height: 1.15; }
+#answerGuide.answer-guide > .answer-guide-foot > .action-row :is(.hint-btn, .skip-card-btn, .hint-btn > span, .skip-card-btn > span):not(#_):not(#_) { font-size: 12px; }
+#answerGuide.answer-guide > .answer-guide-foot > .action-row > .enter-hint :is(.key-badge, #enterHintLabel):not(#_):not(#_) { font-size: 11.5px; }
+body .arrow-dock .arrow-dock-label:not(#_) { font-size: 9.5px; }
+#mainCard.is-session-ended .session-end-metric > span:not(#_) { font-size: 11.5px; letter-spacing: .03em; }
+
+/* Room for the stacked legend at all times: the card keeps its height from
+   word to word, whether the legend stands or lies. */
+@media (max-width: 700px) {
+  body.layout-phone-portrait #mainCard .card-topbar:not(#_) { min-height: 41px; }
+}
+/* Short phones: the word clears the two corner keys above it. */
+@media (max-width: 480px) and (max-height: 700px) {
+  body.layout-phone-portrait #answerGuide.answer-guide > .answer-guide-body:not(#_) { padding-top: 10px; }
+}
+
+/* ── Listening ────────────────────────────────────────────────────────── */
+.listen-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--v-accent);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.listen-btn[hidden] { display: none; }
+.listen-btn svg { width: 24px; height: 24px; }
+.listen-btn.is-speaking .speaker-wave { animation: speakerWave 700ms ease-in-out infinite alternate; }
+.listen-btn.is-speaking .speaker-wave:last-child { animation-delay: 160ms; }
+@keyframes speakerWave { from { opacity: .25; } }
+.input-shell > .answer-listen { position: absolute; top: 0; right: 0; bottom: 0; height: auto; z-index: 2; }
+@media (hover: hover) and (pointer: fine) { .listen-btn:hover { color: #fff; } }
+
+/* ── Right answers today ──────────────────────────────────────────────── */
+#todayStrip {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 2px 0 14px;
+  margin-bottom: 12px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.today-main { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.today-count { font-size: 24px; font-weight: 800; color: var(--v-accent); font-variant-numeric: tabular-nums; }
+.today-goal { font-size: 14px; font-variant-numeric: tabular-nums; }
+.today-week { display: flex; justify-content: center; gap: 4px; }
+.today-day {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #4a4a4a;
+  font-size: 11px;
+}
+.today-day.is-today { border-color: #fff; box-shadow: inset 0 0 0 1px #fff; }
+.today-day.is-active { border-color: var(--v-accent); color: var(--v-accent); }
+.today-day.is-active.is-today { box-shadow: inset 0 0 0 1px var(--v-accent); }
+.today-day.is-full { background: var(--v-accent); color: var(--v-on-accent, #000); }
+.today-row { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+.today-row-count { font-size: 18px; font-weight: 800; }
+.today-flame { font-size: 16px; }
+#todayStrip:not(.is-on) .today-flame { filter: grayscale(1); }
+.today-bar { position: absolute; inset: auto 0 0; height: 5px; background: #242424; }
+.today-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--pal-2), var(--pal-3), var(--pal-1));
+  transform: scaleX(var(--share, 0));
+  transform-origin: left;
+  transition: transform 500ms cubic-bezier(.2, .8, .2, 1);
+}
+#todayStrip.is-done .today-bar::after { background: #3df08a; }
+#todayStrip.is-done .today-goal { color: #3df08a; font-size: 18px; }
+@media (max-width: 700px) {
+  /* The words under the numbers, so the week stays in one line. */
+  #todayStrip { gap: 4px 8px; }
+  .today-main, .today-row { flex-wrap: wrap; column-gap: 4px; width: min-content; }
+  .today-main { min-width: 74px; }
+  .today-figure { white-space: nowrap; }
+  .today-row { justify-content: flex-end; min-width: 44px; }
+  .today-label, .today-row-label { flex-basis: 100%; font-size: 11px; }
+  .today-row-label { text-align: right; }
+}
+@media (max-width: 350px) {
+  .today-week { gap: 2px; }
+  .today-day { width: 19px; height: 19px; font-size: 10px; }
+}
+
+/* ── Word packs ───────────────────────────────────────────────────────── */
+#wordPacks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+#wordPacks button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid #3a3a3a;
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  font: 700 14px/1.1 var(--font-body, system-ui, sans-serif);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#wordPacks button[aria-pressed="true"] { border-color: var(--v-accent); background: var(--v-accent); color: var(--v-on-accent, #000); }
+#wordPacks .word-pack-icon { font-size: 17px; }
+@media (hover: hover) and (pointer: fine) { #wordPacks button[aria-pressed="false"]:hover { border-color: var(--v-accent); } }
+@media (max-width: 380px) {
+  #wordPacks button { flex-direction: column; gap: 3px; min-height: 52px; font-size: 12px; }
+}
+
+/* ── Settings footer: three keys side by side ─────────────────────────── */
+body #catPanel .cat-panel-bottom-actions:not(#_) { gap: 6px; }
+body #catPanel .cat-panel-bottom-actions > button:not(#_):not(#_) { min-height: 40px; font-size: 12px; }
+.read-aloud-btn::before { content: "♪"; }
+#catPanel .cat-panel-bottom-actions > .visual-effects-btn { width: auto; }
+.read-aloud-btn[hidden] { display: none; }
+@media (max-width: 480px) {
+  body #catPanel .cat-panel-bottom-actions:not(#_) { flex-wrap: nowrap; }
+  body #catPanel .cat-panel-bottom-actions > button:not(#_):not(#_) { flex: 1 1 auto; justify-content: center; padding-inline: 6px; gap: 5px; white-space: nowrap; }
+}
+@media (max-width: 400px) {
+  body #catPanel .cat-panel-bottom-actions > button:not(#_):not(#_)::before { content: none; }
+}
+
+/* ── Words of the round ───────────────────────────────────────────────── */
+.round-review { width: 100%; margin-top: 18px; text-align: left; }
+.round-review-title { margin: 0 0 6px; color: #fff; font-size: 14px; font-weight: 800; line-height: 1.2; text-align: center; }
+.round-review-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #333; }
+.round-review-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 3px 0 3px 4px;
+  border-bottom: 1px solid #333;
+}
+.round-review-item[hidden] { display: none; }
+.round-review-mark { flex: none; display: grid; place-items: center; width: 24px; height: 24px; background: #3df08a; color: #000; font-size: 14px; font-weight: 900; line-height: 1; }
+.round-review-item.is-missed .round-review-mark { background: #ff3048; color: #fff; }
+.round-review-text { flex: 1; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.round-review-text strong { color: #fff; font-size: 17px; line-height: 1.15; }
+.round-review-text > span { color: #fff; font-size: 13px; line-height: 1.2; }
+.round-review-more { width: 100%; min-height: 44px; border: 0; background: none; color: var(--v-accent); font: 700 13px/1 var(--font-body, system-ui, sans-serif); cursor: pointer; }
+.practise-btn {
+  grid-column: 1 / -1;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 0;
+  background: #3df08a;
+  color: #000;
+  font: 800 16px/1.15 var(--font-body, system-ui, sans-serif);
+  cursor: pointer;
+}
+.practise-btn[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) { .practise-btn:hover { background: #7dffb4; } }
+
+/* ── One tap to install ───────────────────────────────────────────────── */
+body #heroStage .title-guide .title-guide-browser:has(.title-guide-install):not(#_) { display: block; max-height: none; overflow: visible; }
+#heroStage .title-guide-install {
+  min-height: 34px;
+  padding: 4px 5px;
+  border: 1px solid var(--v-accent);
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  font: 700 10.5px/1.1 var(--font-body, system-ui, sans-serif);
+  cursor: pointer;
+}
+
+html[data-effects="reduced"] :is(.tray-tile, .speaker-wave) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { :is(.tray-tile, .speaker-wave) { animation: none !important; } }
+
+/* ── Reading, wide screens: contrast and tutorial side by side ─────────── */
+@media (min-width: 701px) {
+  body #readingPanel:has(> .reading-tutorial-btn):not(#_) { text-align: center; }
+  body #readingPanel > :is(.reading-mode-toggle.is-contrast, .reading-tutorial-btn):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 170px;
+    min-height: 40px;
+    margin: 10px 4px 0;
+    font-size: 13px;
+  }
+}

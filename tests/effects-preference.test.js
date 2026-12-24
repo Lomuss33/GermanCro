@@ -57,7 +57,7 @@ test("transparency preference does not force the motion toggle off", () => {
     assert.equal(button.disabled, false);
     listeners.get("click")();
     assert.equal(document.documentElement.dataset.effects, "reduced");
-    assert.equal(attributes.get("aria-pressed"), "true");
+    assert.equal(attributes.get("aria-pressed"), "false");
   } finally {
     globalThis.window = previousWindow;
     globalThis.document = previousDocument;

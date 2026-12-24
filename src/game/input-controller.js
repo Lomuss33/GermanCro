@@ -108,6 +108,7 @@ export function createGameInputController({
   startSession,
   triggerEnterTimeBurst,
   setDifficulty,
+  onRoundSizeChange,
 } = {}) {
   let enterKeyPulseTimer = 0;
 
@@ -170,6 +171,7 @@ export function createGameInputController({
 
   function initInputEvents() {
     sessionSizeSliderEl?.addEventListener("input", syncSessionSizeLabel);
+    sessionSizeSliderEl?.addEventListener("change", () => onRoundSizeChange?.(getRequestedSessionSize()));
     catCountEl?.addEventListener("click", () => {
       toggleExtendedRoundSize();
     });

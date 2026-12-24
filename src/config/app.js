@@ -8,6 +8,9 @@ export const MAX_SESSION_SKIPS = 5;
 
 export const AUTO_SUBMIT_DELAY_MS = 3000;
 
+// The last tile finishes the word; there is no Enter key to wait for.
+export const TILES_SUBMIT_DELAY_MS = 450;
+
 export const SESSION_STORAGE_KEY = "germancro-session-cards";
 
 export const AUTOFILL_TRAILING_PUNCT = /[.!?:;]/;

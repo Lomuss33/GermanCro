@@ -109,7 +109,11 @@
         "enterHint": "zum Prüfen",
         "settings": "Einstellungen für nächste Runde",
         "switchPrompt": "Tauschen",
-        "switchPromptAria": "Obere und untere Übersetzung tauschen"
+        "switchPromptAria": "Obere und untere Übersetzung tauschen",
+        "listen": "Antwort anhören",
+        "listenTo": "{word} anhören",
+        "readAloud": "Vorlesen",
+        "readAloudHint": "Richtige Antworten vorlesen"
       },
       "session": {
         "finished": "Sitzung beendet",
@@ -190,6 +194,34 @@
         "5": "Fünf! Weiter so!",
         "7": "Perfekt!",
         "10": "Legende!"
+      },
+      "tray": {
+        "aria": "So gibst du die Antwort ein",
+        "keys": "Tastatur",
+        "tiles": "Antippen"
+      },
+      "today": {
+        "label": "heute richtig",
+        "days": {
+          "one": "Tag",
+          "few": "Tage",
+          "other": "Tage"
+        },
+        "aria": "Heute {count} von {goal} richtig. {row} {days} in Folge.",
+        "goal": "Tagesziel geschafft! 🎉"
+      },
+      "review": {
+        "title": "Wörter dieser Runde",
+        "missed": "noch üben",
+        "more": "{count} weitere zeigen",
+        "practise": "Fehler üben ({count})"
+      },
+      "packs": {
+        "aria": "Wörter für die Runde",
+        "everyday": "Alltag",
+        "job": "Beruf & IT",
+        "all": "Alles",
+        "everydayLong": "Alltagswörter"
       }
     },
     "grammar": {
@@ -973,7 +1005,9 @@
         "edgeDesktop": "... > Apps > Installieren",
         "chromeDesktop": "⋮ > Installieren",
         "firefoxDesktop": "Lesezeichen speichern"
-      }
+      },
+      "button": "App installieren",
+      "buttonShort": "App laden"
     },
     "onboarding": {
       "welcome": {
@@ -995,7 +1029,7 @@
         },
         "input": {
           "title": "Tippe die Übersetzung",
-          "body": "Gib die passende Übersetzung ein. Groß- und Kleinschreibung ist nicht wichtig."
+          "body": "Gib die passende Übersetzung ein. Groß- und Kleinschreibung ist nicht wichtig. Lieber ohne Tastatur? Wähle „Antippen“ und setze das Wort aus Buchstaben zusammen."
         },
         "feedback": {
           "title": "Verstehe das Feedback",
@@ -1195,7 +1229,11 @@
         "enterHint": "za provjeru",
         "settings": "Postavke sljedeće igre",
         "switchPrompt": "Zamijeni",
-        "switchPromptAria": "Zamijeni gornji i donji prijevod"
+        "switchPromptAria": "Zamijeni gornji i donji prijevod",
+        "listen": "Poslušaj odgovor",
+        "listenTo": "Poslušaj: {word}",
+        "readAloud": "Čitaj naglas",
+        "readAloudHint": "Čitaj točne odgovore naglas"
       },
       "session": {
         "finished": "Sesija završena",
@@ -1276,6 +1314,34 @@
         "5": "Pet! Samo tako!",
         "7": "Savršeno!",
         "10": "Legenda!"
+      },
+      "tray": {
+        "aria": "Kako upisuješ odgovor",
+        "keys": "Tipkovnica",
+        "tiles": "Slova"
+      },
+      "today": {
+        "label": "točno danas",
+        "days": {
+          "one": "dan",
+          "few": "dana",
+          "other": "dana"
+        },
+        "aria": "Danas {count} od {goal} točno. {row} {days} zaredom.",
+        "goal": "Dnevni cilj je ostvaren! 🎉"
+      },
+      "review": {
+        "title": "Riječi iz ove runde",
+        "missed": "još vježbati",
+        "more": "Prikaži još {count}",
+        "practise": "Vježbaj pogreške ({count})"
+      },
+      "packs": {
+        "aria": "Riječi za rundu",
+        "everyday": "Svakodnevno",
+        "job": "Posao i IT",
+        "all": "Sve",
+        "everydayLong": "Svakodnevne riječi"
       }
     },
     "grammar": {
@@ -2051,7 +2117,9 @@
         "edgeDesktop": "... > Apps > Instaliraj",
         "chromeDesktop": "⋮ > Instaliraj",
         "firefoxDesktop": "Spremi oznaku"
-      }
+      },
+      "button": "Instaliraj aplikaciju",
+      "buttonShort": "Uzmi app"
     },
     "onboarding": {
       "welcome": {
@@ -2073,7 +2141,7 @@
         },
         "input": {
           "title": "Upiši prijevod",
-          "body": "Upiši odgovarajući prijevod. Velika i mala slova nisu važna."
+          "body": "Upiši odgovarajući prijevod. Velika i mala slova nisu važna. Radije bez tipkovnice? Odaberi „Slova“ i složi riječ dodirom."
         },
         "feedback": {
           "title": "Razumij povratnu informaciju",
@@ -2273,7 +2341,11 @@
         "enterHint": "to check",
         "settings": "Next game settings",
         "switchPrompt": "Swap",
-        "switchPromptAria": "Swap the top and bottom translation"
+        "switchPromptAria": "Swap the top and bottom translation",
+        "listen": "Hear the answer",
+        "listenTo": "Hear {word}",
+        "readAloud": "Read aloud",
+        "readAloudHint": "Read right answers aloud"
       },
       "session": {
         "finished": "Session finished",
@@ -2354,6 +2426,34 @@
         "5": "Five! Keep going!",
         "7": "Perfect!",
         "10": "Legend!"
+      },
+      "tray": {
+        "aria": "How you enter the answer",
+        "keys": "Keyboard",
+        "tiles": "Tap letters"
+      },
+      "today": {
+        "label": "right today",
+        "days": {
+          "one": "day",
+          "few": "days",
+          "other": "days"
+        },
+        "aria": "{count} of {goal} right today. {row} {days} in a row.",
+        "goal": "Daily goal reached! 🎉"
+      },
+      "review": {
+        "title": "Words in this round",
+        "missed": "needs practice",
+        "more": "Show {count} more",
+        "practise": "Practise mistakes ({count})"
+      },
+      "packs": {
+        "aria": "Words for the round",
+        "everyday": "Everyday",
+        "job": "Work & IT",
+        "all": "All",
+        "everydayLong": "Everyday words"
       }
     },
     "grammar": {
@@ -3133,7 +3233,9 @@
         "edgeDesktop": "... > Apps > Install",
         "chromeDesktop": "⋮ > Install",
         "firefoxDesktop": "Save bookmark"
-      }
+      },
+      "button": "Install app",
+      "buttonShort": "Get app"
     },
     "onboarding": {
       "welcome": {
@@ -3155,7 +3257,7 @@
         },
         "input": {
           "title": "Type the translation",
-          "body": "Enter the matching translation. Capitalization does not matter."
+          "body": "Enter the matching translation. Capitalization does not matter. Rather not type? Choose “Tap letters” and build the word from tiles."
         },
         "feedback": {
           "title": "Read the feedback",

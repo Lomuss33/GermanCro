@@ -6,6 +6,7 @@ import {
 } from "../game/card-pool.js";
 import {
   createCategoryPanelController,
+  getRequestedSessionSize,
   resolveSessionSize,
   syncSessionSizeLabel,
 } from "../game/category-panel.js";
@@ -13,12 +14,13 @@ import { createAnswerGuideController } from "../game/answer-guide-ui.js";
 import {
   createGameInputController,
   focusAnswerInputWithoutScroll,
+  insertTextIntoAnswerInput,
 } from "../game/input-controller.js";
 import { createWeakCardTracker } from "../game/weak-cards.js";
 import { initVisualEffects } from "../ui/visual-effects.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { crossFade } from "../ui/cross-fade.js";
-import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-24-phone2";
+import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-24-learn1";
 import {
   animateStatsOnStart,
   renderRoundProgressBar,
@@ -42,14 +44,24 @@ import {
   createCardAuthoringController,
   loadSessionAuthoringCards,
 } from "../authoring/card-authoring.js";
-import { createFactsController } from "../facts/controller.js?v=2026-12-24-phone2";
-import { createReadingController } from "../reading/controller.js?v=2026-12-24-phone2";
+import { createFactsController } from "../facts/controller.js?v=2026-12-24-learn1";
+import { createReadingController } from "../reading/controller.js?v=2026-12-24-learn1";
+import { createAnswerTray } from "../game/answer-tray.js";
+import { createDailyProgress } from "../game/daily-progress.js";
+import { renderRoundReview } from "../game/round-review.js";
+import { easeCards, packOfTopics, topicsOfPack } from "../game/word-packs.js";
+import { createPrefs } from "../core/prefs.js";
+import { buzz } from "../ui/haptics.js";
+import { canSpeak, onVoicesChanged, speak } from "../ui/speech.js";
+import { createTodayStrip } from "../ui/today-strip.js";
+import { TOPIC_OPTIONS, SUBCATEGORY_OPTIONS } from "../../shared/card-schema.js";
 import { createCategoryToggleController } from "../game/category-toggle.js";
 import { renderSiteTitleLineContent } from "../ui/site-title.js";
 import {
   SESSION_SIZE,
   MAX_SESSION_SKIPS,
   AUTO_SUBMIT_DELAY_MS,
+  TILES_SUBMIT_DELAY_MS,
   EMERGENCY_FALLBACK_CARD,
   LEARNING_MODE_STORAGE_KEY,
   PROMPT_ORDER_STORAGE_KEY,
@@ -98,6 +110,7 @@ import {
   authorPanelEl,
   factsPanelEl,
   hintBtnEl,
+  sessionSizeSliderEl,
   finalCorrectEl,
   finalSkippedEl,
   finalStreakEl,
@@ -107,14 +120,14 @@ import { setLanguageFlagIcon } from "../ui/language-flags.js";
 import { LANGUAGE_SEQUENCE } from "../config/languages.js";
 import { DEFAULT_SUBCATEGORIES } from "../config/categories.js";
 import { createPretextBlockController } from "../layout/pretext.js";
-import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-24-phone2";
+import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-24-learn1";
 import { createFirstRunTour } from "../onboarding/first-run-tour.js?v=2026-12-17-pin3";
-import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-24-phone2";
-import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-24-phone2";
+import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-24-learn1";
+import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-24-learn1";
 import { initLanguageDockAutoHide } from "../ui/dock-autohide.js";
 import { initGuideTabGap } from "../ui/guide-tab-gap.js";
 import { initStillWhileMoving } from "../ui/still-while-moving.js";
-import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-24-phone2";
+import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-24-learn1";
 
 import {
   MODE_SCOPE_MAP,
@@ -140,9 +153,16 @@ let persistentCards = [];
 let sessionOnlyCards = [];
 const cardDuplicateIndex = createCardDuplicateIndex();
 const weakCardTracker = createWeakCardTracker();
-let selectedTopics = null;
+const prefs = createPrefs();
+const isListOf = (options) => (value) => value === null ||
+  (Array.isArray(value) && value.length > 0 && value.every((item) => options.includes(item)));
+const toSet = (list) => (list === null ? null : new Set(list));
+const savedList = (set) => (set === null ? null : [...set]);
+let selectedTopics = toSet(prefs.get("topics", savedList(topicsOfPack("everyday")), isListOf(TOPIC_OPTIONS)));
 let extendedRoundSize = false;
-let selectedSubcategories = new Set(DEFAULT_SUBCATEGORIES);
+let selectedSubcategories = toSet(prefs.get("wordTypes", savedList(DEFAULT_SUBCATEGORIES), isListOf(SUBCATEGORY_OPTIONS)));
+let answerMode = prefs.get("answerMode", "keys", ["keys", "tiles"]);
+let isReadingAloud = prefs.get("readAloud", false, [true, false]);
 let capabilities = { persistentSave: false };
 
 let sessionCards = [];
@@ -166,7 +186,8 @@ let pendingAdvanceTimer = 0;
 let pendingFinishAt = 0;
 let autoSubmitTimer = 0;
 let scoredCardEvents = new WeakSet();
-let difficulty = "easy";
+let missedCards = new Set();
+let difficulty = prefs.get("difficulty", "easy", ["easy", "medium", "hard"]);
 let previousTypedValue = "";
 let currentCardShownAt = 0;
 let learningMode = "de";
@@ -416,7 +437,135 @@ function getScopeLabel(scope) {
 const answerGuideController = createAnswerGuideController({
   translate: t,
   getDifficulty: () => difficulty,
+  onRender: (target, typed) => answerTray.update(target, typed),
 });
+
+const answerTray = createAnswerTray({
+  root: document.getElementById("answerTray"),
+  input: inputEl,
+  translate: t,
+  getLanguage: getTargetLanguage,
+  getDifficulty: () => difficulty,
+  getMode: () => answerMode,
+  setMode: (mode) => {
+    answerMode = mode;
+    prefs.set("answerMode", mode);
+  },
+  insertText: (text) => {
+    focusAnswerInputWithoutScroll();
+    insertTextIntoAnswerInput(text);
+  },
+  setAnswer: (value) => {
+    inputEl.value = value;
+    inputEl.className = "";
+    inputEl.dispatchEvent(new window.Event("input", { bubbles: true }));
+  },
+  onStuck: () => recordMistake(sessionCards[sessionIndex]),
+});
+
+// ── Right answers per day, from the typing round and the quiz ──────────
+const dailyProgress = createDailyProgress();
+const todayStrip = createTodayStrip({
+  root: document.getElementById("todayStrip"),
+  translate: t,
+  getLocaleTag: () => t("meta.htmlLang"),
+});
+
+function countRightAnswer() {
+  const state = dailyProgress.add();
+  todayStrip.render(state);
+  if (state.reachedGoal) {
+    buzz("goal");
+    showToast(t("messages.today.goal"));
+  }
+}
+window.addEventListener("germancro:right-answer", countRightAnswer);
+// A page left open overnight starts the new day when it is looked at again.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && hasBootstrappedApp) todayStrip.render(dailyProgress.snapshot());
+});
+
+// ── Listening ──────────────────────────────────────────────────────────
+const answerListenBtnEl = document.getElementById("answerListenBtn");
+const readAloudBtnEl = document.getElementById("readAloudBtn");
+
+function renderListening() {
+  const isPossible = canSpeak(getTargetLanguage());
+  const label = t("messages.actions.listen");
+  answerListenBtnEl.hidden = !isPossible;
+  answerListenBtnEl.setAttribute("aria-label", label);
+  answerListenBtnEl.title = label;
+  readAloudBtnEl.hidden = !isPossible;
+  readAloudBtnEl.querySelector(".visual-effects-title").textContent = t("messages.actions.readAloud");
+  readAloudBtnEl.setAttribute("aria-label", t("messages.actions.readAloudHint"));
+  readAloudBtnEl.title = t("messages.actions.readAloudHint");
+  readAloudBtnEl.setAttribute("aria-pressed", String(isReadingAloud));
+}
+onVoicesChanged(() => {
+  if (hasBootstrappedApp) renderListening();
+});
+
+function speakWord(word, button) {
+  const utterance = speak(word, getTargetLanguage());
+  if (!utterance || !button) return;
+  button.classList.add("is-speaking");
+  const stop = () => button.classList.remove("is-speaking");
+  utterance.addEventListener("end", stop);
+  utterance.addEventListener("error", stop);
+}
+answerListenBtnEl.addEventListener("click", () => {
+  if (hasActivePlayableCard()) speakWord(getTargetValue(sessionCards[sessionIndex]), answerListenBtnEl);
+});
+readAloudBtnEl.addEventListener("click", () => {
+  isReadingAloud = !isReadingAloud;
+  prefs.set("readAloud", isReadingAloud);
+  renderListening();
+  // The switch answers with the voice itself.
+  if (isReadingAloud) speakWord(t(`messages.languageNames.${getTargetLanguage()}`));
+});
+
+// ── Ready-made word packs ──────────────────────────────────────────────
+const wordPacksEl = document.getElementById("wordPacks");
+
+function renderWordPacks() {
+  const active = packOfTopics(selectedTopics);
+  wordPacksEl.setAttribute("aria-label", t("messages.packs.aria"));
+  wordPacksEl.dataset.label = active === "everyday" ? t("messages.packs.everydayLong") : active === "job" ? t("messages.packs.job") : "";
+  wordPacksEl.querySelectorAll("[data-pack]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.pack === active));
+    button.querySelector(".word-pack-label").textContent = t(`messages.packs.${button.dataset.pack}`);
+  });
+}
+wordPacksEl.addEventListener("click", (event) => {
+  const pack = event.target.closest("[data-pack]")?.dataset.pack;
+  if (!pack || pack === packOfTopics(selectedTopics)) return;
+  buzz("tap");
+  setTopics(topicsOfPack(pack));
+  categoryPanelController.buildTopicPanel();
+});
+
+function setTopics(topics) {
+  selectedTopics = topics;
+  prefs.set("topics", savedList(topics));
+  redealFreshRound();
+}
+
+function dealCards(pool, count) {
+  return weakCardTracker.selectSessionCards(
+    easeCards(pool, difficulty, count, (card) => getTargetValue(card).length), count);
+}
+
+// Settings belong to the next round. A round nobody has started yet is that
+// round, so it follows at once; a running one is left alone.
+function redealFreshRound(size = getRequestedSessionSize()) {
+  if (!sessionCards.length || sessionIndex > 0 || roundTimerStarted || totalAttempts || skippedCount || isSessionEndVisible()) return;
+  const pool = getRenderablePool(getPool());
+  if (!pool.length) return;
+  sessionCards = dealCards(pool, size);
+  resetSessionProgress();
+  updateStats();
+  loadCard({ focusInput: false });
+}
 
 const installGuideController = createInstallGuideController({
   translate: t,
@@ -429,11 +578,16 @@ const categoryPanelController = createCategoryPanelController({
   getTopicLabel,
   getSubcategoryLabel,
   getSelectedTopics: () => selectedTopics,
-  setSelectedTopics: (nextTopics) => { selectedTopics = nextTopics; },
+  setSelectedTopics: setTopics,
   getSelectedSubcategories: () => selectedSubcategories,
-  setSelectedSubcategories: (nextSubcategories) => { selectedSubcategories = nextSubcategories; },
+  setSelectedSubcategories: (nextSubcategories) => {
+    selectedSubcategories = nextSubcategories;
+    prefs.set("wordTypes", savedList(nextSubcategories));
+    redealFreshRound();
+  },
   getExtendedRoundSize: () => extendedRoundSize,
   getPool,
+  onBuilt: renderWordPacks,
 });
 
 function hasDuplicate(card) {
@@ -534,7 +688,7 @@ function scheduleAutoSubmit(target, card) {
     if (sessionCards[sessionIndex] === card && isExactTypedMatch(target, inputEl.value)) {
       submitCurrentAnswer();
     }
-  }, AUTO_SUBMIT_DELAY_MS);
+  }, answerMode === "tiles" ? TILES_SUBMIT_DELAY_MS : AUTO_SUBMIT_DELAY_MS);
 }
 
 function saveCurrentCardState() {
@@ -599,6 +753,7 @@ function skipCurrentCard() {
   skippedCount += 1;
   sessionSkipsUsed += 1;
   sessionSkippedCards.add(card);
+  missedCards.add(card);
   incrementCardSkipCount(card);
   weakCardTracker.recordMistake(card, 1);
   streak = 0;
@@ -689,6 +844,10 @@ function renderStaticUi() {
     visualEffects,
     firstRunTour,
   });
+  renderWordPacks();
+  answerTray.refresh();
+  renderListening();
+  todayStrip.render(dailyProgress.snapshot());
 }
 
 // A new language redraws the open page at once. The two hidden ones follow
@@ -788,7 +947,7 @@ function togglePromptOrder() {
 }
 
 async function loadLocales() {
-  return fetchJson("locales.json?v=2026-12-24-phone2", null);
+  return fetchJson("locales.json?v=2026-12-24-learn1", null);
 }
 
 function getPool() {
@@ -866,8 +1025,11 @@ function submitCurrentAnswer({ finishNow = false } = {}) {
           bestStreak = streak;
         }
         countsTowardStreak = true;
+        countRightAnswer();
       }
     }
+    buzz("right");
+    if (isReadingAloud) speak(target, getTargetLanguage());
     // A clean answer on a running streak gets the full-spectrum burst; a
     // corrected answer still gets a (smaller) green confirmation.
     showFeedbackBurst("success", countsTowardStreak && streak >= 3);
@@ -900,13 +1062,19 @@ function submitCurrentAnswer({ finishNow = false } = {}) {
   }
 
   showFeedbackBurst("error", false);
-  if (!scoreAlreadyRecorded) {
+  inputEl.className = "wrong";
+  recordMistake(card);
+}
+
+function recordMistake(card) {
+  if (!scoredCardEvents.has(card)) {
     scoredCardEvents.add(card);
+    missedCards.add(card);
     totalAttempts += 1;
     streak = 0;
     weakCardTracker.recordMistake(card, 2);
   }
-  inputEl.className = "wrong";
+  buzz("wrong");
   forceCorrection = true;
   updateStats({ event: "error" });
 }
@@ -1009,6 +1177,7 @@ function resetSessionProgress() {
   cardStateByCard = new WeakMap();
   cancelPendingCardAdvance();
   scoredCardEvents = new WeakSet();
+  missedCards = new Set();
   renderRoundProgress({ reset: true });
 }
 
@@ -1060,7 +1229,7 @@ async function recoverPlayableSession(reason = "unknown", requestedSize = SESSIO
       return false;
     }
 
-    sessionCards = weakCardTracker.selectSessionCards(renderablePool, nextSessionSize);
+    sessionCards = dealCards(renderablePool, nextSessionSize);
     resetSessionProgress();
     updateStats();
     loadCard({ allowRecovery: false });
@@ -1109,7 +1278,7 @@ async function startSession(size) {
   const count = resolveSessionSize(size);
 
   if (renderablePool.length) {
-    sessionCards = weakCardTracker.selectSessionCards(renderablePool, count);
+    sessionCards = dealCards(renderablePool, count);
     resetSessionProgress();
     updateStats();
     loadCard();
@@ -1121,6 +1290,39 @@ async function startSession(size) {
 
   scrollToActivity("typing");
 }
+
+const practiseMissedBtnEl = document.getElementById("practiseMissedBtn");
+
+function renderReview() {
+  const [first, second] = getPromptLanguages();
+  const cards = [...missedCards].filter((card) => !sessionCards.includes(card)).concat(sessionCards)
+    .filter((card) => isRenderableCard(card));
+  renderRoundReview(document.getElementById("roundReview"), {
+    cards,
+    missed: missedCards,
+    language: getTargetLanguage(),
+    languages: [first, second],
+    getValue: getCardValue,
+    canSpeak: canSpeak(getTargetLanguage()),
+    speak: (word) => speakWord(word),
+    translate: t,
+  });
+  practiseMissedBtnEl.hidden = !missedCards.size;
+  practiseMissedBtnEl.textContent = t("messages.review.practise", { count: missedCards.size });
+}
+
+// The missed words again, as a round of their own.
+practiseMissedBtnEl.addEventListener("click", () => {
+  const cards = [...missedCards].filter((card) => isRenderableCard(card));
+  if (!cards.length) return;
+  window.dispatchEvent(new window.Event("germancro:session-start"));
+  sessionCards = shuffle(cards);
+  resetSessionProgress();
+  updateStats();
+  loadCard();
+  animateStatsOnStart();
+  scrollToActivity("typing");
+});
 
 function loadCard(options = {}) {
   const { focusInput = true, allowRecovery = true, restoreState = null } = options;
@@ -1370,6 +1572,7 @@ function showSessionEnd() {
   if (finalSkippedEl) finalSkippedEl.textContent = String(skippedCount);
   if (finalStreakEl) finalStreakEl.textContent = String(bestStreak);
   if (finalWpmEl) finalWpmEl.textContent = wpmText;
+  renderReview();
   document.getElementById("finalDetails").textContent =
     t("messages.session.finalDetails", {
       correct: totalCorrect,
@@ -1428,13 +1631,26 @@ const gameInputController = createGameInputController({
   },
   startSession,
   triggerEnterTimeBurst,
-  setDifficulty: (nextDifficulty) => { difficulty = nextDifficulty; },
+  setDifficulty: (nextDifficulty) => {
+    difficulty = nextDifficulty;
+    prefs.set("difficulty", nextDifficulty);
+    redealFreshRound();
+  },
+  onRoundSizeChange: (size) => {
+    prefs.set("roundSize", size);
+    redealFreshRound(size);
+  },
 });
 
 let visualEffects = null;
 
 async function initApp() {
   updateSearchLinks(null);
+  const roundSize = prefs.get("roundSize", SESSION_SIZE, Number.isInteger);
+  if (sessionSizeSliderEl) sessionSizeSliderEl.value = String(Math.min(50, Math.max(5, roundSize)));
+  document.querySelectorAll(".difficulty-panel button").forEach((button) => {
+    button.classList.toggle("active", button.dataset.diff === difficulty);
+  });
   syncSessionSizeLabel();
   learningMode = loadLearningMode();
   isPromptOrderSwapped = loadPromptOrderPreference();
@@ -1492,7 +1708,7 @@ async function initApp() {
   // iOS Safari only applies :active (the shared button press styles in
   // button-states.css) once the page listens for touches.
   document.addEventListener("touchstart", () => {}, { passive: true });
-  await recoverPlayableSession("init-app", SESSION_SIZE);
+  await recoverPlayableSession("init-app", getRequestedSessionSize());
   if (onboardingPending) {
     firstRunTour?.open();
   }

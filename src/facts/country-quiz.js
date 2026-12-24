@@ -8,6 +8,7 @@
 // five-step track, keycaps 1–3, sparks for right answers, a shake for wrong.
 
 import { fitTexts } from "../ui/fit-text.js";
+import { buzz } from "../ui/haptics.js";
 import { COUNTRY_NOTABLE_PEOPLE } from "./notable-people.js";
 import { STATE_NOTABLE_PEOPLE } from "./config.js";
 import { isNonEmptyFactValue } from "./localization.js";
@@ -1445,7 +1446,9 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     round.bestStreak = Math.max(round.bestStreak, run);
     settle(question);
     const picked = rootEl.querySelector(`.fq-option[data-id="${cssQuote(id)}"]`);
+    buzz(right ? "right" : "wrong");
     if (right) {
+      window.dispatchEvent(new window.Event("germancro:right-answer"));
       burstFrom(picked, run >= 3 ? BURST_BIG : BURST_RIGHT, false);
       if (run >= 3) {
         streakPop(run);

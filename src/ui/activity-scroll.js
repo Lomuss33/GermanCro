@@ -1,5 +1,5 @@
 import { prefersReducedEffects } from "./effects-preference.js";
-import { readPageScrollY, suspendPageScrollAssist } from "./page-scroll-assist.js?v=2026-12-24-phone2";
+import { readPageScrollY, suspendPageScrollAssist } from "./page-scroll-assist.js?v=2026-12-24-learn1";
 
 // Keep the full card at the top when it fits. On short viewports, reveal as
 // much of the lower card as possible without scrolling its prompt offscreen.

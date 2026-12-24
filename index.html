@@ -42,9 +42,9 @@
   .app-loader { position: fixed; inset: 0; z-index: 30; background: #000; }
   .app-loader > * { opacity: 0; }
 </style>
-  <link rel="stylesheet" href="style.css?v=2026-12-24-phone2">
+  <link rel="stylesheet" href="style.css?v=2026-12-24-learn1">
     <link rel="stylesheet" href="onboarding.css?v=2026-12-17-pin3">
-    <link rel="stylesheet" href="color-polish.css?v=2026-12-24-phone2">
+    <link rel="stylesheet" href="color-polish.css?v=2026-12-24-learn1">
     <link rel="stylesheet" href="interaction-lock.css?v=2026-09-26-people-contract2">
 </head>
 <body>
@@ -223,6 +223,7 @@
     <div class="input-shell" data-onboarding-target="answer-input">
       <span class="input-flag" aria-hidden="true"><img class="language-flag-icon language-flag-icon--de" src="https://flagcdn.com/de.svg" alt="" decoding="async" aria-hidden="true"></span>
       <input id="answer" type="text" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-keyshortcuts="Enter" placeholder="Antwort eingeben..." aria-controls="answerGuide" aria-describedby="answerGuideStatus answerGuideNote" />
+      <button class="listen-btn answer-listen" id="answerListenBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" fill="currentColor"/><path class="speaker-wave" d="M16 9a4.2 4.2 0 0 1 0 6"/><path class="speaker-wave" d="M18.7 6.2a8.2 8.2 0 0 1 0 11.6"/></svg></button>
       <div class="answer-terminal-status-row" id="answerTerminalStatusRow" aria-hidden="true">
         <div class="answer-terminal-status-badge" id="answerTerminalStatus"></div>
       </div>
@@ -246,6 +247,14 @@
         </div>
       </div>
     </div>
+    <div class="answer-tray" id="answerTray" data-mode="keys">
+      <div class="tray-modes" role="group">
+        <button class="tray-mode" data-mode="keys" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6h19v12h-19z"/><path d="M6 9.7h1.5M10 9.7h1.5M14 9.7h1.5M18 9.7h.5M7.5 14.5h9" stroke-linecap="square"/></svg><span class="tray-mode-label">Tastatur</span></button>
+        <button class="tray-mode" data-mode="tiles" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3z"/><path d="M13 13h8v8h-8z" fill="currentColor"/></svg><span class="tray-mode-label">Antippen</span></button>
+      </div>
+      <div class="tray-letters" role="group"></div>
+      <div class="tray-tiles" hidden></div>
+    </div>
     <div class="feedback-burst" id="feedbackBurst" aria-hidden="true"></div>
     <div class="combo-pop" id="comboPop" role="status" aria-live="polite"></div>
   </div>
@@ -264,7 +273,13 @@
       <div class="session-end-metric session-end-metric-time" role="listitem"><span id="finalTimeLabel">Time</span><strong id="finalTime"></strong></div>
     </div>
     <div class="session-end-details visually-hidden" id="finalDetails"></div>
+    <section class="round-review" id="roundReview" aria-labelledby="roundReviewTitle" hidden>
+      <h3 class="round-review-title" id="roundReviewTitle"></h3>
+      <ul class="round-review-list"></ul>
+      <button class="round-review-more" type="button" hidden></button>
+    </section>
     <div class="session-end-actions">
+      <button class="practise-btn" id="practiseMissedBtn" type="button" hidden></button>
       <button class="session-settings-btn" id="sessionSettingsBtn" type="button">Settings</button>
       <button class="restart-btn" id="restartBtn" type="button">Neue Runde</button>
     </div>
@@ -282,6 +297,15 @@
 </div>
 
 <div class="cat-panel" id="catPanel">
+  <section class="today-strip" id="todayStrip" role="group">
+    <div class="today-main" aria-hidden="true">
+      <span class="today-figure"><span class="today-count">0</span><span class="today-goal">/20</span></span>
+      <span class="today-label"></span>
+    </div>
+    <div class="today-week" aria-hidden="true"></div>
+    <div class="today-row" aria-hidden="true"><span class="today-flame">&#128293;</span><span class="today-row-count">0</span><span class="today-row-label"></span></div>
+    <div class="today-bar" aria-hidden="true"></div>
+  </section>
   <div class="cat-panel-head">
     <div class="cat-panel-title" id="settingsPanelTitle"><span id="settingsPanelTitleText">Settings</span></div>
   </div>
@@ -313,6 +337,11 @@
     </button>
     <button class="tutorial-replay-btn" id="tutorialReplayBtn" type="button">Tutorial</button>
   </div>
+  <div class="word-packs" id="wordPacks" role="group">
+    <button data-pack="everyday" type="button"><span class="word-pack-icon" aria-hidden="true">&#127968;</span><span class="word-pack-label">Alltag</span></button>
+    <button data-pack="job" type="button"><span class="word-pack-icon" aria-hidden="true">&#128188;</span><span class="word-pack-label">Beruf &amp; IT</span></button>
+    <button data-pack="all" type="button"><span class="word-pack-icon" aria-hidden="true">&#127757;</span><span class="word-pack-label">Alles</span></button>
+  </div>
   <button class="cat-select-toggle" id="catSelectToggle" type="button" aria-expanded="false" aria-controls="categorySelection" data-onboarding-target="category-preview">
     <span class="cat-select-toggle-grid" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
     <span class="cat-select-toggle-copy">
@@ -330,8 +359,12 @@
     </section>
   </section>
   <div class="cat-panel-bottom-actions">
-    <button class="visual-effects-btn" id="visualEffectsBtn" type="button" aria-pressed="false">
+    <button class="visual-effects-btn" id="visualEffectsBtn" type="button" aria-pressed="true">
       <span class="visual-effects-title">Effekte</span>
+      <span class="visual-effects-switch" aria-hidden="true"><span></span></span>
+    </button>
+    <button class="visual-effects-btn read-aloud-btn" id="readAloudBtn" type="button" aria-pressed="false" hidden>
+      <span class="visual-effects-title">Vorlesen</span>
       <span class="visual-effects-switch" aria-hidden="true"><span></span></span>
     </button>
     <button class="author-toggle-btn" id="authorToggleBtn" type="button" aria-expanded="false">Neue Karten</button>
@@ -431,6 +464,6 @@
   <div class="site-footer-title" id="siteFooterTitle" aria-hidden="true"><span class="site-title-letter band-1" data-letter="G">G</span><span class="site-title-letter band-1" data-letter="e">e</span><span class="site-title-letter band-1" data-letter="r">r</span><span class="site-title-letter band-2" data-letter="M">M</span><span class="site-title-letter band-2" data-letter="a">a</span><span class="site-title-letter band-2" data-letter="n">n</span><span class="site-title-letter band-3" data-letter="C">C</span><span class="site-title-letter band-3" data-letter="r">r</span><span class="site-title-letter band-3" data-letter="o">o</span></div>
 </footer>
 
-  <script type="module" src="app.js?v=2026-12-24-phone2"></script>
+  <script type="module" src="app.js?v=2026-12-24-learn1"></script>
 </body>
 </html>

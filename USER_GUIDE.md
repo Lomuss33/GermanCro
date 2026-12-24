@@ -12,13 +12,32 @@ The main card is the central learning area.
 - Answer field: where you type the German answer
 - Character grid: shows the target answer letter by letter while you type
 
+## Keyboard or tiles
+
+The row under the answer guide chooses how to answer. The choice is remembered.
+
+- `Tastatur` / `Keyboard` / `Tipkovnica`: type the word. Beside it are the letters many keyboards lack (ä ö ü ß, č ć đ š ž).
+- `Antippen` / `Tap letters` / `Slova`: build the word from tiles. German articles are a choice of der, die and das. A wrong tile only shakes; the third one counts as a mistake and lights up the right tile.
+
+## Listening
+
+The loudspeaker in the answer field reads the answer aloud with a voice of the device. `Vorlesen` in the settings reads every right answer. Both are hidden when the device has no voice for the language.
+
+## Today
+
+The line above the settings counts right answers today (typing and countries quiz), marks the days of this week and counts the days in a row. The daily goal is 20. Everything stays on the device.
+
+## After a round
+
+All words of the round are listed, missed ones first. `Fehler üben` starts a round with just the missed and skipped words.
+
 ## Difficulty buttons
 
 The difficulty buttons change how much of the answer is visible.
 
 - `Hard`: no starting letters
 - `Medium`: first letter of each word
-- `Easy`: first three letters of each word
+- `Easy`: first three letters of each word, and mostly short words
 
 They do not change the card data itself.
 
@@ -37,6 +56,7 @@ The skip button moves the current card to later in the same round.
 
 The settings area below the main card controls session setup.
 
+- Word packs: everyday words (the default), work and IT, or everything
 - Topic buttons: filter the pool by top-level topic
 - `All topics`: uses every available topic together
 - Session-size slider: sets how many cards the next session uses
@@ -44,8 +64,9 @@ The settings area below the main card controls session setup.
 
 Important behavior:
 
-- topic changes do not restart the current session automatically
-- start a new session after changing the topic filter or session size
+- a round that has not been started yet follows every change at once
+- a running round is left alone; the change counts from the next one
+- difficulty, words and round size are remembered for the next visit
 
 ## Search links
 

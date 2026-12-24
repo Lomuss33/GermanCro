@@ -37,8 +37,9 @@ export function createCategoryToggleController({ translate }) {
   function renderSummary() {
     if (!summaryEl) return;
     const classes = describe(ALL_CLASSES, "#subcategoryButtons button", ".subcategory-btn-label");
-    const topics = describe(ALL_TOPICS, "#catButtons .cat-btn", ".cat-btn-label");
-    summaryEl.textContent = [classes, topics].filter(Boolean).join(" · ");
+    // A ready-made pack goes by its own name instead of eight topics.
+    const topics = document.getElementById("wordPacks")?.dataset.label || describe(ALL_TOPICS, "#catButtons .cat-btn", ".cat-btn-label");
+    summaryEl.textContent = [topics, classes].filter(Boolean).join(" · ");
   }
 
   function render() {

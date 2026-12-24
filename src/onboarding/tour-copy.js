@@ -356,7 +356,7 @@ export function setupPrimaryButtonContent(elements) {
         || (topicButtons.length > 0 && topicButtons.every((button) => button.classList.contains("active")))
         ? topicsAllButton
         : null;
-      const allTopicsLabel = allTopicsButton?.querySelector(".cat-btn-label")?.textContent?.trim() || "";
+      const allTopicsLabel = document.getElementById("wordPacks")?.dataset.label || allTopicsButton?.querySelector(".cat-btn-label")?.textContent?.trim() || "";
       topics = allTopicsLabel
         ? [{ label: allTopicsLabel }]
         : topicButtons
