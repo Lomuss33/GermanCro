@@ -582,14 +582,21 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
       const flagWidth = flagWrap.getBoundingClientRect().width;
       const columnGap = Number.parseFloat(nameStyle.columnGap) || 0;
       const sideWidth = (nameEl.clientWidth - horizontalPadding - flagWidth - columnGap * 2) / 2;
-      const showFullName = sideWidth >= titleWidth + 8;
+      // Phones: the name stands once and whole beside the flag instead of
+      // being repeated or cut in two by it.
+      const showOnce = window.innerWidth <= 700;
+      const showFullName = !showOnce && sideWidth >= titleWidth + 8;
       const splitTextWidth = Math.max(leftWidth, rightWidth);
       const splitFontSize = Math.min(maxFontSize, maxFontSize * Math.max(0, sideWidth - 4) / Math.max(1, splitTextWidth));
 
+      const onceWidth = nameEl.clientWidth - horizontalPadding - flagWidth - columnGap;
+      const onceFontSize = Math.max(16, Math.min(maxFontSize, maxFontSize * Math.max(0, onceWidth - 4) / Math.max(1, titleWidth)));
+
       nameEl.classList.toggle("is-full-name-sides", showFullName);
-      nameEl.style.setProperty("--facts-title-half-size", `${showFullName ? maxFontSize : splitFontSize}px`);
-      leftTitleEl.textContent = showFullName ? title : leftTitle;
-      rightTitleEl.textContent = showFullName ? title : rightTitle;
+      nameEl.classList.toggle("is-name-once", showOnce);
+      nameEl.style.setProperty("--facts-title-half-size", `${showFullName ? maxFontSize : showOnce ? onceFontSize : splitFontSize}px`);
+      leftTitleEl.textContent = showFullName ? title : showOnce ? "" : leftTitle;
+      rightTitleEl.textContent = showFullName || showOnce ? title : rightTitle;
     };
 
     if (typeof ResizeObserver === "function") {

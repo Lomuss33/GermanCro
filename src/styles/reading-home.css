@@ -56,6 +56,9 @@ body #readingPanel .reading-ideas-wrap::before {
   border-left: 1px solid rgba(var(--rd-accent-rgb, var(--v-accent-rgb, 255, 206, 0)), .5);
 }
 
+/* Below search results the topics no longer hang from the field. */
+body #readingPanel .reading-ideas-wrap.is-below-results::before { content: none; }
+
 /* The tiles keep their own rhythm inside the panel. */
 body #readingPanel .reading-ideas-wrap .reading-ideas:not(#_):not(#_) {
   margin: 0;

@@ -68,6 +68,13 @@ body[data-page="quiz"] :is(#factsPanel, .fq-card.is-result .fq-result):not(#_):n
     text-align: center;
   }
 
+  /* Always two rows: what to read above, the whole article below. */
+  body #readingPanel .reading-toolbar > .reading-mode-toggle:not(#_):not(#_):not(#_):not(#_):not(#_),
+  body #readingPanel .reading-toolbar .reading-mode-label:not(#_):not(#_) { color: #fff !important; opacity: 1; }
+  body #readingPanel .reading-toolbar > .reading-toggle-all:not(#_):not(#_):not(#_):not(#_):not(#_) { flex-basis: 45%; }
+  body #readingPanel .reading-toolbar > .reading-tutorial-btn:not(#_):not(#_):not(#_):not(#_):not(#_) { flex-basis: 30%; }
+  body #readingPanel .reading-stat-label:not(#_) { color: #fff; }
+
   /* Contrast and Tutorial close the search home as one pair. */
   body #readingPanel > :is(.reading-mode-toggle, .reading-tutorial-btn):not(#_):not(#_):not(#_):not(#_) {
     display: inline-flex;
@@ -122,6 +129,28 @@ body[data-page="quiz"] :is(#factsPanel, .fq-card.is-result .fq-result):not(#_):n
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+
+  /* Country buttons are tall enough for a thumb; the gaps shrink instead. */
+  body.layout-phone-portrait .facts-panel #statePicker:not(#_) { gap: 5px; }
+  body.layout-phone-portrait .facts-panel #statePicker .state-picker-btn.has-flag:not(#_):not(#_) {
+    --btn-h: 38px;
+    --flag-w: min(calc(30px * var(--flag-ar, 1.5)), 42%);
+  }
+
+  /* Flag and name as one centred pair. */
+  body .facts-panel .facts-view-name.is-name-once:not(#_) {
+    display: flex;
+    justify-content: center;
+  }
+  body .facts-panel .facts-view-name.is-name-once:not(#_) > .facts-flag-wrap {
+    flex: none;
+    width: var(--facts-title-flag-slot);
+  }
+  body .facts-panel .facts-title-link:not(#_):not(#_):not(#_) {
+    min-height: 36px;
+    padding-inline: 14px;
+    box-sizing: border-box;
   }
 
   /* Facts sit two to a row; long values keep the full width. */
@@ -258,11 +287,38 @@ body[data-page="quiz"] :is(#factsPanel, .fq-card.is-result .fq-result):not(#_):n
 
   body[data-page="quiz"] #factsPanel .facts-mode-toggle.is-blind:not(#_):not(#_):not(#_) { flex-direction: column-reverse; }
 
+  /* The article controls keep their words and drop the small pictures. */
+  body #readingPanel .reading-toolbar > button:not(#_):not(#_):not(#_):not(#_):not(#_) { padding-inline: 4px; letter-spacing: 0; }
+  body #readingPanel .reading-toolbar .reading-mode-icon:not(#_) { display: none; }
+
   body #readingPanel .reading-search-btn:not(#_):not(#_):not(#_):not(#_) { padding-inline: 14px; }
 
   body[data-page="quiz"] #factsContent .fq-set-field:not(#_) .fq-set-label {
     font-size: 10.5px;
     letter-spacing: .02em;
     overflow-wrap: normal;
+  }
+}
+
+/* A phone on its side: the explanations go, the countries come into view. */
+@media (max-height: 500px) and (min-width: 701px) {
+  body #factsPanel :is(.facts-intro-description, .facts-mode-toggle-hint):not(#_):not(#_) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  body[data-page="quiz"] #factsPanel > .facts-intro:not(#_):not(#_) {
+    margin-bottom: 4px;
+    padding-block: 2px 0;
+  }
+
+  body[data-page="quiz"] #factsPanel .facts-intro-modes:not(#_):not(#_) {
+    margin-top: 4px;
+    padding-block: 0;
   }
 }

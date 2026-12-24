@@ -5,7 +5,7 @@
 import { readingPanelEl } from "../ui/dom.js";
 import { LANGUAGE_FLAG_SOURCES } from "../ui/language-flags.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
-import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-23-calm1";
+import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-24-phone1";
 import { analyzeSentence, describeWord, notesForRange, splitCompound } from "./grammar.js";
 import { createLexicon } from "./lexicon.js";
 import { fetchArticle, lookupWiktionary, searchWikipedia, translateText, wikipediaHost } from "./sources.js";
@@ -229,7 +229,20 @@ export function createReadingController({ getLocale, getCards }) {
     form.append(label, input, submit);
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      // On a phone the keyboard would cover the results.
+      if (window.matchMedia?.("(pointer: coarse)").matches) input.blur();
       runSearch(input.value);
+    });
+    // An emptied field puts the page back to its topics.
+    input.addEventListener("input", () => {
+      if (input.value || !query) return;
+      requestToken += 1;
+      query = "";
+      results = [];
+      recommendations = [];
+      status = "";
+      loadingTitle = "";
+      render({ keepFocus: true });
     });
 
     // Suggestions as a connected dropdown: the tiles hang off the search
@@ -1182,7 +1195,11 @@ export function createReadingController({ getLocale, getCards }) {
       // The suggestions hang directly off the field as its dropdown; the
       // results and recommendations follow, then the contrast switch and the
       // Tutorial button.
-      children.push(form, ideasPanel, renderResults(), buildContrastToggle(copy()), tutorialButton());
+      // What was searched for comes first; the topics move below it.
+      const found = renderResults();
+      const hasAnswer = Boolean(query && found.childElementCount);
+      ideasPanel.classList.toggle("is-below-results", hasAnswer);
+      children.push(form, ...(hasAnswer ? [found, ideasPanel] : [ideasPanel, found]), buildContrastToggle(copy()), tutorialButton());
     }
     panel.replaceChildren(...children);
     // A simple, modern view enter: the new view fades and slides in by a
