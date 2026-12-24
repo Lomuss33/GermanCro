@@ -5,7 +5,7 @@
 
 :root { --sheet: linear-gradient(#000, #000); }
 
-body[data-page] :is(#mainCard, #catPanel, #readingPanel, #searchPanel):not(#_):not(#_):not(#_):not(#_),
+body[data-page] :is(#mainCard, #catPanel, #authorPanel, #readingPanel, #searchPanel):not(#_):not(#_):not(#_):not(#_),
 body[data-page]:not(.has-promoted-onboarding-title):not(:has(#onboardingDialog.is-card-start.is-welcome[open])) #searchToolsPanel:not(#_):not(#_):not(#_):not(#_),
 body[data-page] #factsPanel :is(.facts-intro, .facts-controls, .facts-title-bar, #factsContent):not(#_):not(#_):not(#_):not(#_) {
   background: var(--sheet) !important;
@@ -70,3 +70,6 @@ body #mainCard #categoryBadge :is(.category-badge-main, .category-badge-meta):no
   color: color-mix(in srgb, var(--category-color, #fff) 55%, #fff) !important;
 }
 body #readingPanel .reading-mode-toggle.is-contrast:not(#_):not(#_):not(#_):not(#_):not(#_) { color: #fff !important; }
+
+/* The buttons of the new-card form speak as loudly as the others. */
+body #authorPanel .author-actions > button:not(#_) { font-size: 13px; }

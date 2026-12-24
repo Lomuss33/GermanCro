@@ -153,6 +153,26 @@ body[data-page="quiz"] :is(#factsPanel, .fq-card.is-result .fq-result):not(#_):n
     box-sizing: border-box;
   }
 
+  /* ── Word types, topics and new cards: words large enough to read ──── */
+  body #catPanel .category-selection #subcategoryButtons .subcategory-btn-label:not(#_):not(#_) { font-size: 12px; }
+  body #catPanel .category-selection .cat-btn-label:not(#_):not(#_) { font-size: 11.5px; }
+
+  body #authorPanel .author-field > span:not(#_) { font-size: 11.5px; }
+  /* 16px keeps iPhones from zooming into the field. */
+  body #authorPanel .author-field :is(input, select):not(#_) { font-size: 16px; }
+  body #authorPanel .author-actions > button:not(#_):not(#_) {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  body #authorPanel .author-status:not(#_) { font-size: 12px; line-height: 1.4; }
+
+  /* Fact labels step clear of the picture in their corner. */
+  body .facts-panel #factsContent .facts-grid > .facts-card:not(.facts-card--wide) .facts-card-label:not(#_):not(#_) {
+    padding-inline: 14px;
+    font-size: 10px !important;
+    letter-spacing: 0 !important;
+  }
+
   /* Facts sit two to a row; long values keep the full width. */
   body .facts-panel #factsContent .facts-view > .facts-grid:not(#_):not(#_) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -268,9 +288,8 @@ body[data-page="quiz"] :is(#factsPanel, .fq-card.is-result .fq-result):not(#_):n
     letter-spacing: 0;
   }
 
-  /* Fact labels step clear of their corner icon. */
   body .facts-panel #factsContent .facts-grid > .facts-card:not(.facts-card--wide) .facts-card-label:not(#_):not(#_) {
-    padding-left: 13px;
+    padding-inline: 13px;
     font-size: 9.5px !important;
     letter-spacing: 0 !important;
   }
