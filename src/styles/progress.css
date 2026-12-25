@@ -329,3 +329,25 @@ html[data-effects="reduced"] :is(.progress-sheet, .progress-sheet::backdrop, .pr
 
 /* Titles take the focus after a page change only for screen readers. */
 body #readingPanel :is(.reading-title, .reading-article-title)[tabindex="-1"]:focus:not(#_):not(#_) { outline: none !important; box-shadow: none !important; }
+
+/* A page opened before its code has arrived: one line of text, and the
+   coloured line at the top runs, instead of a half-empty page. */
+body :is(#readingPanel, #factsPanel)[data-wait] { position: relative; min-height: 58vh; min-height: 58svh; }
+body :is(#readingPanel, #factsPanel)[data-wait] > * { visibility: hidden !important; }
+body :is(#readingPanel, #factsPanel)[data-wait]:not(#_)::after {
+  content: attr(data-wait-text);
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  padding: 24px;
+  background: #000 !important;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+body :is(#readingPanel, #factsPanel)[data-wait="wait"]:not(#_):not(#_)::before { z-index: 4; animation: pageWait 1.1s ease-in-out infinite alternate; }
+body :is(#readingPanel, #factsPanel)[data-wait="offline"] { cursor: pointer; }
+@keyframes pageWait { from { transform: translateX(-70%); } to { transform: translateX(70%); } }

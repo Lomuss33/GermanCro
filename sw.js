@@ -1,9 +1,9 @@
-const CACHE_NAME = "germancro-shell-v41";
+const CACHE_NAME = "germancro-shell-v42";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./logo.svg",
+  "./assets/icons/icon-96.png",
 ];
 
 self.addEventListener("install", (event) => {

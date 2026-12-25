@@ -272,6 +272,10 @@
         "startTopic": "Runde starten: {topic}",
         "places": "Erkannte Orte im Quiz",
         "practiseSaved": "Meine Wörter üben"
+      },
+      "pages": {
+        "wait": "Einen Moment …",
+        "offline": "Keine Verbindung. Tippe hier, um es noch einmal zu versuchen."
       }
     },
     "grammar": {
@@ -1442,6 +1446,10 @@
         "startTopic": "Započni rundu: {topic}",
         "places": "Mjesta prepoznata u kvizu",
         "practiseSaved": "Vježbaj moje riječi"
+      },
+      "pages": {
+        "wait": "Samo trenutak …",
+        "offline": "Nema veze. Dodirni ovdje i pokušaj ponovno."
       }
     },
     "grammar": {
@@ -2604,6 +2612,10 @@
         "startTopic": "Start a round: {topic}",
         "places": "Places recognised in the quiz",
         "practiseSaved": "Practise my words"
+      },
+      "pages": {
+        "wait": "One moment …",
+        "offline": "No connection. Tap here to try again."
       }
     },
     "grammar": {

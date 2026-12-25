@@ -29,7 +29,7 @@ import { createPlaceCollection } from "../facts/place-memory.js";
 import { createProgressSheet } from "../ui/progress-sheet.js";
 import { markStar } from "../ui/star-button.js";
 import { crossFade } from "../ui/cross-fade.js";
-import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-25-doctor3";
+import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-25-fast1";
 import {
   animateStatsOnStart,
   renderRoundProgressBar,
@@ -53,8 +53,7 @@ import {
   createCardAuthoringController,
   loadSessionAuthoringCards,
 } from "../authoring/card-authoring.js";
-import { createFactsController } from "../facts/controller.js?v=2026-12-25-doctor3";
-import { createReadingController } from "../reading/controller.js?v=2026-12-25-doctor3";
+import { markPageReady } from "../core/page-ready.js";
 import { createAnswerTray } from "../game/answer-tray.js";
 import { createDailyProgress } from "../game/daily-progress.js";
 import { renderRoundReview } from "../game/round-review.js";
@@ -91,7 +90,7 @@ import {
   getPromptFitProfile,
   getSiteTitleFitProfile,
   initAnswerGuideResizeObserver,
-} from "../layout/viewport-controller.js?v=2026-12-25-doctor3";
+} from "../layout/viewport-controller.js?v=2026-12-25-fast1";
 import {
   promptEl,
   promptSub,
@@ -129,14 +128,14 @@ import { setLanguageFlagIcon } from "../ui/language-flags.js";
 import { LANGUAGE_SEQUENCE } from "../config/languages.js";
 import { DEFAULT_SUBCATEGORIES } from "../config/categories.js";
 import { createPretextBlockController } from "../layout/pretext.js";
-import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-25-doctor3";
+import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-25-fast1";
 import { createFirstRunTour } from "../onboarding/first-run-tour.js?v=2026-12-17-pin3";
-import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-25-doctor3";
-import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-25-doctor3";
+import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-25-fast1";
+import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-25-fast1";
 import { initLanguageDockAutoHide } from "../ui/dock-autohide.js";
 import { initGuideTabGap } from "../ui/guide-tab-gap.js";
 import { initStillWhileMoving } from "../ui/still-while-moving.js";
-import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-25-doctor3";
+import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-25-fast1";
 
 import {
   MODE_SCOPE_MAP,
@@ -536,7 +535,7 @@ const progressSheet = createProgressSheet({
       badges: readBadges(badgeProgress(), wonBadges()).map((badge) => ({ ...badge, name: badgeName(badge) })),
       topics: TOPIC_OPTIONS.filter((id) => words.topics[id])
         .map((id) => ({ id, icon: TOPIC_CONFIG[id].icon, name: getTopicLabel(id), ...words.topics[id] })),
-      places: factsController.getPlaceLists(places.has),
+      places: activityPages.quiz.controller?.getPlaceLists(places.has) || [],
       saved: savedWords.all().reverse().map((card) => ({
         card,
         word: getTargetValue(card),
@@ -564,7 +563,7 @@ const progressSheet = createProgressSheet({
   },
   onPlaces: (list) => {
     window.location.hash = "quiz";
-    void factsController.openQuiz(list);
+    void loadActivityPage("quiz").then((controller) => controller?.openQuiz(list));
   },
   onPractiseSaved: () => startRoundOf(dealFrom(getRenderablePool(savedWords.all()), getRequestedSessionSize())),
   onUnsave: (card) => savedWords.toggle(card),
@@ -1097,7 +1096,11 @@ function renderStaticUi() {
 const hiddenRenders = new Map();
 function renderActivities() {
   const open = document.body.dataset.page;
-  Object.entries({ quiz: factsController, reading: readingController }).forEach(([page, controller]) => {
+  Object.entries(activityPages).forEach(([page, { panel, controller }]) => {
+    if (!controller) {
+      showPageWait(activityPages[page], panel?.dataset.wait);
+      return;
+    }
     hiddenRenders.delete(page);
     if (page === open) controller.render();
     else hiddenRenders.set(page, () => controller.render());
@@ -1116,7 +1119,11 @@ function renderHidden(page) {
   hiddenRenders.delete(page);
   render?.();
 }
-new window.MutationObserver(() => { renderHidden(document.body.dataset.page); syncClock(); })
+new window.MutationObserver(() => {
+  void loadActivityPage(document.body.dataset.page);
+  renderHidden(document.body.dataset.page);
+  syncClock();
+})
   .observe(document.body, { attributes: true, attributeFilter: ["data-page"] });
 
 function switchLearningMode(nextLanguage) {
@@ -1196,7 +1203,7 @@ function togglePromptOrder() {
 }
 
 async function loadLocales() {
-  return fetchJson("locales.json?v=2026-12-25-doctor3", null, { tries: 3 });
+  return fetchJson("locales.json?v=2026-12-25-fast1", null, { tries: 3 });
 }
 
 function getPool() {
@@ -1983,7 +1990,9 @@ async function initApp() {
     detectCapabilities(),
   ]);
 
-  locales = loadedLocales || {};
+  // Without its texts the site would show their names instead.
+  if (!loadedLocales) throw new Error("The texts of the site could not be loaded");
+  locales = loadedLocales;
   applyLearningTheme();
   renderStaticUi();
   visualEffects = initVisualEffects({
@@ -2008,8 +2017,9 @@ async function initApp() {
   cardDuplicateIndex.rebuild(allCards);
 
   cardAuthoringController.renderMode();
-  factsController.init();
-  readingController.init();
+  // Opened on one of these pages: its code is part of the start.
+  isStarted = true;
+  await loadActivityPage(document.body.dataset.page);
   renderStaticUi();
   categoryPanelController.buildTopicPanel();
   categoryToggleController.init();
@@ -2036,12 +2046,79 @@ async function initApp() {
   }
 }
 
-const factsController = createFactsController({ t, getLocale, getLocaleBundle, getTargetLanguage, isPlaceKnown: places.has });
-const readingController = createReadingController({
-  getLocale,
-  getCards: () => allCards,
-  savedWords: { has: savedWords.has, toggle: toggleSaved, label: starLabel },
+// The countries and the reading page are half of the code, and nobody sees
+// them during the first word. They are fetched right after the start, or
+// before it when the site opens on one of them.
+const activityPages = {
+  quiz: {
+    panel: factsPanelEl,
+    fetch: () => import("../facts/controller.js?v=2026-12-25-fast1"),
+    create: ({ createFactsController }) =>
+      createFactsController({ t, getLocale, getLocaleBundle, getTargetLanguage, isPlaceKnown: places.has }),
+  },
+  reading: {
+    panel: readingPanelEl,
+    fetch: () => import("../reading/controller.js?v=2026-12-25-fast1"),
+    create: ({ createReadingController }) => createReadingController({
+      getLocale,
+      getCards: () => allCards,
+      savedWords: { has: savedWords.has, toggle: toggleSaved, label: starLabel },
+    }),
+  },
+};
+let isStarted = false;
+
+async function loadActivityPage(name) {
+  const page = activityPages[name];
+  if (!page) return null;
+  if (page.controller) return page.controller;
+  page.module ||= page.fetch().catch((error) => {
+    // No connection just now: the next visit or the returning network asks again.
+    console.warn(`GerManCro ${name} page unavailable`, error);
+    page.module = null;
+    return null;
+  });
+  showPageWait(page, "wait");
+  const module = await page.module;
+  // The texts and words have to be there before a page can be drawn.
+  if (!isStarted) return null;
+  if (!module) {
+    showPageWait(page, "offline");
+    return null;
+  }
+  if (!page.controller) {
+    page.controller = page.create(module);
+    page.controller.init();
+    if (document.body.dataset.page === name) page.controller.render();
+    else {
+      hiddenRenders.set(name, () => page.controller.render());
+      renderNextHidden();
+    }
+    markPageReady(name);
+    showPageWait(page, "");
+  }
+  return page.controller;
+}
+// What an open page says until its code is there (progress.css draws it).
+function showPageWait({ panel, controller }, state) {
+  if (!panel || !isStarted) return;
+  const isWaiting = Boolean(state) && !controller;
+  panel.setAttribute("aria-busy", String(isWaiting));
+  if (isWaiting) {
+    panel.dataset.wait = state;
+    panel.dataset.waitText = t(`messages.pages.${state}`);
+  } else {
+    delete panel.dataset.wait;
+    delete panel.dataset.waitText;
+  }
+}
+Object.entries(activityPages).forEach(([name, { panel }]) => {
+  panel?.addEventListener("click", () => { if (panel.dataset.wait === "offline") void loadActivityPage(name); });
 });
+const loadAllActivityPages = () => Promise.all(Object.keys(activityPages).map(loadActivityPage));
+window.addEventListener("online", () => { if (isStarted) void loadAllActivityPages(); });
+void loadActivityPage(document.body.dataset.page || window.location.hash.slice(1));
+
 const categoryToggleController = createCategoryToggleController({ translate: t });
 
 window.startSession = startSession;
@@ -2055,8 +2132,13 @@ initApp()
   .catch((error) => {
     console.error(error);
   })
-  .finally(() => {
+  .finally(async () => {
+    if (!hasBootstrappedApp) {
+      document.getElementById("appLoaderRetry").hidden = false;
+      return;
+    }
     hideAppLoader();
+    await loadAllActivityPages();
     navigator.serviceWorker?.ready.then(({ active }) => {
       active?.postMessage({ type: "keep", urls: performance.getEntriesByType("resource").map(({ name }) => name) });
     });

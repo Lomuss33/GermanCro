@@ -332,14 +332,8 @@
     transition-duration: 0.001ms !important;
   }
 
-  .app-loader-flag::after,
   .flame {
     animation: none !important;
-  }
-
-  /* Show the whole loader at once instead of waiting out the staged delays. */
-  .app-loader * {
-    animation-delay: 0s !important;
   }
 
   .pretext-line.is-revealing {

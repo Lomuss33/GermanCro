@@ -1,8 +1,9 @@
-import { isActivityHeaderHidden, scrollToActivity } from "./activity-scroll.js?v=2026-12-25-doctor3";
+import { isActivityHeaderHidden, scrollToActivity } from "./activity-scroll.js?v=2026-12-25-fast1";
 import { crossFade } from "./cross-fade.js";
 import { prefersReducedEffects } from "./effects-preference.js";
-import { createPlaceMemory, initRail, initRailProgress, settlePage, SLIDE_MS, tick } from "./nav-rail.js?v=2026-12-25-doctor3";
-import { readPageScrollY, suspendPageScrollAssist } from "./page-scroll-assist.js?v=2026-12-25-doctor3";
+import { whenPageReady } from "../core/page-ready.js";
+import { createPlaceMemory, initRail, initRailProgress, settlePage, SLIDE_MS, tick } from "./nav-rail.js?v=2026-12-25-fast1";
+import { readPageScrollY, suspendPageScrollAssist } from "./page-scroll-assist.js?v=2026-12-25-fast1";
 
 const pages = new Set(["typing", "reading", "quiz"]);
 const buttons = [...document.querySelectorAll("[data-page-link]")];
@@ -60,10 +61,11 @@ function showPage(page, navigate = false, preserveHeader = false) {
       }
     };
     const loader = document.getElementById("appLoader");
-    if (loader.classList.contains("is-hidden")) enableQuiz();
+    const enableWhenReady = () => whenPageReady("quiz", enableQuiz);
+    if (loader.classList.contains("is-hidden")) enableWhenReady();
     else {
       const observer = new window.MutationObserver(() => {
-        if (loader.classList.contains("is-hidden")) { observer.disconnect(); enableQuiz(); }
+        if (loader.classList.contains("is-hidden")) { observer.disconnect(); enableWhenReady(); }
       });
       observer.observe(loader, { attributes: true, attributeFilter: ["class"] });
     }

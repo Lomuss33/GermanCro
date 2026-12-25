@@ -60,7 +60,7 @@ for (const id of [
   assert(html.includes(`id="${id}"`), `index.html is missing required id="${id}"`);
 }
 
-const scriptMatch = html.match(/<script type="module" src="([^\"]+)"><\/script>/);
+const scriptMatch = html.match(/<script type="module" src="([^"]+)"[^>]*><\/script>/);
 assert(scriptMatch, "index.html must include a module script entry");
 assert(html.includes('href="onboarding.css?'), "index.html must load the onboarding stylesheet");
 
@@ -246,14 +246,14 @@ assert(
   "Live WPM stats must stay visible while the keyboard is open, with the same compact metrics on phones",
 );
 assert(
-  html.includes(".app-loader { position: fixed; inset: 0; z-index: 30; background: #000; }") &&
+  html.indexOf('id="appLoader"') < html.indexOf('<link rel="stylesheet"') &&
     html.includes("class=\"app-loader-stage\"") &&
-    /\.app-loader-stage \{[^}]*opacity: 1;/.test(normalizedCss) &&
-    /\.app-loader \{[^}]*background: #000;/.test(normalizedCss) &&
+    /\.app-loader-stage \{[^}]*opacity: 1;/.test(html) &&
+    /\.app-loader \{[^}]*background: #000;/.test(html) &&
     !html.includes("app-loader-aurora") &&
-    normalizedCss.includes("@keyframes loaderZoomIn") &&
-    normalizedCss.includes("@keyframes loaderWordIn") &&
-    normalizedCss.includes("@keyframes loaderFlagSlice") &&
+    html.includes("@keyframes loaderZoomIn") &&
+    html.includes("@keyframes loaderWordIn") &&
+    html.includes("@keyframes loaderFlagSlice") &&
     appSource.includes("APP_LOADER_READ_MS"),
   "The loader must stay pure OLED black from the first frame, zoom its wordmark in and hold the tagline long enough to read",
 );

@@ -47,10 +47,28 @@ const script = entry("app.js");
 const css = entry("src/styles/index.css");
 if (!script || !css) throw new Error("Build did not produce both entry points");
 const relative = file => path.relative(outputRoot, path.resolve(repoRoot, file)).replaceAll("\\", "/");
+// The parts every page needs are named up front, so that the browser fetches
+// them together with the entry instead of finding them one after the other.
+const sharedParts = new Set();
+(function collect(file) {
+  for (const { path: part, kind } of result.metafile.outputs[file].imports) {
+    if (kind === "import-statement" && !sharedParts.has(part)) {
+      sharedParts.add(part);
+      collect(part);
+    }
+  }
+}(script));
+const preloads = [...sharedParts].map((part) => `<link rel="modulepreload" href="${relative(part)}">\n`).join("");
+let isStyleSet = false;
 const html = (await fs.readFile(path.join(repoRoot, "index.html"), "utf8"))
-  .replace(/\s*<link rel="stylesheet"[^>]+>/g, "")
-  .replace("</head>", `<link rel="stylesheet" href="${relative(css)}">\n</head>`)
-  .replace(/(<script type="module" src=")[^"]+(" ><\/script>|"><\/script>)/, `$1${relative(script)}$2`);
+  // One file takes the place of the ordered stylesheets, right after the loader.
+  .replace(/<link rel="stylesheet"[^>]+>\n?/g, () => {
+    if (isStyleSet) return "";
+    isStyleSet = true;
+    return `<link rel="stylesheet" href="${relative(css)}">\n`;
+  })
+  .replace("</head>", `${preloads}</head>`)
+  .replace(/(<script type="module" src=")[^"]+"/, `$1${relative(script)}"`);
 await fs.writeFile(path.join(outputRoot, "index.html"), html);
 for (const file of ["cards.json", "cards.user.json", "locales.json", "germany-facts.json", "europe-facts.json", "asia-facts.json", "africa-facts.json", "americas-facts.json", "world-facts.json", "logo.svg", "manifest.webmanifest", "sw.js", "CNAME", "robots.txt", "sitemap.xml"]) {
   await fs.copyFile(path.join(repoRoot, file), path.join(outputRoot, file));
