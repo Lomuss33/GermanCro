@@ -26,3 +26,23 @@ export function formatRoundTime(totalSeconds) {
   const seconds = totalSeconds % 60;
   return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
+
+// For comparing and searching: without capitals and accents, and the letters
+// that no accent rule covers as people type them ("đ" → d, "ß" → ss).
+const PLAIN_LETTERS = { "ß": "ss", "đ": "d", "ł": "l", "ø": "o", "æ": "ae", "œ": "oe", "ı": "i" };
+
+export function foldText(value) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[ßđłøæœı]/g, (letter) => PLAIN_LETTERS[letter])
+    .trim();
+}
+
+// Search terms also answer to "Oesterreich" and "Tuerkei".
+export function searchTermsOf(values) {
+  const text = values.filter(Boolean).join(" ");
+  const spelledOut = text.normalize("NFC").replace(/[äöüÄÖÜ]/g, (letter) => `${foldText(letter)}e`);
+  return [...new Set([foldText(text), foldText(spelledOut)])].join(" ");
+}

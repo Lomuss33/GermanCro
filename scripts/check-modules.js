@@ -11,7 +11,7 @@ const globals = new Set([
   "Promise", "Date", "JSON", "Uint32Array", "globalThis", "undefined", "requestAnimationFrame",
   "cancelAnimationFrame", "encodeURIComponent", "decodeURIComponent", "setTimeout", "clearTimeout",
   "setInterval", "clearInterval", "performance", "console", "Element", "Event", "ResizeObserver",
-  "Blob", "URL", "Intl", "RegExp", "Error", "RangeError", "Infinity", "NaN", "parseFloat", "parseInt",
+  "Blob", "URL", "TextEncoder", "Intl", "RegExp", "Error", "RangeError", "Infinity", "NaN", "parseFloat", "parseInt",
   "HTMLElement", "HTMLInputElement", "HTMLTextAreaElement", "HTMLDialogElement", "CustomEvent", "Node", "getComputedStyle",
 ]);
 async function walk(directory) {

@@ -3,13 +3,15 @@
 // de-duplicated, prefers the canonical article, and surfaces words the
 // learner already studies. Pure and dependency-free for easy testing.
 
+import { foldText } from "../core/text.js";
+
 export function normalize(text) {
   return String(text || "").normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim();
 }
 
 // Diacritic-folded form, so "Käse" and "kase" match for fuzzy purposes.
 export function fold(text) {
-  return normalize(text).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return foldText(normalize(text));
 }
 
 export function levenshtein(a, b) {

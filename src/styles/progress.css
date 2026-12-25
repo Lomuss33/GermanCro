@@ -352,3 +352,18 @@ body :is(#readingPanel, #factsPanel)[data-wait="wait"]:not(#_):not(#_)::before {
 body :is(#readingPanel, #factsPanel)[data-wait="offline"] { cursor: pointer; }
 @keyframes pageWait { from { transform: translateX(-70%); } to { transform: translateX(70%); } }
 body #readingPanel .reading-dictionary-link { display: inline-flex; align-items: center; min-height: 40px; padding-inline-end: 16px; font-size: 14px; }
+
+/* The tile that was tapped shows that its text is on the way. */
+body #readingPanel :is(.reading-idea, .reading-surprise, .reading-recommendation).is-loading:not(#_):not(#_) { position: relative; overflow: hidden; cursor: progress; }
+#readingPanel :is(.reading-idea, .reading-surprise, .reading-recommendation).is-loading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 35%;
+  height: 3px;
+  background: var(--rd-accent-text, #ffd84a);
+  animation: readingResultLoad 900ms ease-in-out infinite;
+}
+body #readingPanel .reading-status:not(#_):not(.visually-hidden) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; color: #fff; }
+body #readingPanel .reading-retry:not(#_) { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--rd-accent-text, #ffd84a); background: #000; color: #fff; font: inherit; }

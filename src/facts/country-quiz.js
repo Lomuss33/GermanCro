@@ -7,12 +7,14 @@
 // back in a later round. It plays like the typing game: stats on top, a
 // five-step track, keycaps 1–3, sparks for right answers, a shake for wrong.
 
+import { foldText } from "../core/text.js";
 import { fitTexts } from "../ui/fit-text.js";
 import { buzz } from "../ui/haptics.js";
 import { COUNTRY_NOTABLE_PEOPLE } from "./notable-people.js";
 import { STATE_NOTABLE_PEOPLE } from "./config.js";
 import { isNonEmptyFactValue } from "./localization.js";
 import { holdScroll } from "../ui/scroll-floor.js";
+import { LANGUAGE_FLAG_SOURCES } from "../ui/language-flags.js";
 import {
   PLAYER_COLORS,
   SPEED_SECONDS,
@@ -37,7 +39,7 @@ const RETRIES_PER_ROUND = 2;
 const CONTINUE_GUARD_MS = 2000;
 // One record per list: 16 states are easier than 32 world countries.
 const BEST_STORAGE_PREFIX = "germancro.factsQuizBest.";
-const WORD_LANGUAGES = [["de", "de"], ["hr", "hr"], ["en", "gb"]];
+const WORD_LANGUAGES = ["de", "hr", "en"];
 const OPTION_LETTERS = ["A", "B", "C"];
 // Auto-next: a right answer moves on sooner than one to read up on.
 const AUTO_NEXT_MS = { right: 3000, other: 4000 };
@@ -113,14 +115,6 @@ function shuffle(list) {
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
-}
-
-function fold(text) {
-  return String(text ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
 }
 
 function asList(value) {
@@ -207,7 +201,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   }
 
   function allPeople(list, entry) {
-    return Object.values(peopleOf(list, entry)).flat().map(fold);
+    return Object.values(peopleOf(list, entry)).flat().map(foldText);
   }
 
   function shortList(values, max = 3) {
@@ -224,7 +218,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     largestCity: {
       icon: "🏙️", ease: 2, lists: ["germany"],
       label: () => t("facts.fields.largestCity"),
-      value: (list, entry) => (fold(entry.largest_city) !== fold(entry.capital) ? translateFactScalar(entry.largest_city) : ""),
+      value: (list, entry) => (foldText(entry.largest_city) !== foldText(entry.capital) ? translateFactScalar(entry.largest_city) : ""),
     },
     population: {
       icon: "👥", ease: 1,
@@ -292,14 +286,23 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   function nameStems(list, entry) {
     const names = [entry.name, getLabel(list, entry)];
     return [...new Set(names
-      .flatMap((name) => fold(name).split(/[^a-z]+/))
+      .flatMap((name) => foldText(name).split(/[^a-z]+/))
       .filter((word) => word.length >= 4)
       .map((word) => word.slice(0, 5)))];
   }
 
   function givesAway(text, stems) {
-    const folded = fold(text);
+    const folded = foldText(text);
     return stems.some((stem) => folded.includes(stem));
+  }
+
+  // "Türkisch" and "Dänische Krone" name Türkei and Dänemark, although the stems
+  // differ: for languages and money the first three letters are enough, of the
+  // name in any of the three languages (Weißrussland, Belarus).
+  function soundsLikeName(text, list, entry) {
+    const starts = (value) => foldText(value).split(/[^a-z]+/).filter((word) => word.length >= 3).map((word) => word.slice(0, 3));
+    const names = new Set(WORD_LANGUAGES.map((locale) => getNameIn(locale, list, entry)).flatMap(starts));
+    return starts(text).some((start) => names.has(start));
   }
 
   // A clue as stored in the question: { kind } or { kind, group, person }.
@@ -329,7 +332,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
         continue;
       }
       const value = spec.value(list, entry, items);
-      if (!isNonEmptyFactValue(value) || givesAway(value, stems)) {
+      if (!isNonEmptyFactValue(value) || givesAway(value, stems) ||
+          ((kind === "language" || kind === "currency") && soundsLikeName(value, list, entry))) {
         continue;
       }
       clues.push({ kind, ease: spec.ease });
@@ -350,17 +354,17 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   // person listed for both places, a list that has every item shown).
   function distinct(list, answer, other, clue) {
     if (clue.kind === "person") {
-      return !allPeople(list, other).includes(fold(clue.person));
+      return !allPeople(list, other).includes(foldText(clue.person));
     }
     const spec = CLUE_KINDS[clue.kind];
     if (spec.items) {
       const stems = nameStems(list, answer);
-      const shown = spec.items(list, answer).filter((item) => !givesAway(item, stems)).slice(0, spec.max).map(fold);
-      const theirs = new Set(spec.items(list, other).map(fold));
-      const named = shown.includes(fold(other.name)) || shown.includes(fold(getLabel(list, other)));
+      const shown = spec.items(list, answer).filter((item) => !givesAway(item, stems)).slice(0, spec.max).map(foldText);
+      const theirs = new Set(spec.items(list, other).map(foldText));
+      const named = shown.includes(foldText(other.name)) || shown.includes(foldText(getLabel(list, other)));
       return shown.length > 0 && !named && !shown.every((item) => theirs.has(item));
     }
-    return fold(spec.value(list, other)) !== fold(spec.value(list, answer));
+    return foldText(spec.value(list, other)) !== foldText(spec.value(list, answer));
   }
 
   // The level picks the clues and the wrong answers: easy shows the most
@@ -982,24 +986,24 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   function createNames(entry) {
     const names = node("div", "fq-r-names");
     const target = getTargetLanguage?.();
-    const ordered = [...WORD_LANGUAGES].sort(([a], [b]) => Number(b === target) - Number(a === target));
+    const ordered = [...WORD_LANGUAGES].sort((a, b) => Number(b === target) - Number(a === target));
     const groups = [];
-    for (const [locale, flagCode] of ordered) {
+    for (const locale of ordered) {
       const name = getNameIn(locale, round.list, entry);
-      const group = groups.find((item) => fold(item.name) === fold(name));
+      const group = groups.find((item) => foldText(item.name) === foldText(name));
       if (group) {
-        group.flags.push([locale, flagCode]);
+        group.flags.push(locale);
       } else {
-        groups.push({ name, locale, flags: [[locale, flagCode]] });
+        groups.push({ name, locale, flags: [locale] });
       }
     }
     groups.forEach((group, index) => {
       const word = node("span", `fq-r-name${index === 0 ? " is-target" : ""}`);
       word.lang = group.locale;
       const flags = node("span", "fq-r-name-flags");
-      for (const [locale, flagCode] of group.flags) {
+      for (const locale of group.flags) {
         const flag = node("img", "fq-r-name-flag");
-        flag.src = `https://flagcdn.com/${flagCode}.svg`;
+        flag.src = LANGUAGE_FLAG_SOURCES[locale];
         flag.alt = locale.toUpperCase();
         flag.decoding = "async";
         flags.appendChild(flag);
@@ -1025,7 +1029,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       }
       const { icon, label, value } = clueText(round.list, entry, { kind });
       // "Capital: Bremen" next to Bremen tells nothing new.
-      if (!isNonEmptyFactValue(value) || [entry.name, getLabel(round.list, entry)].some((name) => fold(name) === fold(value))) {
+      if (!isNonEmptyFactValue(value) || [entry.name, getLabel(round.list, entry)].some((name) => foldText(name) === foldText(value))) {
         continue;
       }
       const fact = node("span", "fq-r-fact");

@@ -15,14 +15,15 @@ import {
 } from "../ui/dom.js";
 import { fetchJson } from "../core/http.js";
 import { shuffle } from "../core/random.js";
+import { foldText, searchTermsOf } from "../core/text.js";
 import { holdScroll } from "../ui/scroll-floor.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { lookupFactTerm } from "./fact-terms.js";
-import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-25-fast1";
+import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-25-review1";
 import { createFactsComparisonRenderer } from "./compare-view.js";
 import { fitTexts } from "../ui/fit-text.js";
-import { createCountryQuiz } from "./country-quiz.js?v=2026-12-25-fast1";
+import { createCountryQuiz } from "./country-quiz.js?v=2026-12-25-review1";
 import { STATE_NAMES } from "./compare-geo.js";
 
 // Narrow picker buttons wrap long single-word names. Browsers without a
@@ -476,14 +477,6 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     return pick.list === "germany" ? getStateFlagPath(entry.id) : entry.flag_image || "";
   }
 
-  function foldSearchTerm(value) {
-    return String(value ?? "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .trim();
-  }
-
   function ensurePickerChrome() {
     if (!statePickerWrap) {
       return;
@@ -552,7 +545,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   }
 
   function applyPickerFilter() {
-    const query = foldSearchTerm(pickerFilterQuery);
+    const query = foldText(pickerFilterQuery);
     let visibleCount = 0;
     factsPickerButtons.forEach((button) => {
       const terms = button.dataset.filterTerms || "";
@@ -599,7 +592,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     }
     const count = factsPicks.length;
     const itemCount = factsPickerButtons.size;
-    const isFiltering = Boolean(foldSearchTerm(pickerFilterQuery));
+    const isFiltering = Boolean(foldText(pickerFilterQuery));
     const shownCount = isFiltering && visibleCount !== null
       ? `${visibleCount} / ${itemCount}`
       : itemCount;
@@ -681,7 +674,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       const button = document.createElement("button");
       button.type = "button";
       button.className = "state-picker-btn";
-      button.dataset.filterTerms = foldSearchTerm([item.label, item.rawName, item.id, ...(item.searchTerms || [])].filter(Boolean).join(" "));
+      button.dataset.filterTerms = searchTermsOf([item.label, item.rawName, item.id, ...(item.searchTerms || [])]);
       // --i staggers the entrance; --flag-url feeds the selected-state wash.
       button.style.setProperty("--i", String(Math.min(index, 40)));
       if (item.flagSrc) {
@@ -1034,6 +1027,8 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       blindDealing = false;
       blindRandomBtn?.removeAttribute("aria-busy");
     }
+    // Turned off, or on to the quiz, while the lists were still loading.
+    if (!factsBlindOn) return;
     const seen = new Set();
     const pool = [];
     for (const list of ["germany", "europe", "asia", "africa", "americas", "world"]) {

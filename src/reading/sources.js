@@ -35,18 +35,27 @@ async function getJson(url) {
   }
 }
 
-const stripTags = (html) => String(html || "")
+function fromCode(code) {
+  return code > 0 && code <= 0x10FFFF ? String.fromCodePoint(code) : "";
+}
+
+// Wiktionary puts whole <style> blocks into its definitions; "&amp;" comes
+// last, so that an escaped entity stays the text it is.
+export const stripTags = (html) => String(html || "")
+  .replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
   .replace(/<[^>]+>/g, "")
   .replace(/&nbsp;/g, " ")
-  .replace(/&amp;/g, "&")
   .replace(/&quot;/g, "\"")
-  .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
-  .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCharCode(parseInt(code, 16)))
+  .replace(/&apos;/g, "'")
+  .replace(/&#(\d+);/g, (_, code) => fromCode(Number(code)))
+  .replace(/&#x([0-9a-f]+);/gi, (_, code) => fromCode(parseInt(code, 16)))
   .replace(/&lt;/g, "<")
   .replace(/&gt;/g, ">")
+  .replace(/&amp;/g, "&")
   .replace(/\s+/g, " ")
   .trim();
 
+// null: Wikipedia did not answer; an empty list: it found nothing.
 export async function searchWikipedia(language, query) {
   const q = String(query || "").trim();
   if (q.length < 2) {
@@ -55,7 +64,8 @@ export async function searchWikipedia(language, query) {
   const url = `https://${wikipediaHost(language)}/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}`
     + "&srlimit=7&srprop=snippet|wordcount&format=json&formatversion=2&origin=*";
   const data = await getJson(url);
-  return (data?.query?.search || []).map((item) => ({
+  if (!data) return null;
+  return (data.query?.search || []).map((item) => ({
     title: item.title,
     snippet: stripTags(item.snippet),
     words: item.wordcount || 0,
@@ -96,12 +106,15 @@ const WIKTIONARY_SECTIONS = { de: ["de"], en: ["en"], hr: ["hr", "sh"] };
 // form ("ging") points to its base form ("gehen"), which is fetched too.
 export async function lookupWiktionary(word, language, depth = 0) {
   const url = `https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(word)}`;
-  let data = await getJson(url);
-  if (!data && depth === 0) {
+  const sectionsOf = (data) => (WIKTIONARY_SECTIONS[language] || []).flatMap((code) => data?.[code] || []);
+  let sections = sectionsOf(await getJson(url));
+  let page = word;
+  // "Kuća" at the start of a sentence is listed as "kuća".
+  if (!sections.length && depth === 0) {
     const alt = /^\p{Lu}/u.test(word) ? word.toLowerCase() : word.charAt(0).toUpperCase() + word.slice(1);
-    data = await getJson(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(alt)}`);
+    sections = sectionsOf(await getJson(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(alt)}`));
+    if (sections.length) page = alt;
   }
-  const sections = (WIKTIONARY_SECTIONS[language] || []).flatMap((code) => data?.[code] || []);
   const senses = sections.slice(0, 3).map((section) => ({
     partOfSpeech: section.partOfSpeech,
     definitions: (section.definitions || [])
@@ -129,18 +142,46 @@ export async function lookupWiktionary(word, language, depth = 0) {
     lemma,
     senses,
     base,
-    url: `https://en.wiktionary.org/wiki/${encodeURIComponent(word)}`,
+    url: `https://en.wiktionary.org/wiki/${encodeURIComponent(page)}`,
   };
 }
 
 const MYMEMORY_LANG = { de: "de-DE", hr: "hr-HR", en: "en-GB" };
 
-// Machine translation of a short passage (≤ 480 characters).
+// The translation service takes 500 bytes at a time. Longer passages are cut
+// after a sentence, else after a comma, else between two words.
+const PASSAGE_BYTES = 480;
+const PASSAGES = 6;
+
+export function splitPassage(text, limit = PASSAGE_BYTES) {
+  const size = (value) => new TextEncoder().encode(value).length;
+  const parts = [];
+  let rest = String(text || "").trim();
+  while (rest && size(rest) > limit) {
+    let end = rest.length;
+    while (size(rest.slice(0, end)) > limit) end = Math.min(end - 1, Math.floor(end * 0.98));
+    const head = rest.slice(0, end);
+    const cut = [/[.!?…]["”“»)]*(?=\s)/gu, /[,;:](?=\s)/gu, /\s/gu]
+      .map((pattern) => [...head.matchAll(pattern)].map((match) => match.index + match[0].length).at(-1) || 0)
+      .find((place) => place >= end * 0.3) || end;
+    parts.push(rest.slice(0, cut).trim());
+    rest = rest.slice(cut).trim();
+  }
+  if (rest) parts.push(rest);
+  return parts;
+}
+
+// Machine translation of a passage; null when any part of it is missing.
 export async function translateText(text, from, to) {
-  const q = String(text || "").trim().slice(0, 480);
-  if (!q || from === to) {
+  const passages = splitPassage(text);
+  if (!passages.length || passages.length > PASSAGES || from === to) {
     return null;
   }
+  const translated = await Promise.all(passages.map((passage) => translatePassage(passage, from, to)));
+  return translated.every(Boolean) ? translated.join(" ") : null;
+}
+
+async function translatePassage(q, from, to) {
   const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${MYMEMORY_LANG[from]}|${MYMEMORY_LANG[to]}`;
   const data = await getJson(url);
   const translated = data?.responseData?.translatedText;

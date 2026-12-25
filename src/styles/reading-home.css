@@ -360,31 +360,39 @@ body #readingPanel .reading-recommendation .reading-recommendation-go {
   color: var(--rd-accent, #ffce00);
 }
 
-/* ── Contrast reading mode: the whole screen becomes white paper ─────── */
-/* body.reading-contrast hides the flag backdrop and inverts each chrome
-   piece's own subtree: the OLED dark styling turns into white paper with
-   black ink in one rule — no override wars, every state keeps working. */
-body.reading-contrast {
+/* ── Contrast reading mode: the reading page becomes white paper ─────── */
+/* The flag backdrop goes away and each piece's own subtree is inverted: the
+   OLED dark styling turns into white paper with black ink in one rule, and
+   every state keeps working. The other pages keep their colours. */
+body.reading-contrast[data-page="reading"] {
   background: #fff !important;
 }
 
-body.reading-contrast::before,
-body.reading-contrast::after {
+/* On a computer the scroll bar's strip belongs to the paper too. */
+html:has(> body.reading-contrast[data-page="reading"]) {
+  background: #fff !important;
+  scrollbar-color: #555 #fff !important;
+}
+
+body.reading-contrast[data-page="reading"]::before,
+body.reading-contrast[data-page="reading"]::after {
   content: none !important;
 }
 
-body.reading-contrast :is(#readingPanel, #searchPanel, #siteFooter, .page-dock, #arrowDock, .language-dock, #heroStage):not(#_) {
+body.reading-contrast[data-page="reading"] > :is(#siteFooter, .page-dock, #arrowDock, .language-dock):not(#_):not(#_):not(#_),
+body.reading-contrast[data-page="reading"] :is(#readingPanel, #searchPanel, .page-dock, #arrowDock, .language-dock, #heroStage):not(#_) {
   filter: invert(1) grayscale(1) contrast(1.05) !important;
 }
 
-/* Flags and images inside the inverted pieces return to their natural
-   grayscale look instead of color negatives. */
-body.reading-contrast :is(#readingPanel, #searchPanel, #siteFooter, .page-dock, #arrowDock, .language-dock) :is(img, svg):not(#_) {
+/* Flags inside the inverted pieces return to their natural grayscale look
+   instead of colour negatives. Drawn icons stay inverted like the words
+   beside them. */
+body.reading-contrast[data-page="reading"] :is(#readingPanel, #searchPanel, #siteFooter, .page-dock, #arrowDock, .language-dock) img:not(#_) {
   filter: invert(1) grayscale(1) !important;
 }
 
-/* The flag backdrop is painted by its own element: it goes away entirely. */
-body.reading-contrast .de-flag {
+/* The flag backdrop and the glow above the rail would be dark smudges. */
+body.reading-contrast[data-page="reading"] :is(.de-flag, .rail-glow):not(#_):not(#_) {
   display: none !important;
 }
 

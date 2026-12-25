@@ -30,12 +30,23 @@ function isHeadingLine(line) {
   return line.length < 90 && !/[.!?:;…"“”»«)]$/.test(line);
 }
 
+// Wikipedia drops sound files and footnotes from the plain text and leaves
+// their brackets and spaces behind: "Kaffee ([kaˈfeː] )", "Zagreb ( )".
+const tidyLine = (line) => line
+  .replace(/\s+/g, " ")
+  .replace(/\s+(?=[),;])/g, "")
+  .replace(/\(\s*[,;]?\s*(?=\))\)/g, "")
+  .replace(/\(\s*[,;]?\s+/g, "(")
+  .replace(/ {2,}/g, " ")
+  .replace(/ (?=[,;](?: |$)|\.(?: |$))/g, "")
+  .trim();
+
 // Paragraphs of prose, up to the first source section. Headings are kept as
 // { heading } entries so the reader can show where a section starts.
 export function splitParagraphs(extract, { maxParagraphs = 40, minLength = 50 } = {}) {
   const lines = String(extract || "")
     .split(/\n+/)
-    .map((line) => line.replace(/\s+/g, " ").trim())
+    .map(tidyLine)
     .filter(Boolean);
   const blocks = [];
   let prose = 0;
@@ -66,10 +77,30 @@ export function splitParagraphs(extract, { maxParagraphs = 40, minLength = 50 } 
   return blocks;
 }
 
+const ROMAN_NUMBER = /^[IVXLCDM]{2,}$/;
+// Croatian writes a full stop after every year ("Godine 1991. Hrvatska …"):
+// only a word that opens a sentence starts a new one there.
+const HR_OPENERS = new Set([
+  "u", "na", "od", "do", "iz", "za", "s", "sa", "po", "pri", "o", "nakon", "prije", "poslije", "tijekom", "tada", "tad",
+  "te", "iste", "sljedeće", "godine", "to", "taj", "ta", "ovaj", "ova", "ovo", "on", "ona", "ono", "oni", "one", "njegov",
+  "njegova", "njezin", "njezina", "prema", "zbog", "osim", "iako", "kada", "kad", "kako", "ali", "no", "danas", "zatim",
+  "potom", "ipak", "međutim", "stoga", "zato", "prvi", "prva", "prvo", "bio", "bila", "bilo", "godinu", "već", "ubrzo", "prvu", "umjesto", "unatoč",
+]);
+
+// A number with a full stop: "3. Oktober" and "19. stoljeće" go on, a year at
+// the end ("… eröffnete 1685. Es war …") does not.
+function isOrdinal(number, next, language) {
+  if (!/^\d{1,4}$/.test(number) || !/^\p{L}/u.test(next)) return false;
+  if (language === "en") return false;
+  if (number.length < 4) return true;
+  if (language === "de") return false;
+  return !HR_OPENERS.has(next.match(/^\p{L}+/u)[0].toLowerCase());
+}
+
 // Sentences of a paragraph. A full stop after an abbreviation, a single
-// letter or an ordinal number ("3. Oktober", "19. stoljeće") does not end
+// letter, a ruler's number ("Friedrich II.") or an ordinal number does not end
 // the sentence.
-export function splitSentences(paragraph) {
+export function splitSentences(paragraph, language = "") {
   const text = String(paragraph || "").trim();
   const sentences = [];
   let start = 0;
@@ -81,8 +112,8 @@ export function splitSentences(paragraph) {
     const lastWord = before.match(/([\p{L}\p{N}]+)$/u)?.[1] || "";
     if (match[1] === ".") {
       const lower = lastWord.toLowerCase();
-      const ordinal = /^\d{1,4}$/.test(lastWord) && /^[\p{L}]/u.test(text.slice(match.index + match[0].length));
-      if (ABBREVIATIONS.has(lower) || lastWord.length === 1 || ordinal) {
+      const next = text.slice(match.index + match[0].length);
+      if (ABBREVIATIONS.has(lower) || /^\p{L}$/u.test(lastWord) || ROMAN_NUMBER.test(lastWord) || isOrdinal(lastWord, next, language)) {
         continue;
       }
     }

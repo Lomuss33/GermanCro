@@ -6,7 +6,7 @@ import { readingPanelEl } from "../ui/dom.js";
 import { LANGUAGE_FLAG_SOURCES } from "../ui/language-flags.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { canSpeak, speak } from "../ui/speech.js";
-import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-25-fast1";
+import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-25-review1";
 import { analyzeSentence, describeWord, notesForRange, splitCompound } from "./grammar.js";
 import { createLexicon } from "./lexicon.js";
 import { fetchArticle, lookupWiktionary, searchWikipedia, translateText, wikipediaHost } from "./sources.js";
@@ -81,9 +81,13 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
   let query = "";
   let results = [];
   let status = "";
-  // The result being opened: it shows the loading state itself, so the list
-  // does not jump under the finger.
+  // The text being opened: its tile or result shows the loading state itself,
+  // so nothing jumps under the finger.
   let loadingTitle = "";
+  let isSurprise = false;
+  let loadingShown = false;
+  // What to try again after Wikipedia did not answer.
+  let retry = null;
   let article = null;
   const recentArticles = createRecentArticles();
   let level = readLevel();
@@ -188,7 +192,7 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
     const toggle = button("reading-mode-toggle is-search", "", () => {
       searchTapMode = !searchTapMode;
       writeFlag(SEARCH_TAP_KEY, searchTapMode);
-      render();
+      toggle.setAttribute("aria-pressed", String(searchTapMode));
     });
     toggle.setAttribute("aria-pressed", String(searchTapMode));
     toggle.title = c.modeSearchTitle;
@@ -205,7 +209,7 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
       contrastMode = !contrastMode;
       writeFlag(CONTRAST_KEY, contrastMode);
       applyContrastMode();
-      render();
+      toggle.setAttribute("aria-pressed", String(contrastMode));
     });
     toggle.setAttribute("aria-pressed", String(contrastMode));
     toggle.title = c.modeContrastTitle;
@@ -248,6 +252,7 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
       recommendations = [];
       status = "";
       loadingTitle = "";
+      retry = null;
       render({ keepFocus: true });
     });
 
@@ -273,6 +278,7 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
       const list = node("div", "reading-idea-list");
       for (const [icon, topic] of topics) {
         const idea = button("reading-idea", "", () => openArticle(topic));
+        if (topic === loadingTitle) markLoading(idea);
         const iconEl = node("span", "reading-idea-icon", icon);
         iconEl.setAttribute("aria-hidden", "true");
         idea.append(iconEl, node("span", "reading-idea-word", topic));
@@ -293,9 +299,10 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
     const surprise = button("reading-surprise", null, () => {
       const known = [article?.title, ...recentArticles.of(language)];
       const fresh = SURPRISE_TOPICS[language].filter((topic) => !known.includes(topic));
-      openArticle(fresh[Math.floor(Math.random() * fresh.length)]);
+      openArticle(fresh[Math.floor(Math.random() * fresh.length)], { surprise: true });
     });
     surprise.title = copy().surpriseTitle;
+    if (loadingTitle && isSurprise) markLoading(surprise);
     const die = node("span", null, "🎲");
     die.setAttribute("aria-hidden", "true");
     surprise.append(die, ` ${copy().surprise}`);
@@ -305,12 +312,22 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
     return [form, ideasWrap];
   }
 
+  function markLoading(element) {
+    element.classList.add("is-loading");
+    element.setAttribute("aria-busy", "true");
+    loadingShown = true;
+  }
+
   function renderResults() {
     const wrap = node("div", "reading-results-wrap");
     wrap.dataset.onboardingTarget = "reading-results";
     wrap.setAttribute("aria-live", "polite");
-    if (status) {
-      wrap.append(node("p", loadingTitle ? "reading-status visually-hidden" : "reading-status", status));
+    const line = status ? node("p", "reading-status", status) : null;
+    if (line) {
+      if (retry) {
+        line.append(" ", button("reading-retry", `↻ ${copy().retry}`, retry));
+      }
+      wrap.append(line);
     }
     if (recommendations.length) {
       const rec = node("div", "reading-recommendations");
@@ -318,6 +335,7 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
       const list = node("div", "reading-recommendations-list");
       recommendations.forEach((item) => {
         const chip = button("reading-recommendation", "", () => openArticle(item.topic));
+        if (item.topic === loadingTitle) markLoading(chip);
         chip.append(
           node("span", "reading-recommendation-word", item.word),
           node("span", "reading-recommendation-go", "↗"),
@@ -333,10 +351,7 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
         const item = node("li");
         const open = button("reading-result", null, () => openArticle(result.title));
         open.dataset.tone = String(index % TONES);
-        if (result.title === loadingTitle) {
-          open.classList.add("is-loading");
-          open.setAttribute("aria-busy", "true");
-        }
+        if (result.title === loadingTitle) markLoading(open);
         open.append(
           node("span", "reading-result-title", result.title),
           node("span", "reading-result-snippet", result.snippet ? `${result.snippet} …` : ""),
@@ -346,6 +361,7 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
       });
       wrap.append(list);
     }
+    line?.classList.toggle("visually-hidden", Boolean(loadingTitle) && loadingShown);
     return wrap;
   }
 
@@ -358,22 +374,32 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
     // Local, instant: words the learner studies matching the query.
     recommendations = recommendTopics(query, getCards?.() || []);
     loadingTitle = "";
+    retry = null;
     status = copy().searching;
     render({ keepFocus: true });
     const found = await searchWikipedia(language, query);
     if (token !== requestToken) return;
-    results = rankSearchResults(query, found);
+    results = rankSearchResults(query, found || []);
     recommendations = recommendTopics(query, getCards?.() || []);
-    status = (results.length || recommendations.length) ? "" : copy().noResults;
+    if (!found) {
+      status = copy().offline;
+      retry = () => runSearch(wanted);
+    } else {
+      status = (results.length || recommendations.length) ? "" : copy().noResults;
+    }
     render({ keepFocus: true });
   }
 
-  async function openArticle(title, { scroll = true, from = null, transition = true } = {}) {
+  // `replace`: the text takes the place of the open one, and does not add a
+  // step to the browser's Back.
+  async function openArticle(title, { scroll = true, replace = false, surprise = false } = {}) {
     const token = ++requestToken;
     status = copy().loading;
-    loadingTitle = results.some((result) => result.title === title) ? title : "";
+    loadingTitle = title;
+    isSurprise = surprise;
+    retry = null;
     view = "home";
-    render();
+    render({ keepFocus: true });
     const loaded = await fetchArticle(language, title);
     if (token !== requestToken) {
       return;
@@ -381,7 +407,11 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
     loadingTitle = "";
     if (!loaded) {
       status = copy().offline;
-      render();
+      retry = () => openArticle(title, { scroll, replace, surprise });
+      render({ keepFocus: true });
+      if (document.activeElement === document.body && isReadingPage()) {
+        panel.querySelector(".reading-retry")?.focus({ preventScroll: true });
+      }
       return;
     }
     status = "";
@@ -390,9 +420,55 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
     prepareSentences();
     openSections = new Set([0]);
     view = "article";
+    noteStep({ reading: "article", title: article.title, language }, replace);
     render();
     focusTitle();
     if (scroll) scrollPanelIntoView();
+  }
+
+  // ── The browser's Back ───────────────────────────────────────────────
+  // An open text is a step of its own: Back (the button or the phone's
+  // gesture) leads to the topics, not out of the app.
+  const isReadingPage = () => document.body.dataset.page === "reading";
+  const stepNow = () => window.history.state?.reading || "";
+
+  function noteStep(step, replace = false) {
+    if (!isReadingPage()) return;
+    const change = replace || stepNow() === step.reading ? "replaceState" : "pushState";
+    window.history[change](step, "", "#reading");
+  }
+
+  function showHome() {
+    view = "home";
+    closeInspector();
+    render();
+    focusTitle();
+    scrollPanelIntoView({ onlyIfAbove: true });
+  }
+
+  function onHistory() {
+    if (window.location.hash !== "#reading") return;
+    const step = window.history.state;
+    if (step?.reading !== "article") {
+      // A text still on its way is not wanted any more.
+      if (loadingTitle) {
+        requestToken += 1;
+        loadingTitle = "";
+        status = "";
+      }
+      if (view === "article") showHome();
+      return;
+    }
+    if (step.language !== language || (view === "article" && article?.title === step.title)) return;
+    if (article?.title !== step.title) {
+      openArticle(step.title, { replace: true });
+      return;
+    }
+    requestToken += 1;
+    view = "article";
+    render();
+    focusTitle();
+    if (Number.isFinite(step.top)) window.scrollTo({ top: step.top, behavior: "instant" });
   }
 
   // The tapped button is gone: go on from the new page's title, not from the
@@ -419,7 +495,7 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
     article.blocks.forEach((block, blockIndex) => {
       if (!block.text) return;
       const ids = [];
-      splitSentences(block.text).forEach((text) => {
+      splitSentences(block.text, language).forEach((text) => {
         const tokens = tokenize(text);
         const words = tokens.filter((token) => token.word).map((token) => token.text);
         const { level: sentenceLevel } = rateSentence(words, { language, isKnown });
@@ -458,11 +534,8 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
     // Head: back, title, and one line of facts and links.
     const head = node("header", "reading-article-head");
     const back = button("reading-back", "", () => {
-      view = "home";
-      closeInspector();
-      render();
-      focusTitle();
-      scrollPanelIntoView({ onlyIfAbove: true });
+      if (stepNow() === "article") window.history.back();
+      else showHome();
     });
     back.setAttribute("aria-label", c.back);
     back.title = c.back;
@@ -720,6 +793,11 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
   function searchFromText(text) {
     const wanted = String(text || "").trim();
     if (wanted.length < 2) return;
+    // Back from the results returns to this very place in the text.
+    if (stepNow() === "article") {
+      window.history.replaceState({ ...window.history.state, top: Math.round(window.scrollY) }, "");
+      noteStep({ reading: "search" });
+    }
     view = "home";
     closeInspectorOnly();
     clearHighlights();
@@ -737,7 +815,7 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
       const selection = window.getSelection?.();
       if (selection && !selection.isCollapsed && selection.toString().trim().includes(" ")) return;
       if (searchTapMode) {
-        searchFromText(word.textContent, word);
+        searchFromText(word.textContent);
         return;
       }
       openWord(Number(word.dataset.s), Number(word.dataset.w));
@@ -769,7 +847,7 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
     if (!picked.length) return;
     if (searchTapMode) {
       // Search mode: the marked words become the query.
-      searchFromText(picked.map((span) => span.textContent.trim()).filter(Boolean).join(" "), picked[0]);
+      searchFromText(picked.map((span) => span.textContent.trim()).filter(Boolean).join(" "));
       return;
     }
     const ranges = new Map();
@@ -1218,7 +1296,7 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
       // Whatever is still loading belongs to the language left behind.
       requestToken += 1;
       const carry = view === "article" && article?.links?.[locale]?.readable ? article.links[locale].title : "";
-      if (carry) Promise.resolve().then(() => openArticle(carry, { scroll: false, transition: false }));
+      if (carry) Promise.resolve().then(() => openArticle(carry, { scroll: false, replace: true }));
       language = locale;
       view = "home";
       article = null;
@@ -1226,13 +1304,19 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
       recommendations = [];
       status = "";
       loadingTitle = "";
+      retry = null;
       query = "";
+      if (!carry && stepNow()) window.history.replaceState(null, "");
       sentences = [];
     }
-    const hadFocus = keepFocus && document.activeElement?.id === "readingSearchInput";
+    const focused = panel.contains(document.activeElement) ? document.activeElement : null;
+    const hadFocus = keepFocus && focused?.id === "readingSearchInput";
+    // A switch that redraws the page keeps the keyboard on it.
+    const switchClass = focused?.matches(".reading-mode-toggle.is-level") ? ".reading-mode-toggle.is-level" : "";
     closeInspectorOnly();
     textEl = null;
     asideEl = null;
+    loadingShown = false;
     panel.dataset.view = view;
     panel.dataset.langMode = language;
     panel.setAttribute("aria-labelledby", "readingTitle");
@@ -1267,11 +1351,15 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
       input?.focus();
       input?.setSelectionRange?.(input.value.length, input.value.length);
     }
+    if (switchClass) panel.querySelector(switchClass)?.focus({ preventScroll: true });
   }
 
   function init() {
     if (!panel) return;
+    // After a reload the page starts with the topics.
+    if (stepNow()) window.history.replaceState(null, "");
     render();
+    window.addEventListener("popstate", onHistory);
     document.addEventListener("selectionchange", onSelectionChange);
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && inspectorEl) closeInspector();
