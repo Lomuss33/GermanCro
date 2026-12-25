@@ -351,3 +351,4 @@ body :is(#readingPanel, #factsPanel)[data-wait]:not(#_)::after {
 body :is(#readingPanel, #factsPanel)[data-wait="wait"]:not(#_):not(#_)::before { z-index: 4; animation: pageWait 1.1s ease-in-out infinite alternate; }
 body :is(#readingPanel, #factsPanel)[data-wait="offline"] { cursor: pointer; }
 @keyframes pageWait { from { transform: translateX(-70%); } to { transform: translateX(70%); } }
+body #readingPanel .reading-dictionary-link { display: inline-flex; align-items: center; min-height: 40px; padding-inline-end: 16px; font-size: 14px; }

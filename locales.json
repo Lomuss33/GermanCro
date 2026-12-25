@@ -2896,13 +2896,13 @@
         "countriesCount": "Countries"
       },
       "lists": {
-        "neighbors": "Neighboring countries",
+        "neighbors": "Neighbouring countries",
         "neighboringParts": "Adjacent UK countries",
         "highlights": "Highlights",
         "nature": "Nature and landscape",
         "institutions": "Institutions",
         "seas": "Seas and links",
-        "neighborStates": "Neighboring states",
+        "neighborStates": "Neighbouring states",
         "borders": "Borders",
         "knownFor": "Known for",
         "notablePeople": "Notable people",
@@ -3196,7 +3196,7 @@
         "Osten": "east",
         "Nordwesten": "northwest",
         "Norden": "north",
-        "Mitte": "center",
+        "Mitte": "centre",
         "Nordosten": "northeast",
         "Westen": "west",
         "Mitteldeutschland": "central Germany",
@@ -3284,7 +3284,7 @@
         "europeOverviewText": "The EU brings together {memberStates} member states. Its institutions work in {institutionSeats}; key bodies include {institutions}.",
         "stateLocationText": "{name} lies in the {region} of Germany. Its capital is {capital}.",
         "stateProfileText": "{name} is known for {knownFor}.",
-        "countryOverviewText": "{name} is in {region}. Its capital is {capital}. Neighboring countries are {neighbors}.",
+        "countryOverviewText": "{name} is in {region}. Its capital is {capital}. Neighbouring countries are {neighbors}.",
         "worldOverviewText": "The UN brings together {memberStates} member states. Its headquarters are in {headquarters}, and key bodies include {institutions}."
       },
       "modes": {
@@ -3423,7 +3423,7 @@
         },
         "feedback": {
           "title": "Read the feedback",
-          "body": "The color key shows your progress: green means correct, yellow shows what comes next, and red marks what to fix. Use Hint for help, Skip to save the card for later, or Enter to check your answer."
+          "body": "The colour key shows your progress: green means correct, yellow shows what comes next, and red marks what to fix. Use Hint for help, Skip to save the card for later, or Enter to check your answer."
         },
         "settings": {
           "title": "Set up your next round",

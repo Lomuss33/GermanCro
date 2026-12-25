@@ -138,7 +138,7 @@
   {
     "de": "der Lastwagen",
     "hr": "kamion",
-    "en": "truck",
+    "en": "lorry",
     "topic": "vehicles",
     "subcategory": "Nomen",
     "scope": "all"
@@ -154,7 +154,7 @@
   {
     "de": "der Reifen",
     "hr": "guma",
-    "en": "tire",
+    "en": "tyre",
     "topic": "vehicles",
     "subcategory": "Nomen",
     "scope": "all"
@@ -249,7 +249,7 @@
   },
   {
     "de": "Bitte schnall dich an.",
-    "hr": "Molim te veži se.",
+    "hr": "Molim te, veži se.",
     "en": "Please fasten your seat belt.",
     "topic": "vehicles",
     "subcategory": "Satz",
@@ -449,8 +449,8 @@
   },
   {
     "de": "Wo ist die nächste Tankstelle?",
-    "hr": "Gdje je sljedeća benzinska postaja?",
-    "en": "Where is the next gas station?",
+    "hr": "Gdje je najbliža benzinska postaja?",
+    "en": "Where is the nearest petrol station?",
     "topic": "vehicles",
     "subcategory": "Satz",
     "scope": "all"
@@ -586,7 +586,7 @@
   {
     "de": "Bitte ohne Zwiebeln.",
     "hr": "Molim bez luka.",
-    "en": "Please without onions.",
+    "en": "No onions, please.",
     "topic": "food",
     "subcategory": "Satz",
     "scope": "all"
@@ -809,7 +809,7 @@
   },
   {
     "de": "das Fieber",
-    "hr": "temperatura",
+    "hr": "vrućica",
     "en": "fever",
     "topic": "health",
     "subcategory": "Nomen",
@@ -890,7 +890,7 @@
   {
     "de": "der Nachbar",
     "hr": "susjed",
-    "en": "neighbor",
+    "en": "neighbour",
     "topic": "people",
     "subcategory": "Nomen",
     "scope": "all"
@@ -1170,7 +1170,7 @@
   {
     "de": "der Führerschein",
     "hr": "vozačka dozvola",
-    "en": "driver's license",
+    "en": "driving licence",
     "topic": "vehicles",
     "subcategory": "Nomen",
     "scope": "all"
@@ -1193,7 +1193,7 @@
   },
   {
     "de": "rutschig",
-    "hr": "sklisko",
+    "hr": "sklizak",
     "en": "slippery",
     "topic": "vehicles",
     "subcategory": "Adjektiv",
@@ -1273,7 +1273,7 @@
   },
   {
     "de": "bewölkt",
-    "hr": "oblačno",
+    "hr": "oblačan",
     "en": "cloudy",
     "topic": "nature",
     "subcategory": "Adjektiv",
@@ -1361,8 +1361,8 @@
   },
   {
     "de": "gemeinsam",
-    "hr": "zajedno",
-    "en": "together",
+    "hr": "zajednički",
+    "en": "jointly",
     "topic": "food",
     "subcategory": "Adverb",
     "scope": "all"
@@ -1585,15 +1585,15 @@
   },
   {
     "de": "genesen",
-    "hr": "oporaviti se",
-    "en": "to recover",
+    "hr": "ozdraviti",
+    "en": "to get well",
     "topic": "health",
     "subcategory": "Verb",
     "scope": "all"
   },
   {
     "de": "schwindelig",
-    "hr": "omamljen",
+    "hr": "ošamućen",
     "en": "dizzy",
     "topic": "health",
     "subcategory": "Adjektiv",
@@ -1626,7 +1626,7 @@
   {
     "de": "Seit gestern fühle ich mich deutlich besser.",
     "hr": "Od jučer se osjećam znatno bolje.",
-    "en": "I feel much better since yesterday.",
+    "en": "I have been feeling much better since yesterday.",
     "topic": "health",
     "subcategory": "Satz",
     "scope": "all"
@@ -2026,7 +2026,7 @@
   {
     "de": "rauschen",
     "hr": "šumjeti",
-    "en": "to rustle / roar",
+    "en": "to rustle",
     "topic": "nature",
     "subcategory": "Verb",
     "scope": "all"
@@ -2090,7 +2090,7 @@
   {
     "de": "braten",
     "hr": "pržiti",
-    "en": "to fry / roast",
+    "en": "to fry",
     "topic": "food",
     "subcategory": "Verb",
     "scope": "all"
@@ -2154,7 +2154,7 @@
   {
     "de": "die Sehenswürdigkeit",
     "hr": "znamenitost",
-    "en": "sight / attraction",
+    "en": "sight",
     "topic": "travel",
     "subcategory": "Nomen",
     "scope": "all"
@@ -2185,7 +2185,7 @@
   },
   {
     "de": "umbuchen",
-    "hr": "prebukirati",
+    "hr": "promijeniti rezervaciju",
     "en": "to rebook",
     "topic": "travel",
     "subcategory": "Verb",
@@ -2209,7 +2209,7 @@
   },
   {
     "de": "kurzfristig",
-    "hr": "kratkoročno",
+    "hr": "u kratkom roku",
     "en": "at short notice",
     "topic": "travel",
     "subcategory": "Adjektiv",
@@ -2225,7 +2225,7 @@
   },
   {
     "de": "ausgebucht",
-    "hr": "rasprodan",
+    "hr": "popunjen",
     "en": "fully booked",
     "topic": "travel",
     "subcategory": "Adjektiv",
@@ -2330,7 +2330,7 @@
   {
     "de": "die Beschwerde",
     "hr": "tegoba",
-    "en": "complaint / symptom",
+    "en": "complaint",
     "topic": "health",
     "subcategory": "Nomen",
     "scope": "all"
@@ -2410,7 +2410,7 @@
   {
     "de": "das Verhalten",
     "hr": "ponašanje",
-    "en": "behavior",
+    "en": "behaviour",
     "topic": "people",
     "subcategory": "Nomen",
     "scope": "all"
@@ -2570,7 +2570,7 @@
   {
     "de": "mangelhaft",
     "hr": "manjkav",
-    "en": "defective / inadequate",
+    "en": "defective",
     "topic": "shopping",
     "subcategory": "Adjektiv",
     "scope": "all"
@@ -2578,7 +2578,7 @@
   {
     "de": "original",
     "hr": "originalan",
-    "en": "original / genuine",
+    "en": "original",
     "topic": "shopping",
     "subcategory": "Adjektiv",
     "scope": "all"
@@ -2841,7 +2841,7 @@
   },
   {
     "de": "Bitte prüf das Code-Review, bevor wir die Änderung freigeben.",
-    "hr": "Molim te pregledaj code review prije nego što odobrimo promjenu.",
+    "hr": "Molim te, pregledaj code review prije nego što odobrimo promjenu.",
     "en": "Please check the code review before we approve the change.",
     "topic": "developertech",
     "subcategory": "Satz",
@@ -2906,7 +2906,7 @@
   {
     "de": "das Rechenzentrum",
     "hr": "podatkovni centar",
-    "en": "data center",
+    "en": "data centre",
     "topic": "itnetwork",
     "subcategory": "Nomen",
     "scope": "all"
@@ -3104,9 +3104,9 @@
     "scope": "all"
   },
   {
-    "de": "sicher",
-    "hr": "siguran",
-    "en": "secure",
+    "de": "abgesichert",
+    "hr": "zaštićen",
+    "en": "secured",
     "topic": "itnetwork",
     "subcategory": "Adjektiv",
     "scope": "all"
@@ -3137,7 +3137,7 @@
   },
   {
     "de": "Bitte trenne das Gerät sofort vom Netz.",
-    "hr": "Molim te odmah odspoji uređaj s mreže.",
+    "hr": "Molim te, odmah odspoji uređaj s mreže.",
     "en": "Please disconnect the device from the network immediately.",
     "topic": "itnetwork",
     "subcategory": "Satz",
@@ -3289,7 +3289,7 @@
   },
   {
     "de": "priorisieren",
-    "hr": "odrediti kao prioritet",
+    "hr": "odrediti prioritete",
     "en": "to prioritize",
     "topic": "developertech",
     "subcategory": "Verb",
@@ -3330,7 +3330,7 @@
   {
     "de": "analysieren",
     "hr": "analizirati",
-    "en": "to analyze",
+    "en": "to analyse",
     "topic": "developertech",
     "subcategory": "Verb",
     "scope": "all"
@@ -3393,7 +3393,7 @@
   },
   {
     "de": "nachvollziehbar",
-    "hr": "jasno pratljiv",
+    "hr": "sljediv",
     "en": "traceable",
     "topic": "developertech",
     "subcategory": "Adjektiv",
@@ -3441,7 +3441,7 @@
   },
   {
     "de": "Bitte priorisiere den Hotfix, damit wir die Regression heute beheben.",
-    "hr": "Molim te postavi hotfix kao prioritet kako bismo danas uklonili regresiju.",
+    "hr": "Molim te, postavi hotfix kao prioritet kako bismo danas uklonili regresiju.",
     "en": "Please prioritize the hotfix so we can fix the regression today.",
     "topic": "developertech",
     "subcategory": "Satz",
@@ -3754,7 +3754,7 @@
   {
     "de": "das Schneidebrett",
     "hr": "daska za rezanje",
-    "en": "cutting board",
+    "en": "chopping board",
     "topic": "food",
     "subcategory": "Nomen",
     "scope": "all"
@@ -3841,7 +3841,7 @@
   },
   {
     "de": "gar",
-    "hr": "gotov kuhanjem",
+    "hr": "skuhan",
     "en": "cooked through",
     "topic": "food",
     "subcategory": "Adjektiv",
@@ -3970,7 +3970,7 @@
   {
     "de": "besichtigen",
     "hr": "razgledati",
-    "en": "to visit / tour",
+    "en": "to visit",
     "topic": "travel",
     "subcategory": "Verb",
     "scope": "all"
@@ -4002,7 +4002,7 @@
   {
     "de": "gemütlich",
     "hr": "ugodan",
-    "en": "cozy",
+    "en": "cosy",
     "topic": "travel",
     "subcategory": "Adjektiv",
     "scope": "all"
@@ -4018,7 +4018,7 @@
   {
     "de": "Wir brauchen noch heute die Buchungsbestätigung für den Urlaub.",
     "hr": "Još danas trebamo potvrdu rezervacije za odmor.",
-    "en": "We still need the booking confirmation for the holiday today.",
+    "en": "We need the booking confirmation for the holiday today.",
     "topic": "travel",
     "subcategory": "Satz",
     "scope": "all"
@@ -4154,7 +4154,7 @@
   {
     "de": "im Krankenhaus",
     "hr": "u bolnici",
-    "en": "in the hospital",
+    "en": "in hospital",
     "topic": "health",
     "subcategory": "Ausdruck",
     "scope": "all"
@@ -4266,7 +4266,7 @@
   {
     "de": "die Motorhaube",
     "hr": "hauba",
-    "en": "hood",
+    "en": "bonnet",
     "topic": "vehicles",
     "subcategory": "Nomen",
     "scope": "all"
@@ -4274,7 +4274,7 @@
   {
     "de": "der Blinker",
     "hr": "žmigavac",
-    "en": "turn signal",
+    "en": "indicator",
     "topic": "vehicles",
     "subcategory": "Nomen",
     "scope": "all"
@@ -4289,7 +4289,7 @@
   },
   {
     "de": "vorbeifahren",
-    "hr": "provoziti pokraj",
+    "hr": "proći pokraj",
     "en": "to drive past",
     "topic": "vehicles",
     "subcategory": "Verb",
@@ -4393,7 +4393,7 @@
   },
   {
     "de": "kühl",
-    "hr": "svjež",
+    "hr": "prohladan",
     "en": "cool",
     "topic": "nature",
     "subcategory": "Adjektiv",
@@ -4490,7 +4490,7 @@
   {
     "de": "der Strandkorb",
     "hr": "košara za sjedenje na plaži",
-    "en": "beach chair",
+    "en": "hooded beach chair",
     "topic": "travel",
     "subcategory": "Nomen",
     "scope": "all"
@@ -4617,7 +4617,7 @@
   },
   {
     "de": "abstimmen",
-    "hr": "uskladiti",
+    "hr": "usuglasiti",
     "en": "to coordinate",
     "topic": "work",
     "subcategory": "Verb",
@@ -4714,7 +4714,7 @@
   {
     "de": "die Notaufnahme",
     "hr": "hitni prijem",
-    "en": "emergency room",
+    "en": "emergency department",
     "topic": "health",
     "subcategory": "Nomen",
     "scope": "all"
@@ -4993,7 +4993,7 @@
   },
   {
     "de": "Die Umkleidekabine ist gerade frei.",
-    "hr": "Kabina za presvlačenje je upravo slobodna.",
+    "hr": "Kabina za presvlačenje trenutačno je slobodna.",
     "en": "The changing room is free right now.",
     "topic": "shopping",
     "subcategory": "Satz",
@@ -5425,8 +5425,8 @@
   },
   {
     "de": "erläutern",
-    "hr": "objasniti",
-    "en": "to explain",
+    "hr": "pojasniti",
+    "en": "to clarify",
     "topic": "agile_stakeholder",
     "subcategory": "Verb",
     "scope": "all"
@@ -5545,16 +5545,16 @@
   },
   {
     "de": "vorab",
-    "hr": "unaprijed",
-    "en": "in advance",
+    "hr": "prethodno",
+    "en": "beforehand",
     "topic": "agile_stakeholder",
     "subcategory": "Adverb",
     "scope": "all"
   },
   {
     "de": "gemeinsam",
-    "hr": "zajedno",
-    "en": "together",
+    "hr": "zajednički",
+    "en": "jointly",
     "topic": "agile_stakeholder",
     "subcategory": "Adverb",
     "scope": "all"
@@ -5657,7 +5657,7 @@
   },
   {
     "de": "Die Folie zeigt die wichtigsten Ergebnisse auf einen Blick.",
-    "hr": "Slajd prikazuje najvažnije rezultate na prvi pogled.",
+    "hr": "Slajd sažeto prikazuje najvažnije rezultate.",
     "en": "The slide shows the most important results at a glance.",
     "topic": "agile_stakeholder",
     "subcategory": "Satz",
@@ -5881,7 +5881,7 @@
   },
   {
     "de": "freigeben",
-    "hr": "odobriti",
+    "hr": "pustiti u uporabu",
     "en": "to release",
     "topic": "it_ops",
     "subcategory": "Verb",
@@ -6090,7 +6090,7 @@
   {
     "de": "die Weiterbildung",
     "hr": "daljnje obrazovanje",
-    "en": "continuing education",
+    "en": "further training",
     "topic": "personal_lms",
     "subcategory": "Nomen",
     "scope": "all"
@@ -6289,7 +6289,7 @@
   },
   {
     "de": "freischalten",
-    "hr": "omogućiti pristup",
+    "hr": "aktivirati",
     "en": "to activate",
     "topic": "personal_lms",
     "subcategory": "Verb",
@@ -6561,8 +6561,8 @@
   },
   {
     "de": "die Erreichbarkeit",
-    "hr": "dostupnost",
-    "en": "availability",
+    "hr": "dostupnost za kontakt",
+    "en": "reachability",
     "topic": "db_workplace",
     "subcategory": "Nomen",
     "scope": "all"
@@ -6754,7 +6754,7 @@
   {
     "de": "eigenständig",
     "hr": "samostalno",
-    "en": "independently",
+    "en": "autonomously",
     "topic": "db_workplace",
     "subcategory": "Adverb",
     "scope": "all"
@@ -6834,7 +6834,7 @@
   {
     "de": "Die Führungskraft schafft klare Rahmenbedingungen.",
     "hr": "Rukovoditelj stvara jasne okvirne uvjete.",
-    "en": "The manager creates clear framework conditions.",
+    "en": "The manager creates a clear framework.",
     "topic": "db_workplace",
     "subcategory": "Satz",
     "scope": "all"
@@ -6842,7 +6842,7 @@
   {
     "de": "Wir organisieren unsere Aufgaben eigenverantwortlich.",
     "hr": "Svoje zadatke organiziramo na vlastitu odgovornost.",
-    "en": "We organize our tasks on our own responsibility.",
+    "en": "We take responsibility for organizing our own tasks.",
     "topic": "db_workplace",
     "subcategory": "Satz",
     "scope": "all"
@@ -6866,7 +6866,7 @@
   {
     "de": "Beim Desksharing hinterlassen wir den Arbeitsplatz ordentlich.",
     "hr": "Kod dijeljenja radnih stolova ostavljamo radno mjesto urednim.",
-    "en": "When desk sharing, we leave the workplace tidy.",
+    "en": "With desk sharing, we leave the workspace tidy.",
     "topic": "db_workplace",
     "subcategory": "Satz",
     "scope": "all"
@@ -6969,7 +6969,7 @@
   },
   {
     "de": "das Abnahmekriterium",
-    "hr": "kriterij prihvata",
+    "hr": "kriterij prihvaćanja",
     "en": "acceptance criterion",
     "topic": "agile_stakeholder",
     "subcategory": "Nomen",
@@ -7361,7 +7361,7 @@
   },
   {
     "de": "der Abnahmetest",
-    "hr": "test prihvata",
+    "hr": "test prihvaćanja",
     "en": "acceptance test",
     "topic": "it_ops",
     "subcategory": "Nomen",
@@ -7393,7 +7393,7 @@
   },
   {
     "de": "validieren",
-    "hr": "potvrditi valjanost",
+    "hr": "validirati",
     "en": "to validate",
     "topic": "it_ops",
     "subcategory": "Verb",
@@ -7537,7 +7537,7 @@
   },
   {
     "de": "falls",
-    "hr": "ako",
+    "hr": "u slučaju da",
     "en": "in case",
     "topic": "it_ops",
     "subcategory": "Konjunktion",
@@ -7714,7 +7714,7 @@
   {
     "de": "der Kurskatalog",
     "hr": "katalog tečajeva",
-    "en": "course catalog",
+    "en": "course catalogue",
     "topic": "personal_lms",
     "subcategory": "Nomen",
     "scope": "all"
@@ -7722,7 +7722,7 @@
   {
     "de": "die Einschreiberegel",
     "hr": "pravilo upisa",
-    "en": "enrollment rule",
+    "en": "enrolment rule",
     "topic": "personal_lms",
     "subcategory": "Nomen",
     "scope": "all"
@@ -7978,7 +7978,7 @@
   {
     "de": "die Abschlussquote auswerten",
     "hr": "analizirati stopu završetka",
-    "en": "analyze the completion rate",
+    "en": "analyse the completion rate",
     "topic": "personal_lms",
     "subcategory": "Ausdruck",
     "scope": "all"
@@ -8018,7 +8018,7 @@
   {
     "de": "Das Kompetenzmodell beschreibt beobachtbare Verhaltensweisen für jede Anforderungsstufe.",
     "hr": "Model kompetencija opisuje vidljiva ponašanja za svaku razinu zahtjeva.",
-    "en": "The competency model describes observable behaviors for every proficiency level.",
+    "en": "The competency model describes observable behaviours for every proficiency level.",
     "topic": "personal_lms",
     "subcategory": "Satz",
     "scope": "all"
@@ -8042,7 +8042,7 @@
   {
     "de": "Rollenbasierte Einschreiberegeln reduzieren den administrativen Aufwand erheblich.",
     "hr": "Pravila upisa prema ulozi znatno smanjuju administrativni napor.",
-    "en": "Role-based enrollment rules significantly reduce administrative effort.",
+    "en": "Role-based enrolment rules significantly reduce administrative effort.",
     "topic": "personal_lms",
     "subcategory": "Satz",
     "scope": "all"
@@ -8154,7 +8154,7 @@
   {
     "de": "der Handlungsspielraum",
     "hr": "prostor za djelovanje",
-    "en": "room for maneuver",
+    "en": "room for manoeuvre",
     "topic": "db_workplace",
     "subcategory": "Nomen",
     "scope": "all"
@@ -8346,7 +8346,7 @@
   {
     "de": "während",
     "hr": "dok",
-    "en": "whereas",
+    "en": "while",
     "topic": "db_workplace",
     "subcategory": "Konjunktion",
     "scope": "all"
