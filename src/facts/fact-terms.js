@@ -169,6 +169,8 @@ export const FACT_TERMS = {
   Ulaanbaatar: term("Ulaanbaatar", "Ulaanbaatar", "Ulan Bator"),
   Tokio: term("Tokio", "Tokyo", "Tokio"),
   Seoul: term("Seoul", "Seoul", "Seul"),
+  Mogadischu: term("Mogadischu", "Mogadishu", "Mogadišu"),
+  "Aşgabat": term("Aschgabat", "Ashgabat", "Ašgabat"),
   "Addis Abeba": term("Addis Abeba", "Addis Ababa", "Adis Abeba"),
   Kairo: term("Kairo", "Cairo", "Kairo"),
   "Pretoria, Kapstadt, Bloemfontein": term("Pretoria, Kapstadt, Bloemfontein", "Pretoria, Cape Town, Bloemfontein", "Pretorija, Cape Town, Bloemfontein"),

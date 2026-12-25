@@ -40,7 +40,7 @@
       "capital": "Ottawa",
       "region": "Nordamerika",
       "state_form": "Souveraener Staat",
-      "population": "ca. 41.0 Mio.",
+      "population": "ca. 41 Mio.",
       "area_km2": "9.984.670 km2",
       "currency": "Kanadischer Dollar (CAD)",
       "language": "Englisch, Französisch",
@@ -799,7 +799,7 @@
       "area_km2": "406.752 km2",
       "currency": "Guaraní (PYG)",
       "language": "Spanisch, Guaraní",
-      "time_zone": "UTC-04:00",
+      "time_zone": "UTC-03:00",
       "calling_code": "+595",
       "internet_tld": ".py",
       "landlocked": "Ja",
@@ -816,7 +816,7 @@
         "Guaraní"
       ],
       "timezones_list": [
-        "UTC-04:00"
+        "UTC-03:00"
       ],
       "flag_image": "https://flagcdn.com/py.svg"
     },

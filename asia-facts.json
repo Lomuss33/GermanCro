@@ -216,7 +216,7 @@
       "area_km2": "2.724.900 km2",
       "currency": "Tenge (KZT)",
       "language": "Kasachisch, Russisch",
-      "time_zone": "UTC+05:00 bis UTC+06:00",
+      "time_zone": "UTC+05:00",
       "calling_code": "+7",
       "internet_tld": ".kz",
       "landlocked": "Ja",
@@ -235,8 +235,7 @@
         "Russisch"
       ],
       "timezones_list": [
-        "UTC+05:00",
-        "UTC+06:00"
+        "UTC+05:00"
       ],
       "flag_image": "https://flagcdn.com/kz.svg"
     },

@@ -421,7 +421,7 @@
       "population": "1.822.612",
       "area_km2": "25.713 km2",
       "currency": "Mazedonischer Denar (MKD)",
-      "language": "Mazedonisch",
+      "language": "Mazedonisch, Albanisch",
       "time_zone": "UTC+01:00",
       "calling_code": "+389",
       "internet_tld": ".mk",
@@ -437,7 +437,8 @@
         "Serbien"
       ],
       "languages_list": [
-        "Mazedonisch"
+        "Mazedonisch",
+        "Albanisch"
       ],
       "timezones_list": [
         "UTC+01:00"
@@ -747,7 +748,7 @@
       "population": "10.882.341",
       "area_km2": "78.865 km2",
       "currency": "Tschechische Krone (CZK)",
-      "language": "Tschechisch, Slowakisch",
+      "language": "Tschechisch",
       "time_zone": "UTC+01:00",
       "calling_code": "+420",
       "internet_tld": ".cz",
@@ -762,8 +763,7 @@
         "Slowakei"
       ],
       "languages_list": [
-        "Tschechisch",
-        "Slowakisch"
+        "Tschechisch"
       ],
       "timezones_list": [
         "UTC+01:00"
@@ -845,7 +845,7 @@
       "population": "58.927.633",
       "area_km2": "301.336 km2",
       "currency": "Euro (EUR)",
-      "language": "Italienisch, Katalanisch",
+      "language": "Italienisch",
       "time_zone": "UTC+01:00",
       "calling_code": "+39",
       "internet_tld": ".it",
@@ -862,8 +862,7 @@
         "Vatikanstadt"
       ],
       "languages_list": [
-        "Italienisch",
-        "Katalanisch"
+        "Italienisch"
       ],
       "timezones_list": [
         "UTC+01:00"

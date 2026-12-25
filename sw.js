@@ -1,4 +1,4 @@
-const CACHE_NAME = "germancro-shell-v43";
+const CACHE_NAME = "germancro-shell-v44";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -37,7 +37,7 @@ self.addEventListener("fetch", (event) => {
       )
     );
     event.waitUntil(
-      networkResponse.then(({ copy }) => save("./", copy))
+      networkResponse.then(({ copy }) => (isStartPage(url) ? save("./", copy) : undefined))
         .catch((error) => console.warn("GerManCro page cache update failed", error))
     );
     return;
@@ -71,6 +71,11 @@ self.addEventListener("message", (event) => {
     if (!(await cache.match(url))) await cache.add(url).catch(() => {});
   }))));
 });
+
+// An image or the sitemap opened on its own must not become the start page.
+function isStartPage(url) {
+  return /\/(index\.html)?$/.test(url.pathname);
+}
 
 function isPersonal(url) {
   return url.pathname === "/cards.user.json" || url.pathname.startsWith("/api/");

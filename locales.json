@@ -284,12 +284,6 @@
         {
           "id": "grammar_tenses_primary",
           "title": "Zeiten: sagen",
-          "interaction": {
-            "mode": "fixed_first_slider",
-            "fixedColumns": 1,
-            "desktopVisibleDataColumns": 2,
-            "mobileVisibleDataColumns": 2
-          },
           "columns": [
             "Person",
             "Futur",
@@ -352,12 +346,6 @@
         {
           "id": "grammar_voice_primary",
           "title": "Aktiv/Passiv: tragen",
-          "interaction": {
-            "mode": "fixed_first_slider",
-            "fixedColumns": 1,
-            "desktopVisibleDataColumns": 2,
-            "mobileVisibleDataColumns": 2
-          },
           "columns": [
             "Person",
             "Aktiv Präs.",
@@ -399,15 +387,6 @@
         {
           "id": "grammar_cases_primary",
           "title": "Fälle: Nomen und Pronomen",
-          "interaction": {
-            "mode": "fixed_first_slider",
-            "fixedColumns": 1,
-            "desktopVisibleDataColumnsAdaptive": true,
-            "desktopVisibleDataColumnsMin": 2,
-            "desktopVisibleDataColumnsMax": 4,
-            "desktopMinColumnWidth": 84,
-            "mobileVisibleDataColumns": 2
-          },
           "columns": [
             "Fall",
             "Personalpronomen",
@@ -875,7 +854,7 @@
         "Suedostasien": "Südostasien",
         "Westafrika": "Westafrika",
         "Ostafrika": "Ostafrika",
-        "Suedafrika": "Südafrika",
+        "Suedliches Afrika": "Südliches Afrika",
         "Zentralasien": "Zentralasien",
         "Osteuropa": "Osteuropa",
         "Suedosteuropa und Vorderasien": "Südosteuropa und Vorderasien",
@@ -1458,12 +1437,6 @@
         {
           "id": "grammar_tenses_primary",
           "title": "Vremena: govoriti",
-          "interaction": {
-            "mode": "fixed_first_slider",
-            "fixedColumns": 1,
-            "desktopVisibleDataColumns": 2,
-            "mobileVisibleDataColumns": 2
-          },
           "columns": [
             "Os.",
             "Prez.",
@@ -1512,15 +1485,6 @@
         {
           "id": "grammar_cases_primary",
           "title": "Padeži: imenica i zamjenica",
-          "interaction": {
-            "mode": "fixed_first_slider",
-            "fixedColumns": 1,
-            "desktopVisibleDataColumnsAdaptive": true,
-            "desktopVisibleDataColumnsMin": 2,
-            "desktopVisibleDataColumnsMax": 4,
-            "desktopMinColumnWidth": 84,
-            "mobileVisibleDataColumns": 2
-          },
           "columns": [
             "Padež",
             "Zamjenica",
@@ -1583,12 +1547,6 @@
         {
           "id": "grammar_voice_primary",
           "title": "Pridjev i slaganje: dobar",
-          "interaction": {
-            "mode": "fixed_first_slider",
-            "fixedColumns": 1,
-            "desktopVisibleDataColumns": 2,
-            "mobileVisibleDataColumns": 2
-          },
           "columns": [
             "Rod/Broj",
             "Oblik",
@@ -2041,7 +1999,7 @@
         "Suedostasien": "Jugoistočna Azija",
         "Westafrika": "Zapadna Afrika",
         "Ostafrika": "Istočna Afrika",
-        "Suedafrika": "Južna Afrika",
+        "Suedliches Afrika": "Južna Afrika",
         "Zentralasien": "Središnja Azija",
         "Osteuropa": "Istočna Europa",
         "Suedosteuropa und Vorderasien": "Jugoistočna Europa i Zapadna Azija",
@@ -2624,12 +2582,6 @@
         {
           "id": "grammar_tenses_primary",
           "title": "Tenses: to say",
-          "interaction": {
-            "mode": "fixed_first_slider",
-            "fixedColumns": 1,
-            "desktopVisibleDataColumns": 2,
-            "mobileVisibleDataColumns": 2
-          },
           "columns": [
             "Person",
             "Fut.",
@@ -2692,12 +2644,6 @@
         {
           "id": "grammar_voice_primary",
           "title": "Active/passive: carry",
-          "interaction": {
-            "mode": "fixed_first_slider",
-            "fixedColumns": 1,
-            "desktopVisibleDataColumns": 2,
-            "mobileVisibleDataColumns": 2
-          },
           "columns": [
             "Person",
             "Active pres.",
@@ -2739,15 +2685,6 @@
         {
           "id": "grammar_cases_primary",
           "title": "Pronouns and possession",
-          "interaction": {
-            "mode": "fixed_first_slider",
-            "fixedColumns": 1,
-            "desktopVisibleDataColumnsAdaptive": true,
-            "desktopVisibleDataColumnsMin": 2,
-            "desktopVisibleDataColumnsMax": 3,
-            "desktopMinColumnWidth": 88,
-            "mobileVisibleDataColumns": 2
-          },
           "columns": [
             "Function",
             "Singular",
@@ -3211,7 +3148,7 @@
         "Suedostasien": "Southeast Asia",
         "Westafrika": "West Africa",
         "Ostafrika": "East Africa",
-        "Suedafrika": "Southern Africa",
+        "Suedliches Afrika": "Southern Africa",
         "Zentralasien": "Central Asia",
         "Osteuropa": "Eastern Europe",
         "Suedosteuropa und Vorderasien": "Southeastern Europe and West Asia",

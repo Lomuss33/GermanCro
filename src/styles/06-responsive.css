@@ -228,34 +228,6 @@
   .grammar-card {
     padding: 10px;
   }
-
-  .grammar-slider-controls {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .grammar-slider-pills {
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-
-  .grammar-slider-pills::-webkit-scrollbar {
-    display: none;
-  }
-
-  .grammar-slider-pill {
-    white-space: nowrap;
-  }
-
-  .grammar-slider-nav {
-    justify-content: space-between;
-  }
-
-  .grammar-slider-nav-btn {
-    min-width: 62px;
-  }
 }
 
 @media (max-width: 430px) {
@@ -340,12 +312,6 @@
     animation: none;
     opacity: 1;
     transform: none;
-  }
-
-  .grammar-slider-track,
-  .grammar-slider-pill,
-  .grammar-slider-nav-btn {
-    transition: none;
   }
 }
 

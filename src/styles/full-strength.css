@@ -132,9 +132,7 @@ body #searchPanel .grammar-reference-filter:is([aria-pressed="true"], [aria-expa
 body #searchPanel .grammar-card:not(#_):not(#_):not(#_) {
   background: #000 !important;
 }
-body #searchPanel :is(.grammar-lesson-example, .grammar-lesson-tip, .grammar-lesson-practice,
-  .grammar-slider-table-row--body):not(#_):not(#_):not(#_) {
+body #searchPanel :is(.grammar-lesson-example, .grammar-lesson-tip, .grammar-lesson-practice):not(#_):not(#_):not(#_) {
   background: #000 !important;
 }
-body #searchPanel .grammar-slider-table-row--header:not(#_):not(#_):not(#_) { background: #0d0d0d !important; }
 body #readingPanel .reading-search:not(#_):not(#_):not(#_) { background: #000 !important; }

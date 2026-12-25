@@ -63,6 +63,7 @@ test("what a phone keyboard adds is not a mistake", () => {
   assert.equal(tidyTyped("das Brot", "das Brot "), "das Brot");
   assert.equal(tidyTyped("das Brot", " das"), "das");
   assert.equal(tidyTyped("das Brot", "das "), "das ");
+  assert.equal(tidyTyped("das Brot", "das  Br"), "das Br");
   assert.equal(tidyTyped("don't", "don\u2019t"), "don't");
   assert.equal(tidyTyped("schön", "scho\u0308n"), "schön");
   assert.equal(tidyTyped("das Brot", "das Bort "), "das Bort ");

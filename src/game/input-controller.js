@@ -343,6 +343,10 @@ export function createGameInputController({
       if (!sessionCards.length) {
         return;
       }
+      // A dead key shows its accent while it waits for the letter (´ + c = ć).
+      if (event.isComposing && /[´`^¨~ˇ¸˝]$/.test(inputEl.value)) {
+        return;
+      }
 
       if (!isRoundTimerStarted() && inputEl.value.length > 0) {
         startRoundTimer();

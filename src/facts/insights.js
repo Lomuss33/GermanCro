@@ -1,8 +1,8 @@
 // Snapshot of memberships. Recheck against the linked official rosters when updating facts.
-const EU = new Set("frankreich spanien schweden polen oesterreich ungarn kroatien griechenland bulgarien rumaenien tschechien slowakei slowenien italien niederlande belgien daenemark finnland irland portugal luxemburg".split(" "));
-const EURO = new Set("frankreich spanien oesterreich kroatien griechenland bulgarien slowenien italien niederlande belgien finnland irland portugal luxemburg slowakei".split(" "));
-const SCHENGEN = new Set("frankreich spanien schweden polen oesterreich ungarn kroatien griechenland bulgarien rumaenien tschechien slowakei slowenien italien niederlande belgien daenemark finnland portugal luxemburg norwegen schweiz liechtenstein".split(" "));
-const NATO = new Set("frankreich spanien schweden polen ungarn kroatien griechenland bulgarien rumaenien tschechien slowakei slowenien italien niederlande belgien daenemark finnland norwegen portugal luxemburg montenegro albanien nordmazedonien tuerkei kanada usa".split(" "));
+const EU = new Set("frankreich spanien schweden polen oesterreich ungarn kroatien griechenland bulgarien rumaenien tschechien slowakei slowenien italien niederlande belgien daenemark finnland irland portugal luxemburg estland lettland litauen malta zypern".split(" "));
+const EURO = new Set("frankreich spanien oesterreich kroatien griechenland bulgarien slowenien italien niederlande belgien finnland irland portugal luxemburg slowakei estland lettland litauen malta zypern".split(" "));
+const SCHENGEN = new Set("frankreich spanien schweden polen oesterreich ungarn kroatien griechenland bulgarien rumaenien tschechien slowakei slowenien italien niederlande belgien daenemark finnland portugal luxemburg norwegen schweiz liechtenstein estland lettland litauen malta island".split(" "));
+const NATO = new Set("frankreich spanien schweden polen ungarn kroatien griechenland bulgarien rumaenien tschechien slowakei slowenien italien niederlande belgien daenemark finnland norwegen portugal luxemburg montenegro albanien nordmazedonien tuerkei kanada usa estland lettland litauen island".split(" "));
 
 const COPY = {
   de: { density: "Bevölkerungs\u00ADdichte", size: "Größe im Vergleich", roughly: "etwa", times: "× Deutschland", share: "% von Deutschland", people: "Einw./km²", context: "Einordnung", federal: "Bundesland · Deutschland", constituent: "Landesteil · Vereinigtes Königreich", usState: "Bundesstaat · USA", ruRepublic: "Republik · Russland", bihEntity: "Entität · Bosnien-Herzegowina", esRegion: "Autonome Gemeinschaft · Spanien", frRegion: "Region · Frankreich", itRegion: "Autonome Region · Italien", gbCrown: "Kronbesitzung · Großbritannien", caProvince: "Provinz · Kanada", eu: "EU", euro: "Eurozone", schengen: "Schengen", nato: "NATO", un: "UN" },
@@ -38,7 +38,8 @@ export function createNumericalInsights(population, area, germanyArea, locale) {
     const ratio = squareKm / referenceArea;
     const languageTag = locale === "hr" ? "hr-HR" : locale === "en" ? "en-GB" : "de-DE";
     const percent = ratio * 100;
-    const smallSize = percent < 0.01 ? "<0.01" : new Intl.NumberFormat(languageTag, { maximumFractionDigits: percent < 1 ? 2 : percent < 10 ? 1 : 0 }).format(percent);
+    const format = new Intl.NumberFormat(languageTag, { maximumFractionDigits: percent < 1 ? 2 : percent < 10 ? 1 : 0 });
+    const smallSize = percent < 0.01 ? `<${format.format(0.01)}` : format.format(percent);
     insights.push({ label: copy.size, value: ratio < 1 ? `${copy.roughly} ${smallSize} ${copy.share}` : `${copy.roughly} ${new Intl.NumberFormat(languageTag, { maximumFractionDigits: 1 }).format(ratio)} ${copy.times}` });
   }
   return insights;

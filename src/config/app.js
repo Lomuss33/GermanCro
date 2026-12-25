@@ -1,4 +1,4 @@
-export const ASSET_REV = "2026-12-25-words1";
+export const ASSET_REV = "2026-12-25-facts1";
 
 export const FETCH_TIMEOUT_MS = 7000;
 

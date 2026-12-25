@@ -1,9 +1,9 @@
-import { isActivityHeaderHidden, scrollToActivity } from "./activity-scroll.js?v=2026-12-25-review1";
+import { isActivityHeaderHidden, scrollToActivity } from "./activity-scroll.js?v=2026-12-25-doctor1";
 import { crossFade } from "./cross-fade.js";
 import { prefersReducedEffects } from "./effects-preference.js";
 import { whenPageReady } from "../core/page-ready.js";
-import { createPlaceMemory, initRail, initRailProgress, settlePage, SLIDE_MS, tick } from "./nav-rail.js?v=2026-12-25-review1";
-import { readPageScrollY, suspendPageScrollAssist } from "./page-scroll-assist.js?v=2026-12-25-review1";
+import { createPlaceMemory, initRail, initRailProgress, settlePage, SLIDE_MS, tick } from "./nav-rail.js?v=2026-12-25-doctor1";
+import { readPageScrollY, suspendPageScrollAssist } from "./page-scroll-assist.js?v=2026-12-25-doctor1";
 
 const pages = new Set(["typing", "reading", "quiz"]);
 const buttons = [...document.querySelectorAll("[data-page-link]")];

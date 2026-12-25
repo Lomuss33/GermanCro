@@ -19,12 +19,11 @@ test("scrolling panel content is not paint-contained or forced into 3D layers", 
   assert.match(glass, /backdrop-filter: none/);
 });
 
-test("grammar rows and category buttons do not reserve persistent compositor layers", async () => {
+test("grammar tables are real tables; category buttons reserve no compositor layers", async () => {
   const grammar = await readText("src/grammar/table.js");
-  assert.doesNotMatch(grammar, /translate3d/);
-  assert.match(grammar, /translateX/);
+  assert.match(grammar, /createElement\("table"\)/);
   const styles = await readText("src/styles/04-learning-panels.css");
-  assert.match(styles, /\.grammar-slider-track \{[^}]*will-change: auto;/);
+  assert.match(styles, /\.grammar-table-wrap \{[^}]*overflow: auto hidden;/);
   const categoryStyles = await readText("src/styles/06-responsive.css");
   assert.match(categoryStyles, /#catButtons \.cat-btn \{[^}]*will-change: auto;/);
 });

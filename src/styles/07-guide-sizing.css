@@ -479,7 +479,7 @@ body.layout-phone-portrait[data-game-density="dense"] .answer-guide-trail-flag {
   text-align: center;
 }
 
-#searchPanel .grammar-slider-mount,
+#searchPanel .grammar-table-mount,
 #searchPanel .grammar-table-wrap {
   width: 100%;
 }

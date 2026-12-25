@@ -121,6 +121,30 @@ const DE_FUNCTION_WORDS = new Set([
 
 const DE_PARTICIPLE = /^(?:(?:ab|an|auf|aus|bei|ein|fest|fort|her|hin|los|mit|nach|vor|weg|zu|zurück|zusammen|weiter|dar|statt|teil|vorbei|hervor|heraus|herum|empor|frei)?ge\p{Ll}{2,}(?:t|en)|\p{Ll}{3,}iert|(?:ab|an|auf|aus|bei|ein|fest|fort|her|hin|los|mit|nach|vor|weg|zu|zurück|zusammen|weiter|dar)?(?:be|ver|er|ent|zer|miss|emp|über|unter|hinter|wider)\p{Ll}{2,}(?:t|en))$/u;
 const DE_INFINITIVE = /^\p{Ll}{2,}(?:en|ern|eln)$/u;
+// A participle in -en has one of the strong stems (gegangen, beschrieben);
+// "gewinnen", "bestehen" and "verwenden" are infinitives.
+const DE_STRONG = new RegExp(`(?:${("gang stand nomm komm geb schrieb trieb blieb schied stieg schien wies hob schob bot flog zog bog log "
+  + "schloss floss goss noss schoss broch sproch stoch troff worf storb worb dorb borg holf golt fund bund wund sung klung sunk "
+  + "trunk sprung drung schwund lung zwung wonn gonn ronn schwomm griff pfiff schnitt litt ritt stritt riss biss schliss glich "
+  + "strich wich gess mess les seh tret bet leg sess fall halt lass rat schlaf lauf ruf stoß fahr lad trag schlag wachs wasch "
+  + "grab hau fang hang wog schwor lor fress fror bor schmolz schwoll quoll flocht wund mied lieh dieh zieh spann schaff").split(" ").join("|")})en$`, "u");
+// The same letters as an infinitive that is far more common than the participle.
+const DE_PLAIN_INFINITIVES = new Set("gehen geben gefallen bekommen erhalten behalten enthalten vergeben ergeben betreten vertreten beraten verraten".split(" "));
+const DE_ADVERBS_IN_EN = new Set("morgen gestern außen innen hinten vorn oben unten eben selten sieben zusammen".split(" "));
+// Verbs of movement and change build their perfect with "sein". Any other
+// participle after "sein" describes a state ("ist geöffnet").
+const DE_PERFECT_WITH_SEIN = new RegExp(`(?:${("gang komm kehr reis fahr flog lauf rannt schwomm wander sprung klettert stieg stürzt fall sunk "
+  + "land start folgt flohen flüchtet eilt zog wachs storb worden wesen blieb stand schwund schien scheh passiert lung glückt scheiter "
+  + "schlaf wacht heil alter platzt explodiert schmolz loschen frier fror gegn wich treten drung brochen rutscht").split(" ").join("|")})(?:en|t|et)?$`, "u");
+const DE_STATE_AFTER_SEIN = /(?:verstanden|gestanden|unterbrochen|verbrochen|umgeben|angezogen|bezogen|ausgezogen|überzogen|erzogen|entzogen|gebrochen|versprochen|vertreten|betreten|beschienen)$/u;
+
+const DE_NOT_PARTICIPLE = new Set("bekannt unbekannt beliebt berühmt verwandt bereit gesamt genug gerecht überhaupt".split(" "));
+const looksLikeGermanParticiple = (word) => DE_PARTICIPLE.test(word) && !DE_NOT_PARTICIPLE.has(word);
+
+function isGermanParticiple(word) {
+  if (!looksLikeGermanParticiple(word)) return false;
+  return !word.endsWith("en") || (DE_STRONG.test(word) && !DE_PLAIN_INFINITIVES.has(word));
+}
 
 // ── English tables ─────────────────────────────────────────────────────
 const EN_AUX = (() => {
@@ -141,6 +165,15 @@ const EN_IRREGULAR_PARTICIPLES = new Set(("been done made built known seen given
   + "meant met paid put read run said sent set shown sold spoken spent stood struck taught told thought understood won worn "
   + "thrown flown sung drunk swum broken frozen stolen woken risen ridden shaken beaten bitten bound fed fled hung lent lit "
   + "sought shot shut slept split spread sunk sat").split(" "));
+// These only look like "reading" and "walked".
+const EN_NOT_ING = new Set(("during nothing something anything everything king ring spring string thing evening morning interesting "
+  + "surprising outstanding exciting boring charming amazing missing willing lasting ceiling wing sibling").split(" "));
+const EN_LY_VERBS = new Set("apply supply rely fly reply comply multiply imply".split(" "));
+const EN_BETWEEN = new Set(("not n't also still already often never always only just been be being have even soon sometimes otherwise "
+  + "now then well first ever perhaps").split(" "));
+const EN_NOT_A_VERB = new Set(("the a an no any some many most more much all i you he she it we they this that these those there "
+  + "their his her its our my your best least such to").split(" "));
+const EN_NOT_ED = new Set("indeed hundred need speed seed feed breed sacred naked wicked".split(" "));
 const EN_SUBORDINATORS = new Set(["that", "because", "although", "though", "when", "while", "if", "since", "after", "before",
   "until", "unless", "whereas", "where", "whether", "once", "as"]);
 const EN_RELATIVES = new Set(["which", "who", "whom", "whose"]);
@@ -170,6 +203,18 @@ const HR_RELATIVES = /^(?:koj(?:i|a|e|eg|ega|em|emu|im|ima|ih|u|oj|om)|čij(?:i|
 const HR_COORDINATORS = new Set(["i", "a", "ali", "ili", "pa", "te", "nego", "već"]);
 const HR_L_PARTICIPLE = /^\p{L}{2,}(?:ao|io|uo|eo|la|lo|li|le)$/u;
 const HR_INFINITIVE = /^\p{L}{1,}(?:ti|ći)$/u;
+// Everyday nouns, adjectives and small words that end like "radila" or "pisati".
+const HR_NOT_PARTICIPLE = new Set(("škola škole školi selo sela djelo dijelo djela tijelo tijela odijelo čelo staklo ogledalo vozilo vozila mjerilo "
+  + "pravilo pravila načelo načela sjedalo jela jelo vila vile hotela kapitala materijala festivala kanala modela skala obala obale obali "
+  + "dio udio posao ugao orao zao studio radio video mala malo mali male bijela bijelo bijeli bijele cijela cijelo cijeli cijele topla toplo "
+  + "topli tople svijetla svijetlo svijetli svijetle vesela veselo veseli vesele zrela zrelo zreli zrele debela debelo debeli debele kisela "
+  + "kiselo kiseli kisele okrugla okruglo okrugli okrugle nagla naglo nagli nagle svela ostalo ostali ostale ostala zemlje polje ulje more "
+  + "tesla nikola venezuela danijela mirela gabrijela hoteli vrlo negoli signala penala nula nuli podrijetla podrijetlo porijekla porijeklo "
+  + "krila krilo sila sile žila tla tlo svjetla svjetlo stabla stablo tlu ali ili dalje bolje više nedjelja obitelji roditelji prijatelji učitelji ljudi hvala pola ukupno milijuna").split(" "));
+const HR_NOT_INFINITIVE = /osti$|^(?:kući|noći|sreći|većini|većoj|veći|treći|sljedeći|vijesti|vlasti|obavijesti|svijesti|ti|sati|gosti|česti|čisti|isti|žuti|šesti|peti|deveti|deseti|kuti|puti|braći|vrući|budući)$/u;
+// Words that show that the one before is not a preposition: "Ivan radi u …",
+// "Prije je tu …".
+const HR_NOT_AFTER_PREPOSITION = new Set("je su sam smo ste si se bi će i ili ali a kao u na po o od do iz s sa za kod li ga ih mu joj im nam vam".split(" "));
 
 const isCapitalized = (word) => /^\p{Lu}/u.test(word);
 const lower = (word) => String(word).toLowerCase();
@@ -323,7 +368,9 @@ function germanVorfeldEnd(words, start, end) {
 
 function isGermanVerbLike(word) {
   const w = lower(word);
-  return DE_FINITE.has(w) || (!isCapitalized(word) && !DE_FUNCTION_WORDS.has(w) && /\p{L}/u.test(w) && !/^\d/.test(w));
+  // No finite verb ends in -er, -em or -es: "großer", "einiger" are adjectives.
+  return DE_FINITE.has(w) || (!isCapitalized(word) && !DE_FUNCTION_WORDS.has(w) && !germanCodesFor(w)
+    && !/(?:er|em|es)$/u.test(w) && /\p{L}/u.test(w) && !/^\d/.test(w));
 }
 
 // German commas also separate list items ("braunes, psychotropes Getränk")
@@ -366,6 +413,8 @@ function analyzeGerman(tokens, words) {
   const notes = [];
   const clauses = mergeGermanClauses(splitClauses(tokens), words);
 
+  const clauseEnds = new Set(clauses.map((clause) => clause[clause.length - 1]));
+
   // Noun phrases with their possible cases, narrowed by a preposition.
   words.forEach((word, i) => {
     const w = lower(word);
@@ -374,6 +423,8 @@ function analyzeGerman(tokens, words) {
     if (contraction || prepCases) {
       const next = i + 1;
       const detCodes = contraction ? contraction.codes : germanCodesFor(words[next] || "");
+      // "… steht um sechs auf": the end of a separable verb.
+      if (!contraction && DE_SEPARABLE.has(w) && clauseEnds.has(i)) return;
       roles.set(i, "prep");
       if (contraction) {
         const noun = findNounAfter(words, i + 1, words.length - 1);
@@ -488,8 +539,8 @@ function analyzeGerman(tokens, words) {
         const w = words[j];
         const lw = lower(w);
         if (isCapitalized(w) || DE_FUNCTION_WORDS.has(lw) && !DE_SEPARABLE.has(lw) && lw !== "zu") break;
-        const isParticiple = DE_PARTICIPLE.test(lw);
-        const isInfinitive = DE_INFINITIVE.test(lw);
+        const isParticiple = looksLikeGermanParticiple(lw);
+        const isInfinitive = DE_INFINITIVE.test(lw) && !DE_ADVERBS_IN_EN.has(lw);
         const isParticle = DE_SEPARABLE.has(lw) && j === end && !finiteInfo;
         if ((finiteInfo && (isParticiple || isInfinitive || lw === "worden")) || isParticle) {
           tail.unshift(j);
@@ -505,14 +556,18 @@ function analyzeGerman(tokens, words) {
         if (!finiteInfo && DE_SEPARABLE.has(last)) {
           construction = "separable";
         } else if (finiteInfo) {
-          const partFirst = DE_PARTICIPLE.test(lower(words[tail[0]]));
-          if (finiteInfo.lemma === "werden" && tail.some((j) => lower(words[j]) === "worden")) construction = "passivePerfect";
+          const firstOfTail = lower(words[tail[0]]);
+          // After "haben" and "sein" nothing but a participle can stand here.
+          const partFirst = finiteInfo.lemma === "werden" ? isGermanParticiple(firstOfTail) : looksLikeGermanParticiple(firstOfTail);
+          const isState = finiteInfo.lemma === "sein" && (!DE_PERFECT_WITH_SEIN.test(firstOfTail) || DE_STATE_AFTER_SEIN.test(firstOfTail));
+          if (finiteInfo.lemma === "sein" && tail.length > 1 && last === "worden") construction = "passivePerfect";
           else if (finiteInfo.lemma === "werden" && partFirst) construction = "passive";
           else if (finiteInfo.lemma === "werden" && finiteInfo.tense === "subjunctive") construction = "conditional";
           else if (finiteInfo.lemma === "werden") construction = "future";
+          else if (isState && partFirst) construction = "statePassive";
           else if ((finiteInfo.lemma === "haben" || finiteInfo.lemma === "sein") && partFirst) {
             construction = finiteInfo.tense === "past" ? "pluperfect" : "perfect";
-          } else if (finiteInfo.lemma === "sein" && partFirst) construction = "statePassive";
+          }
           else if (DE_MODALS.has(finiteInfo.lemma)) construction = "modal";
         }
         notes.push({
@@ -563,8 +618,10 @@ function analyzeGerman(tokens, words) {
 // ── English ────────────────────────────────────────────────────────────
 function isEnglishParticiple(word) {
   const w = lower(word);
-  return EN_IRREGULAR_PARTICIPLES.has(w) || /^\p{L}{2,}ed$/u.test(w);
+  return EN_IRREGULAR_PARTICIPLES.has(w) || (/^\p{L}{2,}ed$/u.test(w) && !EN_NOT_ED.has(w));
 }
+
+const isEnglishIngForm = (word) => /ing$/u.test(word) && !EN_NOT_ING.has(word);
 
 function analyzeEnglish(tokens, words) {
   const roles = new Map();
@@ -597,7 +654,7 @@ function analyzeEnglish(tokens, words) {
       const aux = EN_AUX.get(w);
       if (!aux || roles.get(i) === "verb" || roles.get(i) === "verb-end") continue;
       let j = i + 1;
-      while (j <= end && ["not", "n't", "also", "still", "already", "often", "never", "always", "only", "just", "been", "be", "being", "have"].includes(lower(words[j]))) {
+      while (j <= end && (EN_BETWEEN.has(lower(words[j])) || (/ly$/u.test(lower(words[j])) && !EN_LY_VERBS.has(lower(words[j]))))) {
         j += 1;
       }
       const chain = [];
@@ -608,10 +665,14 @@ function analyzeEnglish(tokens, words) {
       let construction = null;
       const hasBeen = chain.some((k) => ["been", "be", "being"].includes(lower(words[k])));
       if (main && isEnglishParticiple(main) && (aux.lemma === "be" || hasBeen)) construction = "passive";
-      else if (main && /ing$/.test(main) && (aux.lemma === "be" || hasBeen)) construction = "progressive";
+      else if (main && isEnglishIngForm(main) && (aux.lemma === "be" || hasBeen)) construction = "progressive";
       else if (main && isEnglishParticiple(main) && aux.lemma === "have") construction = "perfect";
-      else if (aux.lemma === "have" && hasBeen) construction = "perfect";
-      else if (aux.lemma === "will" && main && /^\p{L}+$/u.test(main)) construction = "modal";
+      else if (aux.lemma === "have" && hasBeen) {
+        // "has been a …": the participle is "been" itself.
+        construction = "perfect";
+        j = chain[chain.length - 1];
+      } else if (aux.lemma === "will" && /^\p{L}+$/u.test(main)
+        && !EN_NOT_A_VERB.has(main) && !EN_PREPOSITIONS.has(main) && !EN_COORDINATORS.has(main)) construction = "modal";
       roles.set(i, "verb");
       chain.forEach((k) => roles.set(k, "verb-end"));
       if (construction && j <= end) {
@@ -644,7 +705,11 @@ function analyzeCroatian(tokens, words) {
   });
   words.forEach((word, i) => {
     const w = lower(word);
-    if (HR_PREPOSITIONS[w] && i < words.length - 1) {
+    const following = lower(words[i + 1] || "");
+    const isPreposition = HR_PREPOSITIONS[w] && following && !HR_NOT_AFTER_PREPOSITION.has(following)
+      // "radi" is also "he works"; the genitive after it ends like this.
+      && (w !== "radi" || /(?:a|e|i|og|eg|ih)$/u.test(following));
+    if (isPreposition) {
       roles.set(i, "prep");
       roles.set(i + 1, roles.get(i + 1) || "np");
       notes.push({ type: "prepCase", words: [i, i + 1], prep: w, cases: HR_PREPOSITIONS[w] });
@@ -666,18 +731,25 @@ function analyzeCroatian(tokens, words) {
       const w = lower(words[i]);
       const isAux = Object.hasOwn(HR_CLITIC_AUX, w);
       const isFuture = HR_FUTURE_AUX.has(w);
-      const isConditional = HR_CONDITIONAL_AUX.has(w);
+      const isConditional = HR_CONDITIONAL_AUX.has(w) && words[i] !== "BiH";
       if (!isAux && !isFuture && !isConditional) {
-        if (HR_PRONOUN_CLITICS.has(w) && i > start) {
+        // Between two words "te" means "and"; the pronoun leans on a verb.
+        const isAnd = w === "te" && i < end && !HR_SUBORDINATORS.has(lower(words[i - 1] || "")) && lower(words[i - 1] || "") !== "ne";
+        if (HR_PRONOUN_CLITICS.has(w) && i > start && !isAnd) {
           roles.set(i, "clitic");
         }
         continue;
       }
       roles.set(i, "verb");
       // The verb form that goes with it, anywhere in the clause.
-      const partner = [...clause].sort((x, y) => Math.abs(x - i) - Math.abs(y - i)).find((k) => k !== i && (
-        isFuture ? HR_INFINITIVE.test(lower(words[k])) : HR_L_PARTICIPLE.test(lower(words[k])) && !HR_PREPOSITIONS[lower(words[k])]
-      ));
+      const partner = [...clause].sort((x, y) => Math.abs(x - i) - Math.abs(y - i)).find((k) => {
+        const other = lower(words[k]);
+        // Names keep their capital inside a sentence.
+        if (k === i || (isCapitalized(words[k]) && k > 0) || HR_PREPOSITIONS[lower(words[k - 1] || "")]) return false;
+        return isFuture
+          ? HR_INFINITIVE.test(other) && !HR_NOT_INFINITIVE.test(other)
+          : HR_L_PARTICIPLE.test(other) && !HR_PREPOSITIONS[other] && !HR_NOT_PARTICIPLE.has(other);
+      });
       if (partner !== undefined) {
         roles.set(partner, "verb-end");
         const construction = isFuture ? "future" : isConditional ? "conditional" : "past";
@@ -710,6 +782,12 @@ export function analyzeSentence(tokens, language = "de") {
   return { words, ...result };
 }
 
+// "erhalten" is an infinitive after "wird" and a participle after "hat".
+function isParticipleHere(analysis, index) {
+  return analysis.notes.some((note) => note.type === "bracket" && note.tail[0] === index
+    && ["perfect", "pluperfect", "passive", "passivePerfect", "statePassive"].includes(note.construction));
+}
+
 // What a single word is, from the tables and its role in the sentence.
 export function describeWord(analysis, index, language = "de") {
   const word = analysis.words[index] || "";
@@ -729,7 +807,7 @@ export function describeWord(analysis, index, language = "de") {
     else if (/^\d/.test(w)) info.kind = "number";
     else if (role === "verb") info.kind = "finiteVerb";
     else if (role === "verb-end" && DE_SEPARABLE.has(w)) info.kind = "particle";
-    else if (role === "verb-end" && DE_PARTICIPLE.test(w)) info.kind = "participle";
+    else if (role === "verb-end" && (isGermanParticiple(w) || isParticipleHere(analysis, index))) info.kind = "participle";
     else if (role === "verb-end") info.kind = "infinitive";
     else if (isCapitalized(word) && index > 0) info.kind = "noun";
     else if (isCapitalized(word)) info.kind = "nounOrName";

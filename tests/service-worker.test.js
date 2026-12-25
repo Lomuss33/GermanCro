@@ -77,3 +77,18 @@ test("service worker leaves API and cross-origin requests to the browser", () =>
   }
   assert.equal(fetchCount, 0);
 });
+
+test("only the start page itself is kept as the page shown without a connection", async () => {
+  const { dispatchFetch, entries } = createServiceWorker(async (request) => (
+    { ok: true, url: request.url, clone() { return this; } }
+  ));
+  const open = async (url) => {
+    const visit = dispatchFetch({ method: "GET", mode: "navigate", url });
+    await visit.response;
+    await visit.finished;
+  };
+  await open("https://germancro.live/");
+  await open("https://germancro.live/sitemap.xml");
+  await open("https://germancro.live/assets/icons/icon-512.png");
+  assert.equal(entries.get("./").url, "https://germancro.live/");
+});

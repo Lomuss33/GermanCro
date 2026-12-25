@@ -1,5 +1,5 @@
-import { createGrammarSliderTable } from "./table.js";
-import { GERMAN_REFERENCE_INTRO, getGermanReferenceCards } from "./german-reference.js?v=2026-12-25-review1";
+import { createGrammarTable } from "./table.js";
+import { GERMAN_REFERENCE_INTRO, getGermanReferenceCards } from "./german-reference.js?v=2026-12-25-doctor1";
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -9,7 +9,6 @@ function element(tag, className, text) {
 }
 
 export function renderGrammarReference(root, baseCards, language) {
-  const controllers = [];
   const german = language === "de";
   const cards = german ? getGermanReferenceCards(baseCards) : baseCards;
   const sections = [];
@@ -121,7 +120,7 @@ export function renderGrammarReference(root, baseCards, language) {
       });
       body.append(examples);
     }
-    const mount = element("div", "grammar-slider-mount");
+    const mount = element("div", "grammar-table-mount");
     body.append(mount);
     if (card.tip) {
       const note = element("aside", "grammar-lesson-tip");
@@ -148,28 +147,9 @@ export function renderGrammarReference(root, baseCards, language) {
     const initialize = () => {
       if (initialized || !section.isConnected || (collapsible && !section.open)) return;
       initialized = true;
-      if (card.interaction?.mode === "fixed_first_slider") {
-        section.classList.add("grammar-card--interactive");
-        const controller = createGrammarSliderTable({ root: mount, card });
-        if (controller) controllers.push(controller);
-      } else {
-        const wrap = element("div", "grammar-table-wrap");
-        const table = element("table", "grammar-table");
-        const head = document.createElement("thead");
-        const header = document.createElement("tr");
-        card.columns.forEach(text => { const cell = element("th", "", text); cell.scope = "col"; header.append(cell); });
-        head.append(header);
-        const tbody = document.createElement("tbody");
-        card.rows.forEach(row => {
-          const tr = document.createElement("tr");
-          row.forEach((text, i) => { const cell = element(i ? "td" : "th", "", text); if (!i) cell.scope = "row"; tr.append(cell); });
-          tbody.append(tr);
-        });
-        table.append(head, tbody); wrap.append(table); mount.append(wrap);
-      }
+      mount.append(createGrammarTable(card));
     };
     if (collapsible) section.addEventListener("toggle", initialize);
     else initialize();
   });
-  return controllers;
 }

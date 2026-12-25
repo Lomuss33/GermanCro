@@ -1,11 +1,6 @@
 import { ADVANCED_GERMAN_CARDS } from "./advanced-reference.js";
 
 // German A1–C2 reference: foundations, independent use and nuanced expression.
-const slider = {
-  mode: "fixed_first_slider", fixedColumns: 1,
-  desktopVisibleDataColumns: 2, mobileVisibleDataColumns: 2,
-};
-
 export const GERMAN_REFERENCE_INTRO = {
   title: "Grammatik, die im Alltag weiterhilft!",
   description: "Regeln, Beispiele und Übungen",
@@ -90,7 +85,7 @@ const extraCards = [
     rows: [
       ["Immer Dativ", "aus, bei, mit, nach, seit, von, zu", "Ich fahre mit dem Bus."],
       ["Immer Akkusativ", "durch, für, gegen, ohne, um", "Das Geschenk ist für dich."],
-      ["Wechselpräpositionen", "an, auf, hinter, in, neben, über, unter, vor, zwischen", "in der Schule / in die Schule"],
+      ["Wechsel\u00adpräpositionen", "an, auf, hinter, in, neben, über, unter, vor, zwischen", "in der Schule / in die Schule"],
       ["Wo? · Dativ", "Ort, auch bei Bewegung am Ort", "Ich laufe im Park."],
       ["Wohin? · Akkusativ", "Ziel oder neue Position", "Ich laufe in den Park."],
     ],
@@ -136,7 +131,7 @@ export function getGermanReferenceCards(baseCards) {
       }
       return lesson;
     }),
-    ...extraCards.map(card => ({ ...card, band: "A", interaction: slider, collapsed: true })),
-    ...ADVANCED_GERMAN_CARDS.map(card => ({ ...card, interaction: slider, collapsed: true })),
+    ...extraCards.map(card => ({ ...card, band: "A", collapsed: true })),
+    ...ADVANCED_GERMAN_CARDS.map(card => ({ ...card, collapsed: true })),
   ];
 }

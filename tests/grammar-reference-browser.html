@@ -38,7 +38,7 @@
       if (topics.hidden || toggle.getAttribute("aria-expanded") !== "true") throw new Error(`${language}: topic button did not reopen the list`);
       lessons[0].querySelector("summary").click();
       await new Promise(resolve => setTimeout(resolve, 30));
-      if (!lessons[0].open || !lessons[0].querySelector(".grammar-slider-mount")?.children.length) {
+      if (!lessons[0].open || !lessons[0].querySelector(".grammar-table-mount")?.children.length) {
         throw new Error(`${language}: first lesson did not expand and initialize`);
       }
       toggle.click();

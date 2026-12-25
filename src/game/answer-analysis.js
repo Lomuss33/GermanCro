@@ -1,7 +1,7 @@
 // What a phone keyboard adds on its own: a space after a suggested word, a
-// space before the first one, curly apostrophes. None of it is a mistake.
+// space before the first one or a second one, curly apostrophes. None of it is a mistake.
 export function tidyTyped(target, typed) {
-  const text = typed.normalize("NFC").replace(/[\u2018\u2019\u02BC\u00B4`]/g, "'").replace(/\u00A0/g, " ").trimStart();
+  const text = typed.normalize("NFC").replace(/[\u2018\u2019\u02BC\u00B4`]/g, "'").replace(/[ \u00A0]+/g, " ").trimStart();
   const isDone = text.length > target.length && !text.slice(target.length).trim() &&
     getCorrectPrefixLength(target, text) === target.length;
   return isDone ? text.slice(0, target.length) : text;
