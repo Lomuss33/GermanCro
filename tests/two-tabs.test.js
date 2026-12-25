@@ -89,6 +89,35 @@ test("files without a version in their address come from the network first", asy
   assert.equal(await run("https://germancro.live/src/a.js", offline), "cache");
   assert.equal(await run("https://germancro.live/src/a.js?v=1", online), "cache");
   assert.equal(await run("https://germancro.live/static/app-ABC.js", online), "cache");
+  assert.equal(await run("https://germancro.live/cards.json?v=1", online), "network", "corrected words arrive");
+  assert.equal(await run("https://germancro.live/cards.json?v=1", offline), "cache");
+});
+
+test("what the page has read is still kept for offline, also from the first visit", async () => {
+  const source = await fs.readFile(new URL("../sw.js", import.meta.url), "utf8");
+  const handlers = {};
+  const kept = new Map();
+  const cache = { match: async (key) => kept.get(key), put: async (key, response) => kept.set(key.url ?? key, response), add: async (key) => kept.set(key, "added") };
+  vm.runInNewContext(source, {
+    URL, console, fetch: async (request) => new Response(request.url),
+    caches: { match: async () => undefined, open: async () => { await new Promise((resolve) => setTimeout(resolve, 5)); return cache; }, keys: async () => [] },
+    self: { location: { origin: "https://germancro.live" }, clients: { claim() {} }, skipWaiting() {}, addEventListener: (type, fn) => { handlers[type] = fn; } },
+  });
+  for (const [mode, url, key] of [["cors", "https://germancro.live/static/app.js", "https://germancro.live/static/app.js"], ["navigate", "https://germancro.live/", "./"]]) {
+    let shown;
+    let saved;
+    handlers.fetch({ request: { method: "GET", mode, url }, respondWith: (value) => { shown = value; }, waitUntil: (value) => { saved = value; } });
+    assert.equal(await (await shown).text(), url); // The page reads it at once.
+    await saved;
+    assert.equal(await kept.get(key).text(), url);
+  }
+  let done;
+  handlers.message({
+    data: { type: "keep", urls: ["https://germancro.live/static/style.css", "https://germancro.live/cards.json?v=1", "https://germancro.live/cards.user.json?v=1", "https://germancro.live/api/capabilities", "https://de.wikipedia.org/static/x.js"] },
+    waitUntil: (value) => { done = value; },
+  });
+  await done;
+  assert.deepEqual([...kept.keys()].slice(2), ["https://germancro.live/static/style.css", "https://germancro.live/cards.json?v=1"]);
 });
 
 test("the site starts when the browser forbids saving", () => {

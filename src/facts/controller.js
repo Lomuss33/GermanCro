@@ -19,10 +19,10 @@ import { holdScroll } from "../ui/scroll-floor.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { lookupFactTerm } from "./fact-terms.js";
-import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-25-doctor2";
+import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-25-doctor3";
 import { createFactsComparisonRenderer } from "./compare-view.js";
 import { fitTexts } from "../ui/fit-text.js";
-import { createCountryQuiz } from "./country-quiz.js?v=2026-12-25-doctor2";
+import { createCountryQuiz } from "./country-quiz.js?v=2026-12-25-doctor3";
 import { STATE_NAMES } from "./compare-geo.js";
 
 // Narrow picker buttons wrap long single-word names. Browsers without a
@@ -373,7 +373,10 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
 
   function updateStatePickerVisibility() {
     const pickerMode = getFactsPickerMode();
-    statePickerWrap.classList.toggle("is-open", !factsQuizOn && Boolean(getCollection(pickerMode)));
+    const isOpen = !factsQuizOn && Boolean(getCollection(pickerMode));
+    statePickerWrap.classList.toggle("is-open", isOpen);
+    // Folded away it must not be reached with the Tab key either.
+    statePickerWrap.inert = !isOpen;
   }
 
   function getFactsPickerMode() {

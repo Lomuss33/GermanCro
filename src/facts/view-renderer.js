@@ -22,7 +22,7 @@ export function getStateFlagPath(stateId) {
 
 export function getFactsImagePath(type, stateId) {
   if (type === "country") {
-    return "https://flagcdn.com/de.svg";
+    return "assets/flags/language/de.svg";
   }
 
   if (type === "state" && isNonEmptyFactValue(stateId)) {
@@ -424,6 +424,8 @@ export function createFactsViewRenderer({ t, getLocale, translator, getGermanyAr
 
     const nameEl = document.createElement("div");
     nameEl.className = "facts-view-name";
+    nameEl.setAttribute("role", "heading");
+    nameEl.setAttribute("aria-level", "3");
     const [leftTitle, rightTitle] = splitCountryTitle(title);
     const leftTitleEl = document.createElement("span");
     leftTitleEl.className = "facts-view-name-half facts-view-name-half--left";

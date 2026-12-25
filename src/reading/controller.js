@@ -6,7 +6,7 @@ import { readingPanelEl } from "../ui/dom.js";
 import { LANGUAGE_FLAG_SOURCES } from "../ui/language-flags.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { canSpeak, speak } from "../ui/speech.js";
-import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-25-doctor2";
+import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-25-doctor3";
 import { analyzeSentence, describeWord, notesForRange, splitCompound } from "./grammar.js";
 import { createLexicon } from "./lexicon.js";
 import { fetchArticle, lookupWiktionary, searchWikipedia, translateText, wikipediaHost } from "./sources.js";
@@ -391,7 +391,17 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
     openSections = new Set([0]);
     view = "article";
     render();
+    focusTitle();
     if (scroll) scrollPanelIntoView();
+  }
+
+  // The tapped button is gone: go on from the new page's title, not from the
+  // top of the document.
+  function focusTitle() {
+    const title = panel.querySelector(view === "article" ? ".reading-article-title" : ".reading-title");
+    if (!title) return;
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
   }
 
   // Bring the panel's top into view when it is above the screen (after a
@@ -451,6 +461,7 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
       view = "home";
       closeInspector();
       render();
+      focusTitle();
       scrollPanelIntoView({ onlyIfAbove: true });
     });
     back.setAttribute("aria-label", c.back);

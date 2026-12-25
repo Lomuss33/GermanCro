@@ -311,6 +311,7 @@ export function renderStaticLabels({
   setLocalizedText(promptHeadTitleEl, "messages.prompt.card");
   if (inputEl) {
     inputEl.placeholder = translate("messages.prompt.placeholder");
+    inputEl.setAttribute("aria-label", inputEl.placeholder.replace(/[.…]+$/, ""));
   }
   setLocalizedText(answerGuideLabelEl, "messages.guide.label");
   renderHintButtonLabel(translate);

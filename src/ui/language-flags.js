@@ -7,9 +7,9 @@ export const LANGUAGE_FLAG_CLASSES = {
 };
 
 export const LANGUAGE_FLAG_SOURCES = {
-  de: "https://flagcdn.com/de.svg",
-  hr: "https://flagcdn.com/hr.svg",
-  en: "https://flagcdn.com/gb.svg",
+  de: "assets/flags/language/de.svg",
+  hr: "assets/flags/language/hr.webp",
+  en: "assets/flags/language/gb.svg",
 };
 
 export const LANGUAGE_FLAG_CLASS_NAMES = Object.values(LANGUAGE_FLAG_CLASSES);

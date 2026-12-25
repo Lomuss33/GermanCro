@@ -11,7 +11,7 @@ body #readingPanel {
   --rd-raise: #07080c;
   --rd-ink: #f6f7f9;
   --rd-soft: rgba(236, 241, 250, .66);
-  --rd-dim: rgba(236, 241, 250, .44);
+  --rd-dim: rgba(236, 241, 250, .62);
   --rd-line: rgba(255, 255, 255, .09);
   --rd-line-strong: rgba(255, 255, 255, .18);
   --rd-accent: var(--v-accent, #ffce00);

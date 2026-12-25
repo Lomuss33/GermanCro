@@ -65,9 +65,9 @@ assert(scriptMatch, "index.html must include a module script entry");
 assert(html.includes('href="onboarding.css?'), "index.html must load the onboarding stylesheet");
 
 for (const { language, label, flagCode } of [
-  { language: "en", label: "English", flagCode: "gb" },
-  { language: "de", label: "German", flagCode: "de" },
-  { language: "hr", label: "Croatian", flagCode: "hr" },
+  { language: "en", label: "English", flagCode: "gb.svg" },
+  { language: "de", label: "German", flagCode: "de.svg" },
+  { language: "hr", label: "Croatian", flagCode: "hr.webp" },
 ]) {
   assert(
     html.includes(`data-learning-language="${language}"`),
@@ -79,7 +79,7 @@ for (const { language, label, flagCode } of [
   );
   assert(
     html.includes(
-      `<img class="onboarding-language-flag language-flag-icon language-flag-icon--${language}" src="https://flagcdn.com/${flagCode}.svg" alt="" decoding="async" aria-hidden="true">`,
+      `<img class="onboarding-language-flag language-flag-icon language-flag-icon--${language}" src="assets/flags/language/${flagCode}" alt="" decoding="async" aria-hidden="true">`,
     ),
     `The ${language} learning-language option must use the real flag image above the name`,
   );

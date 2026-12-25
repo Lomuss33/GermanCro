@@ -29,7 +29,7 @@ import { createPlaceCollection } from "../facts/place-memory.js";
 import { createProgressSheet } from "../ui/progress-sheet.js";
 import { markStar } from "../ui/star-button.js";
 import { crossFade } from "../ui/cross-fade.js";
-import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-25-doctor2";
+import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-25-doctor3";
 import {
   animateStatsOnStart,
   renderRoundProgressBar,
@@ -53,8 +53,8 @@ import {
   createCardAuthoringController,
   loadSessionAuthoringCards,
 } from "../authoring/card-authoring.js";
-import { createFactsController } from "../facts/controller.js?v=2026-12-25-doctor2";
-import { createReadingController } from "../reading/controller.js?v=2026-12-25-doctor2";
+import { createFactsController } from "../facts/controller.js?v=2026-12-25-doctor3";
+import { createReadingController } from "../reading/controller.js?v=2026-12-25-doctor3";
 import { createAnswerTray } from "../game/answer-tray.js";
 import { createDailyProgress } from "../game/daily-progress.js";
 import { renderRoundReview } from "../game/round-review.js";
@@ -91,7 +91,7 @@ import {
   getPromptFitProfile,
   getSiteTitleFitProfile,
   initAnswerGuideResizeObserver,
-} from "../layout/viewport-controller.js?v=2026-12-25-doctor2";
+} from "../layout/viewport-controller.js?v=2026-12-25-doctor3";
 import {
   promptEl,
   promptSub,
@@ -129,14 +129,14 @@ import { setLanguageFlagIcon } from "../ui/language-flags.js";
 import { LANGUAGE_SEQUENCE } from "../config/languages.js";
 import { DEFAULT_SUBCATEGORIES } from "../config/categories.js";
 import { createPretextBlockController } from "../layout/pretext.js";
-import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-25-doctor2";
+import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-25-doctor3";
 import { createFirstRunTour } from "../onboarding/first-run-tour.js?v=2026-12-17-pin3";
-import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-25-doctor2";
-import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-25-doctor2";
+import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-25-doctor3";
+import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-25-doctor3";
 import { initLanguageDockAutoHide } from "../ui/dock-autohide.js";
 import { initGuideTabGap } from "../ui/guide-tab-gap.js";
 import { initStillWhileMoving } from "../ui/still-while-moving.js";
-import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-25-doctor2";
+import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-25-doctor3";
 
 import {
   MODE_SCOPE_MAP,
@@ -1196,7 +1196,7 @@ function togglePromptOrder() {
 }
 
 async function loadLocales() {
-  return fetchJson("locales.json?v=2026-12-25-doctor2", null, { tries: 3 });
+  return fetchJson("locales.json?v=2026-12-25-doctor3", null, { tries: 3 });
 }
 
 function getPool() {
@@ -2057,4 +2057,7 @@ initApp()
   })
   .finally(() => {
     hideAppLoader();
+    navigator.serviceWorker?.ready.then(({ active }) => {
+      active?.postMessage({ type: "keep", urls: performance.getEntriesByType("resource").map(({ name }) => name) });
+    });
   });

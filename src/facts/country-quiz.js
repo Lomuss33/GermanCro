@@ -1169,11 +1169,13 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       // The scoreboard instead of the round's numbers.
       const table = node("ol", "fq-board");
       board.forEach((row, rank) => {
+        // Equal players share a place.
+        const place = 1 + board.filter((other) => other.points > row.points || (other.points === row.points && other.right > row.right)).length;
         const item = node("li", "fq-board-row");
         item.style.setProperty("--pc", PLAYER_COLORS[row.player]);
         item.style.setProperty("--i", String(rank));
         item.append(
-          node("span", "fq-board-rank", rank === 0 && !draw ? "👑" : String(rank + 1)),
+          node("span", "fq-board-rank", place === 1 && !draw ? "👑" : String(place)),
           node("span", "fq-board-name", playerName(row.player)),
           node("span", "fq-board-right", `✓ ${row.right}/${row.total}`),
           node("b", "fq-board-points", String(row.points)),

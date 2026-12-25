@@ -326,3 +326,6 @@ html[data-effects="reduced"] :is(.progress-sheet, .progress-sheet::backdrop, .pr
   /* Small laptops and tablets: the article switches keep to one row. */
   body #readingPanel .reading-toolbar:not(#_):not(#_):not(#_) { margin-inline: 0; padding-inline: 0; gap: 6px; }
 }
+
+/* Titles take the focus after a page change only for screen readers. */
+body #readingPanel :is(.reading-title, .reading-article-title)[tabindex="-1"]:focus:not(#_):not(#_) { outline: none !important; box-shadow: none !important; }

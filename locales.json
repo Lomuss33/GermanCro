@@ -1054,7 +1054,7 @@
         "chromeAndroid": "⋮ > Start­bild­schirm",
         "edgeDesktop": "... > Apps > Installieren",
         "chromeDesktop": "⋮ > Installieren",
-        "firefoxDesktop": "Lesezeichen speichern"
+        "firefoxDesktop": "Strg + D"
       },
       "button": "App installieren",
       "buttonShort": "App laden"
@@ -2216,7 +2216,7 @@
         "chromeAndroid": "⋮ > Početni zaslon",
         "edgeDesktop": "... > Apps > Instaliraj",
         "chromeDesktop": "⋮ > Instaliraj",
-        "firefoxDesktop": "Spremi oznaku"
+        "firefoxDesktop": "Ctrl + D"
       },
       "button": "Instaliraj aplikaciju",
       "buttonShort": "Uzmi app"
@@ -3382,7 +3382,7 @@
         "chromeAndroid": "⋮ > Home screen",
         "edgeDesktop": "... > Apps > Install",
         "chromeDesktop": "⋮ > Install",
-        "firefoxDesktop": "Save bookmark"
+        "firefoxDesktop": "Ctrl + D"
       },
       "button": "Install app",
       "buttonShort": "Get app"

@@ -10,6 +10,9 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Moving on with the Tab key stops above the bar at the bottom. */
+html:has(body.has-hardware-keyboard) { scroll-padding-block-end: 96px; }
+
 body #answerGuide .answer-guide-trail-flag {
   top: var(--answer-guide-trail-top, 50%);
 }

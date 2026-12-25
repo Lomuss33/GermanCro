@@ -1,8 +1,8 @@
-import { isActivityHeaderHidden, scrollToActivity } from "./activity-scroll.js?v=2026-12-25-doctor2";
+import { isActivityHeaderHidden, scrollToActivity } from "./activity-scroll.js?v=2026-12-25-doctor3";
 import { crossFade } from "./cross-fade.js";
 import { prefersReducedEffects } from "./effects-preference.js";
-import { createPlaceMemory, initRail, initRailProgress, settlePage, SLIDE_MS, tick } from "./nav-rail.js?v=2026-12-25-doctor2";
-import { readPageScrollY, suspendPageScrollAssist } from "./page-scroll-assist.js?v=2026-12-25-doctor2";
+import { createPlaceMemory, initRail, initRailProgress, settlePage, SLIDE_MS, tick } from "./nav-rail.js?v=2026-12-25-doctor3";
+import { readPageScrollY, suspendPageScrollAssist } from "./page-scroll-assist.js?v=2026-12-25-doctor3";
 
 const pages = new Set(["typing", "reading", "quiz"]);
 const buttons = [...document.querySelectorAll("[data-page-link]")];
@@ -42,6 +42,12 @@ function showPage(page, navigate = false, preserveHeader = false) {
     if (button.dataset.pageLink === page) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   });
+  // Screen readers can jump straight to the page that is open.
+  for (const [name, id] of [["typing", "heroStage"], ["reading", "readingPanel"], ["quiz", "factsPanel"]]) {
+    const panel = document.getElementById(id);
+    if (name === page) panel.setAttribute("role", "main");
+    else panel.removeAttribute("role");
+  }
   document.getElementById("arrowDock").inert = page !== "typing";
   if (page === "quiz" && !quizVisited) {
     const enableQuiz = () => {

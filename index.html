@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="preconnect" href="https://flagcdn.com" crossorigin>
+<link rel="dns-prefetch" href="https://flagcdn.com">
 <title>Germancro – Nauči njemački, hrvatski i engleski tipkanjem</title>
 <meta name="description" content="Germancro: uči njemački, hrvatski i engleski tipkanjem, u smjeru koji želiš. 1.059 kartica, 15 tema, povratna informacija znak po znak. Besplatno.">
 <meta name="author" content="Lovro Musić">
@@ -42,9 +42,9 @@
   .app-loader { position: fixed; inset: 0; z-index: 30; background: #000; }
   .app-loader > * { opacity: 0; }
 </style>
-  <link rel="stylesheet" href="style.css?v=2026-12-25-doctor2">
-    <link rel="stylesheet" href="onboarding.css?v=2026-12-25-doctor2">
-    <link rel="stylesheet" href="color-polish.css?v=2026-12-25-doctor2">
+  <link rel="stylesheet" href="style.css?v=2026-12-25-doctor3">
+    <link rel="stylesheet" href="onboarding.css?v=2026-12-25-doctor3">
+    <link rel="stylesheet" href="color-polish.css?v=2026-12-25-doctor3">
     <link rel="stylesheet" href="interaction-lock.css?v=2026-09-26-people-contract2">
 </head>
 <body>
@@ -55,31 +55,31 @@
   <div class="app-loader-stage">
     <div class="app-loader-brand" aria-hidden="true"><span style="--i:0">G</span><span style="--i:1">e</span><span style="--i:2">r</span><span style="--i:3">M</span><span style="--i:4">a</span><span style="--i:5">n</span><span style="--i:6">C</span><span style="--i:7">r</span><span style="--i:8">o</span></div>
     <div class="app-loader-title">
-      <span class="app-loader-word" style="--w:0"><span class="app-loader-flag app-loader-flag--de"><img src="https://flagcdn.com/de.svg" alt="" decoding="async"></span><span class="app-loader-word-text">Lernen</span></span>
-      <span class="app-loader-word" style="--w:1"><span class="app-loader-flag app-loader-flag--hr"><img src="https://flagcdn.com/hr.svg" alt="" decoding="async"></span><span class="app-loader-word-text">je</span></span>
-      <span class="app-loader-word" style="--w:2"><span class="app-loader-flag app-loader-flag--en"><img src="https://flagcdn.com/gb.svg" alt="" decoding="async"></span><span class="app-loader-word-text">Power!</span></span>
+      <span class="app-loader-word" style="--w:0"><span class="app-loader-flag app-loader-flag--de"><img src="assets/flags/language/de.svg" alt="" decoding="async"></span><span class="app-loader-word-text">Lernen</span></span>
+      <span class="app-loader-word" style="--w:1"><span class="app-loader-flag app-loader-flag--hr"><img src="assets/flags/language/hr.webp" alt="" decoding="async"></span><span class="app-loader-word-text">je</span></span>
+      <span class="app-loader-word" style="--w:2"><span class="app-loader-flag app-loader-flag--en"><img src="assets/flags/language/gb.svg" alt="" decoding="async"></span><span class="app-loader-word-text">Power!</span></span>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<div class="language-dock" id="languageDock" aria-label="Lernsprache wechseln">
+<div class="language-dock" id="languageDock" role="group" aria-label="Lernsprache wechseln">
   <button class="language-dock-btn" data-lang="de" type="button" aria-label="Deutsch">
-    <img class="language-dock-flag language-dock-flag--de" src="https://flagcdn.com/de.svg" alt="" decoding="async" aria-hidden="true">
+    <img class="language-dock-flag language-dock-flag--de" src="assets/flags/language/de.svg" alt="" decoding="async" aria-hidden="true">
     <span class="language-dock-label">DE</span>
   </button>
   <button class="language-dock-btn" data-lang="en" type="button" aria-label="English">
-    <img class="language-dock-flag language-dock-flag--en" src="https://flagcdn.com/gb.svg" alt="" decoding="async" aria-hidden="true">
+    <img class="language-dock-flag language-dock-flag--en" src="assets/flags/language/gb.svg" alt="" decoding="async" aria-hidden="true">
     <span class="language-dock-label">GB</span>
   </button>
   <button class="language-dock-btn" data-lang="hr" type="button" aria-label="Hrvatski">
-    <img class="language-dock-flag language-dock-flag--hr" src="https://flagcdn.com/hr.svg" alt="" decoding="async" aria-hidden="true">
+    <img class="language-dock-flag language-dock-flag--hr" src="assets/flags/language/hr.webp" alt="" decoding="async" aria-hidden="true">
     <span class="language-dock-label">HR</span>
   </button>
 </div>
 
-<div class="arrow-dock" id="arrowDock" aria-label="Tastatur-Navigation">
+<div class="arrow-dock" id="arrowDock" role="group" aria-label="Tastatur-Navigation">
   <button class="arrow-dock-btn arrow-dock-btn--up" data-arrow="ArrowUp" type="button" aria-label="Lernmodus wechseln">
     <span class="arrow-dock-glyph" aria-hidden="true">↑</span>
     <span class="arrow-dock-label" id="arrowDockLabelUp">Modus</span>
@@ -105,13 +105,13 @@
 </nav>
 <div class="visually-hidden" id="pageNavigationStatus" role="status" aria-live="polite" aria-atomic="true"></div>
 
-<div id="heroStage">
+<div id="heroStage" role="main">
   <div class="site-title-row">
     <div class="title-guide title-guide-left is-hidden" id="installGuideBrowserPanel" aria-live="polite">
       <div class="title-guide-browser" id="installGuideBrowser"></div>
     </div>
 
-    <div class="site-title" aria-label="Germancro">
+    <div class="site-title" role="heading" aria-level="1" aria-label="Germancro">
       <span class="site-title-letter band-1" data-letter="G">G</span>
       <span class="site-title-letter band-1" data-letter="e">e</span>
       <span class="site-title-letter band-1" data-letter="r">r</span>
@@ -180,9 +180,9 @@
           <span class="onboarding-language-label-letters" aria-hidden="true">Learning language</span>
         </span>
         <div class="onboarding-language-options">
-          <button class="onboarding-language-btn" data-learning-language="de" type="button" aria-pressed="true"><img class="onboarding-language-flag language-flag-icon language-flag-icon--de" src="https://flagcdn.com/de.svg" alt="" decoding="async" aria-hidden="true"><span class="onboarding-language-name">German</span></button>
-          <button class="onboarding-language-btn" data-learning-language="en" type="button" aria-pressed="false"><img class="onboarding-language-flag language-flag-icon language-flag-icon--en" src="https://flagcdn.com/gb.svg" alt="" decoding="async" aria-hidden="true"><span class="onboarding-language-name">English</span></button>
-          <button class="onboarding-language-btn" data-learning-language="hr" type="button" aria-pressed="false"><img class="onboarding-language-flag language-flag-icon language-flag-icon--hr" src="https://flagcdn.com/hr.svg" alt="" decoding="async" aria-hidden="true"><span class="onboarding-language-name">Croatian</span></button>
+          <button class="onboarding-language-btn" data-learning-language="de" type="button" aria-pressed="true"><img class="onboarding-language-flag language-flag-icon language-flag-icon--de" src="assets/flags/language/de.svg" alt="" decoding="async" aria-hidden="true"><span class="onboarding-language-name">German</span></button>
+          <button class="onboarding-language-btn" data-learning-language="en" type="button" aria-pressed="false"><img class="onboarding-language-flag language-flag-icon language-flag-icon--en" src="assets/flags/language/gb.svg" alt="" decoding="async" aria-hidden="true"><span class="onboarding-language-name">English</span></button>
+          <button class="onboarding-language-btn" data-learning-language="hr" type="button" aria-pressed="false"><img class="onboarding-language-flag language-flag-icon language-flag-icon--hr" src="assets/flags/language/hr.webp" alt="" decoding="async" aria-hidden="true"><span class="onboarding-language-name">Croatian</span></button>
         </div>
       </div>
       <p class="onboarding-replay-note" id="onboardingReplayNote"><span class="onboarding-replay-note-lead">Tip:</span> Switch languages anytime with the flags in the bottom-right corner. The <span class="onboarding-replay-note-pink">pink</span> Tutorial button opens this guide again.</p>
@@ -209,7 +209,7 @@
       <div class="prompt-head-title" id="promptHeadTitle">Karte</div>
     </div>
     <div class="prompt-row prompt-row-main" data-onboarding-target="prompt-main">
-      <button class="prompt-flag" id="promptPrimaryFlag" type="button"><img class="language-flag-icon language-flag-icon--hr" src="https://flagcdn.com/hr.svg" alt="" decoding="async" aria-hidden="true"></button>
+      <button class="prompt-flag" id="promptPrimaryFlag" type="button"><img class="language-flag-icon language-flag-icon--hr" src="assets/flags/language/hr.webp" alt="" decoding="async" aria-hidden="true"></button>
       <div class="prompt-copy">
         <div class="prompt-text" id="promptText"></div>
         <button class="hear-btn" id="hearAgainBtn" type="button"><span aria-hidden="true">&#128266;</span> <span class="hear-label"></span></button>
@@ -217,14 +217,14 @@
       <button class="star-btn prompt-star" id="starBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.6 1.2 6.7L12 17.7l-5.9 3.2 1.2-6.7L2.5 9.6l6.6-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg></button>
     </div>
     <div class="prompt-row prompt-row-sub" data-onboarding-target="prompt-secondary">
-      <button class="prompt-flag prompt-flag-sub" id="promptSecondaryFlag" type="button"><img class="language-flag-icon language-flag-icon--en" src="https://flagcdn.com/gb.svg" alt="" decoding="async" aria-hidden="true"></button>
+      <button class="prompt-flag prompt-flag-sub" id="promptSecondaryFlag" type="button"><img class="language-flag-icon language-flag-icon--en" src="assets/flags/language/gb.svg" alt="" decoding="async" aria-hidden="true"></button>
       <div class="prompt-copy">
         <div class="prompt-sub" id="promptSub"></div>
         <button class="hear-btn is-slow" id="hearSlowBtn" type="button"><span aria-hidden="true">&#128034;</span> <span class="hear-label"></span></button>
       </div>
     </div>
     <div class="input-shell" data-onboarding-target="answer-input">
-      <span class="input-flag" aria-hidden="true"><img class="language-flag-icon language-flag-icon--de" src="https://flagcdn.com/de.svg" alt="" decoding="async" aria-hidden="true"></span>
+      <span class="input-flag" aria-hidden="true"><img class="language-flag-icon language-flag-icon--de" src="assets/flags/language/de.svg" alt="" decoding="async" aria-hidden="true"></span>
       <input id="answer" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-keyshortcuts="Enter" placeholder="Antwort eingeben..." aria-controls="answerGuide" aria-describedby="answerGuideStatus answerGuideNote" />
       <button class="listen-btn answer-listen" id="answerListenBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z" fill="currentColor"/><path class="speaker-wave" d="M16 9a4.2 4.2 0 0 1 0 6"/><path class="speaker-wave" d="M18.7 6.2a8.2 8.2 0 0 1 0 11.6"/></svg></button>
       <div class="answer-terminal-status-row" id="answerTerminalStatusRow" aria-hidden="true">
@@ -354,6 +354,7 @@
           <input
             type="range"
             id="sessionSizeSlider"
+            aria-labelledby="sliderUnitLabel"
             min="5"
             max="50"
             step="5"
@@ -474,6 +475,6 @@
   <div class="site-footer-title" id="siteFooterTitle" aria-hidden="true"><span class="site-title-letter band-1" data-letter="G">G</span><span class="site-title-letter band-1" data-letter="e">e</span><span class="site-title-letter band-1" data-letter="r">r</span><span class="site-title-letter band-2" data-letter="M">M</span><span class="site-title-letter band-2" data-letter="a">a</span><span class="site-title-letter band-2" data-letter="n">n</span><span class="site-title-letter band-3" data-letter="C">C</span><span class="site-title-letter band-3" data-letter="r">r</span><span class="site-title-letter band-3" data-letter="o">o</span></div>
 </footer>
 
-  <script type="module" src="app.js?v=2026-12-25-doctor2"></script>
+  <script type="module" src="app.js?v=2026-12-25-doctor3"></script>
 </body>
 </html>
