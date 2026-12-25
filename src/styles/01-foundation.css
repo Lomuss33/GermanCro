@@ -1033,7 +1033,7 @@ body > * { position: relative; z-index: 1; }
   left: max(4px, env(safe-area-inset-left));
   bottom: max(4px, env(safe-area-inset-bottom));
   display: grid;
-  grid-template-columns: repeat(3, 48px);
+  grid-template-columns: repeat(3, 52px);
   grid-template-rows: repeat(2, 36px);
   gap: 2.5px;
   padding: 6px;

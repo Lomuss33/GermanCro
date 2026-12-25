@@ -22,7 +22,7 @@ function key(className, text, onClick) {
   return button;
 }
 
-export function createProgressSheet({ translate, getLocaleTag, getModel, onReview, onTopic, onPlaces, onPractiseSaved, onUnsave, onSpeak }) {
+export function createProgressSheet({ translate, getLocaleTag, getModel, onReview, onTopic, onPlaces, onPractiseSaved, onUnsave, onSpeak, onToggle = () => {} }) {
   const t = (name, params) => translate(`messages.progress.${name}`, params);
   let dialog = null;
   let body = null;
@@ -62,7 +62,10 @@ export function createProgressSheet({ translate, getLocaleTag, getModel, onRevie
     dialog.append(head, tabBar, body);
     dialog.addEventListener("cancel", (event) => { event.preventDefault(); close(); });
     dialog.addEventListener("click", (event) => { if (event.target === dialog) close(); });
-    dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
+    dialog.addEventListener("close", () => {
+      onToggle();
+      opener?.focus({ preventScroll: true });
+    });
     pullToClose(head);
     document.body.append(dialog);
   }
@@ -99,6 +102,7 @@ export function createProgressSheet({ translate, getLocaleTag, getModel, onRevie
     dialog.style.translate = "";
     tab = name;
     dialog.showModal();
+    onToggle();
     render();
     dialog.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
   }
@@ -256,7 +260,14 @@ export function createProgressSheet({ translate, getLocaleTag, getModel, onRevie
       }
       const star = createStar();
       markStar(star, true, `${translate("messages.saved.remove")}: ${word}`);
-      star.addEventListener("click", () => { onUnsave(card); render(); });
+      star.addEventListener("click", () => {
+        const place = [...list.children].indexOf(item);
+        onUnsave(card);
+        render();
+        // The keyboard goes on with the word that moved up.
+        const rows = body.querySelectorAll(".progress-words > li");
+        (rows[Math.min(place, rows.length - 1)]?.querySelector(".star-btn") || tabBar.querySelector('[aria-selected="true"]')).focus({ preventScroll: true });
+      });
       item.append(star);
       return item;
     }));

@@ -1,5 +1,5 @@
 import { prefersReducedEffects } from "./effects-preference.js";
-import { readPageScrollY } from "./page-scroll-assist.js?v=2026-12-24-more1";
+import { readPageScrollY } from "./page-scroll-assist.js?v=2026-12-25-doctor2";
 
 // How long a key takes to slide home (--rail-time in nav-rail.css). The page
 // changes right after that: building it earlier would stop the key midway.

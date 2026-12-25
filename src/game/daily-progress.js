@@ -1,5 +1,7 @@
 // What was answered right today, over the week, and how many days in a row.
 // Kept on this device only.
+import { createSavedJson } from "../core/saved-json.js";
+
 const KEY = "germancro.daily.v1";
 const KEEP_DAYS = 400;
 export const DAILY_GOAL = 20;
@@ -35,20 +37,18 @@ export function weekOf(days, today) {
 }
 
 export function createDailyProgress({ storage, now = () => new Date() } = {}) {
-  let store = storage;
+  const file = createSavedJson(KEY, storage);
   let days = {};
   function read() {
-    try {
-      store ??= globalThis.localStorage;
-      const saved = JSON.parse(store?.getItem(KEY) || "{}");
-      if (!saved || typeof saved !== "object") return;
-      days = Object.fromEntries(Object.entries(saved)
-        .filter(([key, count]) => /^\d{4}-\d\d-\d\d$/.test(key) && Number.isInteger(count) && count > 0));
-    } catch { /* Storage is optional. */ }
+    const saved = file.read();
+    if (saved === undefined) return;
+    days = Object.fromEntries(Object.entries(saved || {})
+      .filter(([key, count]) => /^\d{4}-\d\d-\d\d$/.test(key) && Number.isInteger(count) && count > 0));
   }
   read();
 
   function snapshot() {
+    read(); // Another tab may have counted in the meantime.
     const today = now();
     const count = days[dayKey(today)] || 0;
     return { count, goal: DAILY_GOAL, row: countDaysInARow(days, today), week: weekOf(days, today) };
@@ -66,12 +66,12 @@ export function createDailyProgress({ storage, now = () => new Date() } = {}) {
     },
     // Returns the new state and whether this answer reached the goal.
     add() {
-      read(); // Another tab may have counted in the meantime.
+      read();
       const key = dayKey(now());
       const count = (days[key] || 0) + 1;
       days = Object.fromEntries(Object.entries({ ...days, [key]: count })
         .sort(([a], [b]) => (a < b ? -1 : 1)).slice(-KEEP_DAYS));
-      try { store?.setItem(KEY, JSON.stringify(days)); } catch { /* Counts for this visit. */ }
+      file.write(days);
       return { ...snapshot(), reachedGoal: count === DAILY_GOAL };
     },
   };

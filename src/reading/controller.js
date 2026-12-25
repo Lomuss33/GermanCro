@@ -6,7 +6,7 @@ import { readingPanelEl } from "../ui/dom.js";
 import { LANGUAGE_FLAG_SOURCES } from "../ui/language-flags.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { canSpeak, speak } from "../ui/speech.js";
-import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-24-more1";
+import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-25-doctor2";
 import { analyzeSentence, describeWord, notesForRange, splitCompound } from "./grammar.js";
 import { createLexicon } from "./lexicon.js";
 import { fetchArticle, lookupWiktionary, searchWikipedia, translateText, wikipediaHost } from "./sources.js";
@@ -350,8 +350,9 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
   }
 
   async function runSearch(value) {
-    query = String(value || "").trim();
-    if (query.length < 2) return;
+    const wanted = String(value || "").trim();
+    if (wanted.length < 2) return;
+    query = wanted;
     const token = ++requestToken;
     results = [];
     // Local, instant: words the learner studies matching the query.
@@ -703,20 +704,16 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
 
   const sideColumnActive = () => Boolean(asideEl && asideEl.isConnected && getComputedStyle(asideEl).display !== "none");
 
-  function applyContrastMode() {
-    document.body.classList.toggle("reading-contrast", contrastMode);
-  }
-
   // Word taps either open the learning card or, in search mode, look the
   // word up in the texts.
   function searchFromText(text) {
-    const query = String(text || "").trim();
-    if (!query) return;
+    const wanted = String(text || "").trim();
+    if (wanted.length < 2) return;
     view = "home";
     closeInspectorOnly();
     clearHighlights();
     render();
-    runSearch(query).then(() => {
+    runSearch(wanted).then(() => {
       scrollPanelIntoView({ onlyIfAbove: true });
     });
   }
@@ -734,7 +731,9 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
       }
       openWord(Number(word.dataset.s), Number(word.dataset.w));
     });
-    container.addEventListener("pointerup", () => {
+    container.addEventListener("pointerup", (event) => {
+      // The card's own buttons are no selection.
+      if (inspectorEl?.contains(event.target)) return;
       clearTimeout(selectionTimer);
       selectionTimer = setTimeout(handleSelection, 30);
     });
@@ -771,6 +770,15 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
       range.to = Math.max(range.to, w);
       ranges.set(s, range);
     });
+    // The same words again (a tap on a button of the card they opened) must
+    // not build that card anew.
+    const key = JSON.stringify([...ranges]);
+    if (inspectorEl?.dataset.selection === key) return;
+    openPicked(picked, ranges);
+    if (inspectorEl) inspectorEl.dataset.selection = key;
+  }
+
+  function openPicked(picked, ranges) {
     if (picked.length === 1) {
       openWord(Number(picked[0].dataset.s), Number(picked[0].dataset.w));
       return;
@@ -1196,12 +1204,15 @@ export function createReadingController({ getLocale, getCards, savedWords }) {
     if (locale !== language) {
       // The text is in the learning language. Reading an article that
       // exists in the new language carries over to it; otherwise start fresh.
+      // Whatever is still loading belongs to the language left behind.
+      requestToken += 1;
       const carry = view === "article" && article?.links?.[locale]?.readable ? article.links[locale].title : "";
       if (carry) Promise.resolve().then(() => openArticle(carry, { scroll: false, transition: false }));
       language = locale;
       view = "home";
       article = null;
       results = [];
+      recommendations = [];
       status = "";
       loadingTitle = "";
       query = "";

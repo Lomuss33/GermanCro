@@ -2,7 +2,7 @@
 // or answer as many as possible in one minute.
 export const EXERCISES = Object.freeze(["translate", "listen", "blitz"]);
 export const BLITZ_MS = 60_000;
-export const BLITZ_CARDS = 40;
+export const BLITZ_CARDS = 60;
 // Time to read the meaning before the next word is spoken.
 export const HEARD_DELAY_MS = 1400;
 export const SLOW_RATE = 0.55;

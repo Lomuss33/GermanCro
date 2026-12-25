@@ -1566,7 +1566,10 @@ body #factsContent .facts-quiz .fq-option {
 
 .facts-quiz .fq-r-fact-value {
   --fit-min: 11px;
+  /* A long value takes a third line before it is cut. */
+  max-height: calc(var(--fq-fact-h) - 15px);
   line-height: 1.15;
+  -webkit-line-clamp: 3;
 }
 
 /* Results over the hidden question. */

@@ -14,14 +14,15 @@ import {
   statePickerWrap,
 } from "../ui/dom.js";
 import { fetchJson } from "../core/http.js";
+import { shuffle } from "../core/random.js";
 import { holdScroll } from "../ui/scroll-floor.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { lookupFactTerm } from "./fact-terms.js";
-import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-24-more1";
+import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-25-doctor2";
 import { createFactsComparisonRenderer } from "./compare-view.js";
 import { fitTexts } from "../ui/fit-text.js";
-import { createCountryQuiz } from "./country-quiz.js?v=2026-12-24-more1";
+import { createCountryQuiz } from "./country-quiz.js?v=2026-12-25-doctor2";
 import { STATE_NAMES } from "./compare-geo.js";
 
 // Narrow picker buttons wrap long single-word names. Browsers without a
@@ -125,6 +126,8 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
   let worldLoadPromise = null;
   let factsLoadPromise = null;
   let factsLoaded = false;
+  // The list tapped last wins, also when an earlier one arrives after it.
+  let wantedMode = "";
 
   const LIST_BUTTONS = {
     germany: factsCountryBtn,
@@ -338,6 +341,17 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       });
     }
     return worldLoadPromise;
+  }
+
+  // A list that failed to load (no connection) is asked for again next time.
+  function forgetFailedLoads() {
+    if (!germanyFacts) germanyLoadPromise = null;
+    if (!europeFacts) europeLoadPromise = null;
+    if (!asiaFacts) asiaLoadPromise = null;
+    if (!africaFacts) africaLoadPromise = null;
+    if (!americasFacts) americasLoadPromise = null;
+    // The world is put together from all the others.
+    if (!worldFacts || !(europeFacts && asiaFacts && africaFacts && americasFacts)) worldLoadPromise = null;
   }
 
   function getCollection(mode) {
@@ -823,6 +837,7 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     updateStatePickerVisibility();
     syncBlindDeck();
     syncBlindTitles();
+    if (factsPicks.length === 1) dealBlindClues();
     if (factsBlindOn && factsPicks.length !== 1 && !blindDealing) {
       void dealRandomPlace();
     }
@@ -876,7 +891,8 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
 
     Object.entries(LIST_BUTTONS).forEach(([mode, button]) => {
       if (button) {
-        button.disabled = factsLoaded && !availability[mode];
+        // Never locked: a tap on a list that is missing asks for it again.
+        button.classList.toggle("is-missing", factsLoaded && !availability[mode]);
       }
     });
 
@@ -914,7 +930,11 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
         await waitForIdleTurn();
         await Promise.all([loadAsiaFacts(), loadAfricaFacts(), loadAmericasFacts()]);
         await loadWorldFacts();
-        factsLoaded = true;
+        factsLoaded = Boolean(germanyFacts && europeFacts && asiaFacts && africaFacts && americasFacts && worldFacts);
+        if (!factsLoaded) {
+          forgetFailedLoads();
+          factsLoadPromise = null;
+        }
         refreshFactsPanelData();
       })();
     }
@@ -1034,25 +1054,32 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
     blindRolls += 1;
     factsPicks.splice(0, factsPicks.length, pick);
     factsMode = pick.list;
+    // A place that comes round again gets new clues.
+    blindClues.key = "";
     renderFactsSelection();
-    dealBlindClues();
     scrollFactsContentIntoView();
   }
 
   // Blind: most values stay hidden; a random few become readable clues each
   // round, so the flag, the labels and the given facts lead the guess.
+  let blindClues = { key: "", places: [] };
   function dealBlindClues() {
     if (!factsBlindOn || !factsContentEl) {
       return;
     }
     const cards = [...factsContentEl.querySelectorAll(".facts-card[data-blind]")];
-    cards.forEach((card) => card.classList.remove("is-clue"));
+    // Drawn again for the same place (a new language): the same clues.
+    if (blindClues.key === getPairKey()) {
+      blindClues.places.forEach((place) => cards[place]?.classList.add("is-clue"));
+      return;
+    }
     if (!cards.length) {
       return;
     }
     const count = 1 + Math.floor(Math.random() * Math.min(3, cards.length));
-    const shuffled = cards.slice().sort(() => Math.random() - 0.5);
-    shuffled.slice(0, count).forEach((card) => card.classList.add("is-clue"));
+    const places = shuffle(cards.map((_, place) => place)).slice(0, count);
+    places.forEach((place) => cards[place].classList.add("is-clue"));
+    blindClues = { key: getPairKey(), places };
   }
 
   // Both picks, either order: a reveal holds while they stay on screen.
@@ -1121,14 +1148,11 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
         button.style.setProperty("--flag-url", `url(${JSON.stringify(emblem.src)})`);
       }
     }
-    factsCountryBtn?.addEventListener("click", async () => {
-      await loadGermanyFacts();
-      factsMode = "germany";
-      // The buttons just tapped are on screen: the page stays where it is.
-      holdScroll(renderFactsSelection);
-    });
+    // The connection is back: fetch what is still missing.
+    window.addEventListener("online", () => { if (!factsLoaded) void loadFactsOnDemand(); });
 
-    const countryListLoaders = {
+    const listLoaders = {
+      germany: loadGermanyFacts,
       europe: loadEuropeFacts,
       asia: loadAsiaFacts,
       africa: loadAfricaFacts,
@@ -1136,14 +1160,18 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       world: loadWorldFacts,
     };
 
-    Object.entries(countryListLoaders).forEach(([mode, loader]) => {
+    Object.entries(listLoaders).forEach(([mode, loader]) => {
       LIST_BUTTONS[mode]?.addEventListener("click", async () => {
+        wantedMode = mode;
         const data = await loader();
-        if (!data || !data.countries?.length) {
+        if (wantedMode !== mode) return;
+        if (!data) {
+          forgetFailedLoads();
           viewRenderer.renderFactsError();
           return;
         }
         factsMode = mode;
+        // The buttons just tapped are on screen: the page stays where it is.
         holdScroll(renderFactsSelection);
       });
     });
@@ -1167,7 +1195,9 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
       });
     },
     async openQuiz(list) {
+      wantedMode = list;
       await loadFactsOnDemand();
+      if (wantedMode !== list) return;
       factsMode = list;
       if (!factsQuizOn) setSubMode("quiz");
       renderFactsSelection();

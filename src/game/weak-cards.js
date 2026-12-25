@@ -1,48 +1,35 @@
 import { cardKey } from "../../shared/card-schema.js";
 import { shuffle } from "../core/random.js";
+import { createSavedJson } from "../core/saved-json.js";
 
 const WEAK_CARDS_STORAGE_KEY = "germancro.weakCards.v1";
 const MAX_TRACKED_WEAK_CARDS = 256;
 
-export function createWeakCardTracker({ storage = globalThis.localStorage } = {}) {
+export function createWeakCardTracker({ storage } = {}) {
+  const file = createSavedJson(WEAK_CARDS_STORAGE_KEY, storage);
   const counts = new Map();
 
   function load() {
+    const parsed = file.read();
+    if (parsed === undefined) return;
     counts.clear();
-    if (!storage || typeof storage.getItem !== "function") {
-      return;
-    }
-    try {
-      const raw = storage.getItem(WEAK_CARDS_STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (!parsed || typeof parsed !== "object") return;
-      for (const [key, value] of Object.entries(parsed)) {
-        const score = Number(value);
-        if (key && Number.isFinite(score) && score > 0) {
-          counts.set(key, Math.min(10, Math.floor(score)));
-        }
+    if (!parsed || typeof parsed !== "object") return;
+    for (const [key, value] of Object.entries(parsed)) {
+      const score = Number(value);
+      if (key && Number.isFinite(score) && score > 0) {
+        counts.set(key, Math.min(10, Math.floor(score)));
       }
-    } catch {
-      // Ignore storage access errors.
     }
   }
 
   function persist() {
-    if (!storage || typeof storage.setItem !== "function") {
-      return;
-    }
-    try {
-      const entries = [...counts.entries()].slice(-MAX_TRACKED_WEAK_CARDS);
-      storage.setItem(WEAK_CARDS_STORAGE_KEY, JSON.stringify(Object.fromEntries(entries)));
-    } catch {
-      // Ignore storage quota errors.
-    }
+    file.write(Object.fromEntries([...counts.entries()].slice(-MAX_TRACKED_WEAK_CARDS)));
   }
 
   function recordMistake(card, weight = 2) {
     const key = cardKey(card);
     if (!key) return 0;
+    load();
     const next = Math.min(10, (counts.get(key) || 0) + Math.max(1, Math.floor(weight)));
     counts.delete(key);
     counts.set(key, next);
@@ -55,6 +42,7 @@ export function createWeakCardTracker({ storage = globalThis.localStorage } = {}
 
   function recordMastery(card) {
     const key = cardKey(card);
+    load();
     if (!key || !counts.has(key)) return 0;
     const next = (counts.get(key) || 0) - 1;
     if (next <= 0) {

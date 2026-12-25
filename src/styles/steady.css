@@ -58,14 +58,14 @@ body[data-page="quiz"] #factsContent .fq-settings :is(.fq-set-title, .fq-set-lev
 /* The words of a topic share one row; four topics stand in two columns. */
 body #readingPanel .reading-idea-list:not(#_):not(#_) { flex-wrap: nowrap; }
 
-@media (min-width: 760px) {
+body #readingPanel .reading-ideas-wrap { container-type: inline-size; }
+body #readingPanel .reading-ideas-wrap .reading-ideas:not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr); }
+
+/* The panel's own width decides: a phone on its side is wide, its panel not. */
+@container (min-width: 700px) {
   body #readingPanel .reading-ideas-wrap .reading-ideas:not(#_):not(#_):not(#_) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-@media (max-width: 759px) {
-  body #readingPanel .reading-ideas-wrap .reading-ideas:not(#_):not(#_):not(#_) { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 560px) {

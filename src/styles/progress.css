@@ -161,8 +161,8 @@ body #factsPanel .facts-title-bar { position: relative; }
 body .facts-panel.is-blind #factsContent:not(.is-revealed) .facts-listen { display: none; }
 body .facts-panel #statePicker .state-picker-btn.is-known:not([data-pick]) .state-picker-btn-pick {
   position: absolute;
-  top: 0;
-  right: 0;
+  /* On the flag's corner: the name on the other side stays readable. */
+  inset: 0 auto auto 0;
   z-index: 4;
   display: grid;
   place-items: center;
@@ -290,8 +290,39 @@ html[data-effects="reduced"] :is(.progress-sheet, .progress-sheet::backdrop, .pr
 @media (prefers-reduced-motion: reduce) { .progress-sheet, .progress-sheet::backdrop { animation: none !important; } }
 
 /* ── Narrowest phones ─────────────────────────────────────────────────── */
+@media (max-width: 380px) {
+  /* Two countries to a row instead of three with 8px names. */
+  body.layout-phone-portrait .facts-panel #statePicker:not(#_) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The five figures of an article in two rows, large enough to read. */
+  body #readingPanel .reading-article-stats:not(#_) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  body #readingPanel .reading-stat:not(#_) { grid-column: span 2; }
+  body #readingPanel .reading-stat:nth-child(n + 4):not(#_) { grid-column: span 3; }
+  body #readingPanel .reading-stat:nth-child(4):not(#_) { border-left: 0; }
+  body #readingPanel .reading-stat-label:not(#_):not(#_) { font-size: 10.5px; }
+  body #factsPanel .facts-title-bar .facts-title-link-separator { display: none; }
+  body .facts-panel #factsContent .facts-title-link:not(#_):not(#_) { padding-inline: 9px; letter-spacing: .02em; }
+}
+@media (max-height: 500px) and (pointer: coarse) {
+  body .facts-panel #factsContent .facts-title-link:not(#_):not(#_) { min-height: 32px; }
+}
 @media (max-width: 350px) {
   #wordPacks button { font-size: 11px; letter-spacing: -.02em; }
   #mainCard[data-exercise="listen"]:not(.is-heard) .hear-btn { inset: 0 38px; width: auto; }
-  body #factsPanel .facts-title-bar .facts-title-link-separator { display: none; }
+}
+@media (max-width: 310px) {
+  /* A folded phone's outer screen. */
+  body #mainCard .input-shell #answer:not(#_) { letter-spacing: normal; }
+  body #mainCard .input-shell #answer:not(#_)::placeholder { font-size: 14px; letter-spacing: 0; }
+  body #mainCard #categoryBadge:not(#_) { flex-wrap: wrap; white-space: normal; row-gap: 1px; }
+  body[data-page="quiz"] #factsContent .fq-settings .fq-set-switch-name:not(#_):not(#_):not(#_) { font-size: 10px; letter-spacing: 0; }
+  body .facts-panel #factsContent .facts-title-link:not(#_):not(#_):not(#_) { padding-inline: 8px; font-size: 10px; letter-spacing: 0; }
+  body .facts-panel .facts-switch-btn-label:not(#_):not(#_) { font-size: 10px !important; }
+  body #catPanel .cat-panel-bottom-actions:not(#_):not(#_) { flex-wrap: wrap; justify-content: center; }
+  body #searchPanel .grammar-reference-heading .grammar-reference-toggle-title:not(#_):not(#_):not(#_) { white-space: normal; }
+  body .facts-quiz .fq-r-fact-label:not(#_) { font-size: 9px; letter-spacing: -.01em; }
+  body #factsContent .fq-settings .fq-set-switch-hint:not(#_):not(#_):not(#_) { white-space: normal; }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  /* Small laptops and tablets: the article switches keep to one row. */
+  body #readingPanel .reading-toolbar:not(#_):not(#_):not(#_) { margin-inline: 0; padding-inline: 0; gap: 6px; }
 }

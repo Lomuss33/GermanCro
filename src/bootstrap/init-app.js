@@ -24,12 +24,12 @@ import {
   BLITZ_CARDS, blitzSecondsLeft, EXERCISES, fillCards, HEARD_DELAY_MS, playableExercise, SLOW_RATE,
 } from "../game/exercises.js";
 import { createSavedWords } from "../game/saved-words.js";
-import { createWordMemory } from "../game/word-memory.js";
+import { createWordMemory, uniqueWords, wordKey } from "../game/word-memory.js";
 import { createPlaceCollection } from "../facts/place-memory.js";
 import { createProgressSheet } from "../ui/progress-sheet.js";
 import { markStar } from "../ui/star-button.js";
 import { crossFade } from "../ui/cross-fade.js";
-import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-24-more1";
+import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-25-doctor2";
 import {
   animateStatsOnStart,
   renderRoundProgressBar,
@@ -53,8 +53,8 @@ import {
   createCardAuthoringController,
   loadSessionAuthoringCards,
 } from "../authoring/card-authoring.js";
-import { createFactsController } from "../facts/controller.js?v=2026-12-24-more1";
-import { createReadingController } from "../reading/controller.js?v=2026-12-24-more1";
+import { createFactsController } from "../facts/controller.js?v=2026-12-25-doctor2";
+import { createReadingController } from "../reading/controller.js?v=2026-12-25-doctor2";
 import { createAnswerTray } from "../game/answer-tray.js";
 import { createDailyProgress } from "../game/daily-progress.js";
 import { renderRoundReview } from "../game/round-review.js";
@@ -78,7 +78,7 @@ import {
 import { shuffle } from "../core/random.js";
 import { getByPath, formatTemplate, getCardValue, formatRoundTime } from "../core/text.js";
 import { fetchJson, detectCapabilities } from "../core/http.js";
-import { isExactTypedMatch } from "../game/answer-analysis.js";
+import { isExactTypedMatch, tidyTyped } from "../game/answer-analysis.js";
 import {
   calculateWpmMetrics,
   countTypingUnits,
@@ -91,7 +91,7 @@ import {
   getPromptFitProfile,
   getSiteTitleFitProfile,
   initAnswerGuideResizeObserver,
-} from "../layout/viewport-controller.js?v=2026-12-16-quiznext1";
+} from "../layout/viewport-controller.js?v=2026-12-25-doctor2";
 import {
   promptEl,
   promptSub,
@@ -129,14 +129,14 @@ import { setLanguageFlagIcon } from "../ui/language-flags.js";
 import { LANGUAGE_SEQUENCE } from "../config/languages.js";
 import { DEFAULT_SUBCATEGORIES } from "../config/categories.js";
 import { createPretextBlockController } from "../layout/pretext.js";
-import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-24-more1";
+import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-25-doctor2";
 import { createFirstRunTour } from "../onboarding/first-run-tour.js?v=2026-12-17-pin3";
-import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-24-more1";
-import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-24-more1";
+import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-25-doctor2";
+import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-25-doctor2";
 import { initLanguageDockAutoHide } from "../ui/dock-autohide.js";
 import { initGuideTabGap } from "../ui/guide-tab-gap.js";
 import { initStillWhileMoving } from "../ui/still-while-moving.js";
-import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-24-more1";
+import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-25-doctor2";
 
 import {
   MODE_SCOPE_MAP,
@@ -201,6 +201,10 @@ let sessionSkipCounts = new WeakMap();
 let sessionSkippedCards = new WeakSet();
 let cardStateByCard = new WeakMap();
 let pendingAdvanceTimer = 0;
+let advanceNow = null;
+// When the round clock was stopped because the game is out of sight.
+let clockHeldAt = 0;
+let sessionEndTexts = null;
 let pendingFinishAt = 0;
 let autoSubmitTimer = 0;
 let scoredCardEvents = new WeakSet();
@@ -218,10 +222,10 @@ let pendingLanguageSwitchTimer = 0;
 let pendingLanguageSwitchToken = 0;
 let firstRunTour = null;
 let onboardingPending = false;
-let onboardingOpenedAt = 0;
 
 document.addEventListener("visibilitychange", () => {
   document.body.classList.toggle("is-page-hidden", document.hidden);
+  syncClock();
 }, { passive: true });
 
 let grammarSliderControllers = [];
@@ -541,7 +545,7 @@ const progressSheet = createProgressSheet({
     };
   },
   onReview: () => {
-    const due = getRenderablePool(allCards).filter((card) => wordMemory.isDue(card, getTargetLanguage()));
+    const due = uniqueWords(getRenderablePool(allCards)).filter((card) => wordMemory.isDue(card, getTargetLanguage()));
     if (due.length) startRoundOf(dealFrom(due, Math.min(due.length, 20)));
     else void startSession(getRequestedSessionSize());
   },
@@ -550,6 +554,11 @@ const progressSheet = createProgressSheet({
     prefs.set("wordSource", wordSource);
     selectedTopics = new Set([topic]);
     prefs.set("topics", [topic]);
+    // The topic was asked for by name: word types it does not have must not empty it.
+    if (!getRenderablePool(getPool()).length) {
+      selectedSubcategories = null;
+      prefs.set("wordTypes", null);
+    }
     categoryPanelController.buildTopicPanel();
     void startSession(getRequestedSessionSize());
   },
@@ -560,6 +569,7 @@ const progressSheet = createProgressSheet({
   onPractiseSaved: () => startRoundOf(dealFrom(getRenderablePool(savedWords.all()), getRequestedSessionSize())),
   onUnsave: (card) => savedWords.toggle(card),
   onSpeak: (word) => speakWord(word),
+  onToggle: () => syncClock(),
 });
 todayStripEl.addEventListener("click", () => progressSheet.open());
 
@@ -748,18 +758,18 @@ function dealFrom(pool, count) {
   return isBlitz ? fillCards(cards, size) : cards;
 }
 
-function beginRound(cards, options) {
+function beginRound(cards, { as = currentExercise(), ...options } = {}) {
   sessionCards = cards;
-  resetSessionProgress();
+  resetSessionProgress(as);
   updateStats();
   loadCard(options);
 }
 
 // A round that was asked for by a button, in view and ready to type.
-function startRoundOf(cards) {
+function startRoundOf(cards, options) {
   if (!cards.length) return;
   window.dispatchEvent(new window.Event("germancro:session-start"));
-  beginRound(cards);
+  beginRound(cards, options);
   animateStatsOnStart();
   scrollToActivity("typing");
 }
@@ -846,7 +856,9 @@ const viewportController = createViewportProfileController({
     scheduleCardTopbarLayoutSync();
   },
   onPageshowRecover: () => {
-    if (hasBootstrappedApp) {
+    // A page that comes back from the browser's memory is still complete: the
+    // typed letters and a finished round stay as they were.
+    if (hasBootstrappedApp && !isSessionEndVisible() && !hasActivePlayableCard()) {
       void recoverPlayableSession("pageshow", sessionCards.length || SESSION_SIZE);
     }
   },
@@ -861,10 +873,9 @@ function canSkipCurrentCard() {
 }
 
 function getNextSkipCard() {
-  const currentCard = sessionCards[sessionIndex];
+  const inRound = new Set(sessionCards.map(wordKey));
   const candidates = getRenderablePool(getPool()).filter((card) => (
-    card !== currentCard &&
-    !sessionCards.includes(card) &&
+    !inRound.has(wordKey(card)) &&
     !sessionSkippedCards.has(card)
   ));
   return candidates.length ? shuffle(candidates)[0] : null;
@@ -872,6 +883,7 @@ function getNextSkipCard() {
 
 function cancelPendingCardAdvance() {
   pendingFinishAt = 0;
+  advanceNow = null;
   if (!pendingAdvanceTimer) {
     return;
   }
@@ -893,7 +905,7 @@ function scheduleAutoSubmit(target, card) {
   cancelAutoSubmit();
   autoSubmitTimer = window.setTimeout(() => {
     autoSubmitTimer = 0;
-    if (sessionCards[sessionIndex] === card && isExactTypedMatch(target, inputEl.value)) {
+    if (sessionCards[sessionIndex] === card && isExactTypedMatch(target, tidyTyped(target, inputEl.value))) {
       submitCurrentAnswer();
     }
     // Nobody waits for the Enter key against the clock or with the word in the ear.
@@ -948,6 +960,24 @@ function skipCurrentCard() {
   const card = sessionCards[sessionIndex];
   if (!isRenderableCard(card)) {
     void recoverPlayableSession("skip-invalid-card", sessionCards.length || SESSION_SIZE);
+    return;
+  }
+
+  // A word that is already right is not skipped, only left behind.
+  if (pendingFinishAt) {
+    showSessionEnd();
+    return;
+  }
+  if (advanceNow) {
+    advanceNow();
+    return;
+  }
+  if (scoredCardEvents.has(card) && normalizeAnswer(inputEl.value) === normalizeAnswer(getTargetValue(card))) {
+    if (!navigateToCardIndex(sessionIndex + 1)) showSessionEnd();
+    return;
+  }
+  if (normalizeAnswer(inputEl.value) === normalizeAnswer(getTargetValue(card))) {
+    submitCurrentAnswer();
     return;
   }
 
@@ -1086,7 +1116,7 @@ function renderHidden(page) {
   hiddenRenders.delete(page);
   render?.();
 }
-new window.MutationObserver(() => renderHidden(document.body.dataset.page))
+new window.MutationObserver(() => { renderHidden(document.body.dataset.page); syncClock(); })
   .observe(document.body, { attributes: true, attributeFilter: ["data-page"] });
 
 function switchLearningMode(nextLanguage) {
@@ -1097,10 +1127,13 @@ function switchLearningMode(nextLanguage) {
   if (nextLanguage === getTargetLanguage()) return;
 
   cancelPendingCardAdvance();
+  cancelAutoSubmit();
   // The flag in the rail arrives first; building the new page would stop it.
   pendingLanguageSwitchTimer = window.setTimeout(() => crossFade(async () => {
     if (languageSwitchToken !== pendingLanguageSwitchToken) return;
-    saveCurrentCardState();
+    // Letters typed in the old language are no answer in the new one.
+    cardStateByCard = new WeakMap();
+    const wasEnded = isSessionEndVisible();
     learningMode = nextLanguage;
     saveLearningMode();
     applyLearningTheme();
@@ -1111,7 +1144,10 @@ function switchLearningMode(nextLanguage) {
     categoryToggleController.render();
     updateStats();
     renderActivities();
-    if (isRenderableCard(sessionCards[sessionIndex], nextLanguage)) {
+    if (wasEnded) {
+      // A finished round stays finished; its words are shown in the new language.
+      renderSessionEndTexts();
+    } else if (isRenderableCard(sessionCards[sessionIndex], nextLanguage)) {
       loadCard({ focusInput: false });
     } else {
       await recoverPlayableSession("language-switch", sessionCards.length || SESSION_SIZE);
@@ -1143,6 +1179,7 @@ function renderPrompt(card) {
   setLanguageFlagIcon(promptPrimaryFlagEl, primaryLanguage);
   setLanguageFlagIcon(promptSecondaryFlagEl, secondaryLanguage);
   setLanguageFlagIcon(inputFlagEl, getTargetLanguage());
+  inputEl.lang = getTargetLanguage();
   syncPromptOrderControls();
 }
 
@@ -1159,7 +1196,7 @@ function togglePromptOrder() {
 }
 
 async function loadLocales() {
-  return fetchJson("locales.json?v=2026-12-24-more1", null);
+  return fetchJson("locales.json?v=2026-12-25-doctor2", null, { tries: 3 });
 }
 
 function getPool() {
@@ -1203,7 +1240,12 @@ function submitCurrentAnswer({ finishNow = false } = {}) {
     if (finishNow) showSessionEnd();
     return;
   }
-  if (!sessionCards.length) {
+  if (!sessionCards.length || isSessionEndVisible()) {
+    return;
+  }
+  // Enter while the solved word is still shown: on to the next one.
+  if (advanceNow) {
+    advanceNow();
     return;
   }
 
@@ -1262,8 +1304,10 @@ function submitCurrentAnswer({ finishNow = false } = {}) {
       pendingFinishAt = Date.now();
       updateRoundTimer();
     }
-    pendingAdvanceTimer = window.setTimeout(() => {
+    advanceNow = () => {
+      window.clearTimeout(pendingAdvanceTimer);
       pendingAdvanceTimer = 0;
+      advanceNow = null;
       if (sessionCards[sessionIndex] !== completedCard) {
         return;
       }
@@ -1273,7 +1317,8 @@ function submitCurrentAnswer({ finishNow = false } = {}) {
       } else {
         navigateToCardIndex(sessionIndex + 1);
       }
-    }, isLastCard ? 5000 : isHeard ? HEARD_DELAY_MS : 140);
+    };
+    pendingAdvanceTimer = window.setTimeout(advanceNow, isLastCard ? 5000 : isHeard ? HEARD_DELAY_MS : 140);
     return;
   }
 
@@ -1296,20 +1341,39 @@ function recordMistake(card) {
   updateStats({ event: "error" });
 }
 
-function updateRoundTimer() {
-  if (sessionStart) {
-    renderLiveWpm();
-  }
-  if (!roundTimerEl || !sessionStart) {
+// The clock runs only while the game can be played: not in another tab or on
+// another page, not behind the tutorial or the progress sheet.
+function isClockHeld() {
+  return document.hidden || document.body.dataset.page !== "typing" || progressSheet.isOpen() || Boolean(firstRunTour?.isOpen());
+}
+
+function syncClock() {
+  if (!roundTimerInterval || pendingFinishAt) return;
+  const isHeld = isClockHeld();
+  if (isHeld === Boolean(clockHeldAt)) return;
+  if (isHeld) {
+    clockHeldAt = Date.now();
     return;
   }
-  const elapsedMs = Math.max(0, (pendingFinishAt || Date.now()) - sessionStart);
+  const held = Date.now() - clockHeldAt;
+  clockHeldAt = 0;
+  sessionStart += held;
+  currentCardShownAt += held;
+  updateRoundTimer();
+}
+
+const clockTime = () => pendingFinishAt || clockHeldAt || Date.now();
+
+function updateRoundTimer() {
+  if (!roundTimerEl || !roundTimerStarted) {
+    return;
+  }
+  renderLiveWpm();
+  const elapsedMs = Math.max(0, clockTime() - sessionStart);
   if (roundExercise !== "blitz") {
     setRoundTimerText(formatRoundTime(Math.floor(elapsedMs / 1000)));
     return;
   }
-  // The minute stands still while the tutorial explains something.
-  if (!roundTimerStarted || firstRunTour?.isOpen()) return;
   const seconds = blitzSecondsLeft(elapsedMs);
   setRoundTimerText(formatRoundTime(seconds));
   document.getElementById("remainingVal").textContent = `${seconds} s`;
@@ -1341,13 +1405,13 @@ function setRoundTimerText(text) {
   }
 }
 
-function getSessionTypingElapsedMs(referenceTime = Date.now()) {
-  return roundTimerStarted && sessionStart
-    ? Math.max(0, (pendingFinishAt || referenceTime) - sessionStart)
+function getSessionTypingElapsedMs(referenceTime = clockTime()) {
+  return roundTimerStarted
+    ? Math.max(0, (pendingFinishAt || clockHeldAt || referenceTime) - sessionStart)
     : 0;
 }
 
-function getSessionTypingMetrics(referenceTime = Date.now()) {
+function getSessionTypingMetrics(referenceTime = clockTime()) {
   return calculateWpmMetrics({
     typedUnits: totalTypingUnits,
     acceptedUnits: totalCharsTyped,
@@ -1361,6 +1425,7 @@ function startRoundTimer() {
   }
   roundTimerStarted = true;
   sessionStart = Date.now();
+  clockHeldAt = 0;
   if (roundTimerInterval) {
     window.clearInterval(roundTimerInterval);
   }
@@ -1392,7 +1457,7 @@ function renderRoundProgress({ reset = false, empty = false } = {}) {
   });
 }
 
-function resetSessionProgress() {
+function resetSessionProgress(as = currentExercise()) {
   sessionIndex = 0;
   streak = 0;
   bestStreak = 0;
@@ -1404,8 +1469,9 @@ function resetSessionProgress() {
   totalTypingUnits = 0;
   currentCardShownAt = 0;
   sessionStart = 0;
+  clockHeldAt = 0;
   roundTimerStarted = false;
-  roundExercise = currentExercise();
+  roundExercise = as;
   mainCard.dataset.exercise = roundExercise;
   hintedCards = new WeakSet();
   if (roundTimerInterval) window.clearInterval(roundTimerInterval);
@@ -1415,6 +1481,7 @@ function resetSessionProgress() {
   sessionSkippedCards = new WeakSet();
   cardStateByCard = new WeakMap();
   cancelPendingCardAdvance();
+  cancelAutoSubmit();
   scoredCardEvents = new WeakSet();
   missedCards = new Set();
   renderRoundProgress({ reset: true });
@@ -1534,8 +1601,8 @@ const practiseMissedBtnEl = document.getElementById("practiseMissedBtn");
 
 function renderReview() {
   const [first, second] = getPromptLanguages();
-  const cards = [...missedCards].filter((card) => !sessionCards.includes(card)).concat(sessionCards)
-    .filter((card) => isRenderableCard(card));
+  // A word that came round twice is listed once, and as missed if it ever was.
+  const cards = uniqueWords([...missedCards, ...sessionCards]).filter((card) => isRenderableCard(card));
   renderRoundReview(document.getElementById("roundReview"), {
     cards,
     missed: missedCards,
@@ -1548,19 +1615,16 @@ function renderReview() {
     toggleSaved,
     translate: t,
   });
-  practiseMissedBtnEl.hidden = !missedCards.size;
-  practiseMissedBtnEl.textContent = t("messages.review.practise", { count: missedCards.size });
+  const missedCount = cards.filter((card) => missedCards.has(card)).length;
+  practiseMissedBtnEl.hidden = !missedCount;
+  practiseMissedBtnEl.textContent = t("messages.review.practise", { count: missedCount });
 }
 
 // The missed words again, as a round of their own.
 practiseMissedBtnEl.addEventListener("click", () => {
   // Without the clock: these are to be learned, not raced.
-  if (exercise === "blitz") {
-    exercise = "translate";
-    prefs.set("exercise", exercise);
-    renderExerciseChoice();
-  }
-  startRoundOf(shuffle([...missedCards].filter((card) => isRenderableCard(card))));
+  startRoundOf(shuffle(uniqueWords([...missedCards].filter((card) => isRenderableCard(card)))),
+    currentExercise() === "blitz" ? { as: "translate" } : {});
 });
 
 function loadCard(options = {}) {
@@ -1723,26 +1787,19 @@ function initFirstRunTour() {
         setGameSurfaceMode(false);
       }
       onboardingPending = false;
-      onboardingOpenedAt = Date.now();
       gameArea?.setAttribute("inert", "");
       sessionEndEl?.setAttribute("inert", "");
       setExternalLookupInert(true);
       installGuideController.maybeShow();
+      // The tour counts as open only once this call is through.
+      Promise.resolve().then(syncClock);
     },
-    onClose: ({ replay, reason }) => {
-      const onboardingDuration = onboardingOpenedAt
-        ? Math.max(0, Date.now() - onboardingOpenedAt)
-        : 0;
-      onboardingOpenedAt = 0;
+    onClose: ({ reason }) => {
       onboardingPending = false;
       gameArea?.removeAttribute("inert");
       sessionEndEl?.removeAttribute("inert");
       setExternalLookupInert(false);
-      if (replay) {
-        sessionStart += onboardingDuration;
-      } else {
-        sessionStart = Date.now();
-      }
+      syncClock();
       if (roundExercise === "listen" && document.body.dataset.page === "typing" && !inputEl.value) speakCard();
       if (restoreSessionEndAfterReplay) {
         setGameSurfaceMode(true);
@@ -1790,16 +1847,26 @@ function getEncouragement(currentStreak) {
 function describeBlitz() {
   const name = `blitzBest.${getTargetLanguage()}`;
   const best = prefs.get(name, 0, Number.isInteger);
-  if (totalCorrect <= best) return best ? t("messages.exercise.best", { best }) : t("messages.session.emojiPractice");
+  if (totalCorrect <= best) return best ? ["messages.exercise.best", { best }] : ["messages.session.emojiPractice"];
   prefs.set(name, totalCorrect);
-  return t("messages.exercise.record", { best: totalCorrect });
+  return ["messages.exercise.record", { best: totalCorrect }];
+}
+
+// Everything on the end screen that is written in the learner's language.
+function renderSessionEndTexts() {
+  if (!sessionEndTexts) return;
+  document.getElementById("finalDetails").textContent = t("messages.session.finalDetails", sessionEndTexts.details);
+  document.getElementById("finalEmoji").textContent = t(...sessionEndTexts.verdict);
+  renderReview();
 }
 
 function showSessionEnd() {
-  const finishedAt = pendingFinishAt || Date.now();
+  const finishedAt = clockTime();
+  // Stopped first: the last word's reading time is not part of the round.
+  stopRoundTimer();
   cancelPendingCardAdvance();
   cancelAutoSubmit();
-  stopRoundTimer();
+  clockHeldAt = finishedAt;
   // Only the words that were reached in the minute belong to a Blitz round.
   if (roundExercise === "blitz") {
     sessionCards = sessionCards.filter((card) => scoredCardEvents.has(card));
@@ -1819,7 +1886,7 @@ function showSessionEnd() {
     container: sessionEndEl,
   });
 
-  const secs = roundTimerStarted && sessionStart
+  const secs = roundTimerStarted
     ? Math.round((finishedAt - sessionStart) / 1000)
     : 0;
   if (finalTimeEl) {
@@ -1834,22 +1901,12 @@ function showSessionEnd() {
   if (finalSkippedEl) finalSkippedEl.textContent = String(skippedCount);
   if (finalStreakEl) finalStreakEl.textContent = String(bestStreak);
   if (finalWpmEl) finalWpmEl.textContent = wpmText;
-  renderReview();
-  document.getElementById("finalDetails").textContent =
-    t("messages.session.finalDetails", {
-      correct: totalCorrect,
-      total: sessionCards.length,
-      skipped: skippedCount,
-      streak: bestStreak,
-      wpm: wpmText,
-      secs,
-    });
-  document.getElementById("finalEmoji").textContent =
-    roundExercise === "blitz" ? describeBlitz() :
-    pct === 100 ? t("messages.session.emojiPerfect") :
-    pct >= 80 ? t("messages.session.emojiStrong") :
-    pct >= 60 ? t("messages.session.emojiGood") :
-    t("messages.session.emojiPractice");
+  sessionEndTexts = {
+    details: { correct: totalCorrect, total: sessionCards.length, skipped: skippedCount, streak: bestStreak, wpm: wpmText, secs },
+    verdict: roundExercise === "blitz" ? describeBlitz() :
+      [`messages.session.emoji${pct === 100 ? "Perfect" : pct >= 80 ? "Strong" : pct >= 60 ? "Good" : "Practice"}`],
+  };
+  renderSessionEndTexts();
 
   // Move keyboard and screen-reader focus to the completed session instead of
   // leaving it on the now-hidden answer field.
@@ -1872,6 +1929,7 @@ const gameInputController = createGameInputController({
   getPendingFinishAt: () => pendingFinishAt,
   isRoundTimerStarted: () => roundTimerStarted,
   startRoundTimer,
+  isSessionEnded: isSessionEndVisible,
   isRenderableCard,
   recoverPlayableSession,
   getTargetValue,
@@ -1920,7 +1978,7 @@ async function initApp() {
   isPromptOrderSwapped = loadPromptOrderPreference();
   const [loadedLocales, baseCards, loadedPersistentCards, currentCapabilities] = await Promise.all([
     loadLocales(),
-    fetchJson("cards.json", []),
+    fetchJson("cards.json", [], { tries: 3 }),
     fetchJson("cards.user.json", []),
     detectCapabilities(),
   ]);

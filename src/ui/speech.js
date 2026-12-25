@@ -26,17 +26,22 @@ export function canSpeak(language) {
   return voices.length ? Boolean(pickVoice(voices, language)) : /android/i.test(window.navigator.userAgent);
 }
 
+// Chrome forgets an utterance nobody holds on to, and its "end" never comes.
+let current = null;
+
 export function speak(text, language, { rate = 0.9 } = {}) {
   const engine = synth();
   if (!engine || !text) return null;
-  engine.cancel();
+  // Cancelling an idle engine makes some phones swallow the next word.
+  if (engine.speaking || engine.pending) engine.cancel();
   const utterance = new window.SpeechSynthesisUtterance(text);
   utterance.lang = SPEECH_LANG[language] || SPEECH_LANG.de;
   utterance.rate = rate;
   const voice = pickVoice(engine.getVoices?.() || [], language);
   if (voice) utterance.voice = voice;
+  current = utterance;
   engine.speak(utterance);
-  return utterance;
+  return current;
 }
 
 export function onVoicesChanged(listener) {

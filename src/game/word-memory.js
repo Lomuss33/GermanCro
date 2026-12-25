@@ -2,6 +2,7 @@
 // shortly before it would be forgotten: after 1, 3, 7, 21 and 60 days. Kept on
 // this device only.
 import { shuffle } from "../core/random.js";
+import { createSavedJson } from "../core/saved-json.js";
 
 const KEY = "germancro.words.v1";
 const REST_DAYS = [0, 1, 3, 7, 21, 60];
@@ -12,18 +13,27 @@ const REVIEW_SHARE = 0.4;
 export const wordKey = (card) => `${card.de}|${card.hr}`;
 export const dayNumber = (date) => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5;
 
+// Some words are in the list twice, under two topics.
+export function uniqueWords(cards) {
+  const seen = new Set();
+  return cards.filter((card) => !seen.has(wordKey(card)) && seen.add(wordKey(card)));
+}
+
 export function createWordMemory({ storage, now = () => new Date() } = {}) {
-  let store = storage;
+  const file = createSavedJson(KEY, storage);
   const words = { de: {}, en: {}, hr: {} };
-  try {
-    store ??= globalThis.localStorage;
-    const saved = JSON.parse(store?.getItem(KEY) || "{}");
+  function load() {
+    const saved = file.read();
+    if (saved === undefined) return;
+    // A clock that once ran ahead must not hide a word for years.
+    const latest = dayNumber(now()) + REST_DAYS[TOP];
     Object.keys(words).forEach((language) => {
-      Object.entries(saved?.[language] || {}).forEach(([key, entry]) => {
-        if (Array.isArray(entry) && entry.every(Number.isInteger) && entry[0] >= 0 && entry[0] <= TOP) words[language][key] = entry;
-      });
+      words[language] = Object.fromEntries(Object.entries(saved?.[language] || {})
+        .filter(([, entry]) => Array.isArray(entry) && entry.length === 2 && entry.every(Number.isInteger) && entry[0] >= 0 && entry[0] <= TOP)
+        .map(([key, [level, due]]) => [key, [level, Math.min(due, latest)]]));
     });
-  } catch { /* Storage is optional. */ }
+  }
+  load();
 
   const entryOf = (card, language) => words[language]?.[wordKey(card)];
   const levelOf = (card, language) => entryOf(card, language)?.[0] ?? null;
@@ -38,6 +48,7 @@ export function createWordMemory({ storage, now = () => new Date() } = {}) {
     // result: "right", "helped" (the hint wrote part of it) or "wrong".
     record(card, language, result) {
       if (!words[language]) return;
+      load();
       const today = dayNumber(now());
       const [level, due] = entryOf(card, language) || [0, today];
       let next = level;
@@ -47,11 +58,12 @@ export function createWordMemory({ storage, now = () => new Date() } = {}) {
       else if (result === "wrong") next = Math.max(0, level - 2);
       const rests = result === "right" && due > today ? due : today + (result === "helped" ? 1 : REST_DAYS[next]);
       words[language][wordKey(card)] = [next, rests];
-      try { store?.setItem(KEY, JSON.stringify(words)); } catch { /* Counts for this visit. */ }
+      file.write(words);
     },
     // Up to 40 % of a round are words that are due, the shakiest first; then
     // new words, then the rest.
-    select(cards, count, { language, trouble = () => 0 } = {}) {
+    select(pool, count, { language, trouble = () => 0 } = {}) {
+      const cards = uniqueWords(pool);
       const size = Math.min(Math.max(1, Math.floor(count || cards.length)), cards.length);
       const isWaiting = (card) => isDue(card, language) || trouble(card) > 0;
       const waiting = shuffle(cards.filter(isWaiting))
@@ -82,8 +94,8 @@ export function createWordMemory({ storage, now = () => new Date() } = {}) {
           if (level !== null) sum.seen += 1;
           if (level >= SURE_LEVEL) sum.sure += 1;
         }
-        if (isDue(card, language)) all.due += 1;
       });
+      all.due = uniqueWords(cards).filter((card) => isDue(card, language)).length;
       return { ...all, topics };
     },
   };

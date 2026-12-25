@@ -453,7 +453,19 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       recent.shift();
     }
     // Retries mixed in, not always first; then the turns go round.
+    if (!questions.length) {
+      round = null;
+      return;
+    }
     const dealt = shuffle(questions);
+    // The shuffle may bring two turns of one place together again.
+    for (let index = 1; index < dealt.length; index += 1) {
+      if (dealt[index].answerId !== dealt[index - 1].answerId) continue;
+      const other = dealt.findIndex((question, place) => question.answerId !== dealt[index].answerId &&
+        ![dealt[place - 1], dealt[place + 1]].some((next) => next?.answerId === dealt[index].answerId) &&
+        ![dealt[index - 1], dealt[index + 1]].some((next) => next?.answerId === question.answerId));
+      if (other >= 0) [dealt[index], dealt[other]] = [dealt[other], dealt[index]];
+    }
     dealt.forEach((question, index) => {
       question.player = index % rules.players;
     });
@@ -696,7 +708,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       return;
     }
     const question = current();
-    if (isModalOpen() && !isDone()) {
+    if (isOutOfSight() && !isDone()) {
       if (!pausedSince) {
         pausedSince = performance.now();
         pausedRemaining = question && !isAnswered(question) && question.deadline
@@ -1492,7 +1504,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     rootEl.classList.add("is-auto");
     autoTimer = setTimeout(() => {
       if (rootEl?.isConnected && current() === question && !isDone()) {
-        if (isModalOpen()) {
+        if (isOutOfSight()) {
           scheduleAuto(question);
           return;
         }
@@ -1547,7 +1559,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     const hadFocus = rootEl.contains(document.activeElement);
     const go = () => {
       leaving = false;
-      if (!round || current() !== question) {
+      // Closed or turned off in the meantime: the answer stays as it is.
+      if (!round || !rootEl || current() !== question) {
         return;
       }
       if (round.index < round.questions.length - 1) {
@@ -1624,6 +1637,8 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     next();
   }
   document.addEventListener("click", onPageClick);
+  // Hold the clock at once: a phone stops all timers with the screen.
+  document.addEventListener("visibilitychange", () => syncTimer());
 
   // One scroll rule for the whole round: answering never moves the page (the
   // answer panel is sticky, so it is always in sight), and a new question only
@@ -1754,6 +1769,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       return;
     }
     render({ animate: false });
+    if (isAnswered(current()) && !isDone()) scheduleAuto(current());
   }
 
   function stop() {
@@ -1768,6 +1784,11 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   }
 
   return { show, stop };
+}
+
+// Nobody can answer now: the clock and "next by itself" wait.
+function isOutOfSight() {
+  return document.hidden || (document.body.dataset.page || "quiz") !== "quiz" || isModalOpen();
 }
 
 // Only a modal dialog takes the page; the welcome card is an open but

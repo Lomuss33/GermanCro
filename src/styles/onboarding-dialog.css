@@ -64,7 +64,7 @@ html.has-onboarding-open::-webkit-scrollbar {
 }
 
 .onboarding-welcome-scrim {
-  inset: -4px;
+  inset: -4px 0;
 }
 
 .onboarding-welcome-scrim.is-visible,

@@ -131,7 +131,7 @@ body #mainCard .card-legend-item > span:last-child:not(#_):not(#_) { font-size: 
 body #mainCard #categoryBadge :is(.category-badge-main, .category-badge-meta):not(#_) { font-size: 11.5px; line-height: 1.15; }
 #answerGuide.answer-guide > .answer-guide-foot > .action-row :is(.hint-btn, .skip-card-btn, .hint-btn > span, .skip-card-btn > span):not(#_):not(#_) { font-size: 12px; }
 #answerGuide.answer-guide > .answer-guide-foot > .action-row > .enter-hint :is(.key-badge, #enterHintLabel):not(#_):not(#_) { font-size: 11.5px; }
-body .arrow-dock .arrow-dock-label:not(#_) { font-size: 9.5px; }
+body .arrow-dock .arrow-dock-label:not(#_) { max-width: none; font-size: 9px; letter-spacing: -.02em; overflow: visible; }
 #mainCard.is-session-ended .session-end-metric > span:not(#_) { font-size: 11.5px; letter-spacing: .03em; }
 
 /* Room for the stacked legend at all times: the card keeps its height from

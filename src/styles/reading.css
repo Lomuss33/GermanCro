@@ -586,6 +586,7 @@ body #readingPanel .reading-back:not(#_) {
 #readingPanel .reading-toolbar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -686,6 +687,8 @@ body #readingPanel .reading-toggle-all:not(#_) {
 
 #readingPanel .reading-main {
   display: grid;
+  /* The row of switches must never push the text wider than its column. */
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 10px;
   min-width: 0;

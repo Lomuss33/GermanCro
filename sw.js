@@ -1,4 +1,4 @@
-const CACHE_NAME = "germancro-shell-v39";
+const CACHE_NAME = "germancro-shell-v40";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -45,10 +45,16 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  const responseResult = caches.match(request).then((cached) => {
-    if (cached) return { response: cached, shouldCache: false };
-    return fetch(request).then((response) => ({ response, shouldCache: true }));
-  });
+  // Only an address that names its version may be answered from the cache
+  // first. Anything else could be older than the page that asks for it.
+  const isVersioned = url.searchParams.has("v") || /^\/(static|assets)\//.test(url.pathname);
+  const fromNetwork = () => fetch(request).then((response) => ({ response, shouldCache: true }));
+  const responseResult = isVersioned
+    ? caches.match(request).then((cached) => (cached ? { response: cached, shouldCache: false } : fromNetwork()))
+    : fromNetwork().catch((error) => caches.match(request).then((cached) => {
+      if (cached) return { response: cached, shouldCache: false };
+      throw error;
+    }));
   event.respondWith(responseResult.then(({ response }) => response));
   event.waitUntil(
     responseResult.then(({ response, shouldCache }) => {

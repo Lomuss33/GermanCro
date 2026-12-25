@@ -130,10 +130,10 @@ body .facts-title-row .facts-view-name > .facts-flag-wrap {
   align-items: center;
   flex: 0 0 auto;
   padding: 0 calc(3px * var(--type-scale-control));
-  font-size: calc(10px * var(--type-scale-micro));
+  font-size: max(10px, calc(10px * var(--type-scale-micro)));
   font-weight: 800;
   line-height: 1;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
   background: linear-gradient(90deg, #8ff8e8, #bfd5ff);

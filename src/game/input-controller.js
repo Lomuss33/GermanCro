@@ -4,6 +4,7 @@ import {
   getFreshCorrectIndexes,
   getFreshWrongIndexes,
   isExactTypedMatch,
+  tidyTyped,
 } from "./answer-analysis.js";
 import { getRequestedSessionSize, syncSessionSizeLabel } from "./category-panel.js";
 import { countInsertedTypingUnits } from "./typing-metrics.js";
@@ -87,6 +88,7 @@ export function createGameInputController({
   getSessionIndex,
   getPendingFinishAt,
   isRoundTimerStarted,
+  isSessionEnded,
   startRoundTimer,
   isRenderableCard,
   recoverPlayableSession,
@@ -289,6 +291,8 @@ export function createGameInputController({
         event.altKey ||
         event.ctrlKey ||
         event.metaKey ||
+        // On the end screen the arrow keys scroll through the words.
+        isSessionEnded() ||
         isOnboardingBlocked()
       ) {
         return;
@@ -334,7 +338,7 @@ export function createGameInputController({
       focusAnswerInputAtEnd();
     });
 
-    inputEl.addEventListener("input", () => {
+    inputEl.addEventListener("input", (event) => {
       const sessionCards = getSessionCards();
       if (!sessionCards.length) {
         return;
@@ -351,7 +355,9 @@ export function createGameInputController({
       }
 
       const target = getTargetValue(currentCard);
-      const typedValue = inputEl.value;
+      const typedValue = tidyTyped(target, inputEl.value);
+      // While a phone keyboard is still composing, the field is its own.
+      if (typedValue !== inputEl.value && !event.isComposing) inputEl.value = typedValue;
       const previousTypedValue = getPreviousTypedValue();
       const addedTypingUnits = countInsertedTypingUnits(previousTypedValue, typedValue);
       if (addedTypingUnits > 0) {
@@ -410,6 +416,8 @@ export function createGameInputController({
       }
 
       const target = getTargetValue(currentCard);
+      // The hint is part of the answer, so the round has begun.
+      if (!isRoundTimerStarted()) startRoundTimer();
       onHint?.();
       const reveal = answerGuideController.getHintRevealValue(target, inputEl.value);
       inputEl.value = reveal;
@@ -419,6 +427,9 @@ export function createGameInputController({
       });
       if (isExactTypedMatch(target, reveal)) {
         answerGuideController.playCompleteHit();
+        scheduleAutoSubmit(target, currentCard);
+      } else {
+        cancelAutoSubmit();
       }
       setPreviousTypedValue(reveal);
       focusAnswerInputAtEnd();
@@ -442,7 +453,7 @@ export function createGameInputController({
         event.ctrlKey ||
         event.altKey ||
         event.metaKey ||
-        getFirstRunTour()?.isOpen()
+        isOnboardingBlocked()
       ) {
         return;
       }

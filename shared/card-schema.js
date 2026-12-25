@@ -87,7 +87,7 @@ export function normalizeField(value) {
 }
 
 export function normalizeAnswer(value) {
-  const normalized = normalizeField(value);
+  const normalized = normalizeField(value).replace(/[\u2018\u2019\u02BC\u00B4`]/g, "'");
   let end = normalized.length;
 
   while (end > 0) {

@@ -240,7 +240,7 @@ assert(
 );
 assert(
   appSource.includes("function renderLiveWpm()") &&
-    appSource.includes("if (sessionStart) {\n    renderLiveWpm();") &&
+    /function updateRoundTimer\(\) \{[^}]*\}\s*renderLiveWpm\(\);/.test(appSource) &&
     !/body\.layout-phone-portrait\.is-keyboard-visible[^{]*\.stats-bar\s*\{[^}]*display:\s*none/.test(normalizedCss) &&
     normalizedCss.includes("body.layout-phone-portrait #mainCard .stats-bar {"),
   "Live WPM stats must stay visible while the keyboard is open, with the same compact metrics on phones",
