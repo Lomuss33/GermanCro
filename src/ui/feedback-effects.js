@@ -426,6 +426,8 @@ export function animateStatsOnStart() {
 
   const remainingEl = document.getElementById("remainingVal");
   const target = Number.parseInt(remainingEl?.textContent || "", 10);
+  // Blitz counts seconds: "60 s" keeps its unit while it counts up.
+  const unit = (remainingEl?.textContent || "").replace(/^\s*\d+/, "");
   if (remainingEl && Number.isFinite(target) && target > 0 && !prefersReducedEffects()) {
     const startedAt = performance.now();
     const duration = 720;
@@ -435,7 +437,7 @@ export function animateStatsOnStart() {
       }
       const progress = Math.min(1, (now - startedAt) / duration);
       const eased = 1 - ((1 - progress) ** 3);
-      remainingEl.textContent = String(Math.max(1, Math.round(target * eased)));
+      remainingEl.textContent = `${Math.max(1, Math.round(target * eased))}${unit}`;
       if (progress < 1) {
         statsAnimationFrame = window.requestAnimationFrame(tick);
       } else {

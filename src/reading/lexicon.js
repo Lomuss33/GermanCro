@@ -60,7 +60,16 @@ export function createLexicon(cards = []) {
     return [...new Set(list)];
   }
 
+  // An article asks for the same words several times; the cards of a lexicon
+  // never change, so each answer is kept.
+  const found = new Map();
   function lookup(word, language) {
+    const id = `${language}|${word}`;
+    if (!found.has(id)) found.set(id, findCard(word, language));
+    return found.get(id);
+  }
+
+  function findCard(word, language) {
     const map = index[language];
     if (!map) return null;
     for (const key of candidates(word, language)) {

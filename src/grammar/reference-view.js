@@ -1,5 +1,5 @@
 import { createGrammarTable } from "./table.js";
-import { GERMAN_REFERENCE_INTRO, getGermanReferenceCards } from "./german-reference.js?v=2026-12-25-doctor1";
+import { GERMAN_REFERENCE_INTRO, getGermanReferenceCards } from "./german-reference.js?v=2026-12-26-touch1";
 
 function element(tag, className, text) {
   const node = document.createElement(tag);

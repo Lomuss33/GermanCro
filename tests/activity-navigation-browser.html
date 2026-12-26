@@ -22,7 +22,7 @@
 <section id="readingPanel">Reading</section><div id="searchPanel">Grammar</div><div id="factsPanel" class="facts-panel"><button id="factsQuizToggle" aria-pressed="false">Quiz</button></div><footer id="siteFooter">Footer</footer>
 <script type="module">
 import { markPageReady } from "./src/core/page-ready.js";
-import { initPageScrollAssist, suspendPageScrollAssist } from "./src/ui/page-scroll-assist.js?v=2026-12-25-doctor1";
+import { initPageScrollAssist, suspendPageScrollAssist } from "./src/ui/page-scroll-assist.js?v=2026-12-26-touch1";
 const originalMatchMedia = window.matchMedia.bind(window);
 window.matchMedia = query => query === "(prefers-reduced-motion: reduce)" ? { matches: true } : originalMatchMedia(query);
 window.requestAnimationFrame = callback => setTimeout(() => callback(performance.now()), 0);
@@ -55,7 +55,7 @@ try {
   });
   markPageReady("quiz");
   initPageScrollAssist();
-  await import("./src/ui/page-navigation.js?v=2026-12-25-doctor1");
+  await import("./src/ui/page-navigation.js?v=2026-12-26-touch1");
   const rail = document.querySelector(".page-dock");
   document.querySelector('[data-page-link="reading"]').click();
   // The key sets off at once; the page may take a moment longer.

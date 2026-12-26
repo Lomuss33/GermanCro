@@ -24,10 +24,20 @@ async function walk(directory) {
   return files;
 }
 const files = await walk("src");
+// "x.js" and "x.js?v=1" are two modules to the browser and the bundler: the
+// file would run twice, with separate state. Every file has one spelling.
+const spellings = new Map();
 for (const file of files) {
   const source = await fs.readFile(path.join(repoRoot, file), "utf8");
   if (file.endsWith(".js")) {
     const ast = parse(source, { ecmaVersion: "latest", sourceType: "module", ranges: true });
+    for (const { type, source: from } of ast.body) {
+      if (!from || !/^(Import|Export)/.test(type) || !from.value.startsWith(".")) continue;
+      const [target, query = ""] = from.value.split("?");
+      const module = path.posix.join(path.posix.dirname(file), target);
+      if ((spellings.get(module) ?? query) !== query) throw new Error(`${file}: ${module} is imported both with and without the same ?v= pin`);
+      spellings.set(module, query);
+    }
     const scope = analyze(ast, { ecmaVersion: 2024, sourceType: "module" });
     const unresolved = [...new Set(scope.globalScope.through.map(ref => ref.identifier.name))].filter(name => !globals.has(name));
     if (unresolved.length) throw new Error(`${file}: unresolved references: ${unresolved.join(", ")}`);

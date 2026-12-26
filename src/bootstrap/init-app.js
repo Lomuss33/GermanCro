@@ -29,7 +29,7 @@ import { createPlaceCollection } from "../facts/place-memory.js";
 import { createProgressSheet } from "../ui/progress-sheet.js";
 import { markStar } from "../ui/star-button.js";
 import { crossFade } from "../ui/cross-fade.js";
-import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-25-doctor1";
+import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-26-touch1";
 import {
   animateStatsOnStart,
   renderRoundProgressBar,
@@ -90,7 +90,7 @@ import {
   getPromptFitProfile,
   getSiteTitleFitProfile,
   initAnswerGuideResizeObserver,
-} from "../layout/viewport-controller.js?v=2026-12-25-doctor1";
+} from "../layout/viewport-controller.js?v=2026-12-26-touch1";
 import {
   promptEl,
   promptSub,
@@ -128,14 +128,14 @@ import { setLanguageFlagIcon } from "../ui/language-flags.js";
 import { LANGUAGE_SEQUENCE } from "../config/languages.js";
 import { DEFAULT_SUBCATEGORIES } from "../config/categories.js";
 import { createPretextBlockController } from "../layout/pretext.js";
-import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-25-doctor1";
+import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-26-touch1";
 import { createFirstRunTour } from "../onboarding/first-run-tour.js?v=2026-12-17-pin3";
-import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-25-doctor1";
-import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-25-doctor1";
+import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-26-touch1";
+import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-26-touch1";
 import { initLanguageDockAutoHide } from "../ui/dock-autohide.js";
 import { initGuideTabGap } from "../ui/guide-tab-gap.js";
 import { initStillWhileMoving } from "../ui/still-while-moving.js";
-import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-25-doctor1";
+import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-26-touch1";
 
 import {
   MODE_SCOPE_MAP,
@@ -1203,7 +1203,7 @@ function togglePromptOrder() {
 }
 
 async function loadLocales() {
-  return fetchJson("locales.json?v=2026-12-25-doctor1", null, { tries: 3 });
+  return fetchJson("locales.json?v=2026-12-26-touch1", null, { tries: 3 });
 }
 
 function getPool() {
@@ -2052,13 +2052,13 @@ async function initApp() {
 const activityPages = {
   quiz: {
     panel: factsPanelEl,
-    fetch: () => import("../facts/controller.js?v=2026-12-25-doctor1"),
+    fetch: () => import("../facts/controller.js?v=2026-12-26-touch1"),
     create: ({ createFactsController }) =>
       createFactsController({ t, getLocale, getLocaleBundle, getTargetLanguage, isPlaceKnown: places.has }),
   },
   reading: {
     panel: readingPanelEl,
-    fetch: () => import("../reading/controller.js?v=2026-12-25-doctor1"),
+    fetch: () => import("../reading/controller.js?v=2026-12-26-touch1"),
     create: ({ createReadingController }) => createReadingController({
       getLocale,
       getCards: () => allCards,

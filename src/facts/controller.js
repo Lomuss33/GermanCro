@@ -20,10 +20,10 @@ import { holdScroll } from "../ui/scroll-floor.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { lookupFactTerm } from "./fact-terms.js";
-import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-25-doctor1";
+import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-26-touch1";
 import { createFactsComparisonRenderer } from "./compare-view.js";
 import { fitTexts } from "../ui/fit-text.js";
-import { createCountryQuiz } from "./country-quiz.js?v=2026-12-25-doctor1";
+import { createCountryQuiz } from "./country-quiz.js?v=2026-12-26-touch1";
 import { STATE_NAMES } from "./compare-geo.js";
 
 // Narrow picker buttons wrap long single-word names. Browsers without a

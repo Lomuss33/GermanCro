@@ -245,8 +245,15 @@ export function updateSearchLinks(card) {
     return;
   }
 
-  searchLinksEl.innerHTML = "";
   const query = String(card?.de || card?.en || promptEl?.textContent || "Deutsch").trim();
+  // Same sites for every card: only the addresses change.
+  if (searchLinksEl.childElementCount === searchSites.length) {
+    searchSites.forEach((site, index) => {
+      searchLinksEl.children[index].href = site.url(query);
+    });
+    return;
+  }
+  searchLinksEl.innerHTML = "";
 
   searchSites.forEach((site) => {
     const link = document.createElement("a");

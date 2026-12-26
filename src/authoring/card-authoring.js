@@ -71,7 +71,11 @@ export function createCardAuthoringController({
   showToast,
 }) {
   function saveSessionCards() {
-    sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(getSessionOnlyCards(), null, 2));
+    try {
+      sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(getSessionOnlyCards(), null, 2));
+    } catch {
+      // Storage blocked or full: the card still works until the page is closed.
+    }
   }
 
   function getExtraCardsForExport() {

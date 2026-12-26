@@ -171,6 +171,9 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
   // countdown stops where it is and resumes with the same remaining time.
   let pausedSince = 0;
   let pausedRemaining = 0;
+  // When the quiz view was left mid-round (Compare, places): that time is
+  // not play time either.
+  let stoppedAt = 0;
   let settingsEl = null;
   // One record per list and kind of round; the classic round (medium,
   // five questions) keeps the record it always had.
@@ -414,6 +417,7 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
     clearTimeout(continueTimer);
     pausedSince = 0;
     pausedRemaining = 0;
+    stoppedAt = 0;
     const rules = { ...settings };
     const needed = rules.length * rules.players;
     const entries = getEntries(list).filter((entry) => entry?.id);
@@ -1357,6 +1361,11 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       }
     } else {
       holdScroll(() => render({ animate: false }));
+      // Auto-next switched on or off after an answer counts for that answer.
+      if (key === "auto") {
+        clearTimeout(autoTimer);
+        if (isAnswered(current()) && !isDone()) scheduleAuto(current());
+      }
     }
     // Keep the keyboard where it was: on the control just chosen.
     if (hadFocus) {
@@ -1774,11 +1783,18 @@ export function createCountryQuiz({ t, translator, contentEl, getEntries, getLab
       render({ animate: true });
       return;
     }
+    if (stoppedAt) {
+      round.startedAt += performance.now() - stoppedAt;
+      stoppedAt = 0;
+    }
     render({ animate: false });
     if (isAnswered(current()) && !isDone()) scheduleAuto(current());
   }
 
   function stop() {
+    if (rootEl && round && !isDone()) {
+      stoppedAt = pausedSince || performance.now();
+    }
     clearInterval(timerId);
     clearTimeout(autoTimer);
     clearTimeout(continueTimer);
