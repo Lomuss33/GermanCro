@@ -35,12 +35,13 @@ function createIndexedDeckCache(filePath) {
   }
 
   async function persistCard(card) {
-    cachedCards.push(card);
-    keyIndex.add(card);
-    const serialized = `${JSON.stringify(cachedCards, null, 2)}\n`;
+    const serialized = `${JSON.stringify([...cachedCards, card], null, 2)}\n`;
     const tempFile = `${filePath}.${process.pid}.tmp`;
     await fs.writeFile(tempFile, serialized, "utf8");
     await fs.rename(tempFile, filePath);
+    // Only a card that is in the file counts as saved.
+    cachedCards.push(card);
+    keyIndex.add(card);
     try {
       const stats = await fs.stat(filePath);
       cachedTag = `${stats.size}:${stats.mtimeMs}`;

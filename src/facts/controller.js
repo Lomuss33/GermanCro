@@ -20,10 +20,10 @@ import { holdScroll } from "../ui/scroll-floor.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { createFactsTranslator, isNonEmptyFactValue } from "./localization.js";
 import { lookupFactTerm } from "./fact-terms.js";
-import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-26-touch1";
+import { createFactsViewRenderer, getStateFlagPath } from "./view-renderer.js?v=2026-12-26-touch2";
 import { createFactsComparisonRenderer } from "./compare-view.js";
 import { fitTexts } from "../ui/fit-text.js";
-import { createCountryQuiz } from "./country-quiz.js?v=2026-12-26-touch1";
+import { createCountryQuiz } from "./country-quiz.js?v=2026-12-26-touch2";
 import { STATE_NAMES } from "./compare-geo.js";
 
 // Narrow picker buttons wrap long single-word names. Browsers without a
@@ -334,7 +334,9 @@ export function createFactsController({ t, getLocale, getLocaleBundle, getTarget
             largest_city: "Jakarta (41.9m, 2025)",
             founded: "1945",
             member_states: "193",
-            secretary_general: "Antonio Guterres",
+            // Guterres' term ends with 2026. Catherine Pollard is caretaker
+            // until 28 February 2027; the successor is not chosen yet.
+            secretary_general: new Date().getFullYear() < 2027 ? "António Guterres" : "Catherine Pollard",
           };
         }
         worldFacts = normalized;

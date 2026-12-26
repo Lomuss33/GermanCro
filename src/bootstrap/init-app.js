@@ -29,7 +29,7 @@ import { createPlaceCollection } from "../facts/place-memory.js";
 import { createProgressSheet } from "../ui/progress-sheet.js";
 import { markStar } from "../ui/star-button.js";
 import { crossFade } from "../ui/cross-fade.js";
-import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-26-touch1";
+import { SLIDE_MS } from "../ui/nav-rail.js?v=2026-12-26-touch2";
 import {
   animateStatsOnStart,
   renderRoundProgressBar,
@@ -90,7 +90,7 @@ import {
   getPromptFitProfile,
   getSiteTitleFitProfile,
   initAnswerGuideResizeObserver,
-} from "../layout/viewport-controller.js?v=2026-12-26-touch1";
+} from "../layout/viewport-controller.js?v=2026-12-26-touch2";
 import {
   promptEl,
   promptSub,
@@ -128,14 +128,14 @@ import { setLanguageFlagIcon } from "../ui/language-flags.js";
 import { LANGUAGE_SEQUENCE } from "../config/languages.js";
 import { DEFAULT_SUBCATEGORIES } from "../config/categories.js";
 import { createPretextBlockController } from "../layout/pretext.js";
-import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-26-touch1";
+import { renderGrammarReference } from "../grammar/reference-view.js?v=2026-12-26-touch2";
 import { createFirstRunTour } from "../onboarding/first-run-tour.js?v=2026-12-17-pin3";
-import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-26-touch1";
-import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-26-touch1";
+import { initPageScrollAssist } from "../ui/page-scroll-assist.js?v=2026-12-26-touch2";
+import { scrollToActivity } from "../ui/activity-scroll.js?v=2026-12-26-touch2";
 import { initLanguageDockAutoHide } from "../ui/dock-autohide.js";
 import { initGuideTabGap } from "../ui/guide-tab-gap.js";
 import { initStillWhileMoving } from "../ui/still-while-moving.js";
-import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-26-touch1";
+import { initSiteFooter } from "../ui/site-footer.js?v=2026-12-26-touch2";
 
 import {
   MODE_SCOPE_MAP,
@@ -1203,7 +1203,7 @@ function togglePromptOrder() {
 }
 
 async function loadLocales() {
-  return fetchJson("locales.json?v=2026-12-26-touch1", null, { tries: 3 });
+  return fetchJson("locales.json?v=2026-12-26-touch2", null, { tries: 3 });
 }
 
 function getPool() {
@@ -2052,13 +2052,13 @@ async function initApp() {
 const activityPages = {
   quiz: {
     panel: factsPanelEl,
-    fetch: () => import("../facts/controller.js?v=2026-12-26-touch1"),
+    fetch: () => import("../facts/controller.js?v=2026-12-26-touch2"),
     create: ({ createFactsController }) =>
       createFactsController({ t, getLocale, getLocaleBundle, getTargetLanguage, isPlaceKnown: places.has }),
   },
   reading: {
     panel: readingPanelEl,
-    fetch: () => import("../reading/controller.js?v=2026-12-26-touch1"),
+    fetch: () => import("../reading/controller.js?v=2026-12-26-touch2"),
     create: ({ createReadingController }) => createReadingController({
       getLocale,
       getCards: () => allCards,
@@ -2113,7 +2113,13 @@ function showPageWait({ panel, controller }, state) {
   }
 }
 Object.entries(activityPages).forEach(([name, { panel }]) => {
-  panel?.addEventListener("click", () => { if (panel.dataset.wait === "offline") void loadActivityPage(name); });
+  panel?.addEventListener("click", async () => {
+    if (panel.dataset.wait !== "offline" || await loadActivityPage(name)) return;
+    // Still nothing although the site answers: a newer version is online and
+    // this page's files are gone. Only loading the new one helps.
+    const answer = await fetch("./", { method: "HEAD", cache: "no-store" }).catch(() => null);
+    if (answer?.ok) window.location.reload();
+  });
 });
 const loadAllActivityPages = () => Promise.all(Object.keys(activityPages).map(loadActivityPage));
 window.addEventListener("online", () => { if (isStarted) void loadAllActivityPages(); });

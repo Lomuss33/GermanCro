@@ -11,6 +11,8 @@ export function sendText(res, statusCode, message) {
 export function getRequestBody(req) {
   return new Promise((resolve, reject) => {
     let body = "";
+    // A "č" can arrive split over two pieces; decode them as one text.
+    req.setEncoding("utf8");
 
     req.on("data", (chunk) => {
       body += chunk;

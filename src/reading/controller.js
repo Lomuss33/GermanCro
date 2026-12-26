@@ -6,7 +6,7 @@ import { readingPanelEl } from "../ui/dom.js";
 import { LANGUAGE_FLAG_SOURCES } from "../ui/language-flags.js";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { canSpeak, speak } from "../ui/speech.js";
-import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-26-touch1";
+import { readingCopy, fill, count, caseLabel, prepCaseLabel } from "./copy.js?v=2026-12-26-touch2";
 import { analyzeSentence, describeWord, notesForRange, splitCompound } from "./grammar.js";
 import { createLexicon } from "./lexicon.js";
 import { fetchArticle, lookupWiktionary, searchWikipedia, translateText, wikipediaHost } from "./sources.js";

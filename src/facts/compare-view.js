@@ -3,7 +3,7 @@ import { lookupFactTerm } from "./fact-terms.js";
 import { factsInsightCopy, getPlaceContext, parseFactNumber } from "./insights.js";
 import { isNonEmptyFactValue } from "./localization.js";
 import { summarizeTimeZone } from "./time-zone.js";
-import { getStateFlagPath } from "./view-renderer.js?v=2026-12-26-touch1";
+import { getStateFlagPath } from "./view-renderer.js?v=2026-12-26-touch2";
 import {
   STATE_NAMES,
   STATE_REGIONS,

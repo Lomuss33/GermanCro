@@ -141,4 +141,19 @@ test("cards API blocks bundled and user duplicates in O(1) and writes atomically
   const newCard = { de: "der Zug", hr: "vlak", en: "train", topic: "vehicles", subcategory: "Nomen", scope: "all" };
   assert.equal((await post(newCard)).status, 201);
   assert.equal((await post(newCard)).status, 409);
+
+  // A letter split over two network pieces stays whole.
+  const bytes = Buffer.from(JSON.stringify({ ...newCard, de: "der Tee", hr: "čaj", en: "tea" }));
+  const cut = bytes.indexOf(Buffer.from("č")) + 1;
+  const split = Object.assign(Readable.from([bytes.subarray(0, cut), bytes.subarray(cut)], { objectMode: false }), { method: "POST" });
+  await handleApi(split, { writeHead() {}, end() {} }, "/api/cards");
+  assert.equal(JSON.parse(await fs.readFile(userFile, "utf8")).at(-1).hr, "čaj");
+
+  // A card that could not be written is not "already there" the next time.
+  const blocker = `${userFile}.${process.pid}.tmp`;
+  const nextCard = { ...newCard, de: "der Bus", hr: "autobus", en: "bus" };
+  await fs.mkdir(blocker);
+  assert.equal((await post(nextCard)).status, 500);
+  await fs.rmdir(blocker);
+  assert.equal((await post(nextCard)).status, 201);
 });

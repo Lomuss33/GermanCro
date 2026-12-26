@@ -11,7 +11,7 @@ import { createWordGridRenderer, describeWordGrid } from "./word-grid.js";
 import {
   answerGuideSizingState,
   scheduleAnswerGuideMeasure,
-} from "../layout/viewport-controller.js?v=2026-12-26-touch1";
+} from "../layout/viewport-controller.js?v=2026-12-26-touch2";
 import {
   answerGuideEl,
   answerGuideNoteEl,

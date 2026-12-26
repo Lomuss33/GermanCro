@@ -8,7 +8,7 @@ import {
 } from "./answer-analysis.js";
 import { getRequestedSessionSize, syncSessionSizeLabel } from "./category-panel.js";
 import { countInsertedTypingUnits } from "./typing-metrics.js";
-import { isTouchKeyboardEnvironment } from "../layout/viewport-controller.js?v=2026-12-26-touch1";
+import { isTouchKeyboardEnvironment } from "../layout/viewport-controller.js?v=2026-12-26-touch2";
 import { prefersReducedEffects } from "../ui/effects-preference.js";
 import { showFeedbackBurst } from "../ui/feedback-effects.js";
 import {
